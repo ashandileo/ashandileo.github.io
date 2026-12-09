@@ -7,7 +7,7 @@ const browser = await chromium.launch();
 try {
   fs.mkdirSync(new URL('../docs/',import.meta.url),{recursive:true});
   const page = await browser.newPage({ viewport:{width:1440,height:1100}, deviceScaleFactor:1 });
-  await page.goto('http://127.0.0.1:4310/');
+  await page.goto('http://127.0.0.1:3000/');
   await page.locator('html:not(.portfolio-boot)').waitFor();
   // Scroll the page to finish its real viewport-triggered entrances.
   await page.evaluate(async()=>{
@@ -29,7 +29,7 @@ try {
   await page.waitForTimeout(800);
   await page.screenshot({path:new URL('../docs/preview-mobile.png',import.meta.url).pathname,fullPage:true});
   await page.setViewportSize({width:1200,height:630});
-  await page.goto('http://127.0.0.1:4310/assets/social-card.svg');
+  await page.goto('http://127.0.0.1:3000/assets/social-card.svg');
   await page.screenshot({path:new URL('../public/assets/social-preview.png',import.meta.url).pathname});
   console.log('Saved desktop, light, mobile, and social preview images.');
 } finally { await browser.close(); }

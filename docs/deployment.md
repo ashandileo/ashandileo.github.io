@@ -1,7 +1,7 @@
 # Deployment
 
-The build produces an ordinary static site in `dist/`. Never publish the repository
-root: only `dist/` is intended for hosting. There are no environment secrets.
+The build produces an ordinary static site in `dist/client/` (prerendered by TanStack Start). Never publish the repository
+root: only `dist/client/` is intended for hosting. There are no environment secrets.
 
 ## GitHub Pages
 
@@ -28,13 +28,13 @@ Reference: [GitHub's custom Pages workflows](https://docs.github.com/en/pages/ge
 
 ## Other static hosts
 
-Use Node 22+, build command `npm run build`, and output directory `dist`.
+Use Node 22+, build command `npm run build`, and output directory `dist/client` (already set in `vercel.json`).
 Set `SITE_URL` in the host's build environment, or edit `meta.url` in the content
 file. Include the trailing slash and any path prefix. `npm ci` installs only
 development tooling; production rendering does not need those packages.
 
 If uploading files manually, run the build locally and upload the contents of
-`dist/`. Configure the host to serve `404.html` for unknown routes with HTTP 404.
+`dist/client/`. Configure the host to serve `404.html` for unknown routes with HTTP 404.
 Use HTTPS. Configure security headers through your host if needed; this starter
 does not include provider-specific deployment commands or account identifiers.
 

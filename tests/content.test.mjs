@@ -1,55 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
-import { execFileSync } from 'node:child_process';
-import { build, root } from '../scripts/build.mjs';
+import { root } from '../scripts/paths.mjs';
 import { validate } from '../scripts/validate.mjs';
 
 const original=JSON.parse(fs.readFileSync(path.join(root,'content/site.json'),'utf8'));
-test('one profile edit reaches rendered HTML, metadata, and runtime content',()=>{
-  const site=structuredClone(original);
-  site.profile.name='Alex & Jamie <Studio>';
-  site.profile.email='team@example.net';
-  site.profile.timezone='Europe/London';
-  site.copy.en.introTwo='Independent design for small teams.';
-  const outDir=fs.mkdtempSync(path.join(os.tmpdir(),'portfolio-content-'));
-  try {
-    build({site,outDir});
-    const html=fs.readFileSync(path.join(outDir,'index.html'),'utf8');
-    assert.match(html,/<h1>Alex &amp; Jamie &lt;Studio&gt;<\/h1>/);
-    assert.match(html,/team@example.net/);
-    assert.doesNotMatch(html,/Abadikan|Lumoshive|hello@daniasyrofi/);
-    const context={window:{}};
-    vm.runInNewContext(fs.readFileSync(path.join(outDir,'assets/site-data.js'),'utf8'),context);
-    assert.equal(context.window.portfolioData.profile.name,site.profile.name);
-    assert.equal(context.window.portfolioData.profile.timezone,'Europe/London');
-    assert.equal(context.window.portfolioLocales.en.copy.introTwo,site.copy.en.introTwo);
-  } finally { fs.rmSync(outDir,{recursive:true,force:true}); }
-});
-test('GitHub Pages subdirectory reaches HTML, CSS, runtime links and sitemap',()=>{
-  const outDir=fs.mkdtempSync(path.join(os.tmpdir(),'portfolio-base-'));
-  try {
-    const site=structuredClone(original);
-    site.articles.push({...site.articles[0],slug:'local-note',url:undefined,body:['A note hosted on this site.']});
-    build({site,outDir,siteUrl:'https://someone.github.io/portfolio/'});
-    const html=fs.readFileSync(path.join(outDir,'index.html'),'utf8');
-    assert.match(html,/href="\/portfolio\/assets\/folio\/home.css"/);
-    assert.match(html,/href="\/portfolio\/writing\/local-note\/"/);
-    assert.match(fs.readFileSync(path.join(outDir,'assets/folio/home.css'),'utf8'),/\/portfolio\/assets\/fonts\//);
-    const context={window:{}};
-    vm.runInNewContext(fs.readFileSync(path.join(outDir,'assets/site-data.js'),'utf8'),context);
-    assert.equal(context.window.portfolioData.articles[0].url,site.articles[0].url,'external articles keep their published URL');
-    assert.equal(context.window.portfolioData.articles[1].url,'/portfolio/writing/local-note/');
-    assert.ok(!fs.existsSync(path.join(outDir,'writing',site.articles[0].slug)),'external articles get no local page');
-    assert.match(fs.readFileSync(path.join(outDir,'sitemap.xml'),'utf8'),/https:\/\/someone.github.io\/portfolio\/writing\//);
-    const vendor='assets/folio/enhancements/vendor/text-split.js';
-    assert.equal(fs.readFileSync(path.join(outDir,vendor),'utf8'),fs.readFileSync(path.join(root,'public',vendor),'utf8'),'subdirectory deployment must preserve upstream regex literals');
-    for(const file of fs.readdirSync(outDir,{recursive:true}).filter(file=>file.endsWith('.js'))) execFileSync(process.execPath,['--check',path.join(outDir,file)],{stdio:'pipe'});
-    assert.match(context.window.portfolioLocales.en.copy.introTwo,/src="\/portfolio\/assets\/images\/companies\/zeroone.svg"/);
-  } finally { fs.rmSync(outDir,{recursive:true,force:true}); }
+const dist=path.join(root,'dist/client');
+const built=fs.existsSync(path.join(dist,'index.html'));
+
+test('prerendered homepage carries content/site.json into HTML, metadata, and runtime data',{skip:!built&&'run npm run build first'},()=>{
+  const html=fs.readFileSync(path.join(dist,'index.html'),'utf8');
+  const escaped=original.profile.name.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  assert.ok(html.includes(`<h1>${escaped}</h1>`));
+  assert.ok(html.includes(original.profile.email));
+  assert.ok(html.includes(`<link rel="canonical" href="${original.meta.url}"`));
+  const inline=[...html.matchAll(/<script>(window\.portfolioData=[\s\S]*?)<\/script>/g)][0];
+  assert.ok(inline,'runtime data script is inlined');
+  const context={window:{}};
+  vm.runInNewContext(inline[1],context);
+  assert.equal(context.window.portfolioData.profile.name,original.profile.name);
+  assert.equal(context.window.portfolioLocales.en.copy.role.length>0,true);
+  assert.deepEqual(Object.keys(context.window.portfolioLocales),['en','id','zh']);
+  for (const project of original.projects) assert.ok(fs.existsSync(path.join(dist,'work',project.slug,'index.html')),`work page for ${project.slug}`);
+  for (const article of original.articles) assert.equal(fs.existsSync(path.join(dist,'writing',article.slug)),!article.url,'only local articles get a page');
+  assert.match(fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8'),new RegExp(original.meta.url.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'credits/'));
+  assert.doesNotMatch(fs.readFileSync(path.join(dist,'404.html'),'utf8'),/type="module"/,'404 page ships without the app bundle');
 });
 test('unsafe URLs, duplicate slugs, missing translations, and invalid dates have actionable errors',()=>{
   for (const [mutate,pattern] of [

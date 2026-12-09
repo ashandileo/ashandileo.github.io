@@ -2,7 +2,7 @@
 
 1. Klik **Use this template** di GitHub untuk membuat repositori milikmu.
 2. Install Node.js 22 atau lebih baru, lalu jalankan `npm ci`, `npm run setup`, dan `npm run dev`.
-3. Buka `http://localhost:4310`. Edit **`content/site.json`**, simpan, lalu refresh.
+3. Buka `http://localhost:3000`. Edit **`content/site.json`**, simpan, lalu refresh.
 
 Semua data utama ada dalam satu file: nama, email, kota, zona waktu, slogan,
 foto, deskripsi situs, bio, proyek, tulisan, dan tautan sosial. Copy bahasa
@@ -22,7 +22,7 @@ menentukan urutan tampil. Duplikasi satu objek untuk menambah item; setiap
 `slug` harus unik. Tulisan minimal satu agar bookshelf tetap dapat digunakan.
 
 Sebelum deploy, jalankan `npm run check`, `npm test`, dan `npm run build`.
-Upload folder **`dist/`**. Set `meta.url` ke domainmu dengan garis miring terakhir.
+Upload folder **`dist/client/`**. Set `meta.url` ke domainmu dengan garis miring terakhir.
 Untuk GitHub Pages, aktifkan **Source: GitHub Actions** pada Settings → Pages,
 tambahkan variable Actions `ENABLE_PAGES` bernilai `true`, lalu jalankan workflow
 **Deploy preview**. [Panduan deployment](deployment.md) menjelaskan detailnya.

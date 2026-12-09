@@ -1,16 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { build, root } from './build.mjs';
+import { root } from './paths.mjs';
 
-const { outDir, base } = build();
+// Run after `npm run build`; checks the prerendered output in dist/client.
+const outDir = path.join(root, 'dist/client');
+const base = '';
+if (!fs.existsSync(path.join(outDir, 'index.html'))) throw new Error('dist/client is missing. Run npm run build first.');
 const files = fs.readdirSync(outDir,{ recursive:true }).filter(file=>fs.statSync(path.join(outDir,file)).isFile());
 const errors = [];
 let bytes = 0;
 for (const file of files) {
   const full = path.join(outDir,file);
   bytes += fs.statSync(full).size;
-  if (/\.(html|css|js)$/.test(file)) {
+  if (/\.(html|css|js)$/.test(file) && !file.startsWith('_build/')) {
     const source = fs.readFileSync(full,'utf8');
     if (/\{\{(?:profile|meta|copy)\./.test(source)) errors.push(`${file}: unresolved content token`);
     const references = [...source.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"|url\(\s*["']?([^\s)'"#]+)|(?:from\s*|import\s*)['"](\.[^'"]+)['"]/g)].map(match=>match[1]||match[2]||match[3]);

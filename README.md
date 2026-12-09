@@ -18,5 +18,5 @@ Edit content in `content/site.json`. Template docs: `docs/customization.md`, `do
 ```sh
 npm run check
 npm test
-npm run build      # outputs dist/
+npm run build      # TanStack Start prerender → dist/client/
 ```

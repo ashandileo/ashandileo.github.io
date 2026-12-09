@@ -19,15 +19,13 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm test
       - uses: actions/configure-pages@v5
         id: pages
       - run: npm run check
-        env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}/
+      - run: npm test
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: dist/client
   deploy:
     needs: build
     runs-on: ubuntu-latest

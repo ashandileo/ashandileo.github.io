@@ -3,7 +3,7 @@
 Use Node 22 or newer, run `npm ci`, then `npm run dev`.
 
 Keep changes focused. Content belongs in `content/site.json`; structure belongs
-in `src/index.html`; runtime modules and styles belong in `public/assets/`.
+in `src/routes/` (TanStack Start, React); runtime modules and styles belong in `public/assets/`.
 Generated files in `dist/` are not committed.
 
 Before a pull request, run `npm run check`, `npm test`, and, for interaction
