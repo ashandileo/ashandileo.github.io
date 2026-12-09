@@ -2,11 +2,11 @@ import { splitText, type Split } from '../vendor/text-split.js';
 
 /** Animation values for the homepage entrance. All times are milliseconds; duration is PER UNIT. */
 export const motion = {
-  duration: 620,
-  wordStagger: 20,
-  lineStagger: 60,
-  maxLineStagger: 240,
-  blockGap: 120,
+  duration: 400,
+  wordStagger: 8,
+  lineStagger: 30,
+  maxLineStagger: 120,
+  blockGap: 60,
   row: { duration: 420, gap: 60, rise: 8 },
   book: { duration: 720, gap: 80, rise: 24 },
   componentRise: 14,
