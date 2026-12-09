@@ -23,7 +23,7 @@
 [data-proportion=golden] .folio { max-width: 37.5rem; }
 [data-proportion=golden] h1 { font-size: clamp(2.058rem, 5vw, var(--gold-type-title)); line-height: 1.15; letter-spacing: -.045em; }
 [data-proportion=golden] .role { font-size: clamp(1.272rem, 3.4vw, var(--gold-type-subtitle)); line-height: 1.272; letter-spacing: -.03em; }
-[data-proportion=golden] :is(.intro-copy p, .about-section > p, .contact-section > p) { font-size: var(--gold-type-body); line-height: var(--phi); letter-spacing: -.01em; }
+[data-proportion=golden] :is(.intro-copy p, .contact-section > p) { font-size: var(--gold-type-body); line-height: var(--phi); letter-spacing: -.01em; }
 [data-proportion=golden] #main .text-stack > p { line-height: var(--phi); letter-spacing: -.01em; }
 [data-proportion=golden] h2 { font-size: 1.272rem; line-height: 1.272; }
 [data-proportion=golden] .intro-actions { margin-top: var(--gold-space-5); gap: var(--gold-space-3); }

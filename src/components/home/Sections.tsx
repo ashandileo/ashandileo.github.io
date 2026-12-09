@@ -44,46 +44,15 @@ export function ExperienceSection() {
           </article>
         ))}
       </div>
-    </section>
-  );
-}
-
-export function ExpertiseSection() {
-  const { t } = usePortfolio();
-  return (
-    <section className="section expertise-section" id="expertise" aria-labelledby="expertise-title">
-      <div className="section-heading has-subtitle">
-        <div className="section-heading-copy">
-          <Copy k="expertiseHeading" as="h2" id="expertise-title" />
-          <Copy k="expertiseIntro" as="p" className="section-intro" />
-        </div>
-      </div>
-      <div className="expertise-list">
-        {site.expertise.map((_, i) => (
-          <div className="expertise-item" key={i}>
-            <Html as="h3" html={t(`expertise${i}Title`)} />
-            <Html as="p" html={t(`expertise${i}Description`)} />
-          </div>
-        ))}
+      <div className="section-actions">
+        <CopyAction k="linkedinHistory" className="text-link" href={site.profile.experienceUrl} />
+        <CopyAction k="viewCv" className="text-link" href="/assets/documents/Ashandi_Leonadi_CV_2026.pdf" external={false} target="_blank" rel="noopener" type="application/pdf" />
       </div>
     </section>
   );
 }
 
-export function AboutSection() {
-  return (
-    <section className="section about-section" id="about" aria-labelledby="about-title">
-      <div className="section-heading"><Copy k="aboutHeading" as="h2" id="about-title" /></div>
-      <div className="section-body">
-        <div className="text-stack"><Copy k="aboutOne" as="p" /><Copy k="aboutTwo" as="p" /></div>
-        <div className="section-actions">
-          <CopyAction k="linkedinHistory" className="text-link" href={site.profile.experienceUrl} />
-          <CopyAction k="viewCv" className="text-link" href="/assets/documents/Ashandi_Leonadi_CV_2026.pdf" external={false} target="_blank" rel="noopener" type="application/pdf" />
-        </div>
-      </div>
-    </section>
-  );
-}
+
 
 export function ContactSection() {
   const { t } = usePortfolio();

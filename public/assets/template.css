@@ -21,12 +21,12 @@
 .article-shell footer { margin-top: 48px; color: var(--secondary); font-size: .875rem; }
 .demo-disclosure, .project-disclosure { color: var(--muted); font-size: .75rem; line-height: 1.7; }
 .demo-disclosure { margin-top: 20px; }
-.experience-list, .expertise-list { display: grid; gap: 28px; margin-top: 24px; }
+.experience-list { display: grid; gap: 28px; margin-top: 24px; }
 .experience-item { display: grid; grid-template-columns: 118px minmax(0,1fr); gap: 24px; }
 .experience-period, .experience-location { color: var(--muted); font-size: .75rem; line-height: 1.7; font-variant-numeric: tabular-nums; }
 .experience-copy { display: grid; gap: 6px; }
-.experience-copy h3, .expertise-item h3 { font-size: .875rem; line-height: 1.5; font-weight: 550; letter-spacing: -.02em; }
-.experience-copy p, .expertise-item p { font-size: .8125rem; line-height: 1.7; color: var(--secondary); }
+.experience-copy h3 { font-size: .875rem; line-height: 1.5; font-weight: 550; letter-spacing: -.02em; }
+.experience-copy p { font-size: .8125rem; line-height: 1.7; color: var(--secondary); }
 .experience-copy .experience-role { color: var(--ink); }
 .experience-highlights { display: grid; gap: 4px; margin: 2px 0 0; padding: 0; list-style: none; }
 .experience-highlights li { position: relative; padding-left: 16px; font-size: .8125rem; line-height: 1.65; color: var(--secondary); text-wrap: pretty; }
@@ -40,8 +40,6 @@
 .experience-recommendation a:hover, .experience-recommendation a:focus-visible { color: var(--ink); }
 .experience-stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; padding: 0; list-style: none; }
 .experience-stack li { padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--secondary); font-size: .6875rem; line-height: 1.6; }
-.expertise-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 32px; }
-.expertise-item { display: grid; align-content: start; gap: 8px; }
 .project-facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 28px; margin-top: 28px; }
 .project-facts dt { font-size: .75rem; color: var(--muted); margin-bottom: 4px; }
 .project-facts dd { margin: 0; font-size: .875rem; line-height: 1.7; }
@@ -53,5 +51,5 @@
 }
 @media (max-width: 440px) {
   .experience-item { grid-template-columns: 1fr; gap: 8px; }
-  .expertise-list, .project-facts { grid-template-columns: 1fr; }
+  .project-facts { grid-template-columns: 1fr; }
 }

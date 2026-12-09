@@ -14,7 +14,7 @@
   },
   "meta": {
     "url": "https://ashandileonadi.vercel.app/",
-    "description": "Ashandi Leonadi, software product engineer in Jakarta shipping production web and mobile products with React, Next.js, TypeScript, and AI.",
+    "description": "Ashandi Leonadi, software product engineer in Jakarta with six years shipping production web and mobile products with Go, TanStack Start, Next.js, TypeScript, and AI.",
     "image": "/assets/social-preview.png"
   },
   "copy": {
@@ -27,9 +27,6 @@
       "noteContact": "05 / It starts here\nA good product starts with a conversation.",
       "linkedinHistory": "More on LinkedIn ↗",
       "viewCv": "View CV ↗",
-      "aboutTwo": "I also build what helps a team ship faster and break less: shared component libraries, end-to-end tests, TypeScript migrations done without pausing feature work, and code reviews and mentoring that got new engineers productive sooner. I grew the same way, from intern at Happy5 in 2020 to fullstack product engineer. Bachelor of Computer Science, Binus Online Learning (GPA 3.69).",
-      "aboutOne": "I care less about which stack a feature uses and more about what changes once it ships. So I own the work end to end, from the data model to the screen, and stay with it until it holds up in real use: field crews at MapTrack who keep working when signal drops, and HR teams at Happy5 who stopped compiling performance reviews by hand.",
-      "aboutHeading": "How I work",
       "shelfHint": "Pick a cover to take a closer look.",
       "noteShelf": "04 / A closer look\nPick up a cover, turn it around, or read the article.",
       "writingIntro": "Selected articles published on Medium.",
@@ -42,24 +39,22 @@
       "workHeading": "Built to be used",
       "openNotes": "Behind the design",
       "letsTalk": "Let’s talk",
-      "introThree": "Next.js and TypeScript on the front, Supabase, Laravel and DynamoDB behind it, with OpenAI and retrieval-augmented generation where it earns its place.",
-      "introTwo": "Currently at {company:zeroone}. Previously building AI-assisted reports and offline-first field apps at {company:maptrack}, and five years of web and mobile work at {company:happy5}.",
-      "introOne": "I ship production web and mobile products, owning a feature from the data model all the way to the interface people use every day.",
+      "introThree": "Previously I built AI-assisted document generation and offline-first field applications for {company:maptrack} with Next.js, Supabase and OpenAI.",
+      "introTwo": "At {company:zeroone} I work fullstack on client products, building Teazzi's backend in Go, its frontend in TanStack Start, and its Moka POS integration for orders, payments and refunds, with checkout running on BCA QRIS.",
+      "introOne": "I'm a software product engineer with six years of experience shipping production web and mobile products for clients in Indonesia and Australia.",
       "noteType": "02 / Room to read\nA quiet column. Space for the work to speak.",
       "role": "Software product engineer, from data model to interface.",
       "notePortrait": "01 / Hello\nAshandi, based in Jakarta.",
       "experienceHeading": "Where I've worked",
       "experienceAside": "2020 — Present",
-      "experienceIntro": "Five years shipping production web and mobile apps across HR, fleet tracking, education, and commerce, growing from intern to fullstack product engineer.",
-      "expertiseHeading": "What I bring to a team",
-      "expertiseIntro": "From the data model to the last pixel of the interface.",
+      "experienceIntro": "Six years shipping production web and mobile products for clients in Indonesia and Australia, across HR, fleet tracking, education, and commerce, growing from intern to fullstack product engineer.",
       "demoNotice": "Independent project by Ashandi Leonadi."
     },
     "id": {
       "role": "Software product engineer, dari model data sampai antarmuka.",
-      "introOne": "Saya membangun produk web dan mobile yang berjalan di production, memegang fitur dari model data sampai antarmuka yang dipakai orang setiap hari.",
-      "introTwo": "Saat ini di {company:zeroone}. Sebelumnya membangun laporan berbasis AI dan aplikasi lapangan offline-first di {company:maptrack}, serta lima tahun mengerjakan web dan mobile di {company:happy5}.",
-      "introThree": "Next.js dan TypeScript di depan, Supabase, Laravel dan DynamoDB di belakang, dengan OpenAI dan retrieval-augmented generation saat memang dibutuhkan.",
+      "introOne": "Saya software product engineer dengan pengalaman enam tahun membangun produk web dan mobile production untuk klien di Indonesia dan Australia.",
+      "introTwo": "Di {company:zeroone} saya bekerja fullstack di produk klien, membangun backend Teazzi dengan Go, frontend-nya dengan TanStack Start, serta integrasi Moka POS untuk pesanan, pembayaran, dan refund, dengan checkout lewat BCA QRIS.",
+      "introThree": "Sebelumnya saya membangun pembuatan dokumen berbasis AI dan aplikasi lapangan offline-first untuk {company:maptrack} dengan Next.js, Supabase, dan OpenAI.",
       "letsTalk": "Mari ngobrol ↗",
       "openNotes": "Di balik desain",
       "workHeading": "Dibuat untuk dipakai",
@@ -68,9 +63,6 @@
       "writingIntro": "Artikel pilihan yang terbit di Medium.",
       "allWriting": "Semua artikel ↗",
       "shelfHint": "Pilih cover untuk melihat lebih dekat.",
-      "aboutHeading": "Cara saya bekerja",
-      "aboutOne": "Bagi saya, yang penting bukan stack apa yang dipakai, tapi apa yang berubah setelah fitur dirilis. Karena itu saya memegang pekerjaan dari ujung ke ujung, dari model data sampai layar, dan mengawalnya sampai benar-benar teruji saat dipakai: kru lapangan MapTrack yang tetap bisa bekerja saat sinyal hilang, dan tim HR di Happy5 yang tidak lagi menyusun hasil review kinerja secara manual.",
-      "aboutTwo": "Saya juga membangun hal-hal yang membuat tim merilis lebih cepat dan lebih jarang rusak: component library bersama, end-to-end test, migrasi ke TypeScript tanpa menghentikan pengembangan fitur, serta code review dan mentoring yang membuat engineer baru lebih cepat produktif. Saya sendiri tumbuh dengan cara itu, dari intern di Happy5 pada 2020 sampai menjadi fullstack product engineer. Lulusan S1 Ilmu Komputer Binus Online Learning (IPK 3.69).",
       "linkedinHistory": "Selengkapnya di LinkedIn ↗",
       "viewCv": "Lihat CV ↗",
       "contactHeading": "Punya sesuatu yang ingin dibangun?",
@@ -85,16 +77,14 @@
       "noteContact": "05 / Mulai di sini\nProduk yang baik dimulai dari percakapan.",
       "experienceHeading": "Tempat saya bekerja",
       "experienceAside": "2020 — Sekarang",
-      "experienceIntro": "Lima tahun membangun aplikasi web dan mobile production di bidang HR, pelacakan armada, edukasi, dan commerce, dari intern hingga fullstack product engineer.",
-      "expertiseHeading": "Yang saya bawa ke dalam tim",
-      "expertiseIntro": "Dari model data sampai piksel terakhir di antarmuka.",
+      "experienceIntro": "Enam tahun membangun produk web dan mobile production untuk klien di Indonesia dan Australia, di bidang HR, pelacakan armada, edukasi, dan commerce, dari intern hingga fullstack product engineer.",
       "demoNotice": "Proyek independen oleh Ashandi Leonadi."
     },
     "zh": {
       "role": "软件产品工程师，从数据模型到界面。",
-      "introOne": "我开发运行在生产环境中的 Web 和移动产品，负责一个功能从数据模型到人们每天使用的界面的全过程。",
-      "introTwo": "目前就职于 {company:zeroone}。此前在 {company:maptrack} 开发 AI 辅助报告和离线优先的外勤应用，并在 {company:happy5} 从事了五年 Web 和移动开发。",
-      "introThree": "前端使用 Next.js 和 TypeScript，后端使用 Supabase、Laravel 和 DynamoDB，在真正有价值的地方使用 OpenAI 和检索增强生成（RAG)。",
+      "introOne": "我是一名软件产品工程师，拥有六年为印度尼西亚和澳大利亚客户开发生产环境 Web 与移动产品的经验。",
+      "introTwo": "在 {company:zeroone}，我为客户产品做全栈开发：用 Go 构建 Teazzi 的后端，用 TanStack Start 构建前端，并开发用于订单、支付和退款的 Moka POS 集成，结账通过 BCA QRIS 完成。",
+      "introThree": "此前，我使用 Next.js、Supabase 和 OpenAI 为 {company:maptrack} 构建了 AI 辅助文档生成和离线优先的外勤应用。",
       "letsTalk": "聊一聊 ↗",
       "openNotes": "设计背后",
       "workHeading": "为使用而打造",
@@ -103,9 +93,6 @@
       "writingIntro": "发布在 Medium 上的精选文章。",
       "allWriting": "全部文章 ↗",
       "shelfHint": "选一本封面，凑近看看。",
-      "aboutHeading": "我的工作方式",
-      "aboutOne": "比起一个功能用了什么技术栈，我更在意它上线后改变了什么。所以我从数据模型到界面全程负责，并一直跟进到它经得起真实使用：比如 MapTrack 的外勤团队在信号中断时仍能继续工作，Happy5 的 HR 团队不再需要手动整理绩效评估结果。",
-      "aboutTwo": "我也打造让团队交付更快、出错更少的基础：共享组件库、端到端测试、不暂停功能开发的 TypeScript 迁移，以及让新工程师更快上手的代码评审和指导。我自己也是这样成长的，从 2020 年 Happy5 的实习生成长为全栈产品工程师。毕业于 Binus Online Learning，计算机科学学士（GPA 3.69)。",
       "linkedinHistory": "在 LinkedIn 查看更多 ↗",
       "viewCv": "查看简历 ↗",
       "contactHeading": "有想法要实现吗？",
@@ -122,9 +109,7 @@
       "loadingDetail": "用来试验加载状态和界面反馈的地方。",
       "experienceHeading": "工作经历",
       "experienceAside": "2020 — 至今",
-      "experienceIntro": "五年来在 HR、车队追踪、教育和电商领域开发生产环境的 Web 和移动应用，从实习生成长为全栈产品工程师。",
-      "expertiseHeading": "我能为团队带来什么",
-      "expertiseIntro": "从数据模型到界面的最后一个像素。",
+      "experienceIntro": "六年来为印度尼西亚和澳大利亚的客户开发生产环境的 Web 和移动产品，覆盖 HR、车队追踪、教育和电商领域，从实习生成长为全栈产品工程师。",
       "demoNotice": "Ashandi Leonadi 的独立项目。"
     }
   },
@@ -233,37 +218,63 @@
     {
       "role": "Software Product Engineer",
       "period": "Jun 2026 — Present",
-      "location": "Jakarta · Full-time",
+      "location": "Remote (Jakarta) · Full-time",
       "summary": [
-        "Keeping enterprise apps safe for their users while opening new sales channels for a growing brand.",
-        "Menjaga aplikasi enterprise tetap aman bagi penggunanya sambil membuka kanal penjualan baru untuk brand yang sedang tumbuh.",
-        "在保障企业应用用户安全的同时，为成长中的品牌开辟新的销售渠道。"
+        "Fullstack on client products: building Teazzi from backend to back office, and hardening Sampoerna's apps.",
+        "Fullstack di produk klien: membangun Teazzi dari backend sampai back office, dan memperkuat keamanan aplikasi Sampoerna.",
+        "为客户产品做全栈开发：从后端到后台管理系统构建 Teazzi，并加固 Sampoerna 的应用安全。"
       ],
       "highlights": [
         [
-          "Closed security vulnerabilities in Sampoerna apps already in production, reducing risk for the people using them every day.",
-          "Menutup celah keamanan di aplikasi Sampoerna yang sudah berjalan di production, mengurangi risiko bagi orang yang memakainya setiap hari.",
-          "修复了 Sampoerna 线上应用的安全漏洞，降低了每天使用它的人们所面临的风险。"
+          "Work fullstack on Teazzi alongside the product manager and designer, building the backend in Go and the frontend in TanStack Start.",
+          "Bekerja fullstack di Teazzi bersama product manager dan designer, membangun backend dengan Go dan frontend dengan TanStack Start.",
+          "与产品经理和设计师一起在 Teazzi 上做全栈开发，用 Go 构建后端，用 TanStack Start 构建前端。"
         ],
         [
-          "Gave Teazzi a way to take orders directly and run operations from one back office, from what customers tap through to what the team manages.",
-          "Memberi Teazzi cara menerima pesanan langsung dan menjalankan operasional dari satu back office, dari alur yang dilalui pelanggan sampai yang dikelola tim.",
-          "让 Teazzi 能够直接接单，并在一个后台中管理运营，从顾客点击的流程到团队管理的界面。"
+          "Built the Moka POS integration in Go, syncing orders, payments and refunds between Teazzi and the point-of-sale system.",
+          "Membangun integrasi Moka POS dengan Go, menyinkronkan pesanan, pembayaran, dan refund antara Teazzi dan sistem point-of-sale.",
+          "用 Go 构建 Moka POS 集成，在 Teazzi 与收银系统之间同步订单、支付和退款。"
+        ],
+        [
+          "Own the Teazzi back office end to end, covering order management, customer records, voucher creation and refund handling for the operations team.",
+          "Memegang back office Teazzi dari ujung ke ujung, mencakup manajemen pesanan, data pelanggan, pembuatan voucher, dan penanganan refund untuk tim operasional.",
+          "端到端负责 Teazzi 后台管理系统，涵盖订单管理、客户档案、优惠券创建和退款处理，供运营团队使用。"
+        ],
+        [
+          "Build customer-facing flows in the Teazzi user app, from placing an order through BCA QRIS payment to live order status tracking.",
+          "Membangun alur pelanggan di aplikasi pengguna Teazzi, dari membuat pesanan, membayar lewat BCA QRIS, sampai melacak status pesanan secara langsung.",
+          "在 Teazzi 用户端应用中构建面向顾客的流程，从下单、通过 BCA QRIS 支付，到实时追踪订单状态。"
+        ],
+        [
+          "Fixed security findings across several Sampoerna applications built on Angular, React.js and React Native, adapting each fix to its codebase instead of forcing one shared pattern.",
+          "Memperbaiki temuan keamanan di beberapa aplikasi Sampoerna yang dibangun dengan Angular, React.js, dan React Native, menyesuaikan setiap perbaikan dengan codebase-nya alih-alih memaksakan satu pola bersama.",
+          "修复了多个基于 Angular、React.js 和 React Native 的 Sampoerna 应用中的安全问题，让每个修复适配各自的代码库，而不是强行套用同一种模式。"
+        ],
+        [
+          "Wrote Gherkin scenarios and collected test evidence with QA on the Sampoerna engagement, so every fix was verified and auditable instead of merged on trust.",
+          "Menulis skenario Gherkin dan mengumpulkan bukti pengujian bersama QA di proyek Sampoerna, sehingga setiap perbaikan terverifikasi dan bisa diaudit, bukan di-merge hanya atas dasar kepercayaan.",
+          "在 Sampoerna 项目中与 QA 一起编写 Gherkin 场景并收集测试证据，确保每个修复都经过验证、可审计，而不是凭信任合并。"
+        ],
+        [
+          "Review teammates' pull requests against each ticket's requirements and the codebase's existing conventions, and run product reviews on finished features before release.",
+          "Me-review pull request rekan tim berdasarkan requirement setiap tiket dan konvensi codebase yang sudah ada, serta menjalankan product review untuk fitur yang selesai sebelum rilis.",
+          "根据每个工单的需求和代码库现有规范评审同事的 Pull Request，并在发布前对完成的功能进行产品评审。"
         ]
       ],
       "stack": [
-        "Angular",
-        "React",
-        "React Native",
+        "Go",
+        "TanStack Start",
         "TypeScript",
-        "Go"
+        "Angular",
+        "React.js",
+        "React Native"
       ],
       "companyId": "zeroone"
     },
     {
       "role": "Software Product Engineer",
       "period": "Oct 2024 — May 2026",
-      "location": "Remote · Freelance",
+      "location": "Remote (Australia) · Freelance",
       "summary": [
         "Helping field teams track assets and file reports without paperwork or reliable signal.",
         "Membantu tim lapangan melacak aset dan membuat laporan tanpa kertas dan tanpa bergantung pada sinyal.",
@@ -271,33 +282,26 @@
       ],
       "highlights": [
         [
-          "Removed manual report preparation: field teams now get structured, print-ready PDFs generated with OpenAI straight from their custom forms.",
-          "Menghapus penyusunan laporan manual: tim lapangan kini langsung mendapat PDF terstruktur siap cetak yang dibuat dengan OpenAI dari form kustom mereka.",
-          "省去了手动整理报告：外勤团队现在可以直接从自定义表单获得由 OpenAI 生成、可直接打印的结构化 PDF。"
+          "Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams.",
+          "Membangun sistem pembuatan PDF berbasis OpenAI yang mengubah definisi form kustom menjadi laporan siap cetak, menggantikan langkah persiapan manual bagi tim lapangan.",
+          "构建了基于 OpenAI 的 PDF 生成系统，把自定义表单定义转换成可直接打印的报告，取代了外勤团队的手动准备步骤。"
         ],
         [
-          "Crews no longer lose work when signal drops: an offline-first data layer on TanStack DB keeps them recording and syncs once they reconnect.",
-          "Kru tidak lagi kehilangan pekerjaan saat sinyal hilang: data layer offline-first dengan TanStack DB membuat mereka tetap bisa mencatat dan sinkron otomatis saat tersambung lagi.",
-          "信号中断时工作不再丢失：基于 TanStack DB 的离线优先数据层让他们继续记录，并在重新联网后自动同步。"
+          "Rebuilt the data layer on TanStack DB for offline-first use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.",
+          "Membangun ulang data layer dengan TanStack DB untuk penggunaan offline-first, sehingga kru lapangan tetap bisa mencatat di area bersinyal lemah dan sinkron otomatis saat koneksi kembali.",
+          "基于 TanStack DB 重建数据层以支持离线优先，让外勤人员在信号弱的地区也能继续记录，并在恢复连接后自动同步。"
         ],
         [
-          "Operators see low-battery and offline trackers in real time, with GPS battery and device status monitoring on DynamoDB.",
-          "Operator bisa melihat tracker yang baterainya lemah atau offline secara real-time, lewat monitoring baterai GPS dan status perangkat di DynamoDB.",
-          "运营人员可以实时看到低电量或离线的追踪器，依靠 DynamoDB 上的 GPS 电量和设备状态监控。"
-        ],
-        [
-          "Fleet managers find and inspect any asset from one map, with overlapping markers kept readable, filters, and a detail drawer.",
-          "Fleet manager bisa menemukan dan memeriksa aset mana pun dari satu peta, dengan marker bertumpuk yang tetap terbaca, filter, dan detail drawer.",
-          "车队经理可以在一张地图上找到并查看任何资产，重叠的标记依然清晰，并配有筛选和详情抽屉。"
+          "Built an interactive asset map with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables.",
+          "Membangun peta aset interaktif dengan penanganan marker bertumpuk, filter berlapis, dan detail drawer, sehingga dispatcher bisa memeriksa kendaraan langsung dari peta tanpa mencocokkan tabel.",
+          "构建了交互式资产地图，支持标记碰撞处理、多层筛选和详情抽屉，让调度员直接在地图上查看车辆，而不必对照表格。"
         ]
       ],
       "stack": [
         "Next.js",
         "TypeScript",
         "Supabase",
-        "OpenAI",
-        "TanStack DB",
-        "DynamoDB"
+        "OpenAI"
       ],
       "recommendation": {
         "quote": [
@@ -317,136 +321,63 @@
       "companyId": "maptrack"
     },
     {
-      "role": "Frontend Web Engineer",
-      "period": "Mar 2024 — Jun 2024",
-      "location": "Remote · Freelance",
-      "summary": [
-        "A short engagement that left the VRMS team with a modern product and a safer codebase.",
-        "Proyek singkat yang meninggalkan produk yang lebih modern dan codebase yang lebih aman untuk tim VRMS.",
-        "一次短期合作，为 VRMS 团队留下了更现代的产品和更安全的代码库。"
-      ],
-      "highlights": [
-        [
-          "Gave VRMS users a modernised interface and new features, built with React, Ant Design, and Tailwind CSS.",
-          "Memberi pengguna VRMS antarmuka yang lebih modern dan fitur baru, dibangun dengan React, Ant Design, dan Tailwind CSS.",
-          "使用 React、Ant Design 和 Tailwind CSS，为 VRMS 用户带来更现代的界面和新功能。"
-        ],
-        [
-          "Made future changes safer for the team by migrating the codebase from JavaScript to TypeScript.",
-          "Membuat perubahan ke depan lebih aman bagi tim dengan migrasi codebase dari JavaScript ke TypeScript.",
-          "将代码库从 JavaScript 迁移到 TypeScript，让团队今后的改动更安全。"
-        ]
-      ],
-      "stack": [
-        "React",
-        "TypeScript",
-        "Ant Design",
-        "Tailwind CSS"
-      ],
-      "companyId": "kodegiri"
-    },
-    {
-      "role": "Frontend Web Engineer",
-      "period": "Mar 2022 — Apr 2022",
-      "location": "Remote · Freelance",
-      "summary": [
-        "Turning designs into a fast, consistent learning experience for students.",
-        "Mengubah desain menjadi pengalaman belajar yang cepat dan konsisten bagi siswa.",
-        "把设计稿变成对学生来说快速且一致的学习体验。"
-      ],
-      "highlights": [
-        [
-          "Smoother pages for learners, with data fetching and caching handled through React Query.",
-          "Halaman lebih mulus bagi pelajar, dengan pengambilan dan cache data lewat React Query.",
-          "通过 React Query 处理数据获取和缓存，让学习者的页面更加流畅。"
-        ],
-        [
-          "One consistent look across the product, with shared Styled Components theming that is easy to extend.",
-          "Tampilan yang konsisten di seluruh produk, dengan theming Styled Components bersama yang mudah dikembangkan.",
-          "借助易于扩展的共享 Styled Components 主题，让整个产品保持一致的外观。"
-        ]
-      ],
-      "stack": [
-        "React",
-        "React Query",
-        "Styled Components"
-      ],
-      "companyId": "rakamin"
-    },
-    {
-      "role": "Frontend Web Engineer",
-      "period": "Jul 2021 — Feb 2022",
-      "location": "Remote · Freelance",
-      "summary": [
-        "Bringing the legacy pages of Smarteschool, a school platform, up to modern standards for teachers and students.",
-        "Membawa halaman lama Smarteschool, platform sekolah, ke standar modern untuk guru dan siswa.",
-        "为教师和学生，把学校平台 Smarteschool 的旧页面提升到现代标准。"
-      ],
-      "highlights": [
-        [
-          "Faster, more usable pages for teachers and students by rebuilding legacy screens in Next.js and shipping new features.",
-          "Halaman yang lebih cepat dan nyaman bagi guru dan siswa dengan membangun ulang layar lama di Next.js dan menambah fitur baru.",
-          "用 Next.js 重建旧页面并推出新功能，让教师和学生的页面更快、更好用。"
-        ],
-        [
-          "Less duplicated code across the team through shared API utilities and regular code reviews.",
-          "Lebih sedikit kode duplikat di tim lewat utilitas API bersama dan code review rutin.",
-          "通过共享的 API 工具函数和定期代码评审，减少了团队中的重复代码。"
-        ]
-      ],
-      "stack": [
-        "Next.js",
-        "React",
-        "Bootstrap"
-      ],
-      "companyId": "itho-indostock"
-    },
-    {
       "role": "Frontend Web and Mobile Engineer",
       "period": "Mar 2021 — Dec 2025",
-      "location": "Remote · Full-time",
+      "location": "Remote (Jakarta) · Full-time",
       "summary": [
-        "Raised the frontend bar of an HR and performance platform used by many organisations, and helped the next engineers grow.",
-        "Menaikkan standar frontend platform HR dan performance management yang dipakai banyak organisasi, sekaligus membantu engineer berikutnya berkembang.",
-        "提升了一个被众多组织使用的 HR 与绩效管理平台的前端水准，并帮助后来的工程师成长。"
+        "Building web and mobile interfaces for Happy5 Performance and Happy5 Culture, and raising the frontend bar for the team.",
+        "Membangun antarmuka web dan mobile untuk Happy5 Performance dan Happy5 Culture, sekaligus menaikkan standar frontend tim.",
+        "为 Happy5 Performance 和 Happy5 Culture 构建 Web 与移动端界面，同时提升团队的前端水准。"
       ],
       "highlights": [
         [
-          "New engineers got productive faster: I led frontend code reviews and mentored interns through onboarding.",
-          "Engineer baru lebih cepat produktif: saya memimpin code review frontend dan membimbing intern selama onboarding.",
-          "新工程师更快上手：我主导前端代码评审，并在入职期间指导实习生。"
+          "Built web and mobile interfaces for both Happy5 products, Happy5 Performance and Happy5 Culture, translating Figma designs into pixel-accurate, responsive React.js and Tailwind CSS screens.",
+          "Membangun antarmuka web dan mobile untuk kedua produk Happy5, Happy5 Performance dan Happy5 Culture, menerjemahkan desain Figma menjadi layar React.js dan Tailwind CSS yang responsif dan presisi.",
+          "为 Happy5 的两款产品 Happy5 Performance 和 Happy5 Culture 构建 Web 与移动端界面，把 Figma 设计还原为像素级精确、响应式的 React.js 和 Tailwind CSS 页面。"
         ],
         [
-          "Features shipped faster and broke less often, thanks to a shared Storybook component library and Cypress end-to-end tests.",
-          "Fitur rilis lebih cepat dan lebih jarang rusak, berkat component library Storybook bersama dan end-to-end test Cypress.",
-          "借助共享的 Storybook 组件库和 Cypress 端到端测试，功能交付更快，出错更少。"
+          "Led frontend code reviews and mentored intern engineers, setting the review conventions and onboarding path for people new to the codebase.",
+          "Memimpin code review frontend dan membimbing intern engineer, menetapkan konvensi review dan jalur onboarding bagi orang yang baru mengenal codebase.",
+          "主导前端代码评审并指导实习工程师，为刚接触代码库的人制定评审规范和入职路径。"
         ],
         [
-          "Fewer runtime errors in production after migrating legacy JavaScript modules to TypeScript, without pausing feature work.",
-          "Lebih sedikit runtime error di production setelah migrasi modul JavaScript lama ke TypeScript, tanpa menghentikan pengembangan fitur.",
-          "在不暂停功能开发的情况下，把旧的 JavaScript 模块迁移到 TypeScript，减少了线上运行时错误。"
+          "Migrated legacy JavaScript modules to TypeScript incrementally, so type safety landed across the product without pausing feature delivery.",
+          "Memigrasikan modul JavaScript lama ke TypeScript secara bertahap, sehingga type safety hadir di seluruh produk tanpa menghentikan pengembangan fitur.",
+          "逐步把旧的 JavaScript 模块迁移到 TypeScript，在不暂停功能交付的情况下让整个产品具备类型安全。"
         ],
         [
-          "Brought company culture to employees' phones with the Happy5 Culture app in React Native, and gave the product team usage data through Amplitude.",
-          "Membawa budaya perusahaan ke ponsel karyawan lewat aplikasi Happy5 Culture dengan React Native, dan memberi tim produk data pemakaian lewat Amplitude.",
-          "通过 React Native 开发的 Happy5 Culture 应用，把企业文化带到员工手机上，并借助 Amplitude 为产品团队提供使用数据。"
+          "Built and documented a reusable component library in Storybook, giving design and engineering one source of truth for shared UI.",
+          "Membangun dan mendokumentasikan component library yang reusable di Storybook, memberi tim desain dan engineering satu sumber kebenaran untuk UI bersama.",
+          "在 Storybook 中构建可复用组件库并编写文档，为设计和工程团队提供共享 UI 的单一事实来源。"
+        ],
+        [
+          "Introduced end-to-end testing with Cypress across the critical HR flows, moving regression detection from production reports into CI.",
+          "Memperkenalkan end-to-end testing dengan Cypress di alur HR yang krusial, memindahkan deteksi regresi dari laporan production ke CI.",
+          "在关键 HR 流程中引入 Cypress 端到端测试，把回归问题的发现从线上反馈前移到 CI。"
+        ],
+        [
+          "Shipped the Culture mobile app in React Native with Tailwind CSS, keeping one design system across iOS and Android from a single codebase.",
+          "Merilis aplikasi mobile Culture dengan React Native dan Tailwind CSS, menjaga satu design system di iOS dan Android dari satu codebase.",
+          "用 React Native 和 Tailwind CSS 上线 Culture 移动应用，以单一代码库在 iOS 和 Android 上保持同一套设计系统。"
+        ],
+        [
+          "Owned the Amplitude analytics integration, instrumenting feature events so product decisions rested on usage data rather than assumption.",
+          "Memegang integrasi analytics Amplitude, memasang event fitur agar keputusan produk berdasar data pemakaian, bukan asumsi.",
+          "负责 Amplitude 数据分析集成，为功能埋点，让产品决策基于使用数据而非猜测。"
         ]
       ],
       "stack": [
-        "React",
+        "React.js",
         "React Native",
         "TypeScript",
-        "Tailwind CSS",
-        "Cypress",
-        "Storybook",
-        "Amplitude"
+        "Tailwind CSS"
       ],
       "companyId": "happy5"
     },
     {
       "role": "Frontend Web Engineer, Intern",
       "period": "May 2020 — Mar 2021",
-      "location": "Remote · Internship",
+      "location": "Remote (Jakarta) · Internship",
       "summary": [
         "Where it started: shipping HR features real companies used, as an intern.",
         "Awal perjalanan: merilis fitur HR yang dipakai perusahaan sungguhan, sebagai intern.",
@@ -454,77 +385,56 @@
       ],
       "highlights": [
         [
-          "HR teams could export formal performance review results as PDFs instead of compiling them by hand, built with @react-pdf/renderer.",
-          "Tim HR bisa mengekspor hasil review kinerja formal sebagai PDF, bukan menyusunnya manual, dibangun dengan @react-pdf/renderer.",
-          "使用 @react-pdf/renderer，让 HR 团队可以把正式绩效评估结果导出为 PDF，而不必手动整理。"
+          "Built PDF export of formal performance review results in Happy5 Performance with @react-pdf/renderer, removing a manual copy-and-format step from every review cycle.",
+          "Membangun ekspor PDF hasil review kinerja formal di Happy5 Performance dengan @react-pdf/renderer, menghapus langkah salin-dan-format manual di setiap siklus review.",
+          "使用 @react-pdf/renderer 在 Happy5 Performance 中实现正式绩效评估结果的 PDF 导出，省去了每个评估周期中手动复制和排版的步骤。"
         ],
         [
-          "Fewer bugs reached customers: wrote Cypress end-to-end tests and fixed issues ahead of each release.",
-          "Lebih sedikit bug sampai ke pelanggan: menulis end-to-end test Cypress dan memperbaiki masalah sebelum setiap rilis.",
-          "减少了流向客户的缺陷：编写 Cypress 端到端测试，并在每次发布前修复问题。"
-        ],
-        [
-          "Wired frontend components to backend services so core HR features worked end to end.",
-          "Menghubungkan komponen frontend ke backend agar fitur inti HR berjalan dari awal sampai akhir.",
-          "把前端组件与后端服务打通，让核心 HR 功能端到端可用。"
+          "Wrote Cypress end-to-end tests and fixed bugs ahead of release; converted to a full-time frontend role at the end of the internship.",
+          "Menulis end-to-end test Cypress dan memperbaiki bug sebelum rilis; diangkat menjadi frontend engineer full-time di akhir masa magang.",
+          "编写 Cypress 端到端测试并在发布前修复缺陷；实习结束时转为全职前端岗位。"
         ]
       ],
       "stack": [
-        "React",
+        "React.js",
         "Cypress",
         "@react-pdf/renderer"
       ],
       "companyId": "happy5"
-    }
-  ],
-  "expertise": [
-    {
-      "title": [
-        "Frontend",
-        "Frontend",
-        "前端"
-      ],
-      "description": [
-        "React.js, Next.js, React Native, Angular, Tailwind CSS, Shadcn UI, React Hook Form, Zod.",
-        "React.js, Next.js, React Native, Angular, Tailwind CSS, Shadcn UI, React Hook Form, Zod.",
-        "React.js, Next.js, React Native, Angular, Tailwind CSS, Shadcn UI, React Hook Form, Zod."
-      ]
     },
     {
-      "title": [
-        "Backend and data",
-        "Backend dan data",
-        "后端与数据"
+      "role": "Frontend Engineer",
+      "period": "2021 — 2024",
+      "location": "Remote · Freelance",
+      "summary": [
+        "Short frontend engagements for ITHO Indostock, Rakamin Academy and Kodegiri.",
+        "Proyek frontend singkat untuk ITHO Indostock, Rakamin Academy, dan Kodegiri.",
+        "为 ITHO Indostock、Rakamin Academy 和 Kodegiri 完成的短期前端项目。"
       ],
-      "description": [
-        "Laravel, Inertia.js, Supabase, PostgreSQL, SQLite, DynamoDB, TanStack Query and DB.",
-        "Laravel, Inertia.js, Supabase, PostgreSQL, SQLite, DynamoDB, TanStack Query dan DB.",
-        "Laravel、Inertia.js、Supabase、PostgreSQL、SQLite、DynamoDB、TanStack Query 和 DB。"
-      ]
-    },
-    {
-      "title": [
-        "AI",
-        "AI",
-        "AI"
+      "highlights": [
+        [
+          "ITHO Indostock: rebuilt legacy pages in Next.js.",
+          "ITHO Indostock: membangun ulang halaman lama dengan Next.js.",
+          "ITHO Indostock：用 Next.js 重建旧页面。"
+        ],
+        [
+          "Rakamin Academy: built React components with React Query.",
+          "Rakamin Academy: membangun komponen React dengan React Query.",
+          "Rakamin Academy：使用 React Query 构建 React 组件。"
+        ],
+        [
+          "Kodegiri: revamped the VRMS web app with a TypeScript migration.",
+          "Kodegiri: merombak aplikasi web VRMS sekaligus migrasi ke TypeScript.",
+          "Kodegiri：改版 VRMS Web 应用，并迁移到 TypeScript。"
+        ]
       ],
-      "description": [
-        "OpenAI API, Mistral AI, retrieval-augmented generation, vector search.",
-        "OpenAI API, Mistral AI, retrieval-augmented generation, vector search.",
-        "OpenAI API、Mistral AI、检索增强生成（RAG)、向量搜索。"
-      ]
-    },
-    {
-      "title": [
-        "Testing and tooling",
-        "Testing dan tooling",
-        "测试与工具"
+      "stack": [
+        "Next.js",
+        "React.js",
+        "React Query",
+        "TypeScript"
       ],
-      "description": [
-        "Cypress, Gherkin, Storybook, Git, Figma, Amplitude.",
-        "Cypress, Gherkin, Storybook, Git, Figma, Amplitude.",
-        "Cypress, Gherkin, Storybook, Git, Figma, Amplitude."
-      ]
+      "companyId": "freelance"
     }
   ],
   "companies": {
@@ -543,19 +453,9 @@
       "url": "https://www.happy5.co/",
       "logo": "/assets/images/companies/happy5.svg"
     },
-    "kodegiri": {
-      "name": "Kodegiri",
-      "url": "https://kodegiri.com/",
-      "logo": "/assets/images/companies/kodegiri.png"
-    },
-    "rakamin": {
-      "name": "Rakamin Academy",
-      "url": "https://app.rakamin.com/",
-      "logo": "/assets/images/companies/rakamin.svg"
-    },
-    "itho-indostock": {
-      "name": "ITHO Indostock",
-      "logo": "/assets/images/companies/placeholder.svg"
+    "freelance": {
+      "name": "Freelance",
+      "logo": "/assets/images/companies/independent.svg"
     },
     "independent": {
       "name": "Independent",

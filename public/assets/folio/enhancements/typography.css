@@ -35,7 +35,7 @@
 :root #main :is(h2, h3, h4, h5, h6) { line-height: var(--leading-heading); }
 :root #main :is(.work-title, .publication-title) { line-height: var(--leading-title); }
 :root #main .role { line-height: var(--leading-subtitle); }
-:root #main :is(.text-stack > p, .intro-copy p, .about-section > p, .contact-section > p, .inspection-copy p) { line-height: var(--leading-body); }
+:root #main :is(.text-stack > p, .intro-copy p, .contact-section > p, .inspection-copy p) { line-height: var(--leading-body); }
 :root #main :is(.section-intro, .work-description, .publication-meta, .work-kind, .colophon, .section-aside, .byline, .book-back p, .slogan, .github-summary, .github-detail, .github-legend, .github-updated) { line-height: var(--leading-small); }
 /* The article dialog is outside #main, but uses the same selected families. */
 :root .book-dialog { font-family: var(--creative-body-font, Inter, sans-serif); line-height: var(--leading-small); }
@@ -43,7 +43,7 @@
 :root .book-dialog .inspection-copy p { line-height: var(--leading-body); }
 :root .book-dialog .byline { line-height: var(--leading-small); }
 /* Keep room for Chinese glyphs when the language control changes the copy. */
-:root[lang=zh] #main :is(.text-stack > p, .intro-copy p, .about-section > p, .contact-section > p, .inspection-copy p, .role, h2, h3) { line-height: 1.8; }
+:root[lang=zh] #main :is(.text-stack > p, .intro-copy p, .contact-section > p, .inspection-copy p, .role, h2, h3) { line-height: 1.8; }
 
 @supports (text-box-trim: trim-both) and (text-box-edge: cap alphabetic) {
   /* Center single-line UI text from its visible cap/descender bounds.

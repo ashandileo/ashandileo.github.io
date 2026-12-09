@@ -87,13 +87,12 @@ Replace the example email, `your-username` links, portrait, sample biography,
 and project claims; set the real domain; keep license notices; run `npm run check`
 and `npm test`. Preview narrow and wide screens, both languages and themes.
 
-## Experience and expertise
+## Experience
 
 `experience` contains companyId, role, period, location, and `[English, Indonesian]`
 summary text. Optional `highlights` is a list of `[English, Indonesian]` bullet
 pairs, and optional `stack` is a list of tool names shown as small tags.
-`expertise` contains translated title and description arrays.
-Both accept any number of entries, including an empty list. The demo timeline
+It accepts any number of entries, including an empty list. The demo timeline
 is explicitly fictional. Replace it with your own employment history.
 
 `meta.image` points at a local 1200×630 PNG/JPEG/WebP social image. After changing

@@ -40,7 +40,7 @@ export function validate(site) {
   }
   url(site.meta.image,'meta.image');
   if (!/^\/assets\/.+\.(png|jpe?g|webp)$/i.test(site.meta.image)) fail('meta.image','use a local PNG, JPEG, or WebP (1200 × 630 recommended)');
-  const requiredCopy = ['role','introOne','introTwo','introThree','letsTalk','openNotes','workHeading','workAside','writingHeading','writingIntro','allWriting','shelfHint','aboutHeading','aboutOne','aboutTwo','linkedinHistory','viewCv','contactHeading','contactCopy','footerNote','rotateHint','readArticle','notePortrait','noteType','noteWork','noteShelf','noteContact'];
+  const requiredCopy = ['role','introOne','introTwo','introThree','letsTalk','openNotes','workHeading','workAside','writingHeading','writingIntro','allWriting','shelfHint','linkedinHistory','viewCv','contactHeading','contactCopy','footerNote','rotateHint','readArticle','notePortrait','noteType','noteWork','noteShelf','noteContact'];
   for (const locale of locales) {
     if (!site.copy[locale]) fail(`copy.${locale}`,'is required');
     for (const key of requiredCopy) text(site.copy[locale][key],`copy.${locale}.${key}`);
@@ -49,8 +49,8 @@ export function validate(site) {
       for(const match of value.matchAll(/\{company:([^}]+)\}/g)) if(!site.companies[match[1]]) fail(`copy.${locale}.${key}`,`unknown company ${match[1]}`);
     }
   }
-  for (const group of ['projects','articles','socials','experience','expertise']) if (!Array.isArray(site[group])) fail(group,'must be an array');
-  for (const key of ['demoNotice','experienceHeading','experienceAside','experienceIntro','expertiseHeading','expertiseIntro']) for (const locale of locales) text(site.copy[locale][key],`copy.${locale}.${key}`);
+  for (const group of ['projects','articles','socials','experience']) if (!Array.isArray(site[group])) fail(group,'must be an array');
+  for (const key of ['demoNotice','experienceHeading','experienceAside','experienceIntro']) for (const locale of locales) text(site.copy[locale][key],`copy.${locale}.${key}`);
   if (!site.articles.length) fail('articles','keep at least one article for the interactive bookshelf');
   for (const group of ['projects','articles']) {
     const seen = new Set();
@@ -111,12 +111,6 @@ export function validate(site) {
         if (!Array.isArray(rec[key]) || !rec[key].length) fail(`experience[${i}].recommendation.${key}`,`must be a list of translations in ${locales.join(', ')} order`);
         else rec[key].forEach((value,k)=>text(value,`experience[${i}].recommendation.${key}[${k}]`));
       }
-    }
-  });
-  site.expertise.forEach((item,i)=>{
-    for (const key of ['title','description']) {
-      if(!Array.isArray(item[key])||!item[key].length) fail(`expertise[${i}].${key}`,'must be a list of translated text');
-      item[key].forEach((value,j)=>text(value,`expertise[${i}].${key}[${j}]`));
     }
   });
   return site;

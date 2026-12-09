@@ -16,11 +16,11 @@ export const motion = {
 
 // Never target both a container and its children: that would animate them twice.
 export const selectors = {
-  words: '.intro-copy > p, #about .text-stack > p, #contact .text-stack > p',
+  words: '.intro-copy > p, #contact .text-stack > p',
   lines: '.name-block h1, .name-block .role, .section-heading h2, #contact h2',
   row: '.masthead > .place, .page-controls > *, .socials > a',
   book: '#book-lineup > article',
-  component: '.portrait-line, .demo-disclosure, .intro-actions, .section-heading .section-aside, .work-item, .experience-item, .expertise-item, .section-intro, .shelf-toolbar, #about .section-actions > .text-link, #contact .email-link, #contact .colophon',
+  component: '.portrait-line, .demo-disclosure, .intro-actions, .section-heading .section-aside, .work-item, .experience-item, .section-intro, .shelf-toolbar, #experience .section-actions > .text-link, #contact .email-link, #contact .colophon',
 };
 
 export type Reveals = {

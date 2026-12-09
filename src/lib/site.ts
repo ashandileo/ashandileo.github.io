@@ -25,7 +25,6 @@ type Site = {
   projects: Project[]; articles: Article[];
   socials: { label: string; url: string }[];
   experience: Experience[];
-  expertise: { title: Localized; description: Localized }[];
   companies: Record<string, Company>;
 };
 
@@ -83,10 +82,6 @@ function buildLocalePacks() {
         c[`experience${i}RecommendationQuote`] = pick(item.recommendation.quote);
         c[`experience${i}RecommendationLink`] = pick(item.recommendation.letterLabel);
       }
-    });
-    site.expertise.forEach((item, i) => {
-      c[`expertise${i}Title`] = pick(item.title);
-      c[`expertise${i}Description`] = pick(item.description);
     });
   });
   return packs;

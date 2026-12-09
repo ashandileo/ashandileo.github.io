@@ -5,7 +5,7 @@ import { createReveals } from '../lib/reveals';
 import { PortfolioProvider, usePortfolio } from '../components/home/PortfolioContext';
 import { Hero } from '../components/home/Hero';
 import { BookDialog, ShelfProvider, WritingSection } from '../components/home/Writing';
-import { AboutSection, ContactSection, ExperienceSection, ExpertiseSection } from '../components/home/Sections';
+import { ContactSection, ExperienceSection } from '../components/home/Sections';
 import { Customizer, loadCreativePreferences } from '../components/home/Customizer';
 import { ColumnMeasure } from '../components/home/ColumnMeasure';
 
@@ -109,8 +109,6 @@ function Home() {
         <Hero />
         <WritingSection />
         <ExperienceSection />
-        <ExpertiseSection />
-        <AboutSection />
         <ContactSection />
       </main>
       <BookDialog />

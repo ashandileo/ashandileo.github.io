@@ -25,6 +25,7 @@
 :root #main .section-body { display: grid; gap: var(--space-action); }
 :root #main .section-actions { display: grid; justify-items: start; gap: var(--space-text); }
 :root #main .section-actions > :is(.text-link, .email-copy, .socials) { margin: 0; }
+:root #main .experience-section > .section-actions { margin-top: var(--space-action); }
 :root #main .socials { gap: var(--space-text); }
 :root #main .colophon { margin-top: var(--space-group); gap: var(--space-text) var(--space-group); }
 :root.notes-open #main .colophon::before { top: calc(var(--space-group) / -2); }

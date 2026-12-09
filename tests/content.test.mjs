@@ -17,7 +17,7 @@ test('prerendered homepage carries content/site.json into HTML, and metadata',{s
   assert.ok(html.includes(`<link rel="canonical" href="${original.meta.url}"`));
   // Translations ship in the app bundle; the prerender is English with no legacy runtime globals.
   assert.doesNotMatch(html,/window\.portfolioData|\/assets\/folio\/home\.js/);
-  assert.ok(html.includes(original.copy.en.introOne.slice(0,40).replace(/&/g,'&amp;').replace(/'/g,'&#x27;')) || html.includes(original.copy.en.introOne.slice(0,20)),'English copy is prerendered');
+  assert.ok(html.replace(/&#(39|x27);/g,"'").replace(/&amp;/g,'&').includes(original.copy.en.introOne.slice(0,40)),'English copy is prerendered');
   for (const project of original.projects) assert.ok(fs.existsSync(path.join(dist,'work',project.slug,'index.html')),`work page for ${project.slug}`);
   for (const article of original.articles) assert.equal(fs.existsSync(path.join(dist,'writing',article.slug)),!article.url,'only local articles get a page');
   assert.match(fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8'),new RegExp(original.meta.url.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'credits/'));

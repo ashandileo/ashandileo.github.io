@@ -110,15 +110,6 @@
             "viewCv": {
               "type": "string"
             },
-            "aboutTwo": {
-              "type": "string"
-            },
-            "aboutOne": {
-              "type": "string"
-            },
-            "aboutHeading": {
-              "type": "string"
-            },
             "shelfHint": {
               "type": "string"
             },
@@ -182,12 +173,6 @@
             "experienceIntro": {
               "type": "string"
             },
-            "expertiseHeading": {
-              "type": "string"
-            },
-            "expertiseIntro": {
-              "type": "string"
-            },
             "demoNotice": {
               "type": "string"
             }
@@ -201,9 +186,6 @@
             "noteContact",
             "linkedinHistory",
             "viewCv",
-            "aboutTwo",
-            "aboutOne",
-            "aboutHeading",
             "shelfHint",
             "noteShelf",
             "writingIntro",
@@ -225,8 +207,6 @@
             "experienceHeading",
             "experienceAside",
             "experienceIntro",
-            "expertiseHeading",
-            "expertiseIntro",
             "demoNotice"
           ]
         },
@@ -269,15 +249,6 @@
             "shelfHint": {
               "type": "string"
             },
-            "aboutHeading": {
-              "type": "string"
-            },
-            "aboutOne": {
-              "type": "string"
-            },
-            "aboutTwo": {
-              "type": "string"
-            },
             "linkedinHistory": {
               "type": "string"
             },
@@ -323,12 +294,6 @@
             "experienceIntro": {
               "type": "string"
             },
-            "expertiseHeading": {
-              "type": "string"
-            },
-            "expertiseIntro": {
-              "type": "string"
-            },
             "demoNotice": {
               "type": "string"
             }
@@ -346,9 +311,6 @@
             "writingIntro",
             "allWriting",
             "shelfHint",
-            "aboutHeading",
-            "aboutOne",
-            "aboutTwo",
             "linkedinHistory",
             "viewCv",
             "contactHeading",
@@ -364,8 +326,6 @@
             "experienceHeading",
             "experienceAside",
             "experienceIntro",
-            "expertiseHeading",
-            "expertiseIntro",
             "demoNotice"
           ]
         },
@@ -408,15 +368,6 @@
             "shelfHint": {
               "type": "string"
             },
-            "aboutHeading": {
-              "type": "string"
-            },
-            "aboutOne": {
-              "type": "string"
-            },
-            "aboutTwo": {
-              "type": "string"
-            },
             "linkedinHistory": {
               "type": "string"
             },
@@ -462,12 +413,6 @@
             "experienceIntro": {
               "type": "string"
             },
-            "expertiseHeading": {
-              "type": "string"
-            },
-            "expertiseIntro": {
-              "type": "string"
-            },
             "demoNotice": {
               "type": "string"
             }
@@ -485,9 +430,6 @@
             "writingIntro",
             "allWriting",
             "shelfHint",
-            "aboutHeading",
-            "aboutOne",
-            "aboutTwo",
             "linkedinHistory",
             "viewCv",
             "contactHeading",
@@ -503,8 +445,6 @@
             "experienceHeading",
             "experienceAside",
             "experienceIntro",
-            "expertiseHeading",
-            "expertiseIntro",
             "demoNotice"
           ]
         }
@@ -711,30 +651,6 @@
         ]
       }
     },
-    "expertise": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "description": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "title",
-          "description"
-        ]
-      }
-    },
     "companies": {
       "type": "object",
       "additionalProperties": {
@@ -766,7 +682,6 @@
     "articles",
     "socials",
     "experience",
-    "expertise",
     "companies"
   ]
 }
