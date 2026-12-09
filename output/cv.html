@@ -5,16 +5,18 @@
 <style>
 @page { size: A4; margin: 12mm 14mm; }
 * { box-sizing: border-box; }
-body { font-family: "Inter", sans-serif; font-size: 9pt; line-height: 1.36; color: #2b2b2b; margin: 0; }
+body { font-family: "Inter", sans-serif; font-size: 9pt; line-height: 1.42; color: #2b2b2b; margin: 0; }
 a { color: inherit; text-decoration: none; }
 b, strong { color: #000; font-weight: 600; }
 .muted { color: #555; }
-header { text-align: center; margin-bottom: 8pt; }
+header { text-align: center; margin-bottom: 14pt; }
 h1 { font-size: 19pt; letter-spacing: 1pt; font-weight: 700; margin: 0; color: #000; }
-.role { font-size: 10.5pt; color: #444; margin: 1pt 0 4pt; }
+.role { font-size: 10.5pt; color: #444; margin: 2pt 0 6pt; }
 .contact { font-size: 8.8pt; color: #444; line-height: 1.5; }
-h2 { font-size: 10pt; letter-spacing: 1.2pt; color: #000; border-bottom: 1px solid #999; padding-bottom: 2pt; margin: 10pt 0 5pt; }
-.job { margin-bottom: 8pt; break-inside: avoid; }
+h2 { font-size: 10pt; letter-spacing: 1.2pt; color: #000; border-bottom: 1px solid #999; padding-bottom: 3pt; margin: 16pt 0 8pt; }
+.job { margin-bottom: 12pt; }
+.job > .row, .job > .sub { break-after: avoid; }
+h2 { break-after: avoid; }
 .row { display: flex; justify-content: space-between; gap: 12pt; }
 .title { font-weight: 600; color: #000; font-size: 9.6pt; }
 .jrole { font-weight: 400; color: #444; }
@@ -22,14 +24,14 @@ h2 { font-size: 10pt; letter-spacing: 1.2pt; color: #000; border-bottom: 1px sol
 .date { color: #444; white-space: nowrap; }
 .co { color: #666; }
 .stack { color: #555; font-size: 8.4pt; text-align: right; }
-.sub { font-weight: 600; color: #222; margin-top: 5pt; }
-ul { margin: 3pt 0 0; padding-left: 12pt; }
-li { margin-bottom: 1.5pt; }
-.rec { display: inline-block; margin-top: 3pt; font-size: 9pt; color: #444; }
+.sub { font-weight: 600; color: #222; margin-top: 8pt; }
+ul { margin: 5pt 0 0; padding-left: 12pt; }
+li { margin-bottom: 3pt; break-inside: avoid; }
+.rec { display: inline-block; margin-top: 5pt; font-size: 9pt; color: #444; }
 .rec a { color: #1a5fb4; font-weight: 600; text-decoration: underline; }
-.skills p { margin: 0 0 2pt; }
-.proj { margin-bottom: 6pt; break-inside: avoid; }
-.proj p { margin: 1pt 0 0; }
+.skills p { margin: 0 0 4pt; }
+.proj { margin-bottom: 10pt; break-inside: avoid; }
+.proj p { margin: 2pt 0 0; }
 </style></head><body>
 <header>
   <h1>ASHANDI LEONADI</h1>
@@ -39,20 +41,20 @@ li { margin-bottom: 1.5pt; }
 </header>
 
 <h2>SUMMARY</h2>
-<p style="margin:0">Software product engineer with <b>6 years of experience</b> shipping production web and mobile products for clients in Indonesia and Australia. At <b>Zero One Group</b> I work fullstack on client products, building Teazzi’s backend in <b>Go</b>, its frontend in <b>TanStack Start</b>, and its <b>Moka POS integration</b> for orders, payments and refunds, with checkout running on <b>BCA QRIS</b>. Previously built <b>AI-assisted document generation</b> and <b>offline-first field applications</b> for MapTrack with <b>Next.js, Supabase and OpenAI</b>.</p>
+<p style="margin:0">Software product engineer with <b>6 years of experience</b> shipping production web and mobile products for clients in Indonesia and Australia. At Zero One Group I work fullstack on client products, building Teazzi’s backend in Go, its frontend in TanStack Start, and its Moka POS integration for orders, payments and refunds, with checkout running on BCA QRIS. Previously built AI-assisted document generation and offline-first field applications for MapTrack with Next.js, Supabase and OpenAI.</p>
 
 <h2>EXPERIENCE</h2>
 <div class="job">
   <div class="row"><span class="title">Zero One Group <span class="jrole">Software Product Engineer</span></span><span class="date">Jun 2026 – Present</span></div>
   <div class="row"><span class="co">Remote (Jakarta), Full-time</span><span class="stack">Go, TanStack Start, TypeScript, Angular, React.js, React Native</span></div>
   <ul>
-    <li>Work <b>fullstack on Teazzi</b> alongside the <b>product manager and designer</b>, building the backend in <b>Go</b> and the frontend in <b>TanStack Start</b>.</li>
+    <li>Work <b>fullstack on Teazzi</b> alongside the product manager and designer, building the backend in Go and the frontend in TanStack Start.</li>
     <li>Built the <b>Moka POS integration</b> in Go, syncing orders, payments and refunds between Teazzi and the point-of-sale system.</li>
     <li>Own the <b>Teazzi back office</b> end to end, covering order management, customer records, voucher creation and refund handling for the operations team.</li>
-    <li>Build customer-facing flows in the <b>Teazzi user app</b>, from placing an order through <b>BCA QRIS</b> payment to live order status tracking.</li>
+    <li>Build customer-facing flows in the Teazzi user app, from placing an order through BCA QRIS payment to live order status tracking.</li>
     <li>Fixed <b>security findings</b> across several Sampoerna applications built on Angular, React.js and React Native, adapting each fix to its codebase instead of forcing one shared pattern.</li>
-    <li>Wrote <b>Gherkin scenarios</b> and collected test evidence with QA on the Sampoerna engagement, so every fix was verified and auditable instead of merged on trust.</li>
-    <li>Review teammates’ pull requests against each <b>ticket’s requirements</b> and the codebase’s existing conventions, and run <b>product reviews</b> on finished features before release.</li>
+    <li>Wrote Gherkin scenarios and collected test evidence with QA on the Sampoerna engagement, so every fix was verified and auditable instead of merged on trust.</li>
+    <li>Review teammates’ pull requests against each ticket’s requirements and the codebase’s existing conventions, and run product reviews on finished features before release.</li>
   </ul>
 </div>
 <div class="job">
@@ -60,8 +62,8 @@ li { margin-bottom: 1.5pt; }
   <div class="row"><span class="co">Remote (Australia), Freelance</span><span class="stack">Next.js, TypeScript, Supabase, OpenAI</span></div>
   <ul>
     <li>Built an <b>OpenAI-powered PDF generation system</b> that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams.</li>
-    <li>Rebuilt the data layer on <b>TanStack DB</b> for <b>offline-first</b> use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.</li>
-    <li>Built an <b>interactive asset map</b> with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables.</li>
+    <li>Rebuilt the data layer on TanStack DB for <b>offline-first</b> use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.</li>
+    <li>Built an interactive asset map with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables.</li>
   </ul>
   <span class="rec">Letter of Recommendation from MapTrack: <a href="https://ashandileonadi.vercel.app/assets/documents/maptrack-recommendation.png">View letter ↗</a></span>
 </div>
@@ -70,18 +72,18 @@ li { margin-bottom: 1.5pt; }
   <div class="row"><span class="sub">Frontend Web and Mobile Engineer <span class="co">· Remote (Jakarta), Full-time</span></span><span class="date">Mar 2021 – Dec 2025</span></div>
   <div class="row"><span></span><span class="stack">React.js, React Native, TypeScript, Tailwind CSS</span></div>
   <ul>
-    <li>Built web and mobile interfaces for both Happy5 products, <b>Happy5 Performance</b> and <b>Happy5 Culture</b>, translating Figma designs into pixel-accurate, responsive React.js and Tailwind CSS screens.</li>
-    <li><b>Led frontend code reviews</b> and <b>mentored intern engineers</b>, setting the review conventions and onboarding path for people new to the codebase.</li>
-    <li>Migrated legacy JavaScript modules to <b>TypeScript</b> incrementally, so type safety landed across the product without pausing feature delivery.</li>
+    <li>Built web and mobile interfaces for both Happy5 products, Happy5 Performance and Happy5 Culture, translating Figma designs into pixel-accurate, responsive React.js and Tailwind CSS screens.</li>
+    <li><b>Led frontend code reviews</b> and mentored intern engineers, setting the review conventions and onboarding path for people new to the codebase.</li>
+    <li>Migrated legacy JavaScript modules to TypeScript incrementally, so type safety landed across the product without pausing feature delivery.</li>
     <li>Built and documented a <b>reusable component library in Storybook</b>, giving design and engineering one source of truth for shared UI.</li>
     <li>Introduced <b>end-to-end testing with Cypress</b> across the critical HR flows, moving regression detection from production reports into CI.</li>
-    <li>Shipped the <b>Culture mobile app</b> in React Native with Tailwind CSS, keeping one design system across iOS and Android from a single codebase.</li>
-    <li>Owned the <b>Amplitude analytics</b> integration, instrumenting feature events so product decisions rested on usage data rather than assumption.</li>
+    <li>Shipped the Culture mobile app in React Native with Tailwind CSS, keeping one design system across iOS and Android from a single codebase.</li>
+    <li>Owned the Amplitude analytics integration, instrumenting feature events so product decisions rested on usage data rather than assumption.</li>
   </ul>
   <div class="row"><span class="sub">Frontend Web Engineer, Intern <span class="co">· Remote (Jakarta), Internship</span></span><span class="date">May 2020 – Mar 2021</span></div>
   <div class="row"><span></span><span class="stack">React.js, Cypress, @react-pdf/renderer</span></div>
   <ul>
-    <li>Built <b>PDF export</b> of formal performance review results in Happy5 Performance with @react-pdf/renderer, removing a manual copy-and-format step from every review cycle.</li>
+    <li>Built PDF export of formal performance review results in Happy5 Performance with @react-pdf/renderer, removing a manual copy-and-format step from every review cycle.</li>
     <li>Wrote Cypress end-to-end tests and fixed bugs ahead of release; <b>converted to a full-time frontend role</b> at the end of the internship.</li>
   </ul>
 </div>
@@ -89,7 +91,7 @@ li { margin-bottom: 1.5pt; }
   <div class="row"><span class="title">Freelance <span class="jrole">Frontend Engineer</span></span><span class="date">2021 – 2024</span></div>
   <div class="row"><span class="co">Remote</span><span class="stack">Next.js, React.js, React Query, TypeScript</span></div>
   <ul>
-    <li>Short frontend engagements for <b>ITHO Indostock</b>, <b>Rakamin Academy</b> and <b>Kodegiri</b>: rebuilt legacy pages in Next.js, built React components with React Query, and revamped the VRMS web app with a TypeScript migration.</li>
+    <li>Short frontend engagements for ITHO Indostock, Rakamin Academy and Kodegiri: rebuilt legacy pages in Next.js, built React components with React Query, and revamped the VRMS web app with a TypeScript migration.</li>
   </ul>
 </div>
 
@@ -105,11 +107,11 @@ li { margin-bottom: 1.5pt; }
 
 <h2>SELECTED PROJECTS</h2>
 <div class="proj"><span class="title">Shopbot Assistant</span> <span class="muted">| Next.js, Supabase, OpenAI, WhatsApp Cloud API</span>
-<p>AI shopping assistant on WhatsApp for small e-commerce sellers. <b>Retrieval-augmented generation</b> over Supabase vector search grounds every reply in the shop’s own catalogue, so recommendations and support answers stay accurate as it changes.</p></div>
+<p>AI shopping assistant on WhatsApp for small e-commerce sellers. Retrieval-augmented generation over Supabase vector search grounds every reply in the shop’s own catalogue, so recommendations and support answers stay accurate as it changes.</p></div>
 <div class="proj"><span class="title">Expense Tracker</span> <span class="muted">| Laravel, Inertia.js, React.js, SQLite, Shadcn UI</span>
-<p>Personal finance app with spending categorisation and visual breakdowns. <b>Inertia.js</b> gives SPA responsiveness without a separate API layer.</p></div>
+<p>Personal finance app with spending categorisation and visual breakdowns. Inertia.js gives SPA responsiveness without a separate API layer.</p></div>
 <div class="proj"><span class="title">Stoqu Inamawangi</span> <span class="muted">| Go, React.js, Next.js</span>
-<p>Inventory and order management system for real-time stock movement and customer orders, with a <b>Go backend</b> chosen for concurrent write throughput.</p></div>
+<p>Inventory and order management system for real-time stock movement and customer orders, with a Go backend chosen for concurrent write throughput.</p></div>
 
 <div style="break-inside:avoid">
 <h2>EDUCATION</h2>
