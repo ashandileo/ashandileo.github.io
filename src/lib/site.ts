@@ -64,8 +64,8 @@ export function copyHTML(key: string, text: string) {
 
 export const copy = (key: string) => copyHTML(key, site.copy.en[key]);
 
-/** Locale packs consumed by the vanilla runtime (home.js) for client-side language switching. */
-function localePacks() {
+/** Every translated string on the homepage, keyed by the same ids as the old data-copy attributes. */
+function buildLocalePacks() {
   const packs = Object.fromEntries(
     locales.map(locale => [
       locale,
@@ -92,14 +92,10 @@ function localePacks() {
   return packs;
 }
 
+export const localePacks = buildLocalePacks();
+
 const json = (value: unknown) =>
   JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-
-/** Replaces the old generated /assets/site-data.js. */
-export const runtimeDataScript = () => {
-  const articles = site.articles.map(a => ({ ...a, srcset: `${a.image} 720w`, url: articleURL(a) }));
-  return `window.portfolioData=${json({ profile: site.profile, articles })};window.portfolioLocales=${json(localePacks())};`;
-};
 
 export const structuredData = () =>
   json({ '@context': 'https://schema.org', '@type': 'Person', name: site.profile.name, url: site.meta.url, jobTitle: site.copy.en.role });

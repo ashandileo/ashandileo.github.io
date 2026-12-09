@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
 import { root } from '../scripts/paths.mjs';
 import { validate } from '../scripts/validate.mjs';
 
@@ -10,19 +9,15 @@ const original=JSON.parse(fs.readFileSync(path.join(root,'content/site.json'),'u
 const dist=path.join(root,'dist/client');
 const built=fs.existsSync(path.join(dist,'index.html'));
 
-test('prerendered homepage carries content/site.json into HTML, metadata, and runtime data',{skip:!built&&'run npm run build first'},()=>{
+test('prerendered homepage carries content/site.json into HTML, and metadata',{skip:!built&&'run npm run build first'},()=>{
   const html=fs.readFileSync(path.join(dist,'index.html'),'utf8');
   const escaped=original.profile.name.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   assert.ok(html.includes(`<h1>${escaped}</h1>`));
   assert.ok(html.includes(original.profile.email));
   assert.ok(html.includes(`<link rel="canonical" href="${original.meta.url}"`));
-  const inline=[...html.matchAll(/<script>(window\.portfolioData=[\s\S]*?)<\/script>/g)][0];
-  assert.ok(inline,'runtime data script is inlined');
-  const context={window:{}};
-  vm.runInNewContext(inline[1],context);
-  assert.equal(context.window.portfolioData.profile.name,original.profile.name);
-  assert.equal(context.window.portfolioLocales.en.copy.role.length>0,true);
-  assert.deepEqual(Object.keys(context.window.portfolioLocales),['en','id','zh']);
+  // Translations ship in the app bundle; the prerender is English with no legacy runtime globals.
+  assert.doesNotMatch(html,/window\.portfolioData|\/assets\/folio\/home\.js/);
+  assert.ok(html.includes(original.copy.en.introOne.slice(0,40).replace(/&/g,'&amp;').replace(/'/g,'&#x27;')) || html.includes(original.copy.en.introOne.slice(0,20)),'English copy is prerendered');
   for (const project of original.projects) assert.ok(fs.existsSync(path.join(dist,'work',project.slug,'index.html')),`work page for ${project.slug}`);
   for (const article of original.articles) assert.equal(fs.existsSync(path.join(dist,'writing',article.slug)),!article.url,'only local articles get a page');
   assert.match(fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8'),new RegExp(original.meta.url.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'credits/'));

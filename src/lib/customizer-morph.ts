@@ -1,20 +1,15 @@
-/** One surface becomes the settings panel and returns to the same Style button. */
-export function createCustomizerMorph({ toolbar, shell, panel, reducedMotion, motionEnabled }) {
+// @ts-nocheck -- direct port of the spring-driven morph; geometry is plain numbers.
+/**
+ * One surface becomes the settings panel and returns to the same Style button.
+ * The <svg> surface and its <rect> are rendered by React and passed in.
+ */
+export function createCustomizerMorph({ toolbar, shell, panel, surface, body, reducedMotion, motionEnabled }) {
   const clamp = value => Math.max(0, Math.min(1, value));
   const mix = (from, to, amount) => from + (to - from) * amount;
   const smooth = (start, end, value) => {
     const amount = clamp((value - start) / (end - start));
     return amount * amount * (3 - 2 * amount);
   };
-  const ns = 'http://www.w3.org/2000/svg';
-  const surface = document.createElementNS(ns, 'svg');
-  surface.setAttribute('class', 'creative-customizer-surface');
-  surface.setAttribute('aria-hidden', 'true');
-  const body = document.createElementNS(ns, 'rect');
-  body.setAttribute('class', 'style-surface-body');
-  surface.append(body);
-  shell.prepend(surface);
-  shell.classList.add('has-morph');
   const trigger = shell.querySelector('.creative-customizer-trigger');
   const groups = [...panel.querySelectorAll('.creative-reveal-group')];
 
@@ -148,6 +143,17 @@ export function createCustomizerMorph({ toolbar, shell, panel, reducedMotion, mo
   resize.observe(panel);
   window.addEventListener('resize', measure);
   window.visualViewport?.addEventListener('resize', measure);
-  reducedMotion.addEventListener('change', () => setOpen(Boolean(target), true));
-  return { setOpen, sync: measure };
+  const onMotion = () => setOpen(Boolean(target), true);
+  reducedMotion.addEventListener("change", onMotion);
+  return {
+    setOpen,
+    sync: measure,
+    dispose() {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener("resize", measure);
+      window.visualViewport?.removeEventListener("resize", measure);
+      reducedMotion.removeEventListener("change", onMotion);
+    },
+  };
 }
