@@ -7,8 +7,7 @@ test('deck turns motion on and scroll stays free', async ({ page }, testInfo) =>
   const slides = await page.locator('[data-slide]').count();
   await expect(page.locator('[data-slide] [data-motion-target]')).toHaveCount(slides);
   await page.mouse.wheel(0, 200);
-  await page.waitForTimeout(50);
-  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
 });
 
 test('keyboard moves through slides', async ({ page }) => {
@@ -30,11 +29,13 @@ test('reduced motion disables deck motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('[data-motion="on"]')).toHaveCount(0);
-  const heads = page.locator('[data-slide] h2, [data-slide] h1');
-  const n = await heads.count();
+  await expect(page.locator('[data-motion-target]')).toHaveCount(0);
+  const targets = page.locator('.slide-inner, .project-card');
+  const n = await targets.count();
   expect(n).toBeGreaterThan(0);
   for (let i = 0; i < n; i++) {
-    expect(await heads.nth(i).evaluate(el => getComputedStyle(el).opacity)).toBe('1');
+    const s = await targets.nth(i).evaluate(el => { const c = getComputedStyle(el); return [c.opacity, c.transform]; });
+    expect(s).toEqual(['1', 'none']);
   }
 });
 
@@ -60,7 +61,6 @@ test('clicking a project slide zooms into its detail', async ({ page }) => {
   await page.locator('[data-zoom-source="teazzi"]').click();
   await expect(page).toHaveURL(/\/work\/teazzi\/$/);
   await expect(page.locator('#work-title')).toBeFocused();
-  await page.waitForTimeout(1000);
   await expect(page.locator('.zoom-overlay')).toHaveCount(0);
 });
 
@@ -93,7 +93,7 @@ test('cmd-click keeps native behaviour', async ({ page }) => {
   await page.goto('/');
   const url = page.url();
   await page.locator('[data-zoom-source="teazzi"]').scrollIntoViewIfNeeded();
-  await page.locator('[data-zoom-source="teazzi"]').click({ modifiers: ['Meta'] });
+  await page.locator('[data-zoom-source="teazzi"]').click({ modifiers: ['ControlOrMeta'] });
   await page.waitForTimeout(700);
   expect(page.url()).toBe(url);
   await expect(page.locator('.zoom-overlay')).toHaveCount(0);
