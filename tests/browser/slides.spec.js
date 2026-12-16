@@ -371,3 +371,29 @@ test.describe('horizontal sub-pages', () => {
   });
 });
 
+test('every section fits the viewport', async ({ page }, testInfo) => {
+  skipReduced(testInfo);
+  test.skip(testInfo.project.name !== 'mobile' && testInfo.project.name !== 'desktop', 'Only desktop and mobile paged layouts');
+  await page.goto('/');
+  const ids = await sectionIds(page);
+  for (const id of ids) {
+    await page.goto('/#' + id);
+    await page.waitForTimeout(900);
+    const dotCount = await page.locator(`#${id} [data-pages-dots] button`).count();
+    const pageSteps = dotCount || 1;
+    for (let p = 0; p < pageSteps; p++) {
+      if (dotCount && p > 0) {
+        await page.locator(`#${id} [data-pages-next]`).click();
+        await page.waitForTimeout(400);
+      }
+      const fit = await page.evaluate(sel => {
+        const card = document.querySelector(sel);
+        const r = card.getBoundingClientRect();
+        return { top: r.top, bottom: r.bottom, innerHeight, scrollHeight: card.scrollHeight, clientHeight: card.clientHeight };
+      }, `#${id} .slide-inner, #${id} .project-card`);
+      expect(fit.top, `${id} page ${p}`).toBeGreaterThanOrEqual(0);
+      expect(fit.bottom, `${id} page ${p}`).toBeLessThanOrEqual(fit.innerHeight);
+      expect(fit.scrollHeight, `${id} page ${p}`).toBeLessThanOrEqual(fit.clientHeight + 1);
+    }
+  }
+});

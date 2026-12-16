@@ -78,6 +78,45 @@ body:has(.deck[data-deck="paged"]) .deck-dots { position: fixed; right: 18px; to
 .deck-dots i.on { background: currentColor; height: 22px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
+/* Horizontal sub-pages (SlidePages): phones only, inside the paged deck. */
+.pages { display: flex; flex-direction: column; min-height: 0; }
+.pages-viewport { overflow: hidden; width: 100%; }
+.pages-track { display: flex; transition: transform .35s ease; }
+.pages-chunk { flex: 0 0 100%; min-width: 100%; box-sizing: border-box; }
+.pages-controls { display: flex; align-items: center; justify-content: center; gap: .85rem; margin-top: 1rem; }
+.pages-dots { display: flex; gap: .4rem; }
+.pages-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: color-mix(in srgb, currentColor 28%, transparent); cursor: pointer; }
+.pages-dots button[aria-current="true"] { background: var(--accent); width: 18px; border-radius: 5px; }
+.pages-nav { width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 1.05rem; line-height: 1; cursor: pointer; }
+.pages-nav:disabled { opacity: .3; cursor: default; }
+
+/* Every section fits a phone screen (390x844) in paged mode: tighter type
+   scale, spacing, and a capped flow-diagram height. Desktop and the
+   native-scroll fallback are untouched. */
+@media (max-width: 700px) {
+  .deck[data-deck="paged"] > .slide { padding: clamp(1rem, 4vw, 1.5rem); }
+  .deck[data-deck="paged"] .intro-slide { padding-top: 4.5rem; }
+  .deck[data-deck="paged"] .slide-title { font-size: clamp(1.9rem, 9vw, 2.6rem); margin-bottom: .6rem; }
+  .deck[data-deck="paged"] .slide-oneliner { font-size: 1rem; line-height: 1.35; margin-bottom: 1rem; }
+  .deck[data-deck="paged"] .slide-body { margin-bottom: 1rem; font-size: .95rem; }
+  .deck[data-deck="paged"] .slide-kicker { margin-bottom: .6rem; }
+  .deck[data-deck="paged"] .slide-links { margin-top: 1rem; gap: 1rem; }
+  .deck[data-deck="paged"] .slide-more { margin-top: .85rem; }
+  .deck[data-deck="paged"] .project-card .flow-diagram { margin-bottom: .85rem; }
+  .deck[data-deck="paged"] .flow-diagram { height: clamp(60px, 16vh, 110px); width: auto; max-width: none; }
+  .deck[data-deck="paged"] .chips { gap: .4rem; }
+  .deck[data-deck="paged"] .chips li { padding: .2rem .65rem; font-size: .8rem; }
+  .deck[data-deck="paged"] .timeline { gap: 1rem; padding-left: 1.1rem; }
+  .deck[data-deck="paged"] .timeline-item::before { left: calc(-1.1rem - 5px); width: 8px; height: 8px; }
+  .deck[data-deck="paged"] .timeline-role { font-size: 1.05rem; margin: .1rem 0; }
+  .deck[data-deck="paged"] .timeline-summary { font-size: .92rem; margin-bottom: .4rem; }
+  .deck[data-deck="paged"] .side-grid { gap: .85rem; margin-top: 1rem; }
+  .deck[data-deck="paged"] .side-card { padding: 1rem; gap: .35rem; }
+  .deck[data-deck="paged"] .side-title { font-size: 1.2rem; }
+  .deck[data-deck="paged"] .contact-slide .section-actions { gap: 1rem; }
+  .deck[data-deck="paged"] .contact-slide .colophon { margin-top: 1.5rem; gap: .6rem; }
+}
+
 /* Flow diagram keeps its natural size and scrolls inside its own box on narrow screens. */
 .flow-scroll { max-width: 100%; overflow-x: auto; }
 .flow-diagram { display: block; max-width: none; }
