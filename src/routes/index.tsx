@@ -1,13 +1,7 @@
-import { useEffect, useLayoutEffect } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { absolute, pageTitle, site, structuredData } from '../lib/site';
-import { createReveals } from '../lib/reveals';
-import { PortfolioProvider, usePortfolio } from '../components/home/PortfolioContext';
-import { Hero } from '../components/home/Hero';
-import { BookDialog, ShelfProvider, WritingSection } from '../components/home/Writing';
-import { ContactSection, ExperienceSection } from '../components/home/Sections';
-import { Customizer, loadCreativePreferences } from '../components/home/Customizer';
-import { ColumnMeasure } from '../components/home/ColumnMeasure';
+import { PortfolioProvider } from '../components/home/PortfolioContext';
+import { SlideDeck } from '../components/slides/SlideDeck';
 
 const { profile, meta } = site;
 const imageUrl = absolute(meta.image);
@@ -45,8 +39,6 @@ export const Route = createFileRoute('/')({
       { rel: 'stylesheet', href: '/assets/folio/enhancements/typography.css' },
     ],
     scripts: [
-      // Runs before paint: saved type proportion and the boot (pre-entrance) state.
-      { src: '/assets/folio/enhancements/boot.js' },
       { type: 'application/ld+json', children: structuredData() },
     ],
   }),
@@ -57,62 +49,6 @@ export const Route = createFileRoute('/')({
   ),
 });
 
-/**
- * Entrance orchestration: apply saved style choices, wait for fonts and a visible tab,
- * then start the scroll reveals. The page is fully readable if any step fails.
- */
-function useEntrance() {
-  const { setReveals, onBeforeContentChange } = usePortfolio();
-  useLayoutEffect(loadCreativePreferences, []);
-  useEffect(() => {
-    let cancelled = false;
-    let dispose: (() => void) | undefined;
-    (async () => {
-      try {
-        let fontTimer: ReturnType<typeof setTimeout> | undefined;
-        await Promise.race([document.fonts.ready, new Promise(resolve => { fontTimer = setTimeout(resolve, 3000); })]);
-        clearTimeout(fontTimer);
-        // Do not spend the entrance in a background tab before the visitor sees it.
-        if (document.hidden) await new Promise<void>(resolve => {
-          const visible = () => {
-            if (document.hidden) return;
-            document.removeEventListener('visibilitychange', visible);
-            resolve();
-          };
-          document.addEventListener('visibilitychange', visible);
-        });
-        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        if (cancelled) return;
-        const reveals = createReveals({ reducedMotion: matchMedia('(prefers-reduced-motion: reduce)') });
-        const unregister = onBeforeContentChange(reveals.stop);
-        dispose = () => { unregister(); reveals.dispose(); };
-        setReveals(reveals);
-      } catch (error) {
-        document.querySelectorAll('[data-reveal-pending]').forEach(target => target.removeAttribute('data-reveal-pending'));
-        console.error('Entrance animation unavailable; showing the page without it.', error);
-      } finally {
-        document.documentElement.classList.remove('portfolio-boot');
-      }
-    })();
-    return () => { cancelled = true; dispose?.(); setReveals(null); };
-  }, [setReveals, onBeforeContentChange]);
-}
-
 function Home() {
-  useEntrance();
-  const { reveals } = usePortfolio();
-  return (
-    <ShelfProvider>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <main data-portrait-mode={profile.portraitMode} className="folio" id="main">
-        <ColumnMeasure />
-        <Hero />
-        <WritingSection />
-        <ExperienceSection />
-        <ContactSection />
-      </main>
-      <BookDialog />
-      {reveals && <Customizer reveals={reveals} />}
-    </ShelfProvider>
-  );
+  return <SlideDeck />;
 }

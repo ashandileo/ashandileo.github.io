@@ -12,7 +12,7 @@ const built=fs.existsSync(path.join(dist,'index.html'));
 test('prerendered homepage carries content/site.json into HTML, and metadata',{skip:!built&&'run npm run build first'},()=>{
   const html=fs.readFileSync(path.join(dist,'index.html'),'utf8');
   const escaped=original.profile.name.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  assert.ok(html.includes(`<h1>${escaped}</h1>`));
+  assert.ok(html.includes(`>${escaped}</h1>`));
   assert.ok(html.includes(original.profile.email));
   assert.ok(html.includes(`<link rel="canonical" href="${original.meta.url}"`));
   // Translations ship in the app bundle; the prerender is English with no legacy runtime globals.
@@ -22,6 +22,15 @@ test('prerendered homepage carries content/site.json into HTML, and metadata',{s
   for (const article of original.articles) assert.equal(fs.existsSync(path.join(dist,'writing',article.slug)),!article.url,'only local articles get a page');
   assert.match(fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8'),new RegExp(original.meta.url.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'credits/'));
   assert.doesNotMatch(fs.readFileSync(path.join(dist,'404.html'),'utf8'),/type="module"/,'404 page ships without the app bundle');
+});
+test('homepage prerenders slides in order',{skip:!built&&'run npm run build first'},()=>{
+  const html=fs.readFileSync(path.join(dist,'index.html'),'utf8');
+  const ids=[...html.matchAll(/<section[^>]*>/g)].map(m=>m[0]).filter(tag=>/\bdata-slide\b/.test(tag)).map(tag=>tag.match(/\bid="([^"]+)"/)[1]);
+  assert.deepEqual(ids,['intro','work-teazzi','work-maptrack','experience','side-projects','writing','contact']);
+  const text=html.replace(/&#(39|x27);/g,"'").replace(/&amp;/g,'&');
+  for (const item of original.experience) { assert.ok(text.includes(item.role),`role ${item.role}`); assert.ok(text.includes(item.period),`period ${item.period}`); }
+  assert.ok(html.includes('href="/work/teazzi/"'));
+  for (const project of original.projects.filter(p=>!p.featured)) assert.ok(html.includes(`id="work-${project.slug}"`),`side card anchor for ${project.slug}`);
 });
 test('prerender is light-only',{skip:!built&&'run npm run build first'},()=>{
   const html=fs.readFileSync(path.join(dist,'index.html'),'utf8');

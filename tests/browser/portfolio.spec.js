@@ -1,95 +1,59 @@
 import { test, expect } from '@playwright/test';
 
-test('demo disclosure follows the introduction instead of flashing before it',async({page})=>{
-  await page.addInitScript(()=>{
-    window.earlyDisclosure=false;
-    const observe=()=>{
-      const demo=document.querySelector('.demo-disclosure');
-      if(demo&&!document.documentElement.classList.contains('portfolio-boot')) {
-        const waiting=document.querySelector('.intro-copy > p[data-reveal-pending]');
-        if(waiting&&Number(getComputedStyle(demo).opacity)>.05) window.earlyDisclosure=true;
-      }
-      requestAnimationFrame(observe);
-    };
-    requestAnimationFrame(observe);
-  });
-  await page.goto('/');
-  await page.locator('.demo-disclosure').scrollIntoViewIfNeeded();
-  await expect(page.locator('.demo-disclosure')).toHaveCSS('opacity','1',{timeout:15000});
-  expect(await page.evaluate(()=>window.earlyDisclosure)).toBe(false);
-});
+const slideIds=['intro','work-teazzi','work-maptrack','experience','side-projects','writing','contact'];
 
-test('portfolio renders, changes language, opens a cover and follows project links',async({page})=>{
+test('portfolio renders slides, changes language, opens a cover and follows project links',async({page})=>{
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   page.on('console',message=>{ if(message.type()==='error') errors.push(message.text()); });
   await page.goto('/');
-  await expect(page.locator('html')).not.toHaveClass(/portfolio-boot/);
-  await expect(page.locator('h1')).toHaveText('Dani Asyrofi');
-  await expect(page.locator('.work-item')).toHaveCount(6);
-  await expect(page.locator('#book-lineup article')).toHaveCount(6);
-  await expect(page.locator('.experience-item')).toHaveCount(3);
-  await expect(page.locator('.celebrate-trigger')).toHaveCount(0);
-  await expect(page.locator('.intro-copy [data-company]')).toHaveCount(3);
-  await expect(page.locator('.intro-copy [data-company=zeroone]')).toBeVisible();
+  await expect(page.locator('h1')).toHaveText('Ashandi Leonadi');
+  expect(await page.locator('[data-slide]').evaluateAll(nodes=>nodes.map(n=>n.id))).toEqual(slideIds);
+  await expect(page.locator('.timeline-item')).toHaveCount(5);
+  await expect(page.locator('#side-projects .side-card')).toHaveCount(3);
+  await expect(page.locator('#book-lineup article')).toHaveCount(1);
+  await expect(page.locator('#work-teazzi svg.flow-diagram')).toHaveCount(1);
+  await expect(page.locator('#work-maptrack svg.flow-diagram')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
   await page.locator('#language-toggle').click();
   await page.locator('[data-locale="id"]').click();
-  await expect(page.locator('[data-copy="introTwo"]')).toContainText('Mengeksplorasi konsep');
+  await expect(page.locator('#work-maptrack .slide-oneliner')).toContainText('Membantu tim lapangan');
   await page.locator('#language-toggle').click();
   await page.locator('[data-locale="en"]').click();
+  await expect(page.locator('#work-maptrack .slide-oneliner')).toContainText('Helping field teams');
   await expect(page.getByRole('button',{name:/theme/i})).toHaveCount(0);
   await expect(page.locator('html')).not.toHaveAttribute('data-theme',/.*/);
   const book=page.locator('#book-lineup button').first();
   await book.scrollIntoViewIfNeeded();
   await book.click();
   await expect(page.locator('#book-dialog')).toBeVisible();
-  await expect(page.locator('#dialog-title')).toHaveText('Designing for the unknown');
+  await expect(page.locator('#dialog-title')).toContainText('useSyncExternalStore');
   await page.locator('#book-close').click();
   await expect(page.locator('#book-dialog')).not.toBeVisible();
-  await page.locator('#book-next').click();
-  await expect(page.locator('#book-lineup button').nth(1)).toBeFocused();
-  await page.keyboard.press('End');
-  await expect(page.locator('#book-lineup button').last()).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('#dialog-title')).toHaveText('Prototypes as questions');
-  await page.locator('#book-close').click();
+  await expect(book).toBeFocused();
   await page.locator('#contact').scrollIntoViewIfNeeded();
   await expect(page.locator('#contact h2')).toBeVisible();
-  await page.locator('.work-item').first().click();
-  await expect(page.locator('h1')).toHaveText('Helix');
+  await page.locator('#work-teazzi a[data-zoom-source="teazzi"]').click();
+  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
+  await expect(page.locator('h1')).toHaveText('Teazzi');
   expect(errors).toEqual([]);
 });
 
-test('style panel remains interruptible and restores focus',async({page})=>{
-  await page.goto('/');
-  await page.getByRole('switch',{name:'Creative mode'}).click();
-  const trigger=page.locator('.creative-customizer-trigger');
-  const panel=page.locator('.creative-customizer-panel');
-  await trigger.click();
-  await expect(trigger).toHaveAttribute('aria-expanded','true');
-  await expect(panel).toBeFocused();
-  await page.locator('.creative-customizer-close').click();
-  await expect(trigger).toHaveAttribute('aria-expanded','false');
-  await expect(trigger).toBeFocused();
-  // Reverse programmatically at a known mid-flight point; this checks the
-  // animation controller, while the clicks above check actual hit targets.
-  await trigger.evaluate(element=>{element.click();setTimeout(()=>element.click(),35);});
-  await expect(trigger).toHaveAttribute('aria-expanded','false');
-  await expect(panel).toHaveCSS('visibility','hidden');
-  await trigger.click();
-  await expect(panel).toBeFocused();
-  await page.keyboard.press('Escape');
-  await expect(trigger).toBeFocused();
-  expect(await panel.evaluate(element=>element.inert)).toBeTruthy();
+test('a side project hash lands on its card',async({page})=>{
+  await page.goto('/#work-shopbot-assistant');
+  await expect(page.locator('#work-shopbot-assistant')).toBeInViewport();
+  await expect(page.locator('#work-shopbot-assistant')).toHaveAttribute('href','/work/shopbot-assistant/');
 });
 
-test('readable HTML and local navigation survive disabled JavaScript',async({browser})=>{
+test('readable HTML and local navigation survive disabled JavaScript',async({browser,baseURL})=>{
   const context=await browser.newContext({javaScriptEnabled:false});
   const page=await context.newPage();
-  await page.goto('http://127.0.0.1:3100/');
+  await page.goto(baseURL+'/');
   await expect(page.locator('h1')).toBeVisible();
-  await page.locator('#shelf-fallback a').first().click();
-  await expect(page.locator('h1')).toHaveText('Designing for the unknown');
+  for (const id of slideIds) await expect(page.locator(`#${id}`)).toHaveCount(1);
+  await expect(page.locator('#work-teazzi')).toContainText('View detail');
+  await expect(page.locator('#shelf-fallback a').first()).toBeVisible();
+  await page.locator('#work-teazzi a[data-zoom-source="teazzi"]').click();
+  await expect(page.locator('h1')).toHaveText('Teazzi');
   await context.close();
 });

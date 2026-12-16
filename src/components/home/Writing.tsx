@@ -120,7 +120,7 @@ function BookObject({ book, index, inspecting = false }: { book: Book; index: nu
   );
 }
 
-export function WritingSection() {
+export function WritingShelf() {
   const { mounted, ui } = usePortfolio();
   const { date } = useArticleText();
   const shelf = useShelf();
@@ -165,7 +165,7 @@ export function WritingSection() {
   };
 
   return (
-    <section className="section writing-section annotated" id="writing" aria-labelledby="writing-title">
+    <>
       <div className="section-heading has-subtitle">
         <div className="section-heading-copy">
           <Copy k="writingHeading" as="h2" id="writing-title" />
@@ -173,7 +173,6 @@ export function WritingSection() {
         </div>
         <CopyAction k="allWriting" className="section-aside" href={site.profile.writingUrl} />
       </div>
-      <MarginNote k="noteShelf" side="right" index={3} />
       <div className={`writing-shelf${mounted ? ' shelf-ready' : ''}`} id="writing-shelf" role="region" aria-label={`Published articles by ${site.profile.name}`} onKeyDown={onKeyDown}>
         <div className="book-stage" id="book-stage" ref={stage}>
           <div className="book-lineup" id="book-lineup">
@@ -219,7 +218,7 @@ export function WritingSection() {
           ))}
         </div>
       </div>
-    </section>
+    </>
   );
 }
 
