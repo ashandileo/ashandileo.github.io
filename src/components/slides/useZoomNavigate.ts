@@ -6,14 +6,18 @@ const REDUCED = '(prefers-reduced-motion: reduce)';
 const OVERLAY_CLASS = 'zoom-overlay';
 const SAFETY_MS = 1500;
 let safetyTimer: number | undefined;
+/** True from the first click until the detail page has arrived (or the attempt failed). */
+let inFlight = false;
 
 function removeOverlays() {
+  inFlight = false;
   window.clearTimeout(safetyTimer);
   document.querySelectorAll(`.${OVERLAY_CLASS}`).forEach(el => el.remove());
 }
 
 /** Fade the zoom overlay out once the detail page is on screen, then remove it. */
 function fadeOutOverlays() {
+  inFlight = false;
   window.clearTimeout(safetyTimer);
   document.querySelectorAll<HTMLElement>(`.${OVERLAY_CLASS}`).forEach(el => {
     el.style.transition = 'opacity 250ms ease';
@@ -31,16 +35,16 @@ export function useZoomNavigate(): (event: MouseEvent<HTMLAnchorElement>, slug: 
   const router = useRouter();
   return (event, slug) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (inFlight) return;
     if (window.matchMedia(REDUCED).matches) {
-      event.preventDefault();
       void goTo(router, slug);
       return;
     }
-    event.preventDefault();
+    inFlight = true;
     const card = event.currentTarget;
     const rect = card.getBoundingClientRect();
     const accent = getComputedStyle(card).getPropertyValue('--accent').trim() || '#231F20';
-    removeOverlays();
     const overlay = document.createElement('div');
     overlay.className = OVERLAY_CLASS;
     overlay.setAttribute('aria-hidden', 'true');
