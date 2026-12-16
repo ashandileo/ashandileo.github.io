@@ -33,8 +33,9 @@
 .flow-diagram { color: var(--ink); margin: 1rem 0; }
 
 /* Slide deck (homepage) */
-.deck { scroll-snap-type: y proximity; max-width: none; padding: 0; margin: 0; }
-html:has(.deck) { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+.deck { max-width: none; padding: 0; margin: 0; }
+.deck:not([data-motion="on"]) { scroll-snap-type: y proximity; }
+html:has(.deck:not([data-motion="on"])) { scroll-snap-type: y proximity; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:has(.deck) { scroll-behavior: auto; } }
 .slide { min-height: 100svh; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; padding: clamp(1.5rem, 5vw, 5rem); box-sizing: border-box; position: relative; margin: 0 !important; }
 .slide + .slide { border-top: 1px solid var(--line); }
@@ -67,3 +68,4 @@ html:has(.deck) { scroll-snap-type: y proximity; scroll-behavior: smooth; }
 .contact-slide .colophon { margin-top: 3rem; display: flex; flex-wrap: wrap; gap: 1rem; color: var(--ink-muted); font-size: .85rem; }
 .contact-slide .section-actions { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
 @media (max-width: 600px) { .intro-slide { padding-top: 6rem; } }
+html:has(.deck[data-motion="on"]) { scroll-behavior: auto; }
