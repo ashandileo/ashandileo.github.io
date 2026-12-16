@@ -135,3 +135,13 @@ test('secondary text and chips pass AA on every card',()=>{
 test('introNowBadge exists in en and id',()=>{
   for (const locale of ['en','id']) assert.ok(original.copy[locale].introNowBadge?.trim(),`copy.${locale}.introNowBadge`);
 });
+test('mockup registry covers known slugs only, so unknown slugs fall back to single column',()=>{
+  const src=fs.readFileSync(path.join(root,'src/components/slides/mockups/index.ts'),'utf8');
+  const body=src.match(/const registry[^{]*\{([^}]*)\}/)[1];
+  const keys=[...body.matchAll(/^\s*'?([\w-]+)'?\s*:/gm)].map(m=>m[1]);
+  assert.deepEqual(keys.sort(),['expense-tracker','maptrack','shopbot-assistant','stoqu-inamawangi','teazzi']);
+  assert.match(src,/mockupFor = \(slug: string\): ComponentType \| undefined => registry\[slug\]/,'lookup returns undefined for unregistered slugs');
+  const registry=Object.fromEntries(keys.map(k=>[k,true]));
+  assert.equal(registry['unknown-slug'],undefined);
+  for (const key of keys) assert.ok(original.projects.some(p=>p.slug===key),`${key} is a project slug`);
+});

@@ -10,7 +10,6 @@
   box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 24px 48px -20px rgb(35 31 32 / .45);
 }
 .intro-badge {
-  display: block;
   position: absolute; right: -1rem; bottom: 1.25rem; transform: rotate(5deg);
   padding: .55rem .9rem; border-radius: 999px; font-size: .9rem; font-weight: 700; white-space: nowrap;
   background: var(--card-ink); color: var(--card);
@@ -160,10 +159,11 @@
 
   /* MapTrack: route draws, live pin pulses, report card slides up. */
   .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-route { animation-name: mt-route; }
-  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-pin--live::after { animation: mt-ping 1.6s ease-out infinite; }
+  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-pin--live::after { animation: mt-ping 5s ease-out infinite both; }
   .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-report { animation-name: mt-report; }
 
   /* Shopbot: bubbles arrive one by one. */
+  .deck[data-deck="paged"] [data-active] .mockup-shopbot .sb-msg { animation-name: sb-msg; animation-duration: 6s; animation-delay: calc(var(--i) * .9s); }
 
   /* Expense: bars grow in sequence. */
   .deck[data-deck="paged"] [data-active] .mockup-expense .ex-chart span { animation-name: ex-bar; animation-delay: calc(var(--i) * .12s); }
@@ -179,7 +179,8 @@
 @keyframes tz-tag { 0%, 58% { transform: scale(1); } 64% { transform: scale(1.08); } 72%, 100% { transform: scale(1); } }
 
 @keyframes mt-route { 0% { stroke-dashoffset: 300; } 45%, 100% { stroke-dashoffset: 0; } }
-@keyframes mt-ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(1.8); opacity: 0; } }
+/* Two soft pings per 5 s loop, timed after the route finishes drawing. */
+@keyframes mt-ping { 0%, 45% { transform: scale(.6); opacity: 0; } 46% { transform: scale(.6); opacity: .9; } 62% { transform: scale(1.8); opacity: 0; } 70% { transform: scale(.6); opacity: .9; } 86%, 100% { transform: scale(1.8); opacity: 0; } }
 @keyframes mt-report { 0%, 40% { transform: translateY(140%); opacity: 0; } 52%, 90% { transform: none; opacity: 1; } 100% { transform: translateY(140%); opacity: 0; } }
 
 @keyframes sb-msg { 0% { transform: translateY(.6em) scale(.96); opacity: 0; } 8%, 88% { transform: none; opacity: 1; } 96%, 100% { opacity: 0; } }

@@ -134,7 +134,8 @@ html:has(.deck[data-deck="paged"]) { overflow: hidden; overscroll-behavior: none
 /* Colored cards on a dark stage (homepage deck only; other routes keep the light theme).
    Each section is a full-viewport frame; its .slide-inner is the card. Card colors come
    from data-card; project cards read --card from an inline style (palette.accent). */
-body:has(.deck) { background: #16130F; }
+/* The root paints the canvas; in paged mode body is short, so the stage color must sit on html too. */
+html:has(.deck), body:has(.deck) { background: #16130F; }
 .deck .slide { background: transparent; }
 /* --muted-mix: how much ink secondary text keeps; every card reaches AA 4.5:1 (tested). */
 .slide[data-card] { --card-ink: #231F20; --muted-mix: 94%; }

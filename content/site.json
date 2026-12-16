@@ -19,7 +19,7 @@
   },
   "copy": {
     "en": {
-      "introNowBadge": "Now building Teazzi",
+      "introNowBadge": "Now at Zero One Group",
       "readArticle": "Read on Medium ↗",
       "rotateHint": "Drag to turn",
       "footerNote": "From data model to interface.",
@@ -52,7 +52,7 @@
       "demoNotice": "Independent project by Ashandi Leonadi."
     },
     "id": {
-      "introNowBadge": "Kini membangun Teazzi",
+      "introNowBadge": "Kini di Zero One Group",
       "role": "Software product engineer, dari model data sampai antarmuka.",
       "introOne": "Saya software product engineer dengan pengalaman enam tahun membangun produk web dan mobile production untuk klien di Indonesia dan Australia.",
       "introTwo": "Di {company:zeroone} saya bekerja fullstack di produk klien, membangun backend Teazzi dengan Go, frontend-nya dengan TanStack Start, serta integrasi Moka POS untuk pesanan, pembayaran, dan refund, dengan QRIS checkout.",
