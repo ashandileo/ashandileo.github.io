@@ -30,8 +30,9 @@ export function ExperienceSlide() {
   const current = entries[selected];
 
   return (
-    <section className="slide experience-slide" id="experience" data-slide aria-labelledby="experience-title">
-      <div className="slide-inner">
+    <section className="slide experience-slide" id="experience" data-slide data-card="experience" aria-labelledby="experience-title">
+      <div className="slide-inner slide-inner--single">
+        <div className="slide-text">
         <Copy k="experienceHeading" as="h2" id="experience-title" className="slide-title" />
 
         {/* Desktop, paged deck: a scannable list of roles with one detail panel. */}
@@ -83,6 +84,7 @@ export function ExperienceSlide() {
         <div className="slide-links">
           <CopyAction k="linkedinHistory" className="text-link" href={site.profile.experienceUrl} />
           <CopyAction k="viewCv" className="text-link" href="/assets/documents/Ashandi_Leonadi_CV_2026.pdf" external={false} target="_blank" rel="noopener" type="application/pdf" />
+        </div>
         </div>
       </div>
     </section>

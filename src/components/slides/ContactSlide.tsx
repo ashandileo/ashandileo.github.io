@@ -6,8 +6,9 @@ import { Copy, Html, usePortfolio } from '../home/PortfolioContext';
 export function ContactSlide() {
   const { t, ui } = usePortfolio();
   return (
-    <section className="slide contact-slide" id="contact" data-slide aria-labelledby="contact-title">
-      <div className="slide-inner">
+    <section className="slide contact-slide" id="contact" data-slide data-card="contact" aria-labelledby="contact-title">
+      <div className="slide-inner slide-inner--single">
+        <div className="slide-text">
         <Copy k="contactHeading" as="h2" id="contact-title" className="slide-title" />
         <Copy k="contactCopy" as="p" className="slide-oneliner" />
         <div className="section-actions">
@@ -22,6 +23,7 @@ export function ContactSlide() {
           <span>© <span id="year" suppressHydrationWarning>{new Date().getFullYear()}</span> {site.profile.name}</span>
           <Html html={t('footerNote')} />
           <a href="/credits/">{ui.credits}</a>
+        </div>
         </div>
       </div>
     </section>

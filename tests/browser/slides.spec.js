@@ -397,3 +397,22 @@ test('every section fits the viewport', async ({ page }, testInfo) => {
     }
   }
 });
+
+test('cards sit on a dark stage', async ({ page }, testInfo) => {
+  skipReduced(testInfo);
+  await page.goto('/');
+  await expect(page.locator('[data-deck="paged"]')).toHaveCount(1);
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(22, 19, 15)');
+  const radius = await page.evaluate(() => getComputedStyle(document.querySelector('[data-slide][data-active] > .slide-inner')).borderTopLeftRadius);
+  expect(radius).toBe(testInfo.project.name === 'mobile' ? '22px' : '28px');
+});
+
+test('previous card peeks', async ({ page }, testInfo) => {
+  skipReduced(testInfo);
+  await page.goto('/');
+  await expect(page.locator('[data-deck="paged"]')).toHaveCount(1);
+  await page.keyboard.press('ArrowDown');
+  await expect(active(page)).not.toHaveAttribute('id', 'intro');
+  await expect(page.locator('#intro')).toHaveAttribute('data-behind', '');
+  await expect(page.locator('#intro > .slide-inner')).toBeVisible();
+});

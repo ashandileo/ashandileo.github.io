@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { root } from '../scripts/paths.mjs';
 import { validate } from '../scripts/validate.mjs';
+import { contrast } from '../scripts/contrast.mjs';
 
 const original=JSON.parse(fs.readFileSync(path.join(root,'content/site.json'),'utf8'));
 const dist=path.join(root,'dist/client');
@@ -95,8 +96,16 @@ test('Teazzi detail is prerendered with sections and diagram',{skip:!built&&'run
   assert.doesNotMatch(map,/role="img"/);
 });
 
-const luminance=hex=>{const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4);return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];};
-const contrast=(a,b)=>{const [x,y]=[luminance(a),luminance(b)].sort((m,n)=>n-m);return (x+0.05)/(y+0.05);};
 test('every project accent meets WCAG AA contrast on the page background',()=>{
   for (const project of original.projects) if (project.palette) assert.ok(contrast(project.palette.accent,'#FAF6EF')>=4.5,`${project.slug} accent ${project.palette.accent} is ${contrast(project.palette.accent,'#FAF6EF').toFixed(2)}:1`);
+});
+test('featured accents pass AA against cream',()=>{
+  for (const project of original.projects.filter(p=>p.featured)) assert.ok(contrast(project.palette.accent,'#F4EDE1')>=4.5,`${project.slug} accent ${project.palette.accent} is ${contrast(project.palette.accent,'#F4EDE1').toFixed(2)}:1 on cream`);
+  // Card colors from theme.css. Contact is #E2552F darkened (same hue) to pass AA.
+  assert.ok(contrast('#E3B75A','#231F20')>=4.5,'experience card');
+  assert.ok(contrast('#F2C9B8','#231F20')>=4.5,'writing card');
+  assert.ok(contrast('#B94225','#F4EDE1')>=4.5,'contact card');
+  assert.ok(contrast('#231F20','#F4EDE1')>=4.5,'side card');
+  const css=fs.readFileSync(path.join(root,'src/styles/theme.css'),'utf8');
+  for (const hex of ['#E3B75A','#F2C9B8','#B94225','#16130F']) assert.ok(css.includes(hex),`theme.css uses ${hex}`);
 });

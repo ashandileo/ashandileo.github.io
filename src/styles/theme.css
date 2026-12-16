@@ -38,7 +38,6 @@
 html:has(.deck:not([data-deck="paged"])) { scroll-snap-type: y proximity; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:has(.deck) { scroll-behavior: auto; } }
 .slide { min-height: 100svh; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; padding: clamp(1.5rem, 5vw, 5rem); box-sizing: border-box; position: relative; margin: 0 !important; }
-.slide + .slide { border-top: 1px solid var(--line); }
 .slide-inner, .project-card { width: 100%; max-width: 64rem; margin: 0 auto; }
 .slide-kicker { font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--ink-muted); margin: 0 0 1rem; }
 .slide-title { font-size: clamp(2.5rem, 8vw, 6rem); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 1.25rem; font-weight: 700; }
@@ -85,13 +84,11 @@ html:has(.deck:not([data-deck="paged"])) { scroll-snap-type: y proximity; scroll
 .writing-slide { justify-content: center; }
 .contact-slide .colophon { margin-top: 3rem; display: flex; flex-wrap: wrap; gap: 1rem; color: var(--ink-muted); font-size: .85rem; }
 .contact-slide .section-actions { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
-@media (max-width: 600px) { .intro-slide { padding-top: 6rem; } }
 html:has(.deck[data-deck="paged"]) { overflow: hidden; overscroll-behavior: none; scroll-behavior: auto; scroll-snap-type: none; }
 .deck[data-deck="paged"] { position: fixed; inset: 0; perspective: 1400px; scroll-snap-type: none; overflow: hidden; }
 .deck[data-deck="paged"] > .slide { position: absolute; inset: 0; min-height: 0; border-top: 0; scroll-snap-align: none; visibility: hidden; }
 .deck[data-deck="paged"] > .slide[data-active] { visibility: visible; }
 .deck-dots { display: none; }
-body:has(.deck[data-deck="paged"]) .deck-dots { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; z-index: 9; }
 .deck-dots i { width: 8px; height: 8px; border-radius: 9px; background: color-mix(in srgb, currentColor 30%, transparent); transition: .3s; }
 .deck-dots i.on { background: currentColor; height: 22px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -112,8 +109,6 @@ body:has(.deck[data-deck="paged"]) .deck-dots { position: fixed; right: 18px; to
    scale, spacing, and a capped flow-diagram height. Desktop and the
    native-scroll fallback are untouched. */
 @media (max-width: 700px) {
-  .deck[data-deck="paged"] > .slide { padding: clamp(1rem, 4vw, 1.5rem); }
-  .deck[data-deck="paged"] .intro-slide { padding-top: 4.5rem; }
   .deck[data-deck="paged"] .slide-title { font-size: clamp(1.9rem, 9vw, 2.6rem); margin-bottom: .6rem; }
   .deck[data-deck="paged"] .slide-oneliner { font-size: 1rem; line-height: 1.35; margin-bottom: 1rem; }
   .deck[data-deck="paged"] .slide-body { margin-bottom: 1rem; font-size: .95rem; }
@@ -133,6 +128,79 @@ body:has(.deck[data-deck="paged"]) .deck-dots { position: fixed; right: 18px; to
   .deck[data-deck="paged"] .side-title { font-size: 1.2rem; }
   .deck[data-deck="paged"] .contact-slide .section-actions { gap: 1rem; }
   .deck[data-deck="paged"] .contact-slide .colophon { margin-top: 1.5rem; gap: .6rem; }
+}
+
+
+/* Colored cards on a dark stage (homepage deck only; other routes keep the light theme).
+   Each section is a full-viewport frame; its .slide-inner is the card. Card colors come
+   from data-card; project cards read --card from an inline style (palette.accent). */
+body:has(.deck) { background: #16130F; }
+.deck .slide { background: transparent; }
+.slide[data-card] { --card-ink: #231F20; }
+.slide[data-card="intro"] { --card: #F4EDE1; }
+.slide[data-card="project"] { --card-ink: #F4EDE1; }
+.slide[data-card="experience"] { --card: #E3B75A; }
+.slide[data-card="side"] { --card: #231F20; --card-ink: #F4EDE1; }
+.slide[data-card="writing"] { --card: #F2C9B8; }
+/* #E2552F darkened (same hue) to pass AA with cream text: 4.66:1. */
+.slide[data-card="contact"] { --card: #B94225; --card-ink: #F4EDE1; }
+.slide[data-card] > .slide-inner {
+  --ink: var(--card-ink);
+  --ink-muted: color-mix(in srgb, var(--card-ink) 90%, var(--card));
+  --secondary: var(--ink-muted);
+  --muted: var(--ink-muted);
+  --line: color-mix(in srgb, var(--card-ink) 24%, transparent);
+  --accent: var(--card-ink);
+  --accent-2: var(--card-ink);
+  --paper: var(--card);
+  --surface: color-mix(in srgb, var(--card-ink) 7%, var(--card));
+  --soft: color-mix(in srgb, var(--card-ink) 10%, var(--card));
+  box-sizing: border-box; max-width: 76rem; margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border-radius: 28px; background: var(--card); color: var(--card-ink);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem);
+}
+.slide[data-card] > .slide-inner--single { grid-template-columns: minmax(0, 1fr); }
+.slide-text { min-width: 0; }
+.slide-visual { min-width: 0; display: grid; place-items: center; }
+.slide[data-card] .slide-more { color: var(--card-ink); }
+.slide[data-card] .chips li { background: color-mix(in srgb, var(--card-ink) 14%, transparent); color: var(--card-ink); }
+.slide[data-card] .side-card { border-top-color: var(--line); }
+.slide[data-card] .exp-detail { background: color-mix(in srgb, var(--card-ink) 6%, transparent); }
+.slide[data-card] .pages-nav { background: transparent; border-color: var(--card-ink); color: var(--card-ink); }
+.slide[data-card] .text-link { color: var(--card-ink); }
+/* Pill buttons inside the deck: no corner handles. */
+#main.deck .slide .selection-control:is(a, button) { --action-color: var(--card-ink); border-radius: 999px; border-color: var(--card-ink); color: var(--card-ink); }
+#main.deck .slide .selection-handles { display: none; }
+/* Masthead sits on the stage, above the intro card. */
+.intro-slide { padding-top: 4.5rem; }
+.intro-slide .masthead, .intro-slide .masthead .language-toggle { color: #F4EDE1; }
+.deck-dots { color: #F4EDE1; }
+/* Fallback (no JS / reduced motion): the same cards stacked with gaps. */
+.deck:not([data-deck="paged"]) { padding: 0 clamp(.6rem, 2vw, 2rem); }
+.deck:not([data-deck="paged"]) > .slide { min-height: 0; padding: clamp(.6rem, 1.5vw, 1rem) 0; }
+.deck:not([data-deck="paged"]) > .intro-slide { padding-top: 4.5rem; }
+/* Paged: the card fills the frame inside the stage inset; the previous card peeks behind. */
+.deck[data-deck="paged"] > .slide { padding: 56px 32px 32px; justify-content: stretch; }
+.deck[data-deck="paged"] > .slide[data-active] { z-index: 1; }
+.deck[data-deck="paged"] > .slide > .slide-inner { flex: 1; width: 100%; height: 100%; max-width: none; overflow: hidden; }
+.deck[data-deck="paged"] > .slide[data-behind] { visibility: visible; z-index: 0; }
+.deck[data-deck="paged"] > .slide[data-behind] > .slide-inner { transform: translateY(-16px) scale(.94); transform-origin: 50% 0; filter: brightness(.55); }
+.deck[data-deck="paged"] .intro-slide .masthead { position: fixed; top: 10px; left: 32px; right: 32px; z-index: 5; }
+.deck[data-deck="paged"] .intro-slide:not([data-active]) .masthead { visibility: hidden; }
+body:has(.deck[data-deck="paged"]) .deck-dots { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; z-index: 9; }
+@media (max-width: 700px) {
+  .slide[data-card] > .slide-inner { border-radius: 22px; padding: 1.25rem; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 1rem; }
+  .slide-visual { order: -1; max-height: 38%; overflow: hidden; }
+  .deck[data-deck="paged"] > .slide { padding: 10px; }
+  .deck[data-deck="paged"] > .intro-slide { padding-top: 52px; }
+  .deck[data-deck="paged"] > .slide > .slide-inner { padding-bottom: 2.75rem; align-content: center; }
+  .deck[data-deck="paged"] > .slide[data-behind] > .slide-inner { transform: translateY(-8px) scale(.94); }
+  .deck[data-deck="paged"] .intro-slide .masthead { left: 16px; right: 16px; top: 6px; }
+  /* Dots: horizontal, bottom-center of the card, in the active card's ink. */
+  body:has(.deck[data-deck="paged"]) .deck-dots { top: auto; right: auto; bottom: 22px; left: 50%; transform: translateX(-50%); grid-auto-flow: column; align-items: center; gap: 8px; }
+  body:has(.deck[data-deck="paged"]) .deck-dots i.on { height: 8px; width: 22px; }
+  body:has(.deck [data-active]:is([data-card="intro"], [data-card="experience"], [data-card="writing"])) .deck-dots { color: #231F20; }
 }
 
 /* Flow diagram keeps its natural size and scrolls inside its own box on narrow screens. */

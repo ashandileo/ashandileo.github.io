@@ -8,8 +8,9 @@ export function SideProjectsSlide() {
   const { lang, ui } = usePortfolio();
   const zoom = useZoomNavigate();
   return (
-    <section className="slide side-slide" id="side-projects" data-slide aria-labelledby="side-projects-title">
-      <div className="slide-inner">
+    <section className="slide side-slide" id="side-projects" data-slide data-card="side" aria-labelledby="side-projects-title">
+      <div className="slide-inner slide-inner--single">
+        <div className="slide-text">
         <p className="slide-kicker">{ui.moreWork}</p>
         <h2 id="side-projects-title" className="slide-title">{ui.sideProjects}</h2>
         <SlidePages
@@ -29,6 +30,7 @@ export function SideProjectsSlide() {
             </li>
           )}
         />
+        </div>
       </div>
     </section>
   );

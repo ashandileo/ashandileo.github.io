@@ -9,20 +9,26 @@ export const paletteStyle = (project: Project) => {
   return p ? ({ '--accent': p.accent, '--accent-2': p.accent2, '--accent-3': p.accent3 } as CSSProperties) : undefined;
 };
 
+/** A project card takes its color from the project accent; text on it is cream. */
+const cardStyle = (project: Project) =>
+  ({ ...paletteStyle(project), ...(project.palette && { '--card': project.palette.accent }) }) as CSSProperties;
+
 export function ProjectSlide({ project }: { project: Project }) {
   const { lang, ui } = usePortfolio();
   const zoom = useZoomNavigate();
   const titleId = `work-${project.slug}-title`;
   const kicker = [site.companies[project.companyId].name, project.period ?? project.year].join(' · ');
   return (
-    <section className="slide project-slide" id={`work-${project.slug}`} data-slide aria-labelledby={titleId} style={paletteStyle(project)}>
-      <a className="project-card" href={`/work/${project.slug}/`} data-zoom-source={project.slug} onClick={e => zoom(e, project.slug)}>
+    <section className="slide project-slide" id={`work-${project.slug}`} data-slide data-card="project" aria-labelledby={titleId} style={cardStyle(project)}>
+      <a className="project-card slide-inner slide-inner--single" href={`/work/${project.slug}/`} data-zoom-source={project.slug} onClick={e => zoom(e, project.slug)}>
+        <div className="slide-text">
         <p className="slide-kicker">{kicker}</p>
         <h2 id={titleId} className="slide-title">{project.title}</h2>
         <p className="slide-oneliner">{localized(project.oneLiner ?? project.description, lang)}</p>
         {project.diagram && project.palette && <FlowDiagram diagram={project.diagram} palette={project.palette} />}
         {project.stack && <ul className="chips" aria-label={ui.stack}>{project.stack.map(t => <li key={t}>{t}</li>)}</ul>}
         <span className="slide-more">{ui.viewDetail}</span>
+        </div>
       </a>
     </section>
   );

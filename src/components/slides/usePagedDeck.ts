@@ -36,6 +36,7 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
           s.removeAttribute('inert');
           s.removeAttribute('aria-hidden');
           s.removeAttribute('data-active');
+          s.removeAttribute('data-behind');
           s.style.removeProperty('visibility');
           s.style.removeProperty('z-index');
           s.querySelectorAll<HTMLElement>('.slide-title[tabindex]').forEach(h => h.removeAttribute('tabindex'));
@@ -82,9 +83,12 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
                   s.toggleAttribute('inert', i !== n);
                   if (i === n) { s.removeAttribute('aria-hidden'); s.setAttribute('data-active', ''); }
                   else { s.setAttribute('aria-hidden', 'true'); s.removeAttribute('data-active'); }
+                  s.removeAttribute('data-behind');
                 });
                 dots.forEach((d, i) => d.classList.toggle('on', i === n));
               };
+              // The previous section peeks behind the active card once it is at rest.
+              const rest = (n: number) => slides[n - 1]?.setAttribute('data-behind', '');
 
               const settle = (n: number, focus: boolean) => {
                 const title = titleOf(slides[n]);
@@ -118,6 +122,7 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
                     gsap.set(from, { clearProps: 'visibility,zIndex' });
                     gsap.set(to, { clearProps: 'zIndex' });
                     gsap.set([cardA, cardB, ...kids], { clearProps: 'all' });
+                    rest(n);
                     settle(n, true);
                     busy = false;
                     cooling = true;
@@ -138,6 +143,7 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
 
               // Hash on load: place the section without animating.
               mark(cur);
+              rest(cur);
               root.dataset.deck = 'paged';
               if (announce) announce.textContent = '';
 
