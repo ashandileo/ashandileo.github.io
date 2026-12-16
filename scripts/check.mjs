@@ -33,7 +33,7 @@ for (const file of files) {
   }
 }
 const site=JSON.parse(fs.readFileSync(path.join(root,'content/site.json'),'utf8'));
-for (const ref of [site.profile.portrait,site.profile.portraitDark,site.meta.image,...site.articles.map(a=>a.image),...site.projects.map(p=>p.image),...Object.values(site.companies).map(c=>c.logo)].filter(Boolean)) {
+for (const ref of [site.profile.portrait,site.meta.image,...site.articles.map(a=>a.image),...site.projects.map(p=>p.image),...Object.values(site.companies).map(c=>c.logo)].filter(Boolean)) {
   if (!fs.existsSync(path.join(root,'public',ref))) errors.push(`content/site.json: missing image ${ref}`);
 }
 if (bytes > 5*1024*1024) errors.push(`Site is ${(bytes/1024/1024).toFixed(2)} MB; keep the starter below 5 MB.`);

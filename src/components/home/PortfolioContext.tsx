@@ -1,16 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   copyFor, detectLanguage, readLanguagePreference, saveLanguagePreference, uiStrings,
   type Lang, type LangPreference, type UiStrings,
 } from '../../lib/i18n';
 import { locales } from '../../lib/site';
 import type { Reveals } from '../../lib/reveals';
-
-export type PortraitApi = {
-  /** Turn the portrait toward a viewport point. */
-  lookAt(x: number, y: number): void;
-  reset(): void;
-};
 
 type Portfolio = {
   lang: Lang;
@@ -32,7 +26,6 @@ type Portfolio = {
   onBeforeContentChange(fn: () => void): () => void;
   /** Run every registered restore callback now. */
   beforeContentChange(): void;
-  portrait: RefObject<PortraitApi | null>;
   /** Live body-type measurements shown in the "Room to read" note (null until creative mode opens). */
   typeMetrics: TypeMetrics | null;
   setTypeMetrics(value: TypeMetrics | null): void;
@@ -59,7 +52,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
   const [typeMetrics, setTypeMetrics] = useState<TypeMetrics | null>(null);
   const restorers = useRef(new Set<() => void>());
-  const portrait = useRef<PortraitApi | null>(null);
 
   const beforeContentChange = useCallback(() => restorers.current.forEach(fn => fn()), []);
   const onBeforeContentChange = useCallback((fn: () => void) => {
@@ -121,7 +113,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     setReveals,
     onBeforeContentChange,
     beforeContentChange,
-    portrait,
     typeMetrics,
     setTypeMetrics,
     mounted,

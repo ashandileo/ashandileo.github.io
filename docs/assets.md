@@ -1,7 +1,7 @@
 # Assets and ownership
 
-The template ships one photographic portrait style with light and dark sprites
-in `public/assets/images/portrait.webp` and `portrait-dark.webp`.
+The template ships one photographic portrait style in
+`public/assets/images/portrait.webp`.
 It is Dani Asyrofi's demonstration identity, included at his request. Its use is
 limited by the identity clause in LICENSE. Replace it before launching your site.
 

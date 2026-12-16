@@ -42,9 +42,6 @@
         },
         "writingUrl": {
           "type": "string"
-        },
-        "portraitDark": {
-          "type": "string"
         }
       },
       "required": [

@@ -229,7 +229,7 @@ const rotateIcon = (
 );
 
 export function BookDialog() {
-  const { ui, t, portrait } = usePortfolio();
+  const { ui, t } = usePortfolio();
   const { description, category, date, lang } = useArticleText();
   const { inspected, openRequest: openCount, buttons, dialog: dialogRef } = useShelf();
   const [rotation, setRotation] = useState({ x: -4, y: -24 });
@@ -277,7 +277,6 @@ export function BookDialog() {
       a.coverFlip?.cancel();
       delete dialog.dataset.opening;
       closeButton.current?.focus({ preventScroll: true });
-      portrait.current?.reset();
     })();
     // A new open request (another book) restarts from its own cover.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per open request

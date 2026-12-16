@@ -42,8 +42,6 @@ export const sideProjects: Project[] = site.projects.filter(p => !p.featured);
 /** Localized text with English fallback for translations that don't exist. */
 export const localized = (value: Localized, lang: Lang): string => value[locales.indexOf(lang)] || value[0];
 
-if (site.profile.portraitMode === 'image' || !site.profile.portraitDark) site.profile.portraitDark = site.profile.portrait;
-
 export const escapeHTML = (value: unknown) =>
   String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 

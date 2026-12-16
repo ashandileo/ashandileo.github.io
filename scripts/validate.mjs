@@ -23,10 +23,6 @@ export function validate(site) {
   try { new Intl.DateTimeFormat('en',{timeZone:site.profile.timezone}); } catch { fail('profile.timezone','use an IANA timezone, e.g. Asia/Jakarta'); }
   if (!['sprite','image'].includes(site.profile.portraitMode)) fail('profile.portraitMode','must be sprite or image');
   for (const key of ['portrait','experienceUrl','writingUrl']) url(site.profile[key],`profile.${key}`);
-  if (site.profile.portraitDark) {
-    url(site.profile.portraitDark,'profile.portraitDark');
-    if (!site.profile.portraitDark.startsWith('/assets/')) fail('profile.portraitDark','must be a local /assets/ image');
-  }
   if (!site.profile.portrait.startsWith('/assets/')) fail('profile.portrait','must be a local /assets/ image');
   url(site.meta.url,'meta.url');
   const origin = new URL(site.meta.url);

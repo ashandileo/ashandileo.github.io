@@ -2,7 +2,6 @@
 @import url('./actions.css');
 @import url('./creative.css');
 @import url('./spacing.css');
-@import url('./customizer.css');
 @import url('./book-detail.css');
 /* Local enhancements. Base page styling is assets/folio/home.css. */
 html.portfolio-boot #main { opacity: 0; }
