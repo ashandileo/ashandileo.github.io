@@ -34,8 +34,8 @@
 
 /* Slide deck (homepage) */
 .deck { max-width: none; padding: 0; margin: 0; }
-.deck:not([data-motion="on"]) { scroll-snap-type: y proximity; }
-html:has(.deck:not([data-motion="on"])) { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+.deck:not([data-deck="paged"]) { scroll-snap-type: y proximity; }
+html:has(.deck:not([data-deck="paged"])) { scroll-snap-type: y proximity; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:has(.deck) { scroll-behavior: auto; } }
 .slide { min-height: 100svh; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; padding: clamp(1.5rem, 5vw, 5rem); box-sizing: border-box; position: relative; margin: 0 !important; }
 .slide + .slide { border-top: 1px solid var(--line); }
@@ -68,7 +68,15 @@ html:has(.deck:not([data-motion="on"])) { scroll-snap-type: y proximity; scroll-
 .contact-slide .colophon { margin-top: 3rem; display: flex; flex-wrap: wrap; gap: 1rem; color: var(--ink-muted); font-size: .85rem; }
 .contact-slide .section-actions { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
 @media (max-width: 600px) { .intro-slide { padding-top: 6rem; } }
-html:has(.deck[data-motion="on"]) { scroll-behavior: auto; }
+html:has(.deck[data-deck="paged"]) { overflow: hidden; overscroll-behavior: none; scroll-behavior: auto; scroll-snap-type: none; }
+.deck[data-deck="paged"] { position: fixed; inset: 0; perspective: 1400px; scroll-snap-type: none; overflow: hidden; }
+.deck[data-deck="paged"] > .slide { position: absolute; inset: 0; min-height: 0; border-top: 0; scroll-snap-align: none; visibility: hidden; }
+.deck[data-deck="paged"] > .slide[data-active] { visibility: visible; }
+.deck-dots { display: none; }
+body:has(.deck[data-deck="paged"]) .deck-dots { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; z-index: 9; }
+.deck-dots i { width: 8px; height: 8px; border-radius: 9px; background: color-mix(in srgb, currentColor 30%, transparent); transition: .3s; }
+.deck-dots i.on { background: currentColor; height: 22px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Flow diagram keeps its natural size and scrolls inside its own box on narrow screens. */
 .flow-scroll { max-width: 100%; overflow-x: auto; }

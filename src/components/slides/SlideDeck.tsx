@@ -7,13 +7,13 @@ import { ExperienceSlide } from './ExperienceSlide';
 import { IntroSlide } from './IntroSlide';
 import { ProjectSlide } from './ProjectSlide';
 import { SideProjectsSlide } from './SideProjectsSlide';
-import { useDeckMotion } from './useDeckMotion';
+import { usePagedDeck } from './usePagedDeck';
 import { WritingSlide } from './WritingSlide';
 
 export function SlideDeck() {
   const deck = useRef<HTMLElement>(null);
   const { ui } = usePortfolio();
-  useDeckMotion(deck);
+  usePagedDeck(deck);
   return (
     <ShelfProvider>
       <a className="skip-link" href="#main">{ui.skipToContent}</a>
@@ -25,6 +25,10 @@ export function SlideDeck() {
         <WritingSlide />
         <ContactSlide />
       </main>
+      <nav className="deck-dots" aria-hidden="true">
+        {Array.from({ length: featuredProjects.length + 4 }, (_, i) => <i key={i} />)}
+      </nav>
+      <p className="visually-hidden" aria-live="polite" data-deck-announce />
       <BookDialog />
     </ShelfProvider>
   );

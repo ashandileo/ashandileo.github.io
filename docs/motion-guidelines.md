@@ -262,7 +262,6 @@ Durasi panjang, bounce, blur, dan banyak lapisan animasi bukan syarat keberhasil
   dynamic `import('gsap')`), never at the top of a module rendered during prerender.
 - Motion is an enhancement on top of readable HTML. With JS off or
   `prefers-reduced-motion: reduce`, no timeline runs and links are plain `<a href>`.
-- No scroll-jacking: never `preventDefault` on wheel, touch or keydown. ScrollTrigger
-  `snap` is allowed; never pin a slide longer than one slide.
+- The home deck pages: it may `preventDefault` wheel, touch and paging keys while paged mode is on, and only there. Paged mode never runs under reduced motion or without JS. Detail pages never take over scrolling.
 - The slide-to-detail zoom ignores further clicks while it runs, and falls back to
   the plain link for modified clicks and non-primary buttons.
