@@ -51,11 +51,9 @@
   :root :is(
     .language-toggle,
     .language-menu button,
-    .creative-customizer-trigger,
     .style-select-trigger,
     .style-select-option,
     .creative-segments span,
-    .creative-customizer-actions button,
     .dialog-close > span:last-of-type,
     .read-article,
     .cover-edition

@@ -22,17 +22,12 @@ from this URL. No analytics, server credentials, or contact backend are included
 
 ## Portrait
 
-The site is light only, so there is a single sprite sheet. Ordinary image mode
-always uses `profile.portrait`.
-For a normal portrait, put `me.webp` in `public/assets/images/` and set:
-
-```json
-"portrait": "/assets/images/me.webp",
-"portraitMode": "image"
-```
-
-For the original gaze interaction, use `portraitMode: "sprite"` and a square
-image with nine equally sized cells. Keep head position and scale aligned:
+The slide-deck homepage does not display a portrait. `profile.portrait` and
+`profile.portraitMode` (`sprite` or `image`) are still validated and the image
+must exist, so keep a local `/assets/` image there (for example
+`/assets/images/me.webp`). If you bring a portrait back, a normal photo uses
+`portraitMode: "image"`; the original gaze interaction used `"sprite"` with a
+square image of nine equally sized cells (head position and scale aligned):
 
 | Upper left | Up | Upper right |
 | --- | --- | --- |
@@ -109,8 +104,9 @@ It accepts any number of entries, including an empty list. The demo timeline
 is explicitly fictional. Replace it with your own employment history.
 
 `meta.image` points at a local 1200×630 PNG/JPEG/WebP social image. After changing
-your identity, replace this image or run `npm run screenshots` with the local
-dev server running to regenerate the supplied social card and README previews.
+your identity, replace this image. `npm run screenshots` (after `npm run build`)
+saves desktop and phone screenshots of every page type to the gitignored
+`.preview/` folder; it never overwrites the social image.
 
 ## Inline company logos
 
