@@ -1,12 +1,10 @@
 import { featuredProjects, site } from '../../lib/site';
-import { Masthead } from '../home/Masthead';
 import { Copy, usePortfolio } from '../home/PortfolioContext';
 
 export function IntroSlide() {
   const { ui } = usePortfolio();
   return (
     <section className="slide intro-slide" id="intro" data-slide data-card="intro" aria-labelledby="intro-title">
-      <Masthead />
       <div className="slide-inner slide-inner--single">
         <div className="slide-text">
         <Copy k="role" as="p" className="slide-kicker" />

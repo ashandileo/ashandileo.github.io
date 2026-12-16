@@ -5,6 +5,12 @@ const REDUCED = '(prefers-reduced-motion: reduce)';
 const COOLDOWN_MS = 250;
 const NEXT_KEYS = ['ArrowDown', 'PageDown', ' '];
 const PREV_KEYS = ['ArrowUp', 'PageUp'];
+// Must match the [data-behind] peek in theme.css.
+const PHONE = '(max-width: 700px)';
+const PEEK_SCALE = 0.94;
+const PEEK_Y = -16;
+const PEEK_Y_PHONE = -8;
+const PEEK_BRIGHTNESS = 0.55;
 
 const hashSection = (root: HTMLElement): HTMLElement | null => {
   if (window.location.hash.length < 2) return null;
@@ -129,8 +135,14 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
                     cooldown = window.setTimeout(() => { cooling = false; }, COOLDOWN_MS);
                   }
                 });
+                // Going forward, the outgoing card ends exactly at the CSS peek (theme.css
+                // [data-behind]) so clearing GSAP props on complete does not pop. Going
+                // back, it leaves the stack and keeps the deeper fall-away.
+                const exit = dir === 1
+                  ? { scale: PEEK_SCALE, rotateX: 0, rotateZ: 0, y: window.matchMedia(PHONE).matches ? PEEK_Y_PHONE : PEEK_Y, transformOrigin: '50% 0%', filter: `brightness(${PEEK_BRIGHTNESS})` }
+                  : { scale: 0.78, rotateX: dir * 18, rotateZ: dir * -4, y: dir * -60, filter: 'brightness(.35)' };
                 timeline
-                  .to(cardA, { scale: 0.78, rotateX: dir * 18, rotateZ: dir * -4, y: dir * -60, filter: 'brightness(.35)', duration: 0.7, ease: 'power3.inOut' }, 0)
+                  .to(cardA, { ...exit, duration: 0.7, ease: 'power3.inOut' }, 0)
                   .fromTo(cardB, { yPercent: dir * 120, rotateZ: dir * 6, scale: 0.95 }, { yPercent: 0, rotateZ: 0, scale: 1, duration: 0.75, ease: 'power4.out' }, 0.1)
                   .fromTo(kids, { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.45, ease: 'power2.out' }, 0.45);
               };

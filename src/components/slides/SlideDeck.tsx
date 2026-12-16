@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { usePortfolio } from '../home/PortfolioContext';
 import { featuredProjects } from '../../lib/site';
+import { Masthead } from '../home/Masthead';
 import { BookDialog, ShelfProvider } from '../home/Writing';
 import { ContactSlide } from './ContactSlide';
 import { ExperienceSlide } from './ExperienceSlide';
@@ -17,6 +18,7 @@ export function SlideDeck() {
   return (
     <ShelfProvider>
       <a className="skip-link" href="#main">{ui.skipToContent}</a>
+      <header className="deck-masthead"><Masthead /></header>
       <main className="deck" ref={deck} id="main">
         <IntroSlide />
         {featuredProjects.map(project => <ProjectSlide key={project.slug} project={project} />)}

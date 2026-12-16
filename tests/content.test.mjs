@@ -100,7 +100,10 @@ test('every project accent meets WCAG AA contrast on the page background',()=>{
   for (const project of original.projects) if (project.palette) assert.ok(contrast(project.palette.accent,'#FAF6EF')>=4.5,`${project.slug} accent ${project.palette.accent} is ${contrast(project.palette.accent,'#FAF6EF').toFixed(2)}:1`);
 });
 test('featured accents pass AA against cream',()=>{
-  for (const project of original.projects.filter(p=>p.featured)) assert.ok(contrast(project.palette.accent,'#F4EDE1')>=4.5,`${project.slug} accent ${project.palette.accent} is ${contrast(project.palette.accent,'#F4EDE1').toFixed(2)}:1 on cream`);
+  for (const project of original.projects.filter(p=>p.featured)) {
+    assert.ok(project.palette?.accent,`featured project ${project.slug} needs palette.accent for its card color`);
+    assert.ok(contrast(project.palette.accent,'#F4EDE1')>=4.5,`${project.slug} accent ${project.palette.accent} is ${contrast(project.palette.accent,'#F4EDE1').toFixed(2)}:1 on cream`);
+  }
   // Card colors from theme.css. Contact is #E2552F darkened (same hue) to pass AA.
   assert.ok(contrast('#E3B75A','#231F20')>=4.5,'experience card');
   assert.ok(contrast('#F2C9B8','#231F20')>=4.5,'writing card');
@@ -108,4 +111,24 @@ test('featured accents pass AA against cream',()=>{
   assert.ok(contrast('#231F20','#F4EDE1')>=4.5,'side card');
   const css=fs.readFileSync(path.join(root,'src/styles/theme.css'),'utf8');
   for (const hex of ['#E3B75A','#F2C9B8','#B94225','#16130F']) assert.ok(css.includes(hex),`theme.css uses ${hex}`);
+});
+
+// Mirrors theme.css: color-mix(in srgb, ink P%, card) is per-channel interpolation of sRGB values.
+const mix=(ink,card,p)=>{const ch=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const [a,b]=[ch(ink),ch(card)];return '#'+a.map((v,i)=>Math.round(v*p+b[i]*(1-p)).toString(16).padStart(2,'0')).join('');};
+test('secondary text and chips pass AA on every card',()=>{
+  const css=fs.readFileSync(path.join(root,'src/styles/theme.css'),'utf8');
+  const defaultMix=Number(css.match(/\.slide\[data-card\] \{[^}]*--muted-mix: (\d+)%/)[1])/100;
+  const contactMix=Number(css.match(/\[data-card="contact"\] \{[^}]*--muted-mix: (\d+)%/)[1])/100;
+  const cards=[['intro','#F4EDE1','#231F20',defaultMix],['experience','#E3B75A','#231F20',defaultMix],['side','#231F20','#F4EDE1',defaultMix],['writing','#F2C9B8','#231F20',defaultMix],['contact','#B94225','#F4EDE1',contactMix]];
+  for (const project of original.projects.filter(p=>p.featured)) {
+    if (!project.palette) { assert.fail(`featured project ${project.slug} has no palette; its card color is undefined`); continue; }
+    cards.push([project.slug,project.palette.accent,'#F4EDE1',defaultMix]);
+  }
+  for (const [name,card,ink,p] of cards) {
+    const muted=contrast(mix(ink,card,p),card);
+    assert.ok(muted>=4.5,`${name} muted text is ${muted.toFixed(2)}:1`);
+    // Chips are outlined: text is card-ink directly on the card.
+    assert.ok(contrast(ink,card)>=4.5,`${name} chip text is ${contrast(ink,card).toFixed(2)}:1`);
+  }
+  assert.match(css,/\.slide\[data-card\] \.chips li \{ background: transparent;/,'chips are outlined, not tinted');
 });

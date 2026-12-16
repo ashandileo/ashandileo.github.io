@@ -45,7 +45,7 @@ html:has(.deck:not([data-deck="paged"])) { scroll-snap-type: y proximity; scroll
 .slide-body { max-width: 40rem; color: var(--ink-muted); margin: 0 0 2rem; }
 .slide-more { color: var(--accent); font-weight: 600; display: inline-block; margin-top: 1.5rem; }
 .slide-links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; }
-.intro-slide .masthead { position: absolute; top: clamp(1rem, 3vw, 2rem); left: clamp(1.5rem, 5vw, 5rem); right: clamp(1.5rem, 5vw, 5rem); }
+.deck-masthead { position: absolute; top: clamp(1rem, 3vw, 2rem); left: clamp(1.5rem, 5vw, 5rem); right: clamp(1.5rem, 5vw, 5rem); }
 .project-card { display: block; color: inherit; text-decoration: none; }
 .project-card:hover .slide-more, .project-card:focus-visible .slide-more { text-decoration: underline; }
 .project-card .flow-diagram { margin: 0 0 1.5rem; color: var(--ink-muted); }
@@ -136,17 +136,18 @@ html:has(.deck[data-deck="paged"]) { overflow: hidden; overscroll-behavior: none
    from data-card; project cards read --card from an inline style (palette.accent). */
 body:has(.deck) { background: #16130F; }
 .deck .slide { background: transparent; }
-.slide[data-card] { --card-ink: #231F20; }
+/* --muted-mix: how much ink secondary text keeps; every card reaches AA 4.5:1 (tested). */
+.slide[data-card] { --card-ink: #231F20; --muted-mix: 94%; }
 .slide[data-card="intro"] { --card: #F4EDE1; }
 .slide[data-card="project"] { --card-ink: #F4EDE1; }
 .slide[data-card="experience"] { --card: #E3B75A; }
 .slide[data-card="side"] { --card: #231F20; --card-ink: #F4EDE1; }
 .slide[data-card="writing"] { --card: #F2C9B8; }
 /* #E2552F darkened (same hue) to pass AA with cream text: 4.66:1. */
-.slide[data-card="contact"] { --card: #B94225; --card-ink: #F4EDE1; }
+.slide[data-card="contact"] { --card: #B94225; --card-ink: #F4EDE1; --muted-mix: 100%; }
 .slide[data-card] > .slide-inner {
   --ink: var(--card-ink);
-  --ink-muted: color-mix(in srgb, var(--card-ink) 90%, var(--card));
+  --ink-muted: color-mix(in srgb, var(--card-ink) var(--muted-mix), var(--card));
   --secondary: var(--ink-muted);
   --muted: var(--ink-muted);
   --line: color-mix(in srgb, var(--card-ink) 24%, transparent);
@@ -164,7 +165,8 @@ body:has(.deck) { background: #16130F; }
 .slide-text { min-width: 0; }
 .slide-visual { min-width: 0; display: grid; place-items: center; }
 .slide[data-card] .slide-more { color: var(--card-ink); }
-.slide[data-card] .chips li { background: color-mix(in srgb, var(--card-ink) 14%, transparent); color: var(--card-ink); }
+/* Outlined chips: text sits on the card color itself, so it keeps the card's AA contrast. */
+.slide[data-card] .chips li { background: transparent; border: 1px solid var(--card-ink); color: var(--card-ink); }
 .slide[data-card] .side-card { border-top-color: var(--line); }
 .slide[data-card] .exp-detail { background: color-mix(in srgb, var(--card-ink) 6%, transparent); }
 .slide[data-card] .pages-nav { background: transparent; border-color: var(--card-ink); color: var(--card-ink); }
@@ -174,7 +176,7 @@ body:has(.deck) { background: #16130F; }
 #main.deck .slide .selection-handles { display: none; }
 /* Masthead sits on the stage, above the intro card. */
 .intro-slide { padding-top: 4.5rem; }
-.intro-slide .masthead, .intro-slide .masthead .language-toggle { color: #F4EDE1; }
+.deck-masthead, .deck-masthead .language-toggle { color: #F4EDE1; }
 .deck-dots { color: #F4EDE1; }
 /* Fallback (no JS / reduced motion): the same cards stacked with gaps. */
 .deck:not([data-deck="paged"]) { padding: 0 clamp(.6rem, 2vw, 2rem); }
@@ -186,17 +188,17 @@ body:has(.deck) { background: #16130F; }
 .deck[data-deck="paged"] > .slide > .slide-inner { flex: 1; width: 100%; height: 100%; max-width: none; overflow: hidden; }
 .deck[data-deck="paged"] > .slide[data-behind] { visibility: visible; z-index: 0; }
 .deck[data-deck="paged"] > .slide[data-behind] > .slide-inner { transform: translateY(-16px) scale(.94); transform-origin: 50% 0; filter: brightness(.55); }
-.deck[data-deck="paged"] .intro-slide .masthead { position: fixed; top: 10px; left: 32px; right: 32px; z-index: 5; }
-.deck[data-deck="paged"] .intro-slide:not([data-active]) .masthead { visibility: hidden; }
+/* Masthead stays on the stage above every card. */
+body:has(.deck[data-deck="paged"]) .deck-masthead { position: fixed; top: 10px; left: 32px; right: 32px; z-index: 5; }
 body:has(.deck[data-deck="paged"]) .deck-dots { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; z-index: 9; }
 @media (max-width: 700px) {
   .slide[data-card] > .slide-inner { border-radius: 22px; padding: 1.25rem; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 1rem; }
   .slide-visual { order: -1; max-height: 38%; overflow: hidden; }
   .deck[data-deck="paged"] > .slide { padding: 10px; }
-  .deck[data-deck="paged"] > .intro-slide { padding-top: 52px; }
+  .deck[data-deck="paged"] > .slide { padding-top: 52px; }
   .deck[data-deck="paged"] > .slide > .slide-inner { padding-bottom: 2.75rem; align-content: center; }
   .deck[data-deck="paged"] > .slide[data-behind] > .slide-inner { transform: translateY(-8px) scale(.94); }
-  .deck[data-deck="paged"] .intro-slide .masthead { left: 16px; right: 16px; top: 6px; }
+  body:has(.deck[data-deck="paged"]) .deck-masthead { left: 16px; right: 16px; top: 6px; }
   /* Dots: horizontal, bottom-center of the card, in the active card's ink. */
   body:has(.deck[data-deck="paged"]) .deck-dots { top: auto; right: auto; bottom: 22px; left: 50%; transform: translateX(-50%); grid-auto-flow: column; align-items: center; gap: 8px; }
   body:has(.deck[data-deck="paged"]) .deck-dots i.on { height: 8px; width: 22px; }
