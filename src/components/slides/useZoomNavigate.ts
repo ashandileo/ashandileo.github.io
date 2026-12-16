@@ -37,11 +37,11 @@ export function useZoomNavigate(): (event: MouseEvent<HTMLAnchorElement>, slug: 
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (inFlight) return;
+    inFlight = true;
     if (window.matchMedia(REDUCED).matches) {
       void goTo(router, slug);
       return;
     }
-    inFlight = true;
     const card = event.currentTarget;
     const rect = card.getBoundingClientRect();
     const accent = getComputedStyle(card).getPropertyValue('--accent').trim() || '#231F20';

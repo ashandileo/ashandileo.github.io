@@ -197,3 +197,15 @@ test('intro section is labelled by its heading', async ({ page }) => {
   await expect(page.locator('#intro')).toHaveAttribute('aria-labelledby', 'intro-title');
   await expect(page.locator('#intro-title')).toHaveText(/Ashandi/);
 });
+
+test('reduced motion double click navigates once', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const card = page.locator('[data-zoom-source="teazzi"]');
+  await card.scrollIntoViewIfNeeded();
+  await card.dblclick();
+  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
+  await expect(page.locator('#work-title')).toBeFocused();
+  await page.goBack();
+  await expect(page).toHaveURL(/#work-teazzi$/);
+});
