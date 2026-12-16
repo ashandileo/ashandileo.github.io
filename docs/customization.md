@@ -36,7 +36,7 @@ square image of nine equally sized cells (head position and scale aligned):
 
 A 720×720 sheet gives each cell 240×240 pixels. The center is shown for reduced
 motion, touch, and the static fallback. The photo is not clickable and no
-alternate artwork styles are downloaded. Replace Dani's portrait before launch.
+alternate artwork styles are downloaded. Swap in your own portrait if you bring it back.
 
 ## Copy, projects, and notes
 

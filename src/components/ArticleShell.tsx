@@ -4,7 +4,7 @@ import { site } from '../lib/site';
 /** Layout shared by the project, writing, credits, and 404 pages. */
 export function ArticleShell({ heading, description, children, footer, heroSlug, workSlug, articleStyle, kicker }: { heading: string; description: string; children?: ReactNode; footer?: ReactNode; heroSlug?: string; workSlug?: string; articleStyle?: CSSProperties; kicker?: string }) {
   const backSlug = workSlug ?? heroSlug;
-  const note = footer ?? (backSlug ? null : 'Sample content. Replace it with your own story.');
+  const note = footer ?? null;
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>

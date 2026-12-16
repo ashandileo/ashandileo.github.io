@@ -1,7 +1,8 @@
-import { Fragment, type CSSProperties } from 'react';
+import { Fragment } from 'react';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { ArticleShell, articleHead } from '../../components/ArticleShell';
 import { FlowDiagram } from '../../components/slides/FlowDiagram';
+import { paletteStyle } from '../../components/slides/ProjectSlide';
 import { useZoomArrival } from '../../components/slides/useZoomNavigate';
 import { localized, projectImage, site } from '../../lib/site';
 
@@ -31,7 +32,7 @@ function Project() {
 function CaseStudy({ project }: { project: (typeof site.projects)[number] }) {
   const en = (v: Parameters<typeof localized>[0]) => localized(v, 'en');
   const p = project.palette;
-  const style = p ? ({ '--accent': p.accent, '--accent-2': p.accent2, '--accent-3': p.accent3 } as CSSProperties) : undefined;
+  const style = paletteStyle(project);
   const kicker = [site.companies[project.companyId].name, project.period ?? project.year].join(' · ');
   return (
     <ArticleShell heading={project.title} description={en(project.oneLiner ?? project.description)} heroSlug={project.slug} articleStyle={style} kicker={kicker}>

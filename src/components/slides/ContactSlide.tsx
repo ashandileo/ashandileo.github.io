@@ -4,7 +4,7 @@ import { ActionContent } from '../home/Action';
 import { Copy, Html, usePortfolio } from '../home/PortfolioContext';
 
 export function ContactSlide() {
-  const { t } = usePortfolio();
+  const { t, ui } = usePortfolio();
   return (
     <section className="slide contact-slide" id="contact" data-slide aria-labelledby="contact-title">
       <div className="slide-inner">
@@ -12,7 +12,7 @@ export function ContactSlide() {
         <Copy k="contactCopy" as="p" className="slide-oneliner" />
         <div className="section-actions">
           <EmailCopy />
-          <nav className="socials" aria-label="Social profiles">
+          <nav className="socials" aria-label={ui.socialProfiles}>
             {site.socials.map(link => (
               <a key={link.url} className="selection-control" href={link.url} target="_blank" rel="noreferrer"><ActionContent html={link.label} /></a>
             ))}
@@ -21,7 +21,7 @@ export function ContactSlide() {
         <div className="colophon">
           <span>© <span id="year" suppressHydrationWarning>{new Date().getFullYear()}</span> {site.profile.name}</span>
           <Html html={t('footerNote')} />
-          <a href="/credits/">Credits</a>
+          <a href="/credits/">{ui.credits}</a>
         </div>
       </div>
     </section>

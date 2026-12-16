@@ -8,9 +8,9 @@ Semua data utama ada dalam satu file: nama, email, kota, zona waktu, slogan,
 foto, deskripsi situs, bio, proyek, tulisan, dan tautan sosial. Copy bahasa
 Inggris ada di `copy.en`; bahasa Indonesia di `copy.id`.
 
-Nama demo tetap Dani Asyrofi, tetapi bio, proyek, dan tulisan adalah contoh.
-Ganti identitas, foto, `hello@example.com`, dan tautan `your-username` sebelum
-menerbitkan situsmu. Foto demo hanya memakai satu gaya untuk kedua tema.
+Isi situs ini adalah situs pribadi Ashandi Leonadi. Jika kamu memakainya sebagai
+template, ganti identitas, foto, email, dan tautan sosial dengan milikmu sebelum
+menerbitkan situsmu.
 
 Untuk foto biasa, simpan foto ke `public/assets/images/me.webp`, ubah
 `profile.portrait` ke `/assets/images/me.webp`, lalu pilih `portraitMode: "image"`.

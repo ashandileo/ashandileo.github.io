@@ -2,8 +2,8 @@
 
 The template ships one photographic portrait style in
 `public/assets/images/portrait.webp`.
-It is Dani Asyrofi's demonstration identity, included at his request. Its use is
-limited by the identity clause in LICENSE. Replace it before launching your site.
+It is Ashandi Leonadi's portrait and is not covered by the code license. Replace
+it with your own photo if you reuse this site as a template.
 
 The geometric book covers and six project illustrations were authored for this
 template as editable SVGs. They contain no client logos, stock photos, or copied
