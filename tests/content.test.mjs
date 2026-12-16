@@ -66,3 +66,17 @@ test('validate accepts English-only localized arrays',()=>{
   Object.assign(site.projects[0],{oneLiner:['Hi'],problem:['P'],built:[{title:['T'],items:[['I']]}]});
   assert.doesNotThrow(()=>validate(site));
 });
+
+test('Teazzi detail is prerendered with sections and diagram',{skip:!built&&'run npm run build first'},()=>{
+  const teazzi=original.projects.find(p=>p.slug==='teazzi');
+  const html=fs.readFileSync(path.join(dist,'work/teazzi/index.html'),'utf8');
+  assert.match(html,/Teazzi/);
+  assert.match(html,/QRIS checkout/);
+  for (const g of teazzi.built) assert.ok(html.includes(g.title[0]),g.title[0]);
+  assert.match(html,/role="img"/);
+  assert.match(html,/style="[^"]*#203D96/);
+  assert.match(html,/data-work-hero="teazzi"/);
+  assert.match(html,/href="\/#work-teazzi"/);
+  const map=fs.readFileSync(path.join(dist,'work/maptrack/index.html'),'utf8');
+  assert.doesNotMatch(map,/role="img"/);
+});

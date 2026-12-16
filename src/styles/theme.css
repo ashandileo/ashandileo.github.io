@@ -24,3 +24,10 @@
   color: var(--ink);
   accent-color: var(--accent);
 }
+
+/* Case-study detail */
+.work-kicker { font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+.work-one-liner { font-size: 1.2rem; color: var(--ink-muted); }
+.work-stack { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1.5rem 0; }
+.work-stack li { border: 1px solid var(--line); border-radius: 999px; padding: .25rem .75rem; font-size: .9rem; }
+.flow-diagram { color: var(--ink); margin: 1rem 0; }
