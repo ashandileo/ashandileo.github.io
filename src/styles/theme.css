@@ -59,14 +59,22 @@ html:has(.deck:not([data-deck="paged"])) { scroll-snap-type: y proximity; scroll
 .timeline-role { font-size: 1.25rem; margin: .15rem 0; }
 .timeline-company { margin: 0 0 .5rem; }
 .timeline-summary { margin: 0 0 .6rem; color: var(--ink-muted); max-width: 44rem; }
-/* Desktop: the career reads left to right as one horizontal timeline. */
+/* Experience: list + detail on a paged desktop deck; the full timeline everywhere else. */
+.exp-explorer { display: none; }
 @media (min-width: 701px) {
-  .timeline { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.75rem 0 0; border-left: 0; border-top: 2px solid var(--line); }
-  .timeline-item::before { left: 0; top: calc(-1.75rem - 6px); }
-  .timeline-role { font-size: 1.05rem; }
-  .timeline-summary { font-size: .92rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-  .timeline .chips li:nth-child(n+5) { display: none; }
+  .deck[data-deck="paged"] .exp-explorer { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+  .deck[data-deck="paged"] .experience-slide .timeline,
+  .deck[data-deck="paged"] .experience-slide [data-pages-dots] { display: none; }
 }
+.exp-list { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.exp-role { display: grid; gap: .15rem; width: 100%; text-align: left; background: none; border: 0; border-left: 3px solid transparent; margin-left: -2px; padding: .7rem 1rem; font: inherit; color: var(--ink-muted); cursor: pointer; transition: color .2s, border-color .2s, background-color .2s; }
+.exp-role-title { font-weight: 600; font-size: 1.05rem; }
+.exp-role-meta { font-size: .85rem; }
+.exp-role:hover, .exp-role[aria-current="true"] { color: var(--ink); border-left-color: var(--accent-2); }
+.exp-role[aria-current="true"] { background: color-mix(in srgb, var(--accent-2) 8%, transparent); }
+.exp-role:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exp-detail { padding: 1.5rem 1.75rem; border: 1px solid var(--line); border-radius: 16px; }
+.exp-detail .timeline-role { font-size: 1.4rem; }
 /* Focus moves to the slide title for screen readers; only show the ring to keyboard users. */
 .slide-title:focus:not(:focus-visible) { outline: none; }
 .side-grid { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; }
