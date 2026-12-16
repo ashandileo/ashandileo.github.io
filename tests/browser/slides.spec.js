@@ -372,9 +372,12 @@ test.describe('horizontal sub-pages', () => {
   });
 });
 
-test('every section fits the viewport', async ({ page }, testInfo) => {
+for (const size of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 390, height: 844 }])
+test(`every section fits the viewport at ${size.width}x${size.height}`, async ({ page }, testInfo) => {
   skipReduced(testInfo);
   test.skip(testInfo.project.name !== 'mobile' && testInfo.project.name !== 'desktop', 'Only desktop and mobile paged layouts');
+  test.skip((size.width <= 700) !== (testInfo.project.name === 'mobile'), 'Phone size runs on the mobile project');
+  await page.setViewportSize(size);
   await page.goto('/');
   const ids = await sectionIds(page);
   for (const id of ids) {
@@ -447,4 +450,27 @@ test('missing mockup renders single column', async ({ page }) => {
   await page.goto('/');
   expect(await page.locator('.slide-inner--single .slide-visual').count()).toBe(0);
   for (const slug of ['teazzi', 'maptrack']) await expect(page.locator(`#work-${slug} .slide-inner--single`)).toHaveCount(0);
+});
+
+test('deck dots do not overlap card text on phone', async ({ page }, testInfo) => {
+  skipReduced(testInfo);
+  test.skip(testInfo.project.name !== 'mobile', 'Phone only');
+  await page.goto('/');
+  for (const id of await sectionIds(page)) {
+    await page.goto('/#' + id);
+    await page.waitForTimeout(900);
+    const hit = await page.evaluate(sel => {
+      const d = document.querySelector('.deck-dots').getBoundingClientRect();
+      return [...document.querySelectorAll(sel)].some(e => {
+        const r = e.getBoundingClientRect();
+        return r.bottom > d.top && r.top < d.bottom && r.right > d.left && r.left < d.right;
+      });
+    }, `#${id} .slide-text`);
+    expect(hit, id).toBe(false);
+  }
+});
+
+test('writing slide uses the card layout', async ({ page }) => {
+  await page.goto('/#writing');
+  await expect(page.locator('#writing .slide-visual')).toHaveCount(1);
 });

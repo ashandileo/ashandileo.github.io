@@ -16,7 +16,7 @@ export function SideProjectsSlide() {
         <h2 id="side-projects-title" className="slide-title">{ui.sideProjects}</h2>
         <SlidePages
           items={sideProjects}
-          perPage={2}
+          perPage={1}
           label={ui.sideProjects}
           listClassName="side-grid"
           idOf={project => `work-${project.slug}`}

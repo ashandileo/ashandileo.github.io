@@ -120,7 +120,8 @@ function BookObject({ book, index, inspecting = false }: { book: Book; index: nu
   );
 }
 
-export function WritingShelf() {
+/** The shelf of covers; `heading={false}` leaves the title to the caller (the deck's card layout). */
+export function WritingShelf({ heading = true }: { heading?: boolean } = {}) {
   const { mounted, ui } = usePortfolio();
   const { date } = useArticleText();
   const shelf = useShelf();
@@ -166,13 +167,13 @@ export function WritingShelf() {
 
   return (
     <>
-      <div className="section-heading has-subtitle">
+      {heading && <div className="section-heading has-subtitle">
         <div className="section-heading-copy">
           <Copy k="writingHeading" as="h2" id="writing-title" />
           <Copy k="writingIntro" as="p" className="section-intro" />
         </div>
         <CopyAction k="allWriting" className="section-aside" href={site.profile.writingUrl} />
-      </div>
+      </div>}
       <div className={`writing-shelf${mounted ? ' shelf-ready' : ''}`} id="writing-shelf" role="region" aria-label={`Published articles by ${site.profile.name}`} onKeyDown={onKeyDown}>
         <div className="book-stage" id="book-stage" ref={stage}>
           <div className="book-lineup" id="book-lineup">

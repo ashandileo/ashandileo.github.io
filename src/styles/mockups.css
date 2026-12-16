@@ -135,13 +135,12 @@
 .side-mock .mockup { --m-accent: var(--accent); position: absolute; left: 0; right: 0; top: .9rem; }
 .side-mock .phone { width: 8.5rem; }
 @media (max-width: 700px) {
-  .intro-portrait { width: min(9rem, 42vw); margin-top: .5rem; }
+  .intro-portrait { width: min(9rem, 42vw, 22svh); margin-top: .5rem; }
   .intro-badge {
   display: block; font-size: .75rem; right: -2.5rem; bottom: .5rem; }
-  .project-slide .slide-visual { align-self: start; mask-image: linear-gradient(#000 75%, transparent); }
-  .project-slide .slide-visual .phone { width: min(10rem, 44vw); }
+  .project-slide .slide-visual .phone { width: min(10rem, 40vw, 14svh); }
   .tz-pos { right: 0; bottom: auto; top: 30%; font-size: .68rem; }
-  .side-mock { display: none; }
+  .side-mock { height: 4.5rem; }
 }
 @media (max-height: 760px) and (min-width: 701px) {
   .side-mock { height: 4.5rem; }

@@ -230,3 +230,51 @@ body { background: var(--bg); color: var(--ink); }
 .project-facts dt { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); }
 .project-facts dd { margin: .2rem 0 0; }
 #work-title:focus { outline: none; }
+
+/* Remaining cards: Writing, Contact, Experience, Side projects. */
+.deck .slide[data-card] .slide-title { font-size: clamp(2.5rem, 6vw, 6rem); }
+.slide[data-card] .pill-link { padding: .7rem 1.3rem; font-weight: 600; }
+/* Writing: title left, the article cover large and tilted like a paper on the right. */
+.writing-visual .writing-shelf { width: 100%; }
+.writing-visual .book-stage { overflow: visible; display: grid; place-items: center; padding: 0; }
+.writing-visual .book-lineup { display: flex; justify-content: center; gap: 2rem; }
+.writing-visual .publication { --book-h: min(52svh, 440px); width: calc(var(--book-h) * .75); flex: none; display: grid; gap: .35rem; }
+.writing-visual .shelf-book { transform: rotate(4deg); margin-bottom: 1rem; }
+.writing-visual .publication-title { font-size: 1.1rem; font-weight: 600; }
+.writing-visual .shelf-hint { display: none; }
+.deck .slide[data-card] .slide-title { line-height: 1.02; }
+.writing-visual .publication-title, .writing-visual .publication-meta { color: var(--card-ink); }
+.writing-visual .shelf-toolbar[hidden] { display: none; }
+/* Contact: heading left, big pills right, footer line on the card bottom. */
+.slide[data-card] > .contact-inner { grid-template-rows: 1fr auto; }
+.contact-actions { display: flex; flex-direction: column; align-items: flex-start; justify-items: start; gap: 1rem; }
+.contact-actions .email-copy { display: grid; gap: .4rem; }
+#main.deck .contact-actions .email-link { font-size: clamp(1.05rem, 2vw, 1.6rem); padding: 1rem 1.6rem; }
+.contact-actions .socials { display: flex; flex-wrap: wrap; gap: .75rem; }
+#main.deck .contact-actions .socials a { font-size: 1.1rem; padding: .75rem 1.4rem; }
+.contact-slide .contact-inner > .colophon { grid-column: 1 / -1; align-self: end; margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 1rem; color: var(--ink-muted); font-size: .85rem; }
+.contact-slide .colophon a { color: var(--card-ink); }
+/* Experience: the explorer fills the card. */
+.slide[data-card] .exp-explorer { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+.slide[data-card] .exp-detail { padding: clamp(1.5rem, 3vw, 2.5rem); font-size: 1.05rem; }
+.slide[data-card] .exp-detail .timeline-role { font-size: clamp(1.4rem, 2.4vw, 2rem); }
+.slide[data-card] .exp-role[aria-current="true"] { background: color-mix(in srgb, var(--card-ink) 8%, transparent); }
+@media (max-height: 760px) and (min-width: 701px) {
+  .deck .slide[data-card] .slide-title { font-size: clamp(2.2rem, 5vw, 4rem); margin-bottom: .75rem; }
+  .deck[data-deck="paged"] .slide-oneliner { margin-bottom: 1rem; }
+  .deck[data-deck="paged"] .slide-links { margin-top: 1rem; }
+  .slide[data-card] .exp-role { padding: .5rem 1rem; }
+  .slide[data-card] .exp-detail { padding: 1.25rem 1.5rem; }
+}
+@media (max-width: 700px) {
+  .deck .slide[data-card] .slide-title { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+  .slide-visual { overflow: visible; max-height: none; }
+  .writing-visual .publication { --book-h: min(26svh, 220px); }
+  .writing-visual .shelf-book { margin-bottom: .5rem; }
+  .slide[data-card] > .contact-inner { grid-template-rows: auto; align-content: center; }
+  .contact-actions { order: 0; }
+  #main.deck .contact-actions .email-link { font-size: 1rem; padding: .8rem 1.2rem; }
+  .contact-slide .contact-inner > .colophon { margin-top: 1rem; }
+  /* Sub-page controls sit above the deck dots. */
+  .deck[data-deck="paged"] .pages-controls { margin-top: .75rem; }
+}
