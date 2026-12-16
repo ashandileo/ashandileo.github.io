@@ -2,7 +2,9 @@ import type { CSSProperties, ReactNode } from 'react';
 import { site } from '../lib/site';
 
 /** Layout shared by the project, writing, credits, and 404 pages. */
-export function ArticleShell({ heading, description, children, footer, heroSlug, articleStyle, kicker }: { heading: string; description: string; children?: ReactNode; footer?: ReactNode; heroSlug?: string; articleStyle?: CSSProperties; kicker?: string }) {
+export function ArticleShell({ heading, description, children, footer, heroSlug, workSlug, articleStyle, kicker }: { heading: string; description: string; children?: ReactNode; footer?: ReactNode; heroSlug?: string; workSlug?: string; articleStyle?: CSSProperties; kicker?: string }) {
+  const backSlug = workSlug ?? heroSlug;
+  const note = footer ?? (backSlug ? null : 'Sample content. Replace it with your own story.');
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -19,12 +21,12 @@ export function ArticleShell({ heading, description, children, footer, heroSlug,
           </article>
         ) : (
           <>
-            <h1>{heading}</h1>
+            {workSlug ? <h1 id="work-title" tabIndex={-1}>{heading}</h1> : <h1>{heading}</h1>}
             <p>{description}</p>
             {children}
           </>
         )}
-        <footer>{footer ?? 'Sample content. Replace it with your own story.'}<br /><a href="/">← Back to portfolio</a></footer>
+        <footer>{note}{note ? <br /> : null}<a href={backSlug ? `/#work-${backSlug}` : '/'}>← Back to portfolio</a></footer>
       </main>
     </>
   );

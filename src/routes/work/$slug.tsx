@@ -2,6 +2,7 @@ import { Fragment, type CSSProperties } from 'react';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { ArticleShell, articleHead } from '../../components/ArticleShell';
 import { FlowDiagram } from '../../components/slides/FlowDiagram';
+import { useZoomArrival } from '../../components/slides/useZoomNavigate';
 import { localized, projectImage, site } from '../../lib/site';
 
 const headings = ['The question', 'The approach', 'My contribution', 'The details', 'Concept outcome'];
@@ -21,6 +22,7 @@ export const Route = createFileRoute('/work/$slug')({
 
 function Project() {
   const { index } = Route.useLoaderData();
+  useZoomArrival();
   const project = site.projects[index];
   if (project.problem || project.built || project.diagram) return <CaseStudy project={project} />;
   return <Legacy project={project} index={index} />;
@@ -32,8 +34,7 @@ function CaseStudy({ project }: { project: (typeof site.projects)[number] }) {
   const style = p ? ({ '--accent': p.accent, '--accent-2': p.accent2, '--accent-3': p.accent3 } as CSSProperties) : undefined;
   const kicker = [site.companies[project.companyId].name, project.period ?? project.year].join(' · ');
   return (
-    <ArticleShell heading={project.title} description={en(project.oneLiner ?? project.description)} heroSlug={project.slug} articleStyle={style} kicker={kicker}
-      footer={<a href={`/#work-${project.slug}`}>← Back to portfolio</a>}>
+    <ArticleShell heading={project.title} description={en(project.oneLiner ?? project.description)} heroSlug={project.slug} articleStyle={style} kicker={kicker}>
       {project.problem && <section><h2>Problem</h2><p>{en(project.problem)}</p></section>}
       {project.built?.map(g => (
         <section key={en(g.title)}>
@@ -53,7 +54,7 @@ function Legacy({ project, index }: { project: (typeof site.projects)[number]; i
     ['Focus', project.sector], ['Contribution', project.role], ['Period', project.year],
   ];
   return (
-    <ArticleShell heading={project.title} description={project.description[0]}>
+    <ArticleShell heading={project.title} description={project.description[0]} workSlug={project.slug}>
       <p className="project-disclosure">{site.copy.en.demoNotice}</p>
       <dl className="project-facts">
         {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
