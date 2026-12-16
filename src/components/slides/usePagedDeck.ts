@@ -70,6 +70,7 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
             let cooldown: number | undefined;
             let onKey: ((e: KeyboardEvent) => void) | undefined;
             let onHash: (() => void) | undefined;
+            let onWheel: (() => void) | undefined;
             try {
               const slides = gsap.utils.toArray<HTMLElement>('[data-slide]', root);
               if (slides.length < 2) throw new Error('no slides');
@@ -83,6 +84,8 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
               let cur = Math.max(0, slides.indexOf(hashSection(root) ?? slides[0]));
               let busy = false;
               let cooling = false;
+              // A hash change that arrives mid-transition is applied once it ends.
+              let pendingHash = false;
 
               const mark = (n: number) => {
                 slides.forEach((s, i) => {
@@ -110,6 +113,16 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
                 }
               };
 
+              // Cooldown ends only after the wheel has been quiet for COOLDOWN_MS, so trackpad
+              // momentum from the same flick cannot trigger a second change.
+              const cool = () => {
+                cooling = true;
+                window.clearTimeout(cooldown);
+                cooldown = window.setTimeout(() => { cooling = false; }, COOLDOWN_MS);
+              };
+              onWheel = () => { if (busy || cooling) cool(); };
+              window.addEventListener('wheel', onWheel, { passive: true });
+
               const go = (n: number, viaKey = false) => {
                 if (busy || (cooling && !viaKey) || n < 0 || n >= slides.length || n === cur) return;
                 busy = true;
@@ -128,11 +141,14 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
                     gsap.set(from, { clearProps: 'visibility,zIndex' });
                     gsap.set(to, { clearProps: 'zIndex' });
                     gsap.set([cardA, cardB, ...kids], { clearProps: 'all' });
+                    const queued = pendingHash ? hashSection(root) : null;
+                    pendingHash = false;
+                    const q = queued ? slides.indexOf(queued) : -1;
+                    if (q >= 0 && q !== n) { busy = false; go(q, true); return; }
                     rest(n);
                     settle(n, true);
                     busy = false;
-                    cooling = true;
-                    cooldown = window.setTimeout(() => { cooling = false; }, COOLDOWN_MS);
+                    cool();
                   }
                 });
                 // Going forward, the outgoing card ends exactly at the CSS peek (theme.css
@@ -175,7 +191,7 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
 
               onKey = (e: KeyboardEvent) => {
                 if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || dialogOpen() || isTyping(e.target)) return;
-                const interactive = e.target instanceof HTMLElement && e.target.closest('a[href], button, summary, [role="button"]');
+                const interactive = e.target instanceof HTMLElement && e.target.matches('a[href], button, summary, [role="button"]');
                 if (e.key === ' ' && interactive) return;
                 if (NEXT_KEYS.includes(e.key)) { e.preventDefault(); go(cur + 1, true); }
                 else if (PREV_KEYS.includes(e.key)) { e.preventDefault(); go(cur - 1, true); }
@@ -187,7 +203,8 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
               onHash = () => {
                 const target = hashSection(root);
                 const n = target ? slides.indexOf(target) : -1;
-                if (n >= 0 && n !== cur && !busy) go(n, true);
+                if (busy) pendingHash = true;
+                else if (n >= 0 && n !== cur) go(n, true);
               };
               window.addEventListener('hashchange', onHash);
 
@@ -202,6 +219,7 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
               window.clearTimeout(cooldown);
               if (onKey) window.removeEventListener('keydown', onKey);
               if (onHash) window.removeEventListener('hashchange', onHash);
+              if (onWheel) window.removeEventListener('wheel', onWheel);
               clean();
             };
           });

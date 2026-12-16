@@ -45,7 +45,7 @@ html:has(.deck:not([data-deck="paged"])) { scroll-snap-type: y proximity; scroll
 .slide-body { max-width: 40rem; color: var(--ink-muted); margin: 0 0 2rem; }
 .slide-more { color: var(--accent); font-weight: 600; display: inline-block; margin-top: 1.5rem; }
 .slide-links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; }
-.deck-masthead { position: absolute; top: clamp(1rem, 3vw, 2rem); left: clamp(1.5rem, 5vw, 5rem); right: clamp(1.5rem, 5vw, 5rem); }
+.deck-masthead { position: absolute; top: clamp(1rem, 3vw, 2rem); left: clamp(1.5rem, 5vw, 5rem); right: clamp(1.5rem, 5vw, 5rem); z-index: 5; }
 .project-card { display: block; color: inherit; text-decoration: none; }
 .project-card:hover .slide-more, .project-card:focus-visible .slide-more { text-decoration: underline; }
 .project-card .flow-diagram { margin: 0 0 1.5rem; color: var(--ink-muted); }
@@ -265,6 +265,7 @@ body { background: var(--bg); color: var(--ink); }
   .deck[data-deck="paged"] .slide-links { margin-top: 1rem; }
   .slide[data-card] .exp-role { padding: .5rem 1rem; }
   .slide[data-card] .exp-detail { padding: 1.25rem 1.5rem; }
+  .writing-visual .publication { --book-h: min(46svh, 400px); }
 }
 @media (max-width: 700px) {
   .deck .slide[data-card] .slide-title { font-size: clamp(1.9rem, 9vw, 2.6rem); }

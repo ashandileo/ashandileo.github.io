@@ -188,3 +188,7 @@
 
 @keyframes sq-tick { 0% { transform: translateY(0); } 30% { transform: translateY(-1.2em); } 55% { transform: translateY(-2.4em); } 80%, 100% { transform: translateY(-3.6em); } }
 @keyframes sq-glow { 0%, 100% { box-shadow: 0 0 0 .12em var(--m-accent), 0 6px 14px -8px rgb(0 0 0 / .35); } 50% { box-shadow: 0 0 0 .22em var(--m-accent), 0 10px 20px -8px rgb(0 0 0 / .35); } }
+/* Short phones (e.g. 390x664 browser viewport): shrink the portrait so the intro text clears the deck dots. */
+@media (max-width: 700px) and (max-height: 700px) {
+  .intro-portrait { width: min(9rem, 42vw, 14svh); }
+}
