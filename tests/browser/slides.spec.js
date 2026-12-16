@@ -4,6 +4,14 @@ const active = page => page.locator('[data-slide][data-active]');
 const activeId = page => page.evaluate(() => document.querySelector('[data-slide][data-active]')?.id ?? null);
 const sectionIds = page => page.evaluate(() => [...document.querySelectorAll('[data-slide]')].map(s => s.id));
 const skipReduced = testInfo => test.skip(testInfo.project.name === 'reduced-motion', 'Paged mode is off under reduced motion');
+const mobileOnly = testInfo => test.skip(testInfo.project.name !== 'mobile', 'Sub-pages only apply at phone widths');
+const itemCount = (page, id) => page.evaluate(i => document.querySelectorAll(`#${i} .timeline-item, #${i} .side-grid > li`).length, id);
+const swipe = async (page, x1, y1, x2, y2) => {
+  await page.mouse.move(x1, y1);
+  await page.mouse.down();
+  await page.mouse.move(x2, y2, { steps: 12 });
+  await page.mouse.up();
+};
 
 test('deck pages on wheel', async ({ page }, testInfo) => {
   skipReduced(testInfo);
@@ -289,3 +297,77 @@ test('reduced motion double click navigates once', async ({ page }) => {
   await page.goBack();
   await expect(page).toHaveURL(/#work-teazzi$/);
 });
+
+test.describe('horizontal sub-pages', () => {
+  test('experience splits into pages', async ({ page }, testInfo) => {
+    mobileOnly(testInfo);
+    await page.goto('/#experience');
+    await expect(active(page)).toHaveAttribute('id', 'experience');
+    const n = await itemCount(page, 'experience');
+    const pageCount = Math.ceil(n / 2);
+    await expect(page.locator('#experience [data-pages-dots] button')).toHaveCount(pageCount);
+    await expect(page.locator('#experience [data-pages-dots] button').first()).toHaveAttribute('aria-current', 'true');
+
+    await swipe(page, 340, 420, 50, 420); // swipe left: next sub-page
+    await expect(page.locator('#experience [data-pages-dots] button').nth(1)).toHaveAttribute('aria-current', 'true');
+    await expect(active(page)).toHaveAttribute('id', 'experience');
+  });
+
+  test('pager buttons and reset', async ({ page }, testInfo) => {
+    mobileOnly(testInfo);
+    await page.goto('/#experience');
+    await page.locator('#experience [data-pages-next]').click();
+    await expect(page.locator('#experience [data-pages-dots] button').nth(1)).toHaveAttribute('aria-current', 'true');
+
+    await swipe(page, 195, 700, 195, 150); // swipe up: next section
+    await expect(active(page)).toHaveAttribute('id', 'side-projects');
+
+    await swipe(page, 195, 150, 195, 700); // swipe down: back to experience
+    await expect(active(page)).toHaveAttribute('id', 'experience');
+    await expect(page.locator('#experience [data-pages-dots] button').first()).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('vertical swipe from page 2 changes section', async ({ page }, testInfo) => {
+    mobileOnly(testInfo);
+    await page.goto('/#experience');
+    await page.locator('#experience [data-pages-next]').click();
+    await expect(page.locator('#experience [data-pages-dots] button').nth(1)).toHaveAttribute('aria-current', 'true');
+
+    await swipe(page, 195, 700, 195, 150); // swipe up: next section even on sub-page 2
+    await expect(active(page)).toHaveAttribute('id', 'side-projects');
+  });
+
+  test('resize resets pager', async ({ page }, testInfo) => {
+    mobileOnly(testInfo);
+    await page.goto('/#experience');
+    await page.locator('#experience [data-pages-next]').click();
+    await expect(page.locator('#experience [data-pages-dots] button').nth(1)).toHaveAttribute('aria-current', 'true');
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(page.locator('#experience [data-pages-dots]')).toHaveCount(0);
+    const n = await itemCount(page, 'experience');
+    await expect(page.locator('#experience .timeline-item')).toHaveCount(n);
+    expect(await page.evaluate(() =>
+      [...document.querySelectorAll('#experience .timeline-item')].every(el => !el.closest('[inert]')))).toBe(true);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('#experience [data-pages-dots] button').first()).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('no sub-page dots on desktop', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'Desktop-only check');
+    await page.goto('/#experience');
+    await expect(page.locator('[data-pages-dots]')).toHaveCount(0);
+  });
+
+  test('reduced motion keeps the experience list flat on a phone', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'reduced-motion', 'Reduced-motion-only check');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/#experience');
+    await expect(page.locator('[data-pages-dots]')).toHaveCount(0);
+    const n = await itemCount(page, 'experience');
+    expect(n).toBeGreaterThan(0);
+    for (let i = 0; i < n; i++) await expect(page.locator('#experience .timeline-item').nth(i)).toBeVisible();
+  });
+});
+

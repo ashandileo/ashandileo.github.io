@@ -2,6 +2,7 @@ import { localized, sideProjects, site } from '../../lib/site';
 import { usePortfolio } from '../home/PortfolioContext';
 import { useZoomNavigate } from './useZoomNavigate';
 import { paletteStyle } from './ProjectSlide';
+import { SlidePages } from './SlidePages';
 
 export function SideProjectsSlide() {
   const { lang, ui } = usePortfolio();
@@ -11,8 +12,13 @@ export function SideProjectsSlide() {
       <div className="slide-inner">
         <p className="slide-kicker">{ui.moreWork}</p>
         <h2 id="side-projects-title" className="slide-title">{ui.sideProjects}</h2>
-        <ul className="side-grid">
-          {sideProjects.map(project => (
+        <SlidePages
+          items={sideProjects}
+          perPage={2}
+          label={ui.sideProjects}
+          listClassName="side-grid"
+          idOf={project => `work-${project.slug}`}
+          render={project => (
             <li key={project.slug}>
               <a className="side-card" id={`work-${project.slug}`} href={`/work/${project.slug}/`} data-zoom-source={project.slug} onClick={e => zoom(e, project.slug)} style={paletteStyle(project)}>
                 <span className="slide-kicker">{[site.companies[project.companyId].name, project.year].join(' · ')}</span>
@@ -21,8 +27,8 @@ export function SideProjectsSlide() {
                 <span className="slide-more">{ui.viewDetail}</span>
               </a>
             </li>
-          ))}
-        </ul>
+          )}
+        />
       </div>
     </section>
   );
