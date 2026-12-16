@@ -59,6 +59,16 @@ html:has(.deck:not([data-deck="paged"])) { scroll-snap-type: y proximity; scroll
 .timeline-role { font-size: 1.25rem; margin: .15rem 0; }
 .timeline-company { margin: 0 0 .5rem; }
 .timeline-summary { margin: 0 0 .6rem; color: var(--ink-muted); max-width: 44rem; }
+/* Desktop: the career reads left to right as one horizontal timeline. */
+@media (min-width: 701px) {
+  .timeline { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.75rem 0 0; border-left: 0; border-top: 2px solid var(--line); }
+  .timeline-item::before { left: 0; top: calc(-1.75rem - 6px); }
+  .timeline-role { font-size: 1.05rem; }
+  .timeline-summary { font-size: .92rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .timeline .chips li:nth-child(n+5) { display: none; }
+}
+/* Focus moves to the slide title for screen readers; only show the ring to keyboard users. */
+.slide-title:focus:not(:focus-visible) { outline: none; }
 .side-grid { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; }
 .side-card { display: flex; flex-direction: column; gap: .5rem; height: 100%; box-sizing: border-box; padding: 1.5rem; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 12px; color: inherit; text-decoration: none; background: var(--surface); scroll-margin-top: 2rem; }
 .side-title { font-size: 1.5rem; font-weight: 700; }
