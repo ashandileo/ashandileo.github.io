@@ -19,7 +19,7 @@ put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://
 put('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${absolute('/sitemap.xml')}\n`);
 put('site.webmanifest', JSON.stringify({
   name: site.profile.name, short_name: site.profile.name, start_url: '/', display: 'standalone',
-  background_color: '#080808', theme_color: '#080808',
+  background_color: '#FAF6EF', theme_color: '#FAF6EF',
   icons: [{ src: '/assets/favicon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
 }));
 put('.nojekyll', '');

@@ -19,7 +19,7 @@ export const Route = createFileRoute('/')({
       { title: pageTitle },
       { name: 'description', content: meta.description },
       { name: 'author', content: profile.name },
-      { name: 'theme-color', content: '#080808' },
+      { name: 'theme-color', content: '#FAF6EF' },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: profile.name },
       { property: 'og:title', content: pageTitle },

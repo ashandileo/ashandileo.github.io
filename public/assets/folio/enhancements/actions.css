@@ -7,7 +7,6 @@
   --action-icon: 14px;
   --action-radius: 8px;
 }
-[data-theme=dark] { --action-green: #ace1af; }
 .selection-control { --action-color: color-mix(in srgb,var(--secondary) 58%,var(--paper)); }
 .selection-control:is(.message-trigger,.contact-link,.note-send) { --action-color: var(--action-green); }
 :is(#main,#note-dialog,#book-dialog) .selection-control,
@@ -77,6 +76,6 @@
 #main .work-title { align-items: center; }
 #main .socials, #main .intro-actions { gap: 16px; }
 #main .section-heading:has(a.selection-control) { align-items: center; }
-#main :is(.language-toggle, .theme-control) { border-radius: var(--action-radius); }
+#main .language-toggle { border-radius: var(--action-radius); }
 #note-dialog .selection-control { --action-green: #4b8050; --paper: var(--note-paper); color: var(--note-ink); }
 @media(prefers-reduced-motion:reduce) { .selection-control { transition: none; } }

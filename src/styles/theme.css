@@ -1,0 +1,26 @@
+/* Warm-light theme. Light only: there is no dark mode and no theme switching. */
+:root {
+  color-scheme: light;
+  --bg: #FAF6EF;
+  --ink: #231F20;
+  --ink-muted: color-mix(in srgb, #231F20 68%, #FAF6EF);
+  --line: color-mix(in srgb, #231F20 14%, #FAF6EF);
+  --accent: #203D96;
+  --accent-2: #C78E39;
+  --accent-3: #967C65;
+  /* Legacy tokens used by the existing page styles, mapped onto the warm palette. */
+  --paper: var(--bg);
+  --secondary: color-mix(in srgb, #231F20 78%, #FAF6EF);
+  --muted: var(--ink-muted);
+  --surface: #F4EEE3;
+  --soft: #EFE7D9;
+  --annotation: var(--accent);
+  background: var(--bg);
+  color: var(--ink);
+}
+/* A slide sets its accents from an inline style, e.g. style="--accent:#203D96". */
+.slide {
+  background: var(--bg);
+  color: var(--ink);
+  accent-color: var(--accent);
+}

@@ -7,8 +7,7 @@ import { locales } from '../../lib/site';
 import type { Reveals } from '../../lib/reveals';
 
 export type PortraitApi = {
-  loadTheme(theme: 'light' | 'dark'): Promise<void>;
-  /** Turn the portrait toward a viewport point (used by the theme transition). */
+  /** Turn the portrait toward a viewport point. */
   lookAt(x: number, y: number): void;
   reset(): void;
 };

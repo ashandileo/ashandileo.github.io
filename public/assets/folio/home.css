@@ -24,17 +24,6 @@
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
-:root[data-theme=dark] {
-  color-scheme: dark;
-  --paper: #080808;
-  --ink: #f5f5f5;
-  --secondary: #bfbfbf;
-  --muted: #949494;
-  --line: #262626;
-  --surface: #121212;
-  --soft: #1b1b1b;
-  --annotation: #9bb1ff;
-}
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); }
 button, input { font: inherit; }
@@ -86,15 +75,6 @@ img { max-width: 100%; height: auto; }
 .language button { border: 0; background: transparent; min-width: 38px; min-height: 40px; color: var(--muted); font-size: 11px; letter-spacing: .02em; border-radius: 6px; }
 .language button[aria-pressed=true] { color: var(--ink); font-weight: 550; }
 .language button:hover { background: var(--surface); }
-.control-divider { height: 14px; width: 1px; background: var(--line); margin-right: 4px; }
-.theme-control { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; }
-.theme-control:hover { background: var(--soft); }
-.theme-icon { grid-area: 1 / 1; transition: opacity 220ms, transform 300ms var(--ease), filter 220ms; }
-.icon-moon { opacity: 0; transform: scale(.25) rotate(-40deg); filter: blur(4px); }
-:root[data-theme=dark] .icon-sun { opacity: 0; transform: scale(.25) rotate(40deg); filter: blur(4px); }
-:root[data-theme=dark] .icon-moon { opacity: 1; transform: scale(1) rotate(0); filter: blur(0); }
-.control-tooltip { position: absolute; top: calc(100% + 5px); right: 0; padding: 7px 9px; border-radius: 5px; white-space: nowrap; background: var(--ink); color: var(--paper); font-size: 11px; opacity: 0; visibility: hidden; transition: opacity 150ms, visibility 150ms; pointer-events: none; z-index: 5; }
-.theme-control:hover .control-tooltip, .theme-control:focus-visible .control-tooltip { opacity: 1; visibility: visible; }
 .portrait-line { display: flex; align-items: center; gap: 32px; margin: 34px 0 24px; }
 .portrait { flex: 0 0 auto; }
 .portrait-atmosphere { position: relative; flex: 1; height: 120px; display: grid; align-items: end; justify-items: end; padding: 0 4px 12px 0; }
@@ -115,10 +95,6 @@ img { max-width: 100%; height: auto; }
 .portrait-theme, .portrait-fallback, .portrait-sprite { position: absolute; inset: 0; width: 100%; height: 100%; }
 .portrait-theme { overflow: hidden; }
 .portrait-light { mix-blend-mode: multiply; }
-/* Match the dark sheet's larger crop to the light portrait's head size and position. */
-.portrait-dark { display: none; mix-blend-mode: screen; transform: translate(-3.5%, -4.5%) scale(.93); }
-:root[data-theme=dark] .portrait-dark { display: block; }
-:root[data-theme=dark] .portrait-light { display: none; }
 .portrait-fallback { inset: -100%; width: 300%; height: 300%; max-width: none; }
 .portrait-sprite { opacity: 0; background-size: 300% 300%; background-position: var(--frame-x,50%) var(--frame-y,50%); background-repeat: no-repeat; transition: opacity 110ms ease-out; }
 .portrait-theme[data-ready=true] .portrait-sprite.is-active { opacity: 1; }
@@ -130,8 +106,6 @@ h1 { font-size: 28px; line-height: 1.25; font-weight: 620; letter-spacing: -.055
 .intro-copy p + p { margin-top: 21px; }
 .inline-company { display: inline; white-space: nowrap; color: var(--ink); }
 .inline-company img { display: inline-block; width: 20px; height: 20px; vertical-align: -.25em; object-fit: contain; margin: 0 4px 0 1px; mix-blend-mode: multiply; }
-:root[data-theme=dark] .inline-company img { filter: invert(1); mix-blend-mode: screen; }
-:root[data-theme=dark] .inline-company img:is([data-company=zeroone],[data-company=maptrack],[data-company=happy5]) { filter: brightness(0) invert(1); }
 .intro-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .contact-link { display: inline-flex; align-items: center; gap: 18px; min-height: 40px; font-size: 14px; font-weight: 500; text-decoration: none; }
 .contact-link span { transition: transform 180ms var(--ease); }
@@ -364,40 +338,6 @@ img.image-unavailable { visibility: hidden; }
 .portrait-theme.image-unavailable::after { content: 'AL'; position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: var(--soft); color: var(--muted); font: 500 28px/1 Inter, sans-serif; letter-spacing: -.04em; }
 .connection-status { flex-basis: 100%; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .connection-status[hidden] { display: none; }
-
-/* Keep the light snapshot above dark, revealing or closing it at the theme button. */
-:root[data-theme-transition]::view-transition-old(root),
-:root[data-theme-transition]::view-transition-new(root) {
-  animation: none; mix-blend-mode: normal;
-}
-:root[data-theme-transition]::view-transition-group(root) { animation: none; }
-:root[data-theme-transition=light]::view-transition-new(root),
-:root[data-theme-transition=dark]::view-transition-old(root) { z-index: 2; }
-:root[data-theme-transition=light]::view-transition-old(root),
-:root[data-theme-transition=dark]::view-transition-new(root) { z-index: 1; }
-:root[data-theme-transition]::view-transition { pointer-events: none; }
-
-/* Capture settled colors and gaze rather than partially blended frames. */
-:root[data-theme-transition] *,
-:root[data-theme-transition] *::before,
-:root[data-theme-transition] *::after { transition: none !important; }
-
-@keyframes theme-circle-open {
-  from { clip-path: circle(0px at var(--theme-origin-x) var(--theme-origin-y)); }
-  to { clip-path: circle(var(--theme-radius) at var(--theme-origin-x) var(--theme-origin-y)); }
-}
-:root[data-theme-transition=light]::view-transition-new(root) {
-  clip-path: circle(0px at var(--theme-origin-x) var(--theme-origin-y));
-}
-:root[data-theme-transition=dark]::view-transition-old(root) {
-  clip-path: circle(var(--theme-radius) at var(--theme-origin-x) var(--theme-origin-y));
-}
-:root[data-theme-animating][data-theme-transition=light]::view-transition-new(root) {
-  animation: theme-circle-open 680ms cubic-bezier(.4, 0, .2, 1) both;
-}
-:root[data-theme-animating][data-theme-transition=dark]::view-transition-old(root) {
-  animation: theme-circle-open 680ms cubic-bezier(.4, 0, .2, 1) reverse both;
-}
 
 /* Full-cover editorial artwork includes its own title and author. */
 .book-object--illustrated .cover-edition,

@@ -9,7 +9,7 @@
 [data-portrait-mode="image"] .portrait-sprite { display: none; }
 /* Real photos: crisp circle, no feathered edge or blend modes (those suit the transparent sprite sheets). */
 [data-portrait-mode="image"] .portrait { mask-image: none; -webkit-mask-image: none; }
-[data-portrait-mode="image"] .portrait-light, [data-portrait-mode="image"] .portrait-dark { mix-blend-mode: normal; transform: none; }
+[data-portrait-mode="image"] .portrait-light { mix-blend-mode: normal; transform: none; }
 .article-shell { max-width: 648px; margin: 0 auto; padding: 56px 24px 100px; }
 .article-shell header { margin-bottom: 48px; }
 .article-shell h1 { margin: 16px 0 24px; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; text-wrap: balance; }

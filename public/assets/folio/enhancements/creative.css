@@ -1,11 +1,6 @@
-/* One portrait treatment; theme and gaze keep the original driver. */
+/* One portrait treatment; gaze keeps the original driver. */
 .portrait { background: transparent; isolation: isolate; }
-.portrait .portrait-theme { transition: opacity 260ms ease; }
-.portrait .portrait-light, :root[data-theme=dark] .portrait .portrait-light { display: block; opacity: 1; }
-.portrait .portrait-dark { display: block; opacity: 0; }
-:root[data-theme=dark] .portrait .portrait-light { opacity: 0; }
-:root[data-theme=dark] .portrait .portrait-dark { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .portrait .portrait-theme { transition: none; } }
+.portrait .portrait-light { display: block; opacity: 1; }
 @font-face {
   font-family: CreativeHand; font-style: normal; font-weight: 400;
   src: url('./vendor/caveat/caveat-regular.woff2') format('woff2'); font-display: swap;

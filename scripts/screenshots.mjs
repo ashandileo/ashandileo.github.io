@@ -16,9 +16,6 @@ try {
   });
   await page.waitForTimeout(1000);
   await page.screenshot({path:new URL('../docs/preview-desktop.png',import.meta.url).pathname,fullPage:true});
-  await page.locator('#theme-toggle').click();
-  await page.waitForTimeout(700);
-  await page.screenshot({path:new URL('../docs/preview-light.png',import.meta.url).pathname,fullPage:true});
   await page.setViewportSize({width:390,height:844});
   await page.reload();
   await page.locator('html:not(.portfolio-boot)').waitFor();
@@ -31,5 +28,5 @@ try {
   await page.setViewportSize({width:1200,height:630});
   await page.goto('http://127.0.0.1:3000/assets/social-card.svg');
   await page.screenshot({path:new URL('../public/assets/social-preview.png',import.meta.url).pathname});
-  console.log('Saved desktop, light, mobile, and social preview images.');
+  console.log('Saved desktop, mobile, and social preview images.');
 } finally { await browser.close(); }

@@ -12,8 +12,6 @@ export function Masthead() {
       <ConnectionStatus />
       <div className="page-controls">
         <LanguagePicker />
-        <span className="control-divider" aria-hidden="true" />
-        <ThemeToggle />
       </div>
     </div>
   );
@@ -115,109 +113,5 @@ function LanguagePicker() {
         ))}
       </div>
     </div>
-  );
-}
-
-type Theme = 'light' | 'dark';
-
-function ThemeToggle() {
-  const { ui, portrait } = usePortfolio();
-  const root = typeof document === 'undefined' ? null : document.documentElement;
-  // The prerender is dark; the stored theme is applied by an inline script before paint.
-  // null until hydrated, so the first client render matches the prerendered labels.
-  const [theme, setTheme] = useState<Theme | null>(null);
-  const button = useRef<HTMLButtonElement>(null);
-  const state = useRef<{ transition?: ViewTransition; request: number; requested?: Theme }>({ request: 0 });
-
-  useEffect(() => { setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'); }, []);
-  useEffect(() => {
-    if (!theme) return;
-    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#080808' : '#ffffff');
-    portrait.current?.loadTheme(theme);
-  }, [theme, portrait]);
-
-  useEffect(() => {
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const stop = () => {
-      state.current.transition?.skipTransition();
-      document.documentElement.removeAttribute('data-theme-animating');
-      document.documentElement.removeAttribute('data-theme-transition');
-    };
-    const onMotion = () => { if (reducedMotion.matches) stop(); };
-    addEventListener('resize', stop);
-    reducedMotion.addEventListener('change', onMotion);
-    document.addEventListener('portfolio:before-style-change', stop);
-    return () => {
-      removeEventListener('resize', stop);
-      reducedMotion.removeEventListener('change', onMotion);
-      document.removeEventListener('portfolio:before-style-change', stop);
-    };
-  }, []);
-
-  async function toggle() {
-    if (!root) return;
-    const s = state.current;
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const nextTheme: Theme = (s.requested || root.dataset.theme) === 'dark' ? 'light' : 'dark';
-    s.requested = nextTheme;
-    const request = ++s.request;
-    if (s.transition) {
-      s.transition.skipTransition();
-      await s.transition.finished.catch(() => {});
-    }
-    if (request !== s.request) return;
-    root.removeAttribute('data-theme-animating');
-    root.removeAttribute('data-theme-transition');
-    s.transition = undefined;
-    // Must update the DOM synchronously: it runs inside the view transition callback.
-    const applyTheme = () => {
-      root.dataset.theme = nextTheme;
-      try { localStorage.setItem('ds.theme', nextTheme); } catch { /* storage unavailable */ }
-      flushSync(() => setTheme(nextTheme));
-    };
-    if (!document.startViewTransition || reducedMotion) {
-      applyTheme(); s.requested = undefined; return;
-    }
-    // Decode both snapshots before the first switch, including a cold cache.
-    await Promise.all([portrait.current?.loadTheme('light'), portrait.current?.loadTheme('dark')]);
-    if (request !== s.request) return;
-    const box = button.current!.getBoundingClientRect();
-    const x = box.left + box.width / 2;
-    const y = box.top + box.height / 2;
-    // Relative coordinates stay aligned with the browser's snapshot scale on Retina.
-    root.style.setProperty('--theme-origin-x', (x / innerWidth * 100) + '%');
-    root.style.setProperty('--theme-origin-y', (y / innerHeight * 100) + '%');
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    root.style.setProperty('--theme-radius', (radius / Math.hypot(innerWidth, innerHeight) * Math.SQRT2 * 100 + 1) + '%');
-    portrait.current?.lookAt(x, y);
-    root.dataset.themeTransition = nextTheme;
-    let transition: ViewTransition | undefined;
-    try {
-      transition = document.startViewTransition(applyTheme);
-      s.transition = transition;
-      await transition.ready;
-      if (request === s.request && root.hasAttribute('data-theme-transition')) root.dataset.themeAnimating = '';
-      await transition.finished;
-    } catch {
-      // Theme switching remains usable if snapshots or pseudo-element animation fail.
-      transition?.skipTransition();
-      if (request === s.request) applyTheme();
-    } finally {
-      if (request === s.request) {
-        root.removeAttribute('data-theme-animating');
-        root.removeAttribute('data-theme-transition');
-        s.transition = undefined;
-        s.requested = undefined;
-      }
-    }
-  }
-
-  const label = theme === null ? 'Switch to dark mode' : theme === 'dark' ? ui.themeLight : ui.themeDark;
-  return (
-    <button type="button" className="theme-control" id="theme-toggle" ref={button} aria-label={label} aria-pressed={theme === 'dark'} onClick={toggle}>
-      <Icon name="sun" size={18} className="theme-icon icon-sun" />
-      <Icon name="moon" size={18} className="theme-icon icon-moon" />
-      <span className="control-tooltip" id="theme-label">{theme === null ? 'Dark mode' : label}</span>
-    </button>
   );
 }

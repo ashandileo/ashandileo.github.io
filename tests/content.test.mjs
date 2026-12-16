@@ -23,6 +23,13 @@ test('prerendered homepage carries content/site.json into HTML, and metadata',{s
   assert.match(fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8'),new RegExp(original.meta.url.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'credits/'));
   assert.doesNotMatch(fs.readFileSync(path.join(dist,'404.html'),'utf8'),/type="module"/,'404 page ships without the app bundle');
 });
+test('prerender is light-only',{skip:!built&&'run npm run build first'},()=>{
+  const html=fs.readFileSync(path.join(dist,'index.html'),'utf8');
+  assert.doesNotMatch(html,/data-theme="dark"/);
+  assert.doesNotMatch(html,/ds\.theme/);
+  assert.match(html,/name="theme-color" content="#FAF6EF"/i);
+});
+
 test('unsafe URLs, duplicate slugs, missing translations, and invalid dates have actionable errors',()=>{
   for (const [mutate,pattern] of [
     [s=>s.socials[0].url='javascript:alert(1)',/socials\[0\].url/],

@@ -24,8 +24,7 @@ html.portfolio-boot #main { opacity: 0; }
 .publication-meta, .work-kind, .colophon { font-size: .75rem; line-height: 1.6; }
 .socials { font-size: .8125rem; }
 .section-aside, .notes-toggle, .language-toggle { font-size: .75rem; }
-.socials a, .theme-control, .language-toggle, .notes-toggle { min-height: 44px; }
-.theme-control { min-width: 44px; }
+.socials a, .language-toggle, .notes-toggle { min-height: 44px; }
 .section-heading { flex-wrap: wrap; row-gap: 8px; }
 #main .section-heading.has-subtitle {
   display: grid; grid-template-columns: minmax(0, 1fr) auto;

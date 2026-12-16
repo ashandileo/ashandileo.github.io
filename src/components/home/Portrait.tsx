@@ -32,21 +32,20 @@ export function Portrait() {
     let frame = 0;
     let pointer = { x: 0, y: 0 };
     let currentSector: number | null = null;
-    const loads = new Map<string, { src: string; ready: Promise<void> }>();
+    let load: { src: string; ready: Promise<void> } | undefined;
 
-    function loadTheme(theme: 'light' | 'dark') {
+    function loadPortrait() {
       // Use the same URL as the rendered image so the browser cache is reused.
-      const fallback = portrait.querySelector<HTMLImageElement>(`.portrait-${theme} .portrait-fallback`)!;
+      const fallback = portrait.querySelector<HTMLImageElement>('.portrait-fallback')!;
       const src = fallback.currentSrc || fallback.src;
-      const existing = loads.get(theme);
-      if (existing?.src === src) return existing.ready;
+      if (load?.src === src) return load.ready;
       const image = new Image();
       image.src = src;
       const entry = {
         src,
         ready: image.decode().then(() => {
-          if (loads.get(theme) !== entry) return;
-          const layer = portrait.querySelector<HTMLElement>(`.portrait-${theme}`)!;
+          if (load !== entry) return;
+          const layer = portrait.querySelector<HTMLElement>('.portrait-theme')!;
           const sprites = layer.querySelectorAll<HTMLElement>('.portrait-sprite');
           sprites.forEach(sprite => {
             sprite.style.transition = 'none';
@@ -54,9 +53,9 @@ export function Portrait() {
           });
           layer.dataset.ready = 'true';
           requestAnimationFrame(() => requestAnimationFrame(() => sprites.forEach(sprite => sprite.style.removeProperty('transition'))));
-        }).catch(() => { if (loads.get(theme) === entry) loads.delete(theme); }),
+        }).catch(() => { if (load === entry) load = undefined; }),
       };
-      loads.set(theme, entry);
+      load = entry;
       return entry.ready;
     }
 
@@ -74,7 +73,6 @@ export function Portrait() {
     }
 
     function reset() {
-      if (root.hasAttribute('data-theme-transition')) return;
       cancelAnimationFrame(frame);
       frame = 0;
       currentSector = null;
@@ -84,7 +82,6 @@ export function Portrait() {
     }
 
     const portraitApi: PortraitApi = {
-      loadTheme,
       lookAt(x, y) {
         cancelAnimationFrame(frame);
         frame = 0;
@@ -99,7 +96,7 @@ export function Portrait() {
 
     const onPointerMove = (event: PointerEvent) => {
       const dialog = document.getElementById('book-dialog') as HTMLDialogElement | null;
-      if (site.profile.portraitMode === 'image' || root.hasAttribute('data-theme-transition') || !visible || !finePointer.matches || reducedMotion.matches || dialog?.open || event.pointerType === 'touch') return;
+      if (site.profile.portraitMode === 'image' || !visible || !finePointer.matches || reducedMotion.matches || dialog?.open || event.pointerType === 'touch') return;
       pointer = { x: event.clientX, y: event.clientY };
       if (frame) return;
       frame = requestAnimationFrame(() => {
@@ -130,10 +127,7 @@ export function Portrait() {
     root.addEventListener('mouseleave', reset);
     finePointer.addEventListener('change', reset);
     reducedMotion.addEventListener('change', reset);
-    // Current theme first (it is on screen), then the other one for an instant switch.
-    const current = root.dataset.theme === 'light' ? 'light' : 'dark';
-    loadTheme(current);
-    loadTheme(current === 'dark' ? 'light' : 'dark');
+    loadPortrait();
 
     return () => {
       if (api.current === portraitApi) api.current = null;
@@ -147,23 +141,17 @@ export function Portrait() {
     };
   }, [api]);
 
-  const layer = (theme: 'light' | 'dark') => (
-    <div className={`portrait-theme portrait-${theme}`} aria-hidden="true">
-      <FallbackImage
-        src={theme === 'light' ? site.profile.portrait : site.profile.portraitDark}
-        sizes="(max-width: 680px) 336px, 360px" width={1254} height={1254} alt=""
-        className="portrait-fallback" decoding="async"
-        {...(theme === 'light' ? { fetchPriority: 'high' as const } : {})}
-      />
-      <span className="portrait-sprite is-active" data-layer="a" />
-      <span className="portrait-sprite" data-layer="b" />
-    </div>
-  );
-
   return (
     <figure className="portrait" id="portrait" ref={figure} data-gaze="center" role="img" aria-label={`Portrait of ${site.profile.name}, following the cursor`}>
-      {layer('light')}
-      {layer('dark')}
+      <div className="portrait-theme portrait-light" aria-hidden="true">
+        <FallbackImage
+          src={site.profile.portrait}
+          sizes="(max-width: 680px) 336px, 360px" width={1254} height={1254} alt=""
+          className="portrait-fallback" decoding="async" fetchPriority="high"
+        />
+        <span className="portrait-sprite is-active" data-layer="a" />
+        <span className="portrait-sprite" data-layer="b" />
+      </div>
     </figure>
   );
 }

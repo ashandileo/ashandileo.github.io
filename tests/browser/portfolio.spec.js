@@ -19,7 +19,7 @@ test('demo disclosure follows the introduction instead of flashing before it',as
   expect(await page.evaluate(()=>window.earlyDisclosure)).toBe(false);
 });
 
-test('portfolio renders, changes language and theme, opens a cover and follows project links',async({page})=>{
+test('portfolio renders, changes language, opens a cover and follows project links',async({page})=>{
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   page.on('console',message=>{ if(message.type()==='error') errors.push(message.text()); });
@@ -38,10 +38,8 @@ test('portfolio renders, changes language and theme, opens a cover and follows p
   await expect(page.locator('[data-copy="introTwo"]')).toContainText('Mengeksplorasi konsep');
   await page.locator('#language-toggle').click();
   await page.locator('[data-locale="en"]').click();
-  await page.locator('#theme-toggle').click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
-  await page.locator('#theme-toggle').click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await expect(page.getByRole('button',{name:/theme/i})).toHaveCount(0);
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme',/.*/);
   const book=page.locator('#book-lineup button').first();
   await book.scrollIntoViewIfNeeded();
   await book.click();
