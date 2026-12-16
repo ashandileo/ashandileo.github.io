@@ -1,5 +1,14 @@
 import { test, expect } from '@playwright/test';
 
+// Paged deck shows one section at a time; a hash change opens it (and scrolls to it when paging is off).
+const openSection=async(page,id)=>{
+  await page.evaluate(i=>{ location.hash='#'+i; },id);
+  await page.locator('#'+id).scrollIntoViewIfNeeded();
+  await expect(page.locator(`#${id} h2, #${id} h1`).first()).toBeVisible();
+  // Paged: wait for the transition to settle (focus moves to the title) before the next move.
+  await expect.poll(()=>page.evaluate(i=>!document.querySelector('[data-deck="paged"]')||document.activeElement?.id===document.getElementById(i).getAttribute('aria-labelledby'),id)).toBe(true);
+};
+
 const slideIds=['intro','work-teazzi','work-maptrack','experience','side-projects','writing','contact'];
 
 test('portfolio renders slides, changes language, opens a cover and follows project links',async({page})=>{
@@ -12,7 +21,8 @@ test('portfolio renders slides, changes language, opens a cover and follows proj
   await expect(page.locator('.timeline-item')).toHaveCount(5);
   await expect(page.locator('#side-projects .side-card')).toHaveCount(3);
   await expect(page.locator('#book-lineup article')).toHaveCount(1);
-  await expect(page.locator('#work-teazzi svg.flow-diagram')).toHaveCount(1);
+  // The flow diagram lives on the detail page only (colorful-card spec).
+  await expect(page.locator('#work-teazzi svg.flow-diagram')).toHaveCount(0);
   await expect(page.locator('#work-maptrack svg.flow-diagram')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
   await page.locator('#language-toggle').click();
@@ -23,16 +33,16 @@ test('portfolio renders slides, changes language, opens a cover and follows proj
   await expect(page.locator('#work-maptrack .slide-oneliner')).toContainText('Helping field teams');
   await expect(page.getByRole('button',{name:/theme/i})).toHaveCount(0);
   await expect(page.locator('html')).not.toHaveAttribute('data-theme',/.*/);
+  await openSection(page,'writing');
   const book=page.locator('#book-lineup button').first();
-  await book.scrollIntoViewIfNeeded();
   await book.click();
   await expect(page.locator('#book-dialog')).toBeVisible();
   await expect(page.locator('#dialog-title')).toContainText('useSyncExternalStore');
   await page.locator('#book-close').click();
   await expect(page.locator('#book-dialog')).not.toBeVisible();
   await expect(book).toBeFocused();
-  await page.locator('#contact').scrollIntoViewIfNeeded();
-  await expect(page.locator('#contact h2')).toBeVisible();
+  await openSection(page,'contact');
+  await openSection(page,'work-teazzi');
   await page.locator('#work-teazzi a[data-zoom-source="teazzi"]').click();
   await expect(page).toHaveURL(/\/work\/teazzi\/$/);
   await expect(page.locator('h1')).toHaveText('Teazzi');

@@ -4,14 +4,28 @@ import { readFileSync } from 'node:fs';
 const active = page => page.locator('[data-slide][data-active]');
 const activeId = page => page.evaluate(() => document.querySelector('[data-slide][data-active]')?.id ?? null);
 const sectionIds = page => page.evaluate(() => [...document.querySelectorAll('[data-slide]')].map(s => s.id));
+// A transition has finished once focus lands on the active section's title.
+const settled = page => expect.poll(() => page.evaluate(() => {
+  const sec = document.querySelector('[data-slide][data-active]');
+  return !!sec && document.activeElement?.id === sec.getAttribute('aria-labelledby');
+})).toBe(true);
 const skipReduced = testInfo => test.skip(testInfo.project.name === 'reduced-motion', 'Paged mode is off under reduced motion');
 const mobileOnly = testInfo => test.skip(testInfo.project.name !== 'mobile', 'Sub-pages only apply at phone widths');
 const itemCount = (page, id) => page.evaluate(i => document.querySelectorAll(`#${i} .timeline-item, #${i} .side-grid > li`).length, id);
+// Touch swipe (the mobile project is a touch device, so mouse drags are not swipes).
+// Dispatched as DOM TouchEvents step by step so the deck's touch listeners see a real gesture.
 const swipe = async (page, x1, y1, x2, y2) => {
-  await page.mouse.move(x1, y1);
-  await page.mouse.down();
-  await page.mouse.move(x2, y2, { steps: 12 });
-  await page.mouse.up();
+  const steps = 12;
+  const fire = (type, x, y) => page.evaluate(([type, x, y]) => {
+    const target = document.elementFromPoint(x, y) ?? document.body;
+    window.__swipeTarget = type === 'touchstart' ? target : window.__swipeTarget;
+    const t = new Touch({ identifier: 1, target: window.__swipeTarget, clientX: x, clientY: y, pageX: x, pageY: y });
+    const list = type === 'touchend' ? [] : [t];
+    window.__swipeTarget.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: list, targetTouches: list, changedTouches: [t] }));
+  }, [type, x, y]);
+  await fire('touchstart', x1, y1);
+  for (let i = 1; i <= steps; i++) await fire('touchmove', x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps);
+  await fire('touchend', x2, y2);
 };
 
 test('deck pages on wheel', async ({ page }, testInfo) => {
@@ -47,13 +61,13 @@ test('keyboard moves through slides', async ({ page }, testInfo) => {
   const ids = await sectionIds(page);
   await page.keyboard.press('PageDown');
   await expect(active(page)).toHaveAttribute('id', ids[1]);
-  await page.waitForTimeout(900);
+  await settled(page);
   await page.keyboard.press('ArrowDown');
   await expect(active(page)).toHaveAttribute('id', ids[2]);
-  await page.waitForTimeout(900);
+  await settled(page);
   await page.keyboard.press('Space');
   await expect(active(page)).toHaveAttribute('id', ids[3]);
-  await page.waitForTimeout(900);
+  await settled(page);
   await page.keyboard.press('ArrowUp');
   await expect(active(page)).toHaveAttribute('id', ids[2]);
   await page.goto('/#intro');
