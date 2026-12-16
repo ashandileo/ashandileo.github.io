@@ -459,9 +459,9 @@
           "端到端负责 Teazzi 后台管理系统，涵盖订单管理、客户档案、优惠券创建和退款处理，供运营团队使用。"
         ],
         [
-          "Build customer-facing flows in the Teazzi user app, from placing an order through BCA QRIS payment to live order status tracking.",
-          "Membangun alur pelanggan di aplikasi pengguna Teazzi, dari membuat pesanan, membayar lewat BCA QRIS, sampai melacak status pesanan secara langsung.",
-          "在 Teazzi 用户端应用中构建面向顾客的流程，从下单、通过 BCA QRIS 支付，到实时追踪订单状态。"
+          "Build customer-facing flows in the Teazzi user app, from placing an order through QRIS checkout to live order status tracking.",
+          "Membangun alur pelanggan di aplikasi pengguna Teazzi, dari membuat pesanan, membayar lewat QRIS checkout, sampai melacak status pesanan secara langsung.",
+          "在 Teazzi 用户端应用中构建面向顾客的流程，从下单、通过 QRIS checkout 支付，到实时追踪订单状态。"
         ],
         [
           "Fixed security findings across several Sampoerna applications built on Angular, React.js and React Native, adapting each fix to its codebase instead of forcing one shared pattern.",

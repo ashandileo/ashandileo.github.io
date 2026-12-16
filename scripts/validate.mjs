@@ -87,7 +87,8 @@ export function validate(site) {
         if (item.built !== undefined) {
           if (!Array.isArray(item.built) || !item.built.length) fail(`${key}.built`,'must be a non-empty list of groups');
           item.built.forEach((group,g)=>{
-            loc(group?.title,`${key}.built[${g}].title`);
+            if (!group || typeof group !== 'object') fail(`${key}.built[${g}]`,'must be an object with title and items');
+            loc(group.title,`${key}.built[${g}].title`);
             if (!Array.isArray(group.items) || !group.items.length) fail(`${key}.built[${g}].items`,'must be a non-empty list');
             group.items.forEach((entry,n)=>loc(entry,`${key}.built[${g}].items[${n}]`));
           });

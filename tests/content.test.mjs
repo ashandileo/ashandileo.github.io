@@ -58,9 +58,10 @@ test('Teazzi copy never claims BCA and says QRIS checkout',()=>{
   const teazzi=original.projects.find(p=>p.slug==='teazzi');
   assert.doesNotMatch(JSON.stringify(teazzi),/BCA/i);
   assert.match(JSON.stringify(teazzi),/QRIS checkout/);
+  assert.doesNotMatch(JSON.stringify(original.experience[0]),/BCA/i);
   for (const locale of Object.keys(original.copy)) assert.doesNotMatch(original.copy[locale].introTwo,/BCA/i);
 });
-test('English-only fields fall back',()=>{
+test('validate accepts English-only localized arrays',()=>{
   const site=structuredClone(original);
   Object.assign(site.projects[0],{oneLiner:['Hi'],problem:['P'],built:[{title:['T'],items:[['I']]}]});
   assert.doesNotThrow(()=>validate(site));
