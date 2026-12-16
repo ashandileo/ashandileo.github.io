@@ -9,6 +9,6 @@ export default defineConfig({
   projects: [
     { name:'desktop', use:{ ...devices['Desktop Chrome'] } },
     { name:'mobile', use:{ ...devices['iPhone 13'], defaultBrowserType:'chromium' } },
-    { name:'reduced-motion', use:{ ...devices['Desktop Chrome'], reducedMotion:'reduce' } }
+    { name:'reduced-motion', use:{ ...devices['Desktop Chrome'], contextOptions:{ reducedMotion:'reduce' } } }
   ]
 });

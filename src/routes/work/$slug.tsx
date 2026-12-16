@@ -42,7 +42,7 @@ function CaseStudy({ project }: { project: (typeof site.projects)[number] }) {
           <ul>{g.items.map(i => <li key={en(i)}>{en(i)}</li>)}</ul>
         </section>
       ))}
-      {project.diagram && p && <section><FlowDiagram diagram={project.diagram} palette={p} /></section>}
+      {project.diagram && p && <section><FlowDiagram diagram={project.diagram} palette={p} focusable /></section>}
       {project.stack && <ul className="work-stack" aria-label="Stack">{project.stack.map(t => <li key={t}>{t}</li>)}</ul>}
     </ArticleShell>
   );

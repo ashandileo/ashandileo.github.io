@@ -22,9 +22,8 @@ from this URL. No analytics, server credentials, or contact backend are included
 
 ## Portrait
 
-The default is one photographic style, with light and dark sprite sheets.
-`profile.portraitDark` optionally supplies the dark sprite; omit it to use the
-same sprite for both themes. Ordinary image mode always uses `profile.portrait`.
+The site is light only, so there is a single sprite sheet. Ordinary image mode
+always uses `profile.portrait`.
 For a normal portrait, put `me.webp` in `public/assets/images/` and set:
 
 ```json
@@ -71,21 +70,35 @@ the About action and `writingUrl` controls the writing overview action.
 
 ## Visual customization
 
-Base tokens and geometry are in `public/assets/folio/home.css`. The Style panel
-lets you try the existing fonts and layout settings; its Save action stores
-preferences **in that browser only**, not in the repository. To change defaults
-for visitors, edit the defaults in `public/assets/folio/enhancements/customizer.js`
-and the matching CSS tokens. Clear browser storage when checking new defaults.
+The site uses one warm light theme; there is no dark mode and no theme toggle.
+Colour tokens (`--bg`, `--ink`, `--accent`, ...) live in `src/styles/theme.css`
+and are linked from `src/routes/__root.tsx`. Remaining geometry is in
+`public/assets/folio/home.css`. Read [motion guidelines](motion-guidelines.md)
+before changing timing or geometry.
 
-Keep animation values in `public/assets/folio/enhancements/config.js`; do not add
-a second transition to properties already owned by the panel's morph controller.
-Read [motion guidelines](motion-guidelines.md) before changing timing or geometry.
+### Slides and case studies
+
+The homepage is a deck of slides: intro, one slide per project with
+`"featured": true`, experience, side projects, writing and contact. Featured
+projects get their own slide and every project gets a `/work/<slug>/` page.
+Optional case-study fields on a project:
+
+- `oneLiner`, `problem`: localized arrays (`[en, id, zh]`; `[en]` alone falls back to English).
+- `built`: list of `{ title, items }` groups, also localized arrays.
+- `stack`: list of tool names shown as chips.
+- `period`: text shown beside the company name.
+- `palette`: `{ accent, accent2, accent3, ink? }` hex colours used on the slide and detail page.
+- `diagram`: `{ nodes: [{ id, label, tone }], edges: [[from, to]] }` for the flow diagram.
+  It must be acyclic; projects without one render no diagram.
+
+Slide chrome such as "View detail" and "Side projects" is translated in
+`src/lib/i18n.ts` (`uiStrings`).
 
 ## Before sharing your version
 
 Replace the example email, `your-username` links, portrait, sample biography,
 and project claims; set the real domain; keep license notices; run `npm run check`
-and `npm test`. Preview narrow and wide screens, both languages and themes.
+and `npm test`. Preview narrow and wide screens and every language.
 
 ## Experience
 
@@ -105,5 +118,4 @@ Define each company once in `companies` with `name`, `url`, and a local `logo`.
 Write `{company:apple}` or another company ID inside your English and Indonesian
 copy to insert the original inline logo-and-name treatment. The builder escapes
 text and inserts only known company tokens. Project and experience `companyId`
-values use the same source. Logos should be monochrome dark SVGs; the existing
-theme treatment inverts them on dark backgrounds. Keep ownership notices.
+values use the same source. Logos should be monochrome dark SVGs. Keep ownership notices.

@@ -3,7 +3,7 @@ import type { Diagram, Palette } from '../../lib/site';
 const W = 140, H = 44, GX = 48, GY = 20, PAD = 12;
 
 /** Inline SVG flow: columns by longest-path depth (left to right), same-depth nodes stacked. */
-export function FlowDiagram({ diagram, palette }: { diagram: Diagram; palette: Palette }) {
+export function FlowDiagram({ diagram, palette, focusable = false }: { diagram: Diagram; palette: Palette; focusable?: boolean }) {
   const { nodes, edges } = diagram;
   const depth = new Map<string, number>(nodes.map(n => [n.id, 0]));
   for (let pass = 0; pass < nodes.length; pass++)
@@ -20,7 +20,8 @@ export function FlowDiagram({ diagram, palette }: { diagram: Diagram; palette: P
   const fill = { accent: palette.accent, accent2: palette.accent2, accent3: palette.accent3, ink: palette.ink ?? '#231F20' };
   const ordered = [...nodes].sort((a, b) => depth.get(a.id)! - depth.get(b.id)!);
   return (
-    <svg className="flow-diagram" role="img" viewBox={`0 0 ${width} ${height}`} width={width} style={{ maxWidth: '100%', height: 'auto' }}
+    <div className="flow-scroll" {...(focusable ? { tabIndex: 0 } : {})}>
+    <svg className="flow-diagram" role="img" viewBox={`0 0 ${width} ${height}`} width={width} height={height}
       aria-label={`Flow: ${ordered.map(n => n.label).join(', then ')}`}>
       {edges.map(([a, b]) => {
         const p = pos.get(a)!, q = pos.get(b)!;
@@ -36,5 +37,6 @@ export function FlowDiagram({ diagram, palette }: { diagram: Diagram; palette: P
         );
       })}
     </svg>
+    </div>
   );
 }

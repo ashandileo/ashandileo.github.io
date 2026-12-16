@@ -10,7 +10,7 @@ export const paletteStyle = (project: Project) => {
 };
 
 export function ProjectSlide({ project }: { project: Project }) {
-  const { lang } = usePortfolio();
+  const { lang, ui } = usePortfolio();
   const zoom = useZoomNavigate();
   const titleId = `work-${project.slug}-title`;
   const kicker = [site.companies[project.companyId].name, project.period ?? project.year].join(' · ');
@@ -21,8 +21,8 @@ export function ProjectSlide({ project }: { project: Project }) {
         <h2 id={titleId} className="slide-title">{project.title}</h2>
         <p className="slide-oneliner">{localized(project.oneLiner ?? project.description, lang)}</p>
         {project.diagram && project.palette && <FlowDiagram diagram={project.diagram} palette={project.palette} />}
-        {project.stack && <ul className="chips" aria-label="Stack">{project.stack.map(t => <li key={t}>{t}</li>)}</ul>}
-        <span className="slide-more">View detail →</span>
+        {project.stack && <ul className="chips" aria-label={ui.stack}>{project.stack.map(t => <li key={t}>{t}</li>)}</ul>}
+        <span className="slide-more">{ui.viewDetail}</span>
       </a>
     </section>
   );

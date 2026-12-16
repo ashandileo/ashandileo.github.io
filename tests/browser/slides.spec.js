@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
-test('deck turns motion on and scroll stays free', async ({ page }) => {
+test('deck turns motion on and scroll stays free', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'reduced-motion', 'Motion is off under reduced motion');
   await page.goto('/');
   await expect(page.locator('[data-motion="on"]')).toHaveCount(1);
   const slides = await page.locator('[data-slide]').count();
@@ -37,7 +38,8 @@ test('reduced motion disables deck motion', async ({ page }) => {
   }
 });
 
-test('with motion on, a mid-deck slide title is fully visible once scrolled to', async ({ page }) => {
+test('with motion on, a mid-deck slide title is fully visible once scrolled to', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'reduced-motion', 'Motion is off under reduced motion');
   await page.goto('/');
   await expect(page.locator('[data-motion="on"]')).toHaveCount(1);
   await page.locator('#work-teazzi').scrollIntoViewIfNeeded();
@@ -110,4 +112,88 @@ test('case study has a single back link to its slide', async ({ page }) => {
   const back = page.locator('main a', { hasText: 'Back to portfolio' });
   await expect(back).toHaveCount(1);
   await expect(back).toHaveAttribute('href', '/#work-teazzi');
+});
+
+test('keyboard-only visitor opens a detail and lands on its title', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Tab navigation is a keyboard scenario');
+  await page.goto('/');
+  const focused = () => page.evaluate(() => document.activeElement?.getAttribute('data-zoom-source'));
+  let found = false;
+  for (let i = 0; i < 60 && !found; i++) {
+    await page.keyboard.press('Tab');
+    found = (await focused()) === 'teazzi';
+  }
+  expect(found).toBeTruthy();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
+  await expect(page.locator('#work-title')).toBeFocused();
+});
+
+test('double click opens one overlay and one navigation', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'reduced-motion', 'No overlay under reduced motion');
+  await page.goto('/');
+  await page.evaluate(() => {
+    window.__overlays = new Set();
+    new MutationObserver(records => {
+      for (const r of records) r.addedNodes.forEach(n => { if (n.classList?.contains('zoom-overlay')) window.__overlays.add(n); });
+    }).observe(document.body, { childList: true, subtree: true });
+  });
+  const card = page.locator('[data-zoom-source="teazzi"]');
+  await card.scrollIntoViewIfNeeded();
+  await card.dblclick();
+  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.__overlays.size)).toBe(1);
+});
+
+test.describe('phone layout', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('phone layout: slides fit and detail scrolls', async ({ page }) => {
+    await page.goto('/');
+    const slides = page.locator('[data-slide]');
+    const n = await slides.count();
+    for (let i = 0; i < n; i++) {
+      const box = await slides.nth(i).locator('h1, h2').first().boundingBox();
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(390);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.goto('/work/teazzi/');
+    await expect(page.locator('#work-title')).toBeFocused();
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+    await expect(page.locator('.work-stack li').last()).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+
+  test('flow diagram stays readable on a phone', async ({ page }) => {
+    await page.goto('/work/teazzi/');
+    const svg = page.locator('.flow-diagram');
+    await svg.scrollIntoViewIfNeeded();
+    const fontPx = await svg.evaluate(el => el.querySelector('text').getBoundingClientRect().height);
+    expect(fontPx).toBeGreaterThanOrEqual(14); // 13px label at roughly full scale
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+});
+
+test('other pages use the light theme', async ({ page }) => {
+  for (const path of ['/writing/', '/credits/', '/does-not-exist']) {
+    await page.goto(path);
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), path).toBe('rgb(250, 246, 239)');
+  }
+});
+
+test('slide chrome is translated', async ({ browser }) => {
+  const context = await browser.newContext({ locale: 'id-ID' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('#work-teazzi .slide-more')).toHaveText(/Lihat detail/);
+  await expect(page.locator('#side-projects-title')).toHaveText('Proyek sampingan');
+  await context.close();
+});
+
+test('intro section is labelled by its heading', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#intro')).toHaveAttribute('aria-labelledby', 'intro-title');
+  await expect(page.locator('#intro-title')).toHaveText(/Ashandi/);
 });

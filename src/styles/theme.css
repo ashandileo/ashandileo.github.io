@@ -69,3 +69,28 @@ html:has(.deck:not([data-motion="on"])) { scroll-snap-type: y proximity; scroll-
 .contact-slide .section-actions { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
 @media (max-width: 600px) { .intro-slide { padding-top: 6rem; } }
 html:has(.deck[data-motion="on"]) { scroll-behavior: auto; }
+
+/* Flow diagram keeps its natural size and scrolls inside its own box on narrow screens. */
+.flow-scroll { max-width: 100%; overflow-x: auto; }
+.flow-diagram { display: block; max-width: none; }
+
+/* Article pages (case studies, writing, credits, 404) */
+body { background: var(--bg); color: var(--ink); }
+.article-shell { max-width: 44rem; padding: clamp(1.5rem, 6vw, 3.5rem) clamp(1.25rem, 5vw, 1.5rem) 6rem; overflow-wrap: anywhere; }
+.article-shell header nav a { color: var(--ink-muted); text-decoration: none; font-size: .95rem; }
+.article-shell header nav a:hover, .article-shell header nav a:focus-visible { color: var(--ink); text-decoration: underline; }
+.article-shell h1 { letter-spacing: -.02em; font-weight: 700; }
+.article-shell h2 { font-size: 1.35rem; letter-spacing: -.01em; }
+.article-shell h2 a { color: inherit; text-decoration-color: var(--line); }
+.article-shell h2 a:hover { text-decoration-color: var(--accent-2); }
+.article-shell p, .article-shell li { color: var(--secondary); }
+.article-shell a { color: var(--accent); }
+.article-shell section + section { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: .5rem; }
+.article-shell footer { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.article-shell footer a { color: var(--accent-2); font-weight: 600; }
+.article-shell a:focus-visible, .flow-scroll:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+.article-shell .article-image { border: 1px solid var(--line); }
+.project-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; margin: 0 0 2rem; }
+.project-facts dt { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); }
+.project-facts dd { margin: .2rem 0 0; }
+#work-title:focus { outline: none; }

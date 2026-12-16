@@ -255,3 +255,14 @@ Hasil dianggap sesuai ketika objek tetap terbaca selama transisi, respons pertam
 terasa segera, perubahan arah tidak melompat, komponen bisa digunakan ketika
 bergerak, hubungan gerak masuk akal, dan penggunaan idle/reduced motion tetap baik.
 Durasi panjang, bounce, blur, dan banyak lapisan animasi bukan syarat keberhasilan.
+
+## GSAP rules for the slide deck
+
+- Import GSAP only in client code (inside `useGSAP`, effects or event handlers, via
+  dynamic `import('gsap')`), never at the top of a module rendered during prerender.
+- Motion is an enhancement on top of readable HTML. With JS off or
+  `prefers-reduced-motion: reduce`, no timeline runs and links are plain `<a href>`.
+- No scroll-jacking: never `preventDefault` on wheel, touch or keydown. ScrollTrigger
+  `snap` is allowed; never pin a slide longer than one slide.
+- The slide-to-detail zoom ignores further clicks while it runs, and falls back to
+  the plain link for modified clicks and non-primary buttons.
