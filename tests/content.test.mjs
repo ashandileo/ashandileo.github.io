@@ -33,10 +33,14 @@ test('homepage prerenders slides in order',{skip:!built&&'run npm run build firs
   for (const project of original.projects.filter(p=>!p.featured)) assert.ok(html.includes(`id="work-${project.slug}"`),`side card anchor for ${project.slug}`);
 });
 test('prerender is light-only',{skip:!built&&'run npm run build first'},()=>{
-  const html=fs.readFileSync(path.join(dist,'index.html'),'utf8');
-  assert.doesNotMatch(html,/data-theme="dark"/);
-  assert.doesNotMatch(html,/ds\.theme/);
-  assert.match(html,/name="theme-color" content="#FAF6EF"/i);
+  for (const file of ['index.html','work/teazzi/index.html','404.html']) {
+    const html=fs.readFileSync(path.join(dist,file),'utf8');
+    assert.doesNotMatch(html,/data-theme="dark"/,file);
+    assert.doesNotMatch(html,/ds\.theme/,file);
+    assert.match(html,/name="theme-color" content="#FAF6EF"/i,file);
+  }
+  const home=fs.readFileSync(path.join(dist,'index.html'),'utf8');
+  assert.equal((home.match(/name="theme-color"/g)||[]).length,1);
 });
 
 test('unsafe URLs, duplicate slugs, missing translations, and invalid dates have actionable errors',()=>{
