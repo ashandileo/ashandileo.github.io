@@ -42,8 +42,26 @@ test('unsafe URLs, duplicate slugs, missing translations, and invalid dates have
     [s=>delete s.copy.id.introOne,/copy.id.introOne/],
     [s=>s.articles=[],/at least one article/],
     [s=>s.profile.timezone='Moon/Sea',/IANA timezone/],
+    [s=>s.projects[0].diagram={nodes:[{id:'a',label:'A',tone:'accent'}],edges:[['a','zz']]},/diagram.edges/],
+    [s=>s.projects[0].palette={accent:'blue'},/palette.accent/],
+    [s=>s.projects[0].oneLiner=[],/oneLiner/],
   ]) {
     const site=structuredClone(original); mutate(site);
     assert.throws(()=>validate(site),pattern);
   }
+});
+
+test('featured projects are Teazzi then MapTrack',()=>{
+  assert.deepEqual(original.projects.filter(p=>p.featured).map(p=>p.slug),['teazzi','maptrack']);
+});
+test('Teazzi copy never claims BCA and says QRIS checkout',()=>{
+  const teazzi=original.projects.find(p=>p.slug==='teazzi');
+  assert.doesNotMatch(JSON.stringify(teazzi),/BCA/i);
+  assert.match(JSON.stringify(teazzi),/QRIS checkout/);
+  for (const locale of Object.keys(original.copy)) assert.doesNotMatch(original.copy[locale].introTwo,/BCA/i);
+});
+test('English-only fields fall back',()=>{
+  const site=structuredClone(original);
+  Object.assign(site.projects[0],{oneLiner:['Hi'],problem:['P'],built:[{title:['T'],items:[['I']]}]});
+  assert.doesNotThrow(()=>validate(site));
 });

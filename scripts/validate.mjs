@@ -72,6 +72,48 @@ export function validate(site) {
         if (item.image) { url(item.image,`${key}.image`); if(!item.image.startsWith('/assets/')) fail(`${key}.image`,'must be a local /assets/ image'); }
         if(!Array.isArray(item.contributions) || !item.contributions.length) fail(`${key}.contributions`,'must be a non-empty list');
         item.contributions.forEach((value,j)=>text(value,`${key}.contributions[${j}]`));
+        const hex = (value,k) => { if (typeof value !== 'string' || !/^#[0-9a-f]{6}$/i.test(value)) fail(k,'use a six-digit hex color'); };
+        const loc = (value,k) => {
+          if (!Array.isArray(value) || value.length < 1 || value.length > 3) fail(k,`must be 1–3 strings in ${locales.join(', ')} order (English only is fine)`);
+          value.forEach((v,n)=>text(v,`${k}[${n}]`));
+        };
+        if (item.featured !== undefined && typeof item.featured !== 'boolean') fail(`${key}.featured`,'must be true or false');
+        if (item.palette !== undefined) {
+          if (!item.palette || typeof item.palette !== 'object') fail(`${key}.palette`,'must be an object');
+          for (const c of ['accent','accent2','accent3']) hex(item.palette[c],`${key}.palette.${c}`);
+          if (item.palette.ink !== undefined) hex(item.palette.ink,`${key}.palette.ink`);
+        }
+        for (const prop of ['oneLiner','problem']) if (item[prop] !== undefined) loc(item[prop],`${key}.${prop}`);
+        if (item.built !== undefined) {
+          if (!Array.isArray(item.built) || !item.built.length) fail(`${key}.built`,'must be a non-empty list of groups');
+          item.built.forEach((group,g)=>{
+            loc(group?.title,`${key}.built[${g}].title`);
+            if (!Array.isArray(group.items) || !group.items.length) fail(`${key}.built[${g}].items`,'must be a non-empty list');
+            group.items.forEach((entry,n)=>loc(entry,`${key}.built[${g}].items[${n}]`));
+          });
+        }
+        if (item.diagram !== undefined) {
+          const diagram = item.diagram;
+          if (!diagram || !Array.isArray(diagram.nodes) || !diagram.nodes.length) fail(`${key}.diagram.nodes`,'must be a non-empty list');
+          const ids = new Set();
+          diagram.nodes.forEach((node,n)=>{
+            if (!/^[a-z0-9-]+$/.test(node?.id)) fail(`${key}.diagram.nodes[${n}].id`,'use lowercase letters, digits and hyphens');
+            if (ids.has(node.id)) fail(`${key}.diagram.nodes[${n}].id`,'must be unique');
+            ids.add(node.id);
+            text(node.label,`${key}.diagram.nodes[${n}].label`);
+            if (!['accent','accent2','accent3','ink'].includes(node.tone)) fail(`${key}.diagram.nodes[${n}].tone`,'must be accent, accent2, accent3 or ink');
+          });
+          if (!Array.isArray(diagram.edges)) fail(`${key}.diagram.edges`,'must be a list of [from, to] pairs');
+          diagram.edges.forEach((edge,n)=>{
+            if (!Array.isArray(edge) || edge.length !== 2 || !edge.every(id=>ids.has(id))) fail(`${key}.diagram.edges[${n}]`,'must be a [from, to] pair of node ids');
+          });
+        }
+        if (item.stack !== undefined) {
+          if (!Array.isArray(item.stack) || !item.stack.length) fail(`${key}.stack`,'must be a non-empty list of tools');
+          item.stack.forEach((value,j)=>text(value,`${key}.stack[${j}]`));
+        }
+        if (item.period !== undefined) text(item.period,`${key}.period`);
+        if (item.experienceIndex !== undefined && (!Number.isInteger(item.experienceIndex) || !site.experience[item.experienceIndex])) fail(`${key}.experienceIndex`,'must be the index of an experience entry');
       }
       else {
         for (const prop of ['short','publication']) text(item[prop],`${key}.${prop}`);

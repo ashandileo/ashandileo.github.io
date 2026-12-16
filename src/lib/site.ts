@@ -1,13 +1,20 @@
 import raw from '../../content/site.json';
+import type { Lang } from './i18n';
 
 // Same order as `locales` in scripts/validate.mjs; translated arrays follow it.
 export const locales = ['en', 'id', 'zh'] as const;
 
-type Localized = string[];
+export type Localized = string[];
 type Company = { name: string; logo: string; url?: string };
-type Project = {
+export type Palette = { accent: string; accent2: string; accent3: string; ink?: string };
+export type FlowNode = { id: string; label: string; tone: 'accent' | 'accent2' | 'accent3' | 'ink' };
+export type Diagram = { nodes: FlowNode[]; edges: [string, string][] };
+export type BuiltGroup = { title: Localized; items: Localized[] };
+export type Project = {
   slug: string; title: string; description: Localized; label: string; companyId: string;
   sector: string; role: string; year: string; image?: string; body: string[]; contributions: string[];
+  featured?: boolean; palette?: Palette; oneLiner?: Localized; problem?: Localized; built?: BuiltGroup[];
+  diagram?: Diagram; stack?: string[]; period?: string; experienceIndex?: number;
 };
 type Article = {
   slug: string; title: string; description: Localized; url?: string; image: string;
@@ -29,6 +36,12 @@ type Site = {
 };
 
 export const site = raw as unknown as Site;
+export const featuredProjects: Project[] = site.projects.filter(p => p.featured);
+export const sideProjects: Project[] = site.projects.filter(p => !p.featured);
+
+/** Localized text with English fallback for translations that don't exist. */
+export const localized = (value: Localized, lang: Lang): string => value[locales.indexOf(lang)] || value[0];
+
 if (site.profile.portraitMode === 'image' || !site.profile.portraitDark) site.profile.portraitDark = site.profile.portrait;
 
 export const escapeHTML = (value: unknown) =>

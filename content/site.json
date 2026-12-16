@@ -40,7 +40,7 @@
       "openNotes": "Behind the design",
       "letsTalk": "Let’s talk",
       "introThree": "Previously I built AI-assisted document generation and offline-first field applications for {company:maptrack} with Next.js, Supabase and OpenAI.",
-      "introTwo": "At {company:zeroone} I work fullstack on client products, building Teazzi's backend in Go, its frontend in TanStack Start, and its Moka POS integration for orders, payments and refunds, with checkout running on BCA QRIS.",
+      "introTwo": "At {company:zeroone} I work fullstack on client products, building Teazzi's backend in Go, its frontend in TanStack Start, and its Moka POS integration for orders, payments and refunds, with QRIS checkout.",
       "introOne": "I'm a software product engineer with six years of experience shipping production web and mobile products for clients in Indonesia and Australia.",
       "noteType": "02 / Room to read\nA quiet column. Space for the work to speak.",
       "role": "Software product engineer, from data model to interface.",
@@ -53,7 +53,7 @@
     "id": {
       "role": "Software product engineer, dari model data sampai antarmuka.",
       "introOne": "Saya software product engineer dengan pengalaman enam tahun membangun produk web dan mobile production untuk klien di Indonesia dan Australia.",
-      "introTwo": "Di {company:zeroone} saya bekerja fullstack di produk klien, membangun backend Teazzi dengan Go, frontend-nya dengan TanStack Start, serta integrasi Moka POS untuk pesanan, pembayaran, dan refund, dengan checkout lewat BCA QRIS.",
+      "introTwo": "Di {company:zeroone} saya bekerja fullstack di produk klien, membangun backend Teazzi dengan Go, frontend-nya dengan TanStack Start, serta integrasi Moka POS untuk pesanan, pembayaran, dan refund, dengan QRIS checkout.",
       "introThree": "Sebelumnya saya membangun pembuatan dokumen berbasis AI dan aplikasi lapangan offline-first untuk {company:maptrack} dengan Next.js, Supabase, dan OpenAI.",
       "letsTalk": "Mari ngobrol ↗",
       "openNotes": "Di balik desain",
@@ -83,7 +83,7 @@
     "zh": {
       "role": "软件产品工程师，从数据模型到界面。",
       "introOne": "我是一名软件产品工程师，拥有六年为印度尼西亚和澳大利亚客户开发生产环境 Web 与移动产品的经验。",
-      "introTwo": "在 {company:zeroone}，我为客户产品做全栈开发：用 Go 构建 Teazzi 的后端，用 TanStack Start 构建前端，并开发用于订单、支付和退款的 Moka POS 集成，结账通过 BCA QRIS 完成。",
+      "introTwo": "在 {company:zeroone}，我为客户产品做全栈开发：用 Go 构建 Teazzi 的后端，用 TanStack Start 构建前端，并开发用于订单、支付和退款的 Moka POS 集成，采用 QRIS checkout。",
       "introThree": "此前，我使用 Next.js、Supabase 和 OpenAI 为 {company:maptrack} 构建了 AI 辅助文档生成和离线优先的外勤应用。",
       "letsTalk": "聊一聊 ↗",
       "openNotes": "设计背后",
@@ -115,6 +115,209 @@
   },
   "projects": [
     {
+      "slug": "teazzi",
+      "title": "Teazzi",
+      "featured": true,
+      "companyId": "zeroone",
+      "sector": "F&B · Mobile ordering",
+      "label": "Zero One",
+      "year": "2026",
+      "period": "Jun 2026 — Present",
+      "experienceIndex": 0,
+      "role": "Fullstack engineer",
+      "palette": {
+        "accent": "#203D96",
+        "accent2": "#C78E39",
+        "accent3": "#79B64C"
+      },
+      "description": [
+        "QR / mobile ordering for Teazzi outlets; orders go straight into the outlet's existing Moka POS."
+      ],
+      "oneLiner": [
+        "QR / mobile ordering for Teazzi outlets; orders go straight into the outlet's existing Moka POS."
+      ],
+      "problem": [
+        "Customers order and pay from their phone without the outlet changing its cashier system."
+      ],
+      "built": [
+        {
+          "title": [
+            "Customer app"
+          ],
+          "items": [
+            [
+              "React 19, TanStack Router, PWA."
+            ],
+            [
+              "WhatsApp OTP login and outlet selection."
+            ],
+            [
+              "Menu with customisation, vouchers and QRIS checkout."
+            ],
+            [
+              "Live order tracking, history and refund detail."
+            ]
+          ]
+        },
+        {
+          "title": [
+            "Backoffice"
+          ],
+          "items": [
+            [
+              "Orders with outlet filter, detail and manual refund."
+            ],
+            [
+              "Customers, vouchers and loyalty tiers with voucher rewards."
+            ],
+            [
+              "Promo banners, menu categories and outlets."
+            ]
+          ]
+        },
+        {
+          "title": [
+            "Go API"
+          ],
+          "items": [
+            [
+              "Paid orders pushed to Moka via queues with retry."
+            ],
+            [
+              "Moka callbacks (accept / complete / reject) update order status."
+            ],
+            [
+              "WhatsApp notifications and scheduled Moka outlet/menu sync."
+            ]
+          ]
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "customer",
+            "label": "Customer · QR",
+            "tone": "accent"
+          },
+          {
+            "id": "api",
+            "label": "Go API",
+            "tone": "ink"
+          },
+          {
+            "id": "moka",
+            "label": "Moka POS",
+            "tone": "accent2"
+          },
+          {
+            "id": "wa",
+            "label": "WhatsApp",
+            "tone": "accent3"
+          }
+        ],
+        "edges": [
+          [
+            "customer",
+            "api"
+          ],
+          [
+            "api",
+            "moka"
+          ],
+          [
+            "api",
+            "wa"
+          ]
+        ]
+      },
+      "stack": [
+        "Go",
+        "Echo",
+        "Postgres",
+        "Redis",
+        "RabbitMQ",
+        "React 19",
+        "TanStack",
+        "Tailwind",
+        "AWS"
+      ],
+      "body": [
+        "Teazzi lets customers order and pay from their phone by scanning a QR code at the outlet, while orders land directly in the outlet's existing Moka POS.",
+        "The outlet keeps its cashier system; customers get QRIS checkout and live order tracking."
+      ],
+      "contributions": [
+        "Customer app in React 19 with WhatsApp OTP login and QRIS checkout",
+        "Backoffice for orders, customers, vouchers and loyalty tiers",
+        "Go API pushing paid orders to Moka POS with queues and retry"
+      ]
+    },
+    {
+      "slug": "maptrack",
+      "title": "MapTrack",
+      "featured": true,
+      "companyId": "maptrack",
+      "sector": "Field operations · Asset tracking",
+      "label": "Freelance",
+      "year": "2024",
+      "period": "Oct 2024 — May 2026",
+      "experienceIndex": 1,
+      "role": "Software Product Engineer",
+      "palette": {
+        "accent": "#1F6F6B",
+        "accent2": "#E07A3F",
+        "accent3": "#3B4A6B"
+      },
+      "description": [
+        "Helping field teams track assets and file reports without paperwork or reliable signal.",
+        "Membantu tim lapangan melacak aset dan membuat laporan tanpa kertas dan tanpa bergantung pada sinyal.",
+        "帮助外勤团队在没有纸质文件、也不依赖稳定信号的情况下追踪资产、提交报告。"
+      ],
+      "oneLiner": [
+        "Helping field teams track assets and file reports without paperwork or reliable signal.",
+        "Membantu tim lapangan melacak aset dan membuat laporan tanpa kertas dan tanpa bergantung pada sinyal.",
+        "帮助外勤团队在没有纸质文件、也不依赖稳定信号的情况下追踪资产、提交报告。"
+      ],
+      "built": [
+        {
+          "title": [
+            "What I built"
+          ],
+          "items": [
+            [
+              "Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams.",
+              "Membangun sistem pembuatan PDF berbasis OpenAI yang mengubah definisi form kustom menjadi laporan siap cetak, menggantikan langkah persiapan manual bagi tim lapangan.",
+              "构建了基于 OpenAI 的 PDF 生成系统，把自定义表单定义转换成可直接打印的报告，取代了外勤团队的手动准备步骤。"
+            ],
+            [
+              "Rebuilt the data layer on TanStack DB for offline-first use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.",
+              "Membangun ulang data layer dengan TanStack DB untuk penggunaan offline-first, sehingga kru lapangan tetap bisa mencatat di area bersinyal lemah dan sinkron otomatis saat koneksi kembali.",
+              "基于 TanStack DB 重建数据层以支持离线优先，让外勤人员在信号弱的地区也能继续记录，并在恢复连接后自动同步。"
+            ],
+            [
+              "Built an interactive asset map with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables.",
+              "Membangun peta aset interaktif dengan penanganan marker bertumpuk, filter berlapis, dan detail drawer, sehingga dispatcher bisa memeriksa kendaraan langsung dari peta tanpa mencocokkan tabel.",
+              "构建了交互式资产地图，支持标记碰撞处理、多层筛选和详情抽屉，让调度员直接在地图上查看车辆，而不必对照表格。"
+            ]
+          ]
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "OpenAI"
+      ],
+      "body": [
+        "Helping field teams track assets and file reports without paperwork or reliable signal.",
+        "Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams."
+      ],
+      "contributions": [
+        "Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams.",
+        "Rebuilt the data layer on TanStack DB for offline-first use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.",
+        "Built an interactive asset map with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables."
+      ]
+    },
+    {
       "slug": "shopbot-assistant",
       "title": "Shopbot Assistant",
       "sector": "AI · E-commerce",
@@ -134,7 +337,12 @@
         "WhatsApp Cloud API integration",
         "Catalogue-grounded replies"
       ],
-      "companyId": "independent"
+      "companyId": "independent",
+      "palette": {
+        "accent": "#2F6B4F",
+        "accent2": "#D9A441",
+        "accent3": "#4A5D8F"
+      }
     },
     {
       "slug": "expense-tracker",
@@ -156,7 +364,12 @@
         "Visual breakdowns",
         "Inertia.js server-driven UI"
       ],
-      "companyId": "independent"
+      "companyId": "independent",
+      "palette": {
+        "accent": "#7A4B8C",
+        "accent2": "#E2874F",
+        "accent3": "#3F8F8A"
+      }
     },
     {
       "slug": "stoqu-inamawangi",
@@ -178,7 +391,12 @@
         "Order processing",
         "Go backend for concurrent writes"
       ],
-      "companyId": "independent"
+      "companyId": "independent",
+      "palette": {
+        "accent": "#B5483A",
+        "accent2": "#3E6A9B",
+        "accent3": "#C9A24B"
+      }
     }
   ],
   "articles": [
