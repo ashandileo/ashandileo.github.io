@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 const active = page => page.locator('[data-slide][data-active]');
 const activeId = page => page.evaluate(() => document.querySelector('[data-slide][data-active]')?.id ?? null);
@@ -415,4 +416,35 @@ test('previous card peeks', async ({ page }, testInfo) => {
   await expect(active(page)).not.toHaveAttribute('id', 'intro');
   await expect(page.locator('#intro')).toHaveAttribute('data-behind', '');
   await expect(page.locator('#intro > .slide-inner')).toBeVisible();
+});
+
+test('every project slide has a decorative mockup', async ({ page }) => {
+  await page.goto('/');
+  for (const id of ['work-teazzi', 'work-maptrack']) {
+    await expect(page.locator(`#${id} .slide-visual .mockup[aria-hidden="true"]`)).toHaveCount(1);
+  }
+});
+
+test('mockups are still under reduced motion', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'reduced-motion', 'Reduced-motion-only check');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#work-teazzi');
+  const names = await page.evaluate(() => [...document.querySelectorAll('.mockup *')].map(el => getComputedStyle(el).animationName));
+  expect(names.length).toBeGreaterThan(0);
+  expect(names.every(name => name === 'none')).toBe(true);
+});
+
+test('intro badge is translated', async ({ page }) => {
+  const site = JSON.parse(readFileSync(new URL('../../content/site.json', import.meta.url), 'utf8'));
+  await page.goto('/');
+  await page.locator('#language-toggle').click();
+  await page.locator('#language-menu [data-locale="id"]').click();
+  await expect(page.locator('#intro .intro-badge')).toHaveText(site.copy.id.introNowBadge);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+});
+
+test('missing mockup renders single column', async ({ page }) => {
+  await page.goto('/');
+  expect(await page.locator('.slide-inner--single .slide-visual').count()).toBe(0);
+  for (const slug of ['teazzi', 'maptrack']) await expect(page.locator(`#work-${slug} .slide-inner--single`)).toHaveCount(0);
 });

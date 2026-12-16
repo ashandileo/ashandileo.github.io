@@ -1,0 +1,190 @@
+/* Slide visuals: intro portrait and decorative product mockups (aria-hidden, no images).
+   Every mockup renders its finished state statically; motion is added only on the active
+   card of the paged deck, and only when the visitor allows motion. */
+
+/* ---------- Intro portrait ---------- */
+.intro-portrait { position: relative; margin: 0; width: min(100%, 20rem); transform: rotate(-3deg); }
+.intro-portrait img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: 22px; background: color-mix(in srgb, var(--card-ink) 10%, var(--card));
+  box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 24px 48px -20px rgb(35 31 32 / .45);
+}
+.intro-badge {
+  display: block;
+  position: absolute; right: -1rem; bottom: 1.25rem; transform: rotate(5deg);
+  padding: .55rem .9rem; border-radius: 999px; font-size: .9rem; font-weight: 700; white-space: nowrap;
+  background: var(--card-ink); color: var(--card);
+  box-shadow: 0 10px 24px -10px rgb(35 31 32 / .6);
+}
+.intro-badge::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .45rem; border-radius: 50%; background: #79B64C; vertical-align: .05em; }
+
+/* ---------- Shared mockup chrome ---------- */
+.mockup {
+  --m-accent: var(--card, #203D96);
+  --m-paper: #FBF7F0; --m-ink: #231F20; --m-soft: #EFE7DA; --m-line: #E2D8C8; --m-gold: #E3B75A;
+  position: relative; display: grid; place-items: center; width: 100%;
+  font-family: inherit; line-height: 1.2; user-select: none; pointer-events: none;
+}
+.phone {
+  position: relative; width: min(15.5rem, 100%); aspect-ratio: 9 / 18.6; box-sizing: border-box;
+  padding: .45rem; border-radius: 2.4rem; background: #141112;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .08) inset, 0 2px 0 rgb(255 255 255 / .06) inset,
+    0 30px 60px -24px rgb(0 0 0 / .55), 0 12px 24px -12px rgb(0 0 0 / .4);
+}
+.phone-screen {
+  container-type: inline-size; position: relative; height: 100%; overflow: hidden; border-radius: 2rem;
+  background: var(--m-paper); color: var(--m-ink); display: flex; flex-direction: column;
+}
+/* Inner sizes are in em of a width-relative font, so the whole UI scales with the phone. */
+.phone-screen > * { font-size: 5.4cqw; }
+.phone-status { display: flex; align-items: center; justify-content: space-between; padding: .7em 1.4em .35em; font-size: 4.2cqw; font-weight: 700; }
+.phone-notch { width: 32%; height: 1.5em; border-radius: 1em; background: #141112; }
+.phone-signal { width: 1.8em; height: .7em; border-radius: .2em; background: linear-gradient(90deg, var(--m-ink) 70%, transparent 70%); box-shadow: 0 0 0 1px var(--m-ink); }
+.m-appbar { display: flex; align-items: center; justify-content: space-between; padding: .5em 1em .6em; }
+.m-appbar b { font-size: 1.25em; letter-spacing: -.01em; }
+.m-pill { padding: .25em .65em; border-radius: 1em; font-size: .78em; font-weight: 700; background: var(--m-soft); }
+
+/* ---------- Teazzi: QR menu → order → Moka POS ---------- */
+.m-tabs { display: flex; gap: .4em; padding: 0 1em .7em; font-size: 4.4cqw; }
+.m-tabs span { padding: .35em .8em; border-radius: 1em; border: 1px solid var(--m-line); }
+.m-tabs .is-on { background: var(--m-accent); border-color: var(--m-accent); color: #F4EDE1; }
+.tz-menu { list-style: none; margin: 0; padding: 0 .8em; display: grid; gap: .55em; }
+.tz-menu li { display: flex; align-items: center; gap: .65em; padding: .55em; border-radius: .9em; background: #fff; box-shadow: 0 1px 2px rgb(35 31 32 / .08); }
+.tz-cup { flex: none; width: 2.3em; height: 2.3em; border-radius: .7em; box-shadow: inset 0 -.5em 0 rgb(0 0 0 / .12); }
+.tz-name { flex: 1; min-width: 0; font-size: .82em; font-weight: 700; }
+.tz-name small { display: block; margin-top: .2em; font-weight: 500; opacity: .65; }
+.tz-add { display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--m-soft); font-weight: 800; }
+.tz-pick .tz-add { background: var(--m-accent); color: #F4EDE1; }
+.tz-cart { margin: auto .8em 1em; display: flex; justify-content: space-between; align-items: center; padding: .8em 1em; border-radius: 1em; background: var(--m-ink); color: #F4EDE1; font-size: .85em; }
+.tz-cart b { color: var(--m-gold); }
+.tz-pos { position: absolute; right: -.5rem; bottom: 22%; display: grid; justify-items: end; gap: .4rem; font-size: .78rem; font-weight: 700; }
+.tz-order, .tz-tag { padding: .4rem .7rem; border-radius: 999px; white-space: nowrap; box-shadow: 0 10px 20px -10px rgb(0 0 0 / .5); }
+.tz-order { background: var(--m-gold); color: var(--m-ink); }
+.tz-tag { background: var(--m-paper); color: var(--m-ink); }
+.tz-tag::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-right: .4rem; border-radius: 50%; background: #79B64C; }
+
+/* ---------- MapTrack: map, route, pins, report card ---------- */
+.mt-map {
+  position: relative; flex: 1; margin: .2em .6em .6em; border-radius: 1.2em; overflow: hidden;
+  background:
+    linear-gradient(90deg, transparent 47%, #fff 47% 53%, transparent 53%) 0 0 / 34% 30%,
+    linear-gradient(0deg, transparent 47%, #fff 47% 53%, transparent 53%) 0 0 / 34% 30%,
+    #E8EEDF;
+}
+.mt-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-river { fill: none; stroke: #BFD6E6; stroke-width: 7; }
+.mt-route { fill: none; stroke: var(--m-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 300; stroke-dashoffset: 0; }
+.mt-pin { position: absolute; width: 1.1em; height: 1.1em; margin: -.55em 0 0 -.55em; border-radius: 50%; background: var(--m-accent); border: .22em solid #fff; box-shadow: 0 2px 4px rgb(0 0 0 / .25); }
+.mt-pin--live { background: #E2552F; }
+.mt-pin--live::after { content: ""; position: absolute; inset: -.5em; border-radius: 50%; border: .15em solid #E2552F; opacity: 0; }
+.mt-search { position: absolute; top: .6em; left: .6em; right: .6em; padding: .55em .8em; border-radius: .8em; background: #fff; font-size: .78em; opacity: .9; box-shadow: 0 2px 6px rgb(0 0 0 / .1); }
+.mt-report { position: absolute; left: .7em; right: .7em; bottom: 1em; display: flex; align-items: center; gap: .7em; padding: .8em; border-radius: 1em; background: #fff; box-shadow: 0 10px 22px -8px rgb(0 0 0 / .3); }
+.mt-report b { display: block; font-size: .9em; }
+.mt-report small { font-size: .75em; opacity: .7; }
+.mt-dot { flex: none; width: 2em; height: 2em; border-radius: .6em; background: color-mix(in srgb, #E2552F 18%, #fff); box-shadow: inset 0 0 0 .55em #fff, inset 0 0 0 2em #E2552F; }
+
+/* ---------- Shopbot: chat bubbles ---------- */
+.sb-head { display: flex; align-items: center; gap: .6em; padding: .5em 1em .7em; border-bottom: 1px solid var(--m-line); }
+.sb-head b { display: block; font-size: .95em; }
+.sb-head small { font-size: .72em; color: #2F8A4E; }
+.sb-avatar { display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; background: var(--m-accent); color: #F4EDE1; font-weight: 800; }
+.sb-chat { flex: 1; display: flex; flex-direction: column; gap: .5em; padding: .8em; background: #EFE9DE; }
+.sb-msg { margin: 0; max-width: 78%; padding: .55em .75em; border-radius: .9em .9em .9em .25em; background: #fff; font-size: .8em; box-shadow: 0 1px 1px rgb(0 0 0 / .08); }
+.sb-me { align-self: flex-end; border-radius: .9em .9em .25em .9em; background: #D8F3C9; }
+.sb-input { display: flex; align-items: center; justify-content: space-between; margin: .6em; padding: .55em .9em; border-radius: 1.2em; background: #fff; font-size: .8em; color: rgb(35 31 32 / .55); }
+.sb-send { width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--m-accent); }
+
+/* ---------- Expense: weekly bar chart ---------- */
+.ex-total { padding: 0 1em .6em; }
+.ex-total small { display: block; font-size: .75em; opacity: .65; }
+.ex-total b { display: block; font-size: 1.9em; letter-spacing: -.02em; }
+.ex-total span { font-size: .72em; font-weight: 700; color: #2F8A4E; }
+.ex-chart { display: flex; align-items: flex-end; gap: 4%; height: 38%; margin: .4em 1em 0; padding: .6em; border-radius: 1em; background: #fff; }
+.ex-chart span { flex: 1; height: var(--h); border-radius: .35em .35em .15em .15em; background: color-mix(in srgb, var(--m-accent) 30%, #fff); transform-origin: 50% 100%; }
+.ex-chart .is-peak { background: var(--m-accent); }
+.ex-days { display: flex; gap: 4%; margin: .35em 1.6em 0; font-size: .65em; opacity: .55; }
+.ex-days span { flex: 1; text-align: center; }
+.ex-legend { list-style: none; margin: .8em 1em; padding: 0; display: grid; gap: .45em; font-size: .78em; }
+.ex-legend li { display: flex; align-items: center; gap: .55em; }
+.ex-legend i { width: .7em; height: .7em; border-radius: .2em; background: var(--m-accent); }
+.ex-legend li + li i { background: var(--m-gold); }
+.ex-legend b { margin-left: auto; }
+
+/* ---------- Stoqu: stock list, one count ticking down ---------- */
+.sq-list { list-style: none; margin: 0; padding: 0 .8em; display: grid; gap: .45em; }
+.sq-list li { display: flex; align-items: center; gap: .6em; padding: .55em; border-radius: .85em; background: #fff; box-shadow: 0 1px 2px rgb(35 31 32 / .08); }
+.sq-thumb { flex: none; width: 2em; height: 2em; border-radius: .55em; background: var(--m-soft); }
+.sq-list li:nth-child(2n) .sq-thumb { background: color-mix(in srgb, var(--m-accent) 22%, #fff); }
+.sq-name { flex: 1; min-width: 0; font-size: .8em; font-weight: 700; }
+.sq-name small { display: block; margin-top: .15em; font-weight: 500; opacity: .55; }
+.sq-count { font-variant-numeric: tabular-nums; font-size: .95em; }
+.sq-live { box-shadow: 0 0 0 .12em var(--m-accent), 0 6px 14px -8px rgb(0 0 0 / .35); }
+.sq-ticker { display: inline-block; height: 1.2em; overflow: hidden; color: var(--m-accent); }
+.sq-ticker span { display: grid; }
+.sq-ticker i { font-style: normal; line-height: 1.2em; }
+.sq-ticker span { transform: translateY(-3.6em); }
+.sq-scan { margin: auto .8em 1em; padding: .8em; border-radius: 1em; text-align: center; font-size: .85em; font-weight: 700; background: var(--m-accent); color: #F4EDE1; }
+
+/* ---------- Placement ---------- */
+.project-slide .slide-visual .mockup { max-height: 100%; }
+.project-slide .slide-visual .phone { width: min(15.5rem, 100%, 34vh); }
+/* Side project cards: the phone peeks up out of a band in the project's accent. */
+.side-mock {
+  position: relative; display: block; height: 6.5rem; margin: -.25rem -.25rem .25rem; overflow: hidden; border-radius: 10px;
+  background: radial-gradient(120% 90% at 50% 110%, color-mix(in srgb, var(--accent) 70%, #fff), var(--accent));
+}
+.side-mock .mockup { --m-accent: var(--accent); position: absolute; left: 0; right: 0; top: .9rem; }
+.side-mock .phone { width: 8.5rem; }
+@media (max-width: 700px) {
+  .intro-portrait { width: min(9rem, 42vw); margin-top: .5rem; }
+  .intro-badge {
+  display: block; font-size: .75rem; right: -2.5rem; bottom: .5rem; }
+  .project-slide .slide-visual { align-self: start; mask-image: linear-gradient(#000 75%, transparent); }
+  .project-slide .slide-visual .phone { width: min(10rem, 44vw); }
+  .tz-pos { right: 0; bottom: auto; top: 30%; font-size: .68rem; }
+  .side-mock { display: none; }
+}
+@media (max-height: 760px) and (min-width: 701px) {
+  .side-mock { height: 4.5rem; }
+}
+
+/* ---------- Motion: active paged card only ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .deck[data-deck="paged"] [data-active] .mockup * { animation-duration: 5s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.4, 0, .2, 1); animation-fill-mode: both; }
+
+  /* Teazzi: + pulses, cart rises, order chip travels to the POS tag. */
+  .deck[data-deck="paged"] [data-active] .mockup-teazzi .tz-pick .tz-add { animation-name: tz-press; }
+  .deck[data-deck="paged"] [data-active] .mockup-teazzi .tz-cart { animation-name: tz-cart; }
+  .deck[data-deck="paged"] [data-active] .mockup-teazzi .tz-order { animation-name: tz-order; }
+  .deck[data-deck="paged"] [data-active] .mockup-teazzi .tz-tag { animation-name: tz-tag; }
+
+  /* MapTrack: route draws, live pin pulses, report card slides up. */
+  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-route { animation-name: mt-route; }
+  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-pin--live::after { animation: mt-ping 1.6s ease-out infinite; }
+  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-report { animation-name: mt-report; }
+
+  /* Shopbot: bubbles arrive one by one. */
+
+  /* Expense: bars grow in sequence. */
+  .deck[data-deck="paged"] [data-active] .mockup-expense .ex-chart span { animation-name: ex-bar; animation-delay: calc(var(--i) * .12s); }
+
+  /* Stoqu: the live count ticks 24 → 21. */
+  .deck[data-deck="paged"] [data-active] .mockup-stoqu .sq-ticker span { animation-name: sq-tick; animation-timing-function: steps(1, end); }
+  .deck[data-deck="paged"] [data-active] .mockup-stoqu .sq-live { animation-name: sq-glow; }
+}
+
+@keyframes tz-press { 0%, 12% { transform: scale(1); } 16% { transform: scale(.8); } 22%, 100% { transform: scale(1); } }
+@keyframes tz-cart { 0%, 18% { transform: translateY(150%); opacity: 0; } 28%, 88% { transform: none; opacity: 1; } 100% { transform: translateY(150%); opacity: 0; } }
+@keyframes tz-order { 0%, 36% { transform: translate(-6rem, 3rem) scale(.7); opacity: 0; } 50% { opacity: 1; } 60%, 88% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+@keyframes tz-tag { 0%, 58% { transform: scale(1); } 64% { transform: scale(1.08); } 72%, 100% { transform: scale(1); } }
+
+@keyframes mt-route { 0% { stroke-dashoffset: 300; } 45%, 100% { stroke-dashoffset: 0; } }
+@keyframes mt-ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(1.8); opacity: 0; } }
+@keyframes mt-report { 0%, 40% { transform: translateY(140%); opacity: 0; } 52%, 90% { transform: none; opacity: 1; } 100% { transform: translateY(140%); opacity: 0; } }
+
+@keyframes sb-msg { 0% { transform: translateY(.6em) scale(.96); opacity: 0; } 8%, 88% { transform: none; opacity: 1; } 96%, 100% { opacity: 0; } }
+
+@keyframes ex-bar { 0% { transform: scaleY(.05); } 35%, 85% { transform: scaleY(1); } 100% { transform: scaleY(.05); } }
+
+@keyframes sq-tick { 0% { transform: translateY(0); } 30% { transform: translateY(-1.2em); } 55% { transform: translateY(-2.4em); } 80%, 100% { transform: translateY(-3.6em); } }
+@keyframes sq-glow { 0%, 100% { box-shadow: 0 0 0 .12em var(--m-accent), 0 6px 14px -8px rgb(0 0 0 / .35); } 50% { box-shadow: 0 0 0 .22em var(--m-accent), 0 10px 20px -8px rgb(0 0 0 / .35); } }

@@ -3,6 +3,7 @@ import { usePortfolio } from '../home/PortfolioContext';
 import { useZoomNavigate } from './useZoomNavigate';
 import { paletteStyle } from './ProjectSlide';
 import { SlidePages } from './SlidePages';
+import { mockupFor } from './mockups';
 
 export function SideProjectsSlide() {
   const { lang, ui } = usePortfolio();
@@ -19,16 +20,20 @@ export function SideProjectsSlide() {
           label={ui.sideProjects}
           listClassName="side-grid"
           idOf={project => `work-${project.slug}`}
-          render={project => (
+          render={project => {
+            const Mockup = mockupFor(project.slug);
+            return (
             <li key={project.slug}>
               <a className="side-card" id={`work-${project.slug}`} href={`/work/${project.slug}/`} data-zoom-source={project.slug} onClick={e => zoom(e, project.slug)} style={paletteStyle(project)}>
+                {Mockup && <span className="side-mock"><Mockup /></span>}
                 <span className="slide-kicker">{[site.companies[project.companyId].name, project.year].join(' · ')}</span>
                 <span className="side-title">{project.title}</span>
                 <span className="side-desc">{localized(project.description, lang)}</span>
                 <span className="slide-more">{ui.viewDetail}</span>
               </a>
             </li>
-          )}
+            );
+          }}
         />
         </div>
       </div>

@@ -132,3 +132,6 @@ test('secondary text and chips pass AA on every card',()=>{
   }
   assert.match(css,/\.slide\[data-card\] \.chips li \{ background: transparent;/,'chips are outlined, not tinted');
 });
+test('introNowBadge exists in en and id',()=>{
+  for (const locale of ['en','id']) assert.ok(original.copy[locale].introNowBadge?.trim(),`copy.${locale}.introNowBadge`);
+});
