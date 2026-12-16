@@ -43,6 +43,7 @@ test('unsafe URLs, duplicate slugs, missing translations, and invalid dates have
     [s=>s.articles=[],/at least one article/],
     [s=>s.profile.timezone='Moon/Sea',/IANA timezone/],
     [s=>s.projects[0].diagram={nodes:[{id:'a',label:'A',tone:'accent'}],edges:[['a','zz']]},/diagram.edges/],
+    [s=>s.projects[0].diagram={nodes:[{id:'a',label:'A',tone:'accent'},{id:'b',label:'B',tone:'ink'}],edges:[['a','b'],['b','a']]},/diagram.edges/],
     [s=>s.projects[0].palette={accent:'blue'},/palette.accent/],
     [s=>s.projects[0].oneLiner=[],/oneLiner/],
   ]) {

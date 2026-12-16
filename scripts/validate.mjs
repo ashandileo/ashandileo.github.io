@@ -108,6 +108,15 @@ export function validate(site) {
           diagram.edges.forEach((edge,n)=>{
             if (!Array.isArray(edge) || edge.length !== 2 || !edge.every(id=>ids.has(id))) fail(`${key}.diagram.edges[${n}]`,'must be a [from, to] pair of node ids');
           });
+          const indeg=new Map([...ids].map(id=>[id,0]));
+          diagram.edges.forEach(([,to])=>indeg.set(to,indeg.get(to)+1));
+          const queue=[...ids].filter(id=>!indeg.get(id));
+          let seen=0;
+          while (queue.length) {
+            const id=queue.pop(); seen++;
+            diagram.edges.forEach(([from,to])=>{ if (from===id && !(indeg.set(to,indeg.get(to)-1).get(to))) queue.push(to); });
+          }
+          if (seen!==ids.size) fail(`${key}.diagram.edges`,'must not contain a cycle');
         }
         if (item.stack !== undefined) {
           if (!Array.isArray(item.stack) || !item.stack.length) fail(`${key}.stack`,'must be a non-empty list of tools');

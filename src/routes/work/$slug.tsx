@@ -32,26 +32,18 @@ function CaseStudy({ project }: { project: (typeof site.projects)[number] }) {
   const style = p ? ({ '--accent': p.accent, '--accent-2': p.accent2, '--accent-3': p.accent3 } as CSSProperties) : undefined;
   const kicker = [site.companies[project.companyId].name, project.period ?? project.year].join(' · ');
   return (
-    <>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <main className="article-shell" id="main">
-        <article data-work-hero={project.slug} style={style}>
-          <p className="work-kicker" style={{ color: 'var(--accent)' }}>{kicker}</p>
-          <h1 id="work-title" tabIndex={-1}>{project.title}</h1>
-          <p className="work-one-liner">{en(project.oneLiner ?? project.description)}</p>
-          {project.problem && <section><h2>Problem</h2><p>{en(project.problem)}</p></section>}
-          {project.built?.map(g => (
-            <section key={en(g.title)}>
-              <h2>{en(g.title)}</h2>
-              <ul>{g.items.map(i => <li key={en(i)}>{en(i)}</li>)}</ul>
-            </section>
-          ))}
-          {project.diagram && p && <section><FlowDiagram diagram={project.diagram} palette={p} /></section>}
-          {project.stack && <ul className="work-stack" aria-label="Stack">{project.stack.map(t => <li key={t}>{t}</li>)}</ul>}
-          <p><a href={`/#work-${project.slug}`}>← Back to portfolio</a></p>
-        </article>
-      </main>
-    </>
+    <ArticleShell heading={project.title} description={en(project.oneLiner ?? project.description)} heroSlug={project.slug} articleStyle={style} kicker={kicker}
+      footer={<a href={`/#work-${project.slug}`}>← Back to portfolio</a>}>
+      {project.problem && <section><h2>Problem</h2><p>{en(project.problem)}</p></section>}
+      {project.built?.map(g => (
+        <section key={en(g.title)}>
+          <h2>{en(g.title)}</h2>
+          <ul>{g.items.map(i => <li key={en(i)}>{en(i)}</li>)}</ul>
+        </section>
+      ))}
+      {project.diagram && p && <section><FlowDiagram diagram={project.diagram} palette={p} /></section>}
+      {project.stack && <ul className="work-stack" aria-label="Stack">{project.stack.map(t => <li key={t}>{t}</li>)}</ul>}
+    </ArticleShell>
   );
 }
 

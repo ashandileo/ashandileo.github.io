@@ -31,7 +31,7 @@ export function FlowDiagram({ diagram, palette }: { diagram: Diagram; palette: P
         return (
           <g key={n.id}>
             <rect x={p.x} y={p.y} width={W} height={H} rx={10} fill={fill[n.tone]} />
-            <text x={p.x + W / 2} y={p.y + H / 2} textAnchor="middle" dominantBaseline="central" fill="#fff" fontSize={13} fontWeight={600}>{n.label}</text>
+            <text x={p.x + W / 2} y={p.y + H / 2} textAnchor="middle" dominantBaseline="central" fill={n.tone === 'accent2' ? '#231F20' : '#fff'} fontSize={13} fontWeight={600}>{n.label}</text>
           </g>
         );
       })}
