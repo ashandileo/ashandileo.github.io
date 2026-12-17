@@ -187,3 +187,6 @@ test('prerendered homepage lists every article',{skip:!built&&'run npm run build
   const text=fs.readFileSync(path.join(dist,'index.html'),'utf8').replace(/&#(39|x27);/g,"'").replace(/&amp;/g,'&');
   for (const a of original.articles) assert.ok(text.includes(a.title),a.title);
 });
+test('every English copy key is translated in id and zh',()=>{
+  for (const l of ['id','zh']) for (const k of Object.keys(original.copy.en)) assert.ok(original.copy[l][k],`copy.${l}.${k}`);
+});

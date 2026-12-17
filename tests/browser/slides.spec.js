@@ -723,3 +723,14 @@ test('writing shelf shows every article without widening the page', async ({ pag
   await expect(page.locator('#book-lineup article')).toHaveCount(site.articles.length);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
 });
+
+test('story stepper keeps keyboard focus when a step button disables', async ({ page }) => {
+  await page.goto('/#work-maptrack');
+  await page.locator('#work-maptrack .story-open').click();
+  const dialog = page.locator('dialog.story-dialog[open]');
+  const next = dialog.locator('.story-dialog-next');
+  while (await next.isEnabled()) { await next.focus(); await page.keyboard.press('Enter'); }
+  await expect(dialog.locator('.story-dialog-prev')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(next).toBeEnabled();
+});

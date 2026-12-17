@@ -92,7 +92,9 @@
       "skillsHeading": "Yang saya kerjakan",
       "seeStory": "Lihat cerita →",
       "aboutMe": "Tentang saya",
-      "downloadCv": "Unduh CV ↓"
+      "downloadCv": "Unduh CV ↓",
+      "loadingRole": "Desain & pengembangan",
+      "loadingDetail": "Tempat bereksperimen dengan loading state dan umpan balik antarmuka."
     },
     "zh": {
       "role": "软件产品工程师，从数据模型到界面。",
@@ -130,7 +132,8 @@
       "skillsHeading": "我做什么",
       "seeStory": "查看故事 →",
       "aboutMe": "关于我",
-      "downloadCv": "下载简历 ↓"
+      "downloadCv": "下载简历 ↓",
+      "introNowBadge": "现就职于 Zero One Group"
     }
   },
   "projects": [

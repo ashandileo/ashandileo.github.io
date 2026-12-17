@@ -16,6 +16,18 @@ export function StoryDialog({ story, slug, onClose, position, onPrev, onNext }: 
     if (story && !dialog.open) dialog.showModal();
     if (!story && dialog.open) dialog.close();
   }, [story]);
+  // When the step button just used disables itself (first/last story), focus moves to the other one,
+  // so a keyboard user never drops out of the dialog.
+  const lastStep = useRef<'prev' | 'next' | null>(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    const used = lastStep.current;
+    lastStep.current = null;
+    if (!dialog || !used) return;
+    const same = dialog.querySelector<HTMLButtonElement>(`.story-dialog-${used}`);
+    const other = dialog.querySelector<HTMLButtonElement>(`.story-dialog-${used === 'next' ? 'prev' : 'next'}`);
+    (same && !same.disabled ? same : other)?.focus();
+  }, [story]);
   const Visual = story?.visual ? mockupFor(story.visual) : undefined;
   const onClick = (e: MouseEvent<HTMLDialogElement>) => {
     // Never let a click reach the card link or the deck's zoom handler.
@@ -36,9 +48,9 @@ export function StoryDialog({ story, slug, onClose, position, onPrev, onNext }: 
           <a className="story-dialog-more" href={`/work/${slug}/#${story.id}`}>{ui.readMore}</a>
           {position && (onPrev || onNext) && (
             <div className="story-dialog-steps">
-              <button type="button" className="story-dialog-prev" aria-label={ui.previousStory} disabled={!onPrev} onClick={onPrev}>←</button>
+              <button type="button" className="story-dialog-prev" aria-label={ui.previousStory} disabled={!onPrev} onClick={() => { lastStep.current = 'prev'; onPrev?.(); }}>←</button>
               <span className="story-dialog-count">{position.index + 1} / {position.total}</span>
-              <button type="button" className="story-dialog-next" aria-label={ui.nextStory} disabled={!onNext} onClick={onNext}>→</button>
+              <button type="button" className="story-dialog-next" aria-label={ui.nextStory} disabled={!onNext} onClick={() => { lastStep.current = 'next'; onNext?.(); }}>→</button>
             </div>
           )}
         </div>
