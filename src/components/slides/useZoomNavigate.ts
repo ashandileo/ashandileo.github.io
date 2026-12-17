@@ -42,7 +42,7 @@ export function useZoomNavigate(): (event: MouseEvent<HTMLAnchorElement>, slug: 
       void goTo(router, slug);
       return;
     }
-    const card = event.currentTarget;
+    const card = event.currentTarget.closest<HTMLElement>('.project-card') ?? event.currentTarget;
     const rect = card.getBoundingClientRect();
     const accent = getComputedStyle(card).getPropertyValue('--accent').trim() || '#231F20';
     const overlay = document.createElement('div');

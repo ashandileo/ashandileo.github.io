@@ -466,9 +466,8 @@ test('previous card peeks', async ({ page }, testInfo) => {
 
 test('every project slide has a decorative mockup', async ({ page }) => {
   await page.goto('/');
-  for (const id of ['work-teazzi', 'work-maptrack']) {
-    await expect(page.locator(`#${id} .slide-visual .mockup[aria-hidden="true"]`)).toHaveCount(1);
-  }
+  await expect(page.locator('#work-teazzi .slide-visual .mockup[aria-hidden="true"]')).toHaveCount(1);
+  await expect(page.locator('#work-maptrack .slide-visual .mockup')).toHaveCount(1);
 });
 
 test('mockups are still under reduced motion', async ({ page }, testInfo) => {
@@ -534,4 +533,33 @@ test('opening is skipped for deep links and reduced motion', async ({ page }) =>
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('.opener')).toBeHidden({ timeout: 100 });
+});
+
+test('MapTrack menu switches the phone screen without leaving the slide', async ({ page }) => {
+  await page.goto('/#work-maptrack');
+  await page.waitForTimeout(1300);
+  const slide = page.locator('#work-maptrack');
+  await expect(slide.locator('[data-screen]')).toHaveAttribute('data-screen', 'map');
+  for (const id of ['form', 'offline', 'report', 'map']) {
+    const button = slide.locator(`[data-feature="${id}"]`);
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(slide.locator('.mt-menu [aria-pressed="true"]')).toHaveCount(1);
+    await expect(slide.locator('[data-screen]')).toHaveAttribute('data-screen', id);
+  }
+  await expect(page).toHaveURL(/#work-maptrack$/);
+  // Map: search, pick an asset, see its details.
+  await slide.locator('.mt-search').click();
+  await slide.locator('.mt-field input').fill('grinder');
+  await expect(slide.locator('.mt-sheet li')).toHaveCount(1);
+  await slide.locator('.mt-sheet li button').click();
+  await expect(slide.locator('.mt-report')).toContainText('Angle Grinder PT-03');
+  await expect(slide.locator('.mt-pin--live')).toHaveAttribute('aria-label', 'Angle Grinder PT-03');
+  // Forms: a photo of a paper form becomes fields.
+  await slide.locator('[data-feature="form"]').click();
+  await slide.locator('.mt-cta').click();
+  await expect(slide.locator('.mt-fields li')).toHaveCount(5, { timeout: 4000 });
+  await expect(page).toHaveURL(/#work-maptrack$/);
+  await slide.locator('.slide-oneliner').click({ force: true });
+  await expect(page).toHaveURL(/\/work\/maptrack\/$/);
 });

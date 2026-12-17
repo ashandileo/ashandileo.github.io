@@ -1,8 +1,8 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, MouseEvent } from 'react';
 import { localized, site, type Project } from '../../lib/site';
 import { usePortfolio } from '../home/PortfolioContext';
 import { useZoomNavigate } from './useZoomNavigate';
-import { mockupFor } from './mockups';
+import { isInteractiveMockup, mockupFor } from './mockups';
 
 export const paletteStyle = (project: Project) => {
   const p = project.palette;
@@ -19,18 +19,26 @@ export function ProjectSlide({ project }: { project: Project }) {
   const titleId = `work-${project.slug}-title`;
   const Mockup = mockupFor(project.slug);
   const kicker = [site.companies[project.companyId].name, project.period ?? project.year].join(' · ');
-  return (
-    <section className="slide project-slide" id={`work-${project.slug}`} data-slide data-card="project" aria-labelledby={titleId} style={cardStyle(project)}>
-      <a className={`project-card slide-inner${Mockup ? '' : ' slide-inner--single'}`} href={`/work/${project.slug}/`} data-zoom-source={project.slug} onClick={e => zoom(e, project.slug)}>
-        <div className="slide-text">
+  const interactive = isInteractiveMockup(project.slug);
+  const cardClass = `project-card slide-inner${Mockup ? '' : ' slide-inner--single'}`;
+  const link = { href: `/work/${project.slug}/`, 'data-zoom-source': project.slug, onClick: (e: MouseEvent<HTMLAnchorElement>) => zoom(e, project.slug) };
+  const content = (
+    <>
+      <div className="slide-text">
         <p className="slide-kicker">{kicker}</p>
         <h2 id={titleId} className="slide-title">{project.title}</h2>
         <p className="slide-oneliner">{localized(project.oneLiner ?? project.description, lang)}</p>
         {project.stack && <ul className="chips" aria-label={ui.stack}>{project.stack.map(t => <li key={t}>{t}</li>)}</ul>}
-        <span className="slide-more">{ui.viewDetail}</span>
-        </div>
-        {Mockup && <div className="slide-visual"><Mockup /></div>}
-      </a>
+        {interactive
+          ? <a className="slide-more slide-more--cover" aria-describedby={titleId} {...link}>{ui.viewDetail}</a>
+          : <span className="slide-more">{ui.viewDetail}</span>}
+      </div>
+      {Mockup && <div className="slide-visual"><Mockup /></div>}
+    </>
+  );
+  return (
+    <section className="slide project-slide" id={`work-${project.slug}`} data-slide data-card="project" aria-labelledby={titleId} style={cardStyle(project)}>
+      {interactive ? <div className={cardClass}>{content}</div> : <a className={cardClass} {...link}>{content}</a>}
     </section>
   );
 }

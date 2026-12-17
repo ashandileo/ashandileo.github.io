@@ -15,5 +15,8 @@ const registry: Record<string, ComponentType> = {
   'stoqu-inamawangi': StoquMockup,
 };
 
+/** Mockups with their own controls; their card cannot be one big link. */
+export const isInteractiveMockup = (slug: string) => slug === 'maptrack';
+
 /** The decorative product mockup for a project, if one is drawn. */
 export const mockupFor = (slug: string): ComponentType | undefined => registry[slug];

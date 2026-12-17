@@ -87,6 +87,80 @@
 .mt-report small { font-size: .75em; opacity: .7; }
 .mt-dot { flex: none; width: 2em; height: 2em; border-radius: .6em; background: color-mix(in srgb, #E2552F 18%, #fff); box-shadow: inset 0 0 0 .55em #fff, inset 0 0 0 2em #E2552F; }
 
+/* Feature menu (left) and the screens it switches between. */
+.mt-demo { display: flex; align-items: center; justify-content: center; gap: clamp(1.5rem, 3vw, 3rem); width: 100%; }
+.mt-demo .mockup { width: auto; }
+.mt-menu { display: grid; gap: .5rem; flex: 0 1 14rem; min-width: 0; }
+.mt-menu button {
+  padding: .8rem 1.1rem; border: 1px solid transparent; border-radius: 16px; text-align: left; cursor: pointer;
+  font: inherit; line-height: 1.3; color: var(--card-ink); background: transparent; transition: background-color .2s, border-color .2s;
+}
+.mt-menu b, .mt-menu small { display: block; }
+.mt-menu small { margin-top: .15rem; font-size: .85rem; }
+.mt-menu button:hover { border-color: color-mix(in srgb, var(--card-ink) 45%, transparent); }
+.mt-menu button[aria-pressed="true"] { background: var(--card-ink); color: var(--card); }
+.mt-menu button:focus-visible { outline: 2px solid var(--card-ink); outline-offset: 3px; }
+/* The detail link covers the text column, so the copy stays clickable beside the menu. */
+.project-slide .slide-text:has(.slide-more--cover) { position: relative; }
+.slide-more--cover { text-decoration: none; }
+.slide-more--cover::after { content: ""; position: absolute; inset: 0; }
+.slide-more--cover:hover { text-decoration: underline; }
+
+.mockup-maptrack { pointer-events: auto; }
+:where(.mockup-maptrack) button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: inherit; }
+.mt-layer { position: absolute; inset: 0; transition: transform .6s cubic-bezier(.4, 0, .2, 1); }
+.mt-layer::before { content: ""; position: absolute; inset: -100%; background:
+    linear-gradient(90deg, transparent 47%, #fff 47% 53%, transparent 53%) 0 0 / 17% 15%,
+    linear-gradient(0deg, transparent 47%, #fff 47% 53%, transparent 53%) 0 0 / 17% 15%, #E8EEDF; }
+.mockup-maptrack .mt-pin { padding: 0; border: .22em solid #fff; background: var(--m-accent); transition: transform .3s; }
+.mockup-maptrack .mt-pin--live { background: #E2552F; transform: scale(1.35); }
+.mockup-maptrack .mt-pin--live::after { animation: mt-ping 1.6s ease-out infinite; }
+.mockup-maptrack .mt-search { text-align: left; color: rgb(35 31 32 / .6); }
+.mt-report > span:nth-child(2) { flex: 1; min-width: 0; }
+.mt-report small { display: block; }
+.mockup-maptrack .mt-report { animation: mt-enter .35s ease-out both; }
+.mockup-maptrack .mt-close { align-self: flex-start; font-size: 1.2em; line-height: 1; opacity: .5; }
+.mt-sheet { position: absolute; inset: 2.4em 0 0; z-index: 2; display: flex; flex-direction: column; background: var(--m-paper); animation: mt-enter .25s ease-out both; }
+.mt-field { display: flex; gap: .5em; align-items: center; margin: .3em .8em .5em; }
+.mt-field input { flex: 1; min-width: 0; padding: .55em .8em; border: 1px solid var(--m-line); border-radius: .8em; background: #fff; font: inherit; font-size: .82em; color: var(--m-ink); outline-color: var(--m-accent); }
+.mt-field button { font-size: .75em; font-weight: 700; color: var(--m-accent); }
+.mt-count { margin: 0 1.1em .4em; font-size: .68em; opacity: .6; }
+.mt-sheet .mt-list { overflow: auto; }
+.mt-sheet .mt-list li { padding: 0; }
+.mt-sheet .mt-list li button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: .5em; padding: .9em .8em; }
+.mt-fields li { animation: mt-enter .35s ease-out both; animation-delay: calc(var(--i) * .12s); }
+.mt-ai { background: #E7E2FB; color: #4B36A8; }
+.mt-photo { position: relative; overflow: hidden; margin: .2em 1em; padding: 1em .9em 2.2em; display: grid; gap: .55em; border-radius: .3em; background: #F7F3E8; transform: rotate(-2deg); box-shadow: 0 8px 18px -8px rgb(0 0 0 / .35); font-family: "Courier New", monospace; font-size: .72em; }
+.mt-photo-title { font-weight: 700; border-bottom: 1px solid var(--m-ink); padding-bottom: .4em; }
+.mt-photo-row { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--m-line); padding-bottom: .3em; }
+.mt-photo-row i { font-style: normal; }
+.mt-photo small { position: absolute; left: 0; right: 0; bottom: .6em; text-align: center; font-family: system-ui, sans-serif; opacity: .65; }
+.mt-scanline { position: absolute; left: 0; right: 0; height: 2.5em; top: 0; background: linear-gradient(transparent, color-mix(in srgb, #7C5CF0 35%, transparent)); border-bottom: 2px solid #7C5CF0; animation: mt-scan .9s ease-in-out infinite alternate; }
+.mockup-maptrack .mt-cta { display: block; width: auto; text-align: center; }
+.mockup-maptrack .mt-cta:disabled { opacity: .7; cursor: progress; }
+.mt-screen { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.mt-list { list-style: none; margin: 0; padding: 0 .8em; display: grid; gap: .65em; }
+.mt-list li { display: flex; align-items: center; justify-content: space-between; gap: .5em; padding: 1.05em .8em; border-radius: .85em; background: #fff; box-shadow: 0 1px 2px rgb(35 31 32 / .08); font-size: .92em; font-weight: 600; }
+.mt-list small { display: block; margin-top: .15em; font-weight: 500; opacity: .65; }
+.mt-list i { flex: none; padding: .25em .65em; border-radius: 1em; font-style: normal; font-size: .85em; font-weight: 700; }
+.mt-ok { background: #DDF1DF; color: #1E6B3A; }
+.mt-bad { background: #FBDDD3; color: #A5341A; }
+.mt-note { margin: .7em .8em 0; padding: .7em .8em; border-radius: .85em; background: #FFF3D6; font-size: .92em; }
+.mt-note small { display: block; margin-bottom: .2em; font-weight: 700; }
+.mt-cta { margin: auto .8em 1.2em; padding: .8em; border-radius: 1em; text-align: center; font-size: .85em; font-weight: 700; background: var(--m-accent); color: #F4EDE1; }
+.mt-net { display: grid; margin: 0 .8em .7em; font-size: .75em; font-weight: 700; text-align: center; }
+.mt-net span { grid-area: 1 / 1; padding: .65em; border-radius: .9em; }
+.mt-net-on { background: #DDF1DF; color: #1E6B3A; }
+.mt-net-off { background: var(--m-ink); color: #F4EDE1; opacity: 0; }
+.mt-paper { flex: 1; margin: .2em 1.2em 1.2em; padding: 1.3em 1.1em; display: flex; flex-direction: column; gap: .75em; border-radius: .4em; background: #fff; box-shadow: 0 8px 20px -8px rgb(0 0 0 / .3); }
+.mt-paper b { font-size: .9em; }
+.mt-paper small { font-size: .7em; opacity: .7; }
+.mt-rule { height: .15em; background: var(--m-accent); }
+.mt-line { height: .4em; border-radius: .2em; background: var(--m-line); transform-origin: 0 50%; }
+.mt-table { display: grid; grid-template-columns: 1fr 1fr; gap: .15em; flex: 1; margin-top: .4em; }
+.mt-table i { min-height: 1.3em; background: var(--m-soft); }
+.mt-sign { align-self: flex-end; margin-top: .3em; font-size: .75em; font-weight: 700; color: var(--m-accent); }
+
 /* ---------- Shopbot: chat bubbles ---------- */
 .sb-head { display: flex; align-items: center; gap: .6em; padding: .5em 1em .7em; border-bottom: 1px solid var(--m-line); }
 .sb-head b { display: block; font-size: .95em; }
@@ -162,6 +236,19 @@
   .side-mock { height: 4.5rem; }
 }
 
+/* No room beside the phone: the menu becomes one row above it. */
+@media (max-width: 1100px) {
+  .mt-demo { flex-direction: column; gap: 1rem; }
+  .mt-menu { flex: none; display: flex; justify-content: center; gap: .35rem; max-width: 100%; }
+  .mt-menu button { min-height: 40px; padding: .4rem .8rem; border-radius: 999px; border-color: color-mix(in srgb, var(--card-ink) 45%, transparent); font-size: .85rem; }
+  .mt-menu small { display: none; }
+  .project-slide .mt-demo .phone { --pw: min(15.5rem, 30vh); }
+}
+@media (max-width: 700px) {
+  .mt-demo { gap: .75rem; padding-top: 3px; }
+  .project-slide .mt-demo .phone { --pw: 10.5rem; }
+}
+
 /* ---------- Motion: active paged card only ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .deck[data-deck="paged"] [data-active] .mockup * { animation-duration: 5s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.4, 0, .2, 1); animation-fill-mode: both; }
@@ -173,9 +260,14 @@
   .deck[data-deck="paged"] [data-active] .mockup-teazzi .tz-tag { animation-name: tz-tag; }
 
   /* MapTrack: route draws, live pin pulses, report card slides up. */
-  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-route { animation-name: mt-route; }
-  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-pin--live::after { animation: mt-ping 5s ease-out infinite both; }
-  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-report { animation-name: mt-report; }
+  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-pin--live::after { animation: mt-ping 1.6s ease-out infinite; }
+  /* Entrances play once; the shared mockup rule above would loop them. */
+  .deck[data-deck="paged"] [data-active] .mockup-maptrack :is(.mt-sheet, .mt-report, .mt-fields li) { animation-name: mt-enter; animation-iteration-count: 1; animation-duration: .35s; }
+
+  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-screen { animation: mt-enter .35s ease-out 1 both; }
+  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-net-off { animation-name: mt-net; }
+  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-sync { animation-name: mt-sync; animation-delay: calc(var(--i) * .2s); }
+  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-line { animation-name: mt-line; animation-delay: calc(var(--i) * .15s); }
 
   /* Shopbot: bubbles arrive one by one. */
   .deck[data-deck="paged"] [data-active] .mockup-shopbot .sb-msg { animation-name: sb-msg; animation-duration: 6s; animation-delay: calc(var(--i) * .9s); }
@@ -195,8 +287,15 @@
 
 @keyframes mt-route { 0% { stroke-dashoffset: 300; } 45%, 100% { stroke-dashoffset: 0; } }
 /* Two soft pings per 5 s loop, timed after the route finishes drawing. */
-@keyframes mt-ping { 0%, 45% { transform: scale(.6); opacity: 0; } 46% { transform: scale(.6); opacity: .9; } 62% { transform: scale(1.8); opacity: 0; } 70% { transform: scale(.6); opacity: .9; } 86%, 100% { transform: scale(1.8); opacity: 0; } }
+@keyframes mt-ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2); opacity: 0; } }
+@keyframes mt-ping-old { 0%, 45% { transform: scale(.6); opacity: 0; } 46% { transform: scale(.6); opacity: .9; } 62% { transform: scale(1.8); opacity: 0; } 70% { transform: scale(.6); opacity: .9; } 86%, 100% { transform: scale(1.8); opacity: 0; } }
 @keyframes mt-report { 0%, 40% { transform: translateY(140%); opacity: 0; } 52%, 90% { transform: none; opacity: 1; } 100% { transform: translateY(140%); opacity: 0; } }
+
+@keyframes mt-scan { to { top: calc(100% - 2.5em); } }
+@keyframes mt-enter { from { transform: translateY(.8em); opacity: 0; } }
+@keyframes mt-net { 0%, 40% { opacity: 1; } 48%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes mt-sync { 0%, 44% { opacity: 0; } 52%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes mt-line { 0% { transform: scaleX(0); } 20%, 92% { transform: none; } 100% { transform: scaleX(0); } }
 
 @keyframes sb-msg { 0% { transform: translateY(.6em) scale(.96); opacity: 0; } 8%, 88% { transform: none; opacity: 1; } 96%, 100% { opacity: 0; } }
 
