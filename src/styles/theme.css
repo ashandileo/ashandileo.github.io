@@ -44,7 +44,7 @@ html:has(.deck:not([data-deck="paged"])) { scroll-snap-type: y proximity; scroll
 .slide-oneliner { font-size: clamp(1.1rem, 2.2vw, 1.6rem); line-height: 1.4; color: var(--ink-muted); max-width: 40rem; margin: 0 0 2rem; }
 .slide-body { max-width: 40rem; color: var(--ink-muted); margin: 0 0 2rem; }
 /* Sits above the .slide-more--cover overlay so the buttons stay clickable. */
-.story-chain { position: relative; z-index: 1; list-style: none; padding: 0; margin: 0 0 2rem; max-width: 40rem; display: grid; gap: .5rem; }
+.story-chain { position: relative; z-index: 2; list-style: none; padding: 0; margin: 0 0 2rem; max-width: 40rem; display: grid; gap: .5rem; }
 .story { border-left: 3px solid var(--accent-2); padding-left: .85rem; }
 .story-toggle { display: flex; align-items: baseline; gap: .5rem; width: 100%; padding: .15rem 0; border: 0; background: none; color: inherit; font: inherit; font-size: clamp(1rem, 1.6vw, 1.2rem); font-weight: 600; line-height: 1.35; text-align: left; cursor: pointer; transition: opacity .2s ease; }
 .story-toggle:hover { opacity: .8; }

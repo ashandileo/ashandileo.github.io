@@ -24,7 +24,9 @@ export function ProjectSlide({ project }: { project: Project }) {
   const stories = project.stories?.length ? project.stories : undefined;
   // A card with stories holds buttons, so it cannot itself be a link.
   const interactive = isInteractiveMockup(project.slug) || !!stories;
-  const cardClass = `project-card slide-inner${Mockup ? '' : ' slide-inner--single'}`;
+  // With a non-interactive mockup the cover link spans the whole card, so the mockup still opens the detail page.
+  const coverCard = !!stories && !isInteractiveMockup(project.slug);
+  const cardClass = `project-card slide-inner${Mockup ? '' : ' slide-inner--single'}${coverCard ? ' project-card--cover' : ''}`;
   const link = { href: `/work/${project.slug}/`, 'data-zoom-source': project.slug, onClick: (e: MouseEvent<HTMLAnchorElement>) => zoom(e, project.slug) };
   const content = (
     <>

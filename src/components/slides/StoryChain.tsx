@@ -10,7 +10,6 @@ export function StoryChain({ stories }: { stories: Story[] }) {
   const toggle = (e: MouseEvent<HTMLButtonElement>, i: number) => {
     // Never let a click reach the card link or the deck's zoom handler.
     e.stopPropagation();
-    e.preventDefault();
     setOpen(prev => {
       const next = new Set(prev);
       if (next.has(i)) next.delete(i); else next.add(i);

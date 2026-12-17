@@ -605,12 +605,18 @@ test('stories expand on the work slides', async ({ page }, testInfo) => {
   await page.keyboard.press('Enter');
   await expect(third).toHaveAttribute('aria-expanded', 'false');
 
+  // Story clicks never navigate; the mockup (non-story part of the card) does.
+  await expect(page).toHaveURL(/#work-teazzi$/);
+  await page.reload(); // collapsed stories keep the mockup fully in view on mobile
+  const mockup = sec.locator('.slide-visual');
+  await mockup.click({ force: true }); // the cover link overlays it, so the click lands on the link
+  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
+
   await page.goto('/#work-maptrack');
   const url = page.url();
   const mt = page.locator('#work-maptrack .story-chain .story button').first();
   await mt.click();
   await expect(mt).toHaveAttribute('aria-expanded', 'true');
-  await page.waitForTimeout(500);
-  expect(page.url()).toBe(url);
+  await expect(page).toHaveURL(url);
   await expect(page.locator('#side-projects .story-chain')).toHaveCount(0);
 });

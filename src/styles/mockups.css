@@ -102,6 +102,10 @@
 .mt-menu button:focus-visible { outline: 2px solid var(--card-ink); outline-offset: 3px; }
 /* The detail link covers the text column, so the copy stays clickable beside the menu. */
 .project-slide .slide-text:has(.slide-more--cover) { position: relative; }
+/* Without an interactive mockup the overlay spans the whole card, so the mockup links too. */
+.project-card--cover { position: relative; }
+.project-card--cover .slide-more--cover::after { z-index: 1; } /* above the (masked, so stacking) mockup; stories sit at z-index 2 */
+.project-slide .project-card--cover .slide-text:has(.slide-more--cover) { position: static; }
 .slide-more--cover { text-decoration: none; }
 .slide-more--cover::after { content: ""; position: absolute; inset: 0; }
 .slide-more--cover:hover { text-decoration: underline; }
@@ -224,6 +228,8 @@
     -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent);
   }
   .deck[data-deck="paged"] .project-slide .slide-visual .mockup { max-height: none; }
+  /* The mobile card is shorter than its content, so the phone hangs above it; stretch the overlay up to meet it. */
+  .project-card--cover .slide-more--cover::after { inset: -4rem 0 0; }
   .project-slide .slide-visual .phone { --pw: 10.5rem; }
   .tz-pos { right: -2.4rem; top: 22%; font-size: .68rem; }
   .side-mock { height: 6rem; }
