@@ -627,3 +627,16 @@ test('story popup opens from the work slides', async ({ page }, testInfo) => {
   await expect(page).toHaveURL(url);
   await expect(page.locator('#side-projects .story-chain')).toHaveCount(0);
 });
+
+test('story visuals are decorative: nothing inside them takes focus', async ({ page }) => {
+  await page.goto('/#work-maptrack');
+  await page.locator('#work-maptrack .story-chain .story button').last().click();
+  const visual = page.locator('dialog.story-dialog[open] .story-dialog-visual');
+  await expect(visual.locator('button').first()).toBeAttached();
+  await visual.locator('button').first().focus();
+  expect(await visual.evaluate(v => v.contains(document.activeElement))).toBe(false);
+  await page.goto('/work/maptrack/#map');
+  const section = page.locator('#map .story-section-visual');
+  await section.locator('button').first().focus();
+  expect(await section.evaluate(v => v.contains(document.activeElement))).toBe(false);
+});

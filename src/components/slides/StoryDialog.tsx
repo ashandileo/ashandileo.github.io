@@ -28,7 +28,7 @@ export function StoryDialog({ story, slug, onClose }: { story: Story | null; slu
           <h3 id={titleId} className="story-dialog-title">
             {story.icon && <span aria-hidden="true">{story.icon} </span>}{localized(story.title, lang)}
           </h3>
-          {Visual && <div className="story-dialog-visual" aria-hidden="true"><Visual /></div>}
+          {Visual && <div className="story-dialog-visual" aria-hidden="true" inert><Visual /></div>}
           <p className="story-dialog-body">{localized(story.body, lang)}</p>
           <a className="story-dialog-more" href={`/work/${slug}/#${story.id}`}>{ui.readMore}</a>
         </div>

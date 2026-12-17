@@ -20,7 +20,7 @@ export function StorySections({ project }: { project: Project }) {
           <section key={story.id} id={story.id} className="story-section">
             {story.icon && <p className="story-section-icon" aria-hidden="true">{story.icon}</p>}
             <h2>{en(story.title)}</h2>
-            {Visual && <div className="story-section-visual" aria-hidden="true"><Visual /></div>}
+            {Visual && <div className="story-section-visual" aria-hidden="true" inert><Visual /></div>}
             {story.long.map(paragraph => <p key={en(paragraph)}>{en(paragraph)}</p>)}
           </section>
         );
