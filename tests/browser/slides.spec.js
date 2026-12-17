@@ -547,7 +547,8 @@ test('opening is skipped for deep links and reduced motion', async ({ page }) =>
   await expect(page.locator('.opener')).toBeHidden({ timeout: 100 });
 });
 
-test('MapTrack menu switches the phone screen without leaving the slide', async ({ page }) => {
+test('MapTrack menu switches the phone screen without leaving the slide', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile', 'Project mockups are hidden on phones (bento layout)');
   await page.goto('/#work-maptrack');
   await page.waitForTimeout(1300);
   const slide = page.locator('#work-maptrack');

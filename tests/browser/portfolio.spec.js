@@ -28,10 +28,10 @@ test('portfolio renders slides, changes language, opens a cover and follows proj
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
   await page.locator('#language-toggle').click();
   await page.locator('[data-locale="id"]').click();
-  await expect(page.locator('#work-maptrack .story-title').first()).toContainText('Saya freelance untuk MapTrack');
+  await expect(page.locator('#work-maptrack .slide-oneliner')).toContainText('Membantu tim lapangan');
   await page.locator('#language-toggle').click();
   await page.locator('[data-locale="en"]').click();
-  await expect(page.locator('#work-maptrack .story-title').first()).toContainText('I freelanced for MapTrack');
+  await expect(page.locator('#work-maptrack .slide-oneliner')).toContainText('Helping field teams');
   await expect(page.getByRole('button',{name:/theme/i})).toHaveCount(0);
   await expect(page.locator('html')).not.toHaveAttribute('data-theme',/.*/);
   await openSection(page,'writing');
