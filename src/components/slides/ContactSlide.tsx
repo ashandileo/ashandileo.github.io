@@ -18,6 +18,7 @@ export function ContactSlide() {
             {site.socials.map(link => (
               <a key={link.url} className="selection-control" href={link.url} target="_blank" rel="noreferrer"><ActionContent html={link.label} /></a>
             ))}
+            <a className="selection-control contact-cv" href="/assets/documents/Ashandi_Leonadi_CV_2026.pdf" target="_blank" rel="noopener" type="application/pdf"><ActionContent><Copy k="downloadCv" as="span" className="action-label" /></ActionContent></a>
           </nav>
         </div>
         <div className="colophon">

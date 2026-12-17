@@ -706,3 +706,19 @@ test('experience tile opens its summary', async ({ page }, testInfo) => {
   await expect(dialog).toHaveCount(0);
   await expect(second).toBeFocused();
 });
+
+test('contact offers email, linkedin, github and cv', async ({ page }) => {
+  const site = JSON.parse(readFileSync(new URL('../../content/site.json', import.meta.url), 'utf8'));
+  await page.goto('/#contact');
+  await expect(page.locator('#contact .email-link')).toContainText(site.profile.email);
+  for (const s of site.socials) await expect(page.locator(`#contact .socials a[href="${s.url}"]`)).toHaveCount(1);
+  await expect(page.locator('#contact .contact-cv')).toHaveAttribute('href', /\.pdf$/);
+  await expect(page.locator('#contact .contact-cv')).toContainText(site.copy.en.downloadCv);
+});
+
+test('writing shelf shows every article without widening the page', async ({ page }) => {
+  const site = JSON.parse(readFileSync(new URL('../../content/site.json', import.meta.url), 'utf8'));
+  await page.goto('/#writing');
+  await expect(page.locator('#book-lineup article')).toHaveCount(site.articles.length);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+});

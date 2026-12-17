@@ -183,3 +183,7 @@ test('validator rejects a missing zh skill line',()=>{
   assert.throws(()=>validate(clone),/skills\[0\]\.line/);
 });
 test('articles: at least three',()=>{ assert.ok(original.articles.length>=3); });
+test('prerendered homepage lists every article',{skip:!built&&'run npm run build first'},()=>{
+  const text=fs.readFileSync(path.join(dist,'index.html'),'utf8').replace(/&#(39|x27);/g,"'").replace(/&amp;/g,'&');
+  for (const a of original.articles) assert.ok(text.includes(a.title),a.title);
+});

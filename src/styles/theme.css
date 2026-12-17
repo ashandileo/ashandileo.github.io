@@ -481,3 +481,16 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
 .exp-tile-role { font-size: .9rem; opacity: .85; }
 .exp-tile::after { content: '\2197'; align-self: flex-end; opacity: .7; }
 .exp-dialog .chips { margin-top: .25rem; }
+
+/* Writing: three covers share the row; on phones the row scrolls inside the card. */
+.writing-visual .book-lineup { gap: 1.25rem; }
+.writing-visual .publication { --book-h: min(40svh, 320px); }
+@media (max-width: 1100px) { .writing-visual .publication { --book-h: min(30svh, 240px); } }
+@media (max-width: 700px) {
+  .writing-visual .book-lineup { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; max-width: calc(100vw - 4rem); }
+  .writing-visual .publication { scroll-snap-align: start; }
+}
+@media (min-width: 701px) {
+  .slide[data-card="writing"] > .slide-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .writing-visual .publication { --book-h: min(36svh, 300px); }
+}
