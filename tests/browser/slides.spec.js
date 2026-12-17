@@ -348,7 +348,9 @@ test.describe('horizontal sub-pages', () => {
     await page.goto('/#experience');
     await expect(active(page)).toHaveAttribute('id', 'experience');
     const n = await itemCount(page, 'experience');
-    const pageCount = Math.ceil(n / 2);
+    // SlidePages shows one role per page on short phones (visible height up to 760px), two otherwise.
+    const perPage = await page.evaluate(() => matchMedia('(max-height: 760px)').matches ? 1 : 2);
+    const pageCount = Math.ceil(n / perPage);
     await expect(page.locator('#experience [data-pages-dots] button')).toHaveCount(pageCount);
     await expect(page.locator('#experience [data-pages-dots] button').first()).toHaveAttribute('aria-current', 'true');
 
@@ -685,4 +687,22 @@ test.describe('phone bento', () => {
       expect(bad, id).toEqual([]);
     }
   });
+});
+
+test('experience tile opens its summary', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Tiles show in the paged desktop deck');
+  const site = JSON.parse(readFileSync(new URL('../../content/site.json', import.meta.url), 'utf8'));
+  await page.goto('/#experience');
+  const tiles = page.locator('#experience .exp-tile');
+  await expect(tiles).toHaveCount(site.experience.length);
+  const second = tiles.nth(1);
+  const period = (await second.locator('.tile-meta').textContent()).trim();
+  const entry = site.experience.find(e => e.period === period);
+  await second.click();
+  const dialog = page.locator('dialog.exp-dialog[open]');
+  await expect(dialog).toContainText(entry.role);
+  await expect(dialog).toContainText(entry.period);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(second).toBeFocused();
 });

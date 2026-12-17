@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { companyHTML, site } from '../../lib/site';
 import { CopyAction } from '../home/Writing';
 import { Copy, Html, usePortfolio } from '../home/PortfolioContext';
+import { Modal } from './Modal';
 import { SlidePages } from './SlidePages';
 
 type Experience = (typeof site.experience)[number];
@@ -24,10 +25,15 @@ const entries: Entry[] = site.experience
 
 export function ExperienceSlide() {
   const { t, ui } = usePortfolio();
-  const [selected, setSelected] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
   const chips = (item: Experience) =>
     item.stack && <ul className="chips" aria-label={ui.stack}>{item.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>;
-  const current = entries[selected];
+  const current = entries[selected ?? 0];
+  const close = () => {
+    const i = selected;
+    setSelected(null);
+    if (i !== null) document.getElementById(`exp-tile-${i}`)?.focus({ preventScroll: true });
+  };
 
   return (
     <section className="slide experience-slide" id="experience" data-slide data-card="experience" aria-labelledby="experience-title">
@@ -35,34 +41,30 @@ export function ExperienceSlide() {
         <div className="slide-text">
         <Copy k="experienceHeading" as="h2" id="experience-title" className="slide-title" />
 
-        {/* Desktop, paged deck: a scannable list of roles with one detail panel. */}
-        <div className="exp-explorer">
-          <ul className="exp-list">
-            {entries.map(({ item }, i) => (
-              <li key={i}>
-                <button
-                  type="button"
-                  className="exp-role"
-                  aria-current={i === selected ? 'true' : undefined}
-                  aria-controls="exp-detail"
-                  onClick={() => setSelected(i)}
-                  onMouseEnter={() => setSelected(i)}
-                  onFocus={() => setSelected(i)}
-                >
-                  <span className="exp-role-title">{item.role}</span>
-                  <span className="exp-role-meta">{site.companies[item.companyId].name} · {item.period}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <div className="exp-detail" id="exp-detail" aria-live="polite">
-            <span className="timeline-period">{current.item.period}</span>
-            <h3 className="timeline-role">{current.item.role}</h3>
-            <Html as="p" className="timeline-company" html={companyHTML(current.item.companyId)} />
-            <Html as="p" className="timeline-summary" html={t(`experience${current.index}Summary`)} />
-            {chips(current.item)}
-          </div>
+        {/* Desktop, paged deck: one tile per role, newest first; a tile opens its story in a popup. */}
+        <div className="exp-explorer bento exp-bento">
+          {entries.map(({ item }, i) => (
+            <button
+              key={i}
+              id={`exp-tile-${i}`}
+              type="button"
+              className={`tile tile--${i === 0 ? 'plain' : 'glass'} exp-tile`}
+              aria-haspopup="dialog"
+              onClick={e => { e.stopPropagation(); setSelected(i); }}
+            >
+              <span className="tile-meta">{item.period}</span>
+              <span className="tile-title">{site.companies[item.companyId].name}</span>
+              <span className="exp-tile-role">{item.role}</span>
+            </button>
+          ))}
         </div>
+        <Modal open={selected !== null} titleId="exp-dialog-title" onClose={close} className="exp-dialog">
+          <span className="timeline-period">{current.item.period}</span>
+          <h3 id="exp-dialog-title" className="story-dialog-title">{current.item.role}</h3>
+          <Html as="p" className="timeline-company" html={companyHTML(current.item.companyId)} />
+          <Html as="p" className="story-dialog-body" html={t(`experience${current.index}Summary`)} />
+          {chips(current.item)}
+        </Modal>
 
         {/* Phone (horizontal pages), no-JS and reduced motion: the full timeline. */}
         <SlidePages

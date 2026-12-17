@@ -470,3 +470,14 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
   .project-head .slide-oneliner { font-size: .92rem; }
   .story-open { padding: .45rem .9rem; font-size: .9rem; }
 }
+
+/* Experience tiles (desktop paged deck) */
+@media (min-width: 701px) {
+  .deck[data-deck="paged"] .exp-explorer.exp-bento { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 1rem 0 .5rem; }
+}
+.exp-tile { min-height: 11rem; border: 1px solid color-mix(in srgb, var(--card-ink) 14%, transparent); justify-content: space-between; }
+.exp-tile.tile--plain { color: #231F20; background: #F4EDE1; }
+.exp-tile .tile-title { font-size: 1.25rem; }
+.exp-tile-role { font-size: .9rem; opacity: .85; }
+.exp-tile::after { content: '\2197'; align-self: flex-end; opacity: .7; }
+.exp-dialog .chips { margin-top: .25rem; }
