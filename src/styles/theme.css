@@ -180,6 +180,8 @@ html:has(.deck), body:has(.deck) { background: #16130F; }
 /* Masthead sits on the stage, above the intro card. */
 .intro-slide { padding-top: 4.5rem; }
 .deck-masthead, .deck-masthead .language-toggle { color: #F4EDE1; }
+/* The base open/hover state is a cream fill, which would hide the cream label here. */
+.deck-masthead .language-toggle:hover, .deck-masthead .language-toggle[aria-expanded=true] { color: #F4EDE1; background: rgb(244 237 225 / .16); }
 .deck-dots { color: #F4EDE1; }
 /* Fallback (no JS / reduced motion): the same cards stacked with gaps. */
 .deck:not([data-deck="paged"]) { padding: 0 clamp(.6rem, 2vw, 2rem); }
@@ -286,5 +288,5 @@ body { background: var(--bg); color: var(--ink); }
   /* Sub-page controls sit above the deck dots. */
   .deck[data-deck="paged"] .pages-controls { margin-top: .75rem; }
 }
-/* Company logos are drawn for light backgrounds; on dark cards render them as solid cream/white marks. */
-.slide[data-card]:is([data-card="experience"], [data-card="side"], [data-card="contact"], [data-card="project"]) .inline-company img { filter: brightness(0) invert(1); opacity: .92; }
+/* Company logos are drawn for light backgrounds; on dark cards render them as solid white marks (the base multiply blend would hide white). */
+.slide[data-card]:is([data-card="experience"], [data-card="side"], [data-card="contact"], [data-card="project"]) .inline-company img { filter: brightness(0) invert(1); opacity: .92; mix-blend-mode: normal; }
