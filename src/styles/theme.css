@@ -290,3 +290,5 @@ body { background: var(--bg); color: var(--ink); }
 }
 /* Company logos are drawn for light backgrounds; on dark cards render them as solid white marks (the base multiply blend would hide white). */
 .slide[data-card]:is([data-card="experience"], [data-card="side"], [data-card="contact"], [data-card="project"]) .inline-company img { filter: brightness(0) invert(1); opacity: .92; mix-blend-mode: normal; }
+/* The independent/freelance mark is a filled tile with letters: invert it to a light tile instead of flattening it to white. */
+.slide[data-card]:is([data-card="experience"], [data-card="side"], [data-card="contact"], [data-card="project"]) .inline-company img[src$="independent.svg"] { filter: invert(1); }
