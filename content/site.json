@@ -268,9 +268,9 @@
       "experienceIndex": 1,
       "role": "Software Product Engineer",
       "palette": {
-        "accent": "#1F6F6B",
+        "accent": "#111827",
         "accent2": "#E07A3F",
-        "accent3": "#3B4A6B"
+        "accent3": "#3B82F6"
       },
       "description": [
         "Helping field teams track assets and file reports without paperwork or reliable signal.",

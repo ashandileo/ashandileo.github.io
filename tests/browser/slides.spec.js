@@ -563,10 +563,12 @@ test('MapTrack menu switches the phone screen without leaving the slide', async 
   await slide.locator('.mt-field input').fill('grinder');
   await expect(slide.locator('.mt-sheet li')).toHaveCount(1);
   await slide.locator('.mt-sheet li button').click();
-  await expect(slide.locator('.mt-report')).toContainText('Angle Grinder PT-03');
-  await expect(slide.locator('.mt-pin--live')).toHaveAttribute('aria-label', 'Angle Grinder PT-03');
+  await expect(slide.locator('.mt-report')).toContainText('#88 - Makita 9566CV Angle Grinder');
+  await expect(slide.locator('.mt-pin--live')).toHaveAttribute('aria-label', '#88 - Makita 9566CV Angle Grinder');
   // Forms: a photo of a paper form becomes fields.
   await slide.locator('[data-feature="form"]').click();
+  await expect(slide.locator('.mt-cta')).toBeDisabled();
+  await slide.locator('.mt-browse').click();
   await slide.locator('.mt-cta').click();
   await expect(slide.locator('.mt-fields li')).toHaveCount(5, { timeout: 4000 });
   await expect(page).toHaveURL(/#work-maptrack$/);

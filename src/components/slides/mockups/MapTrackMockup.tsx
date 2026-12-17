@@ -7,13 +7,14 @@ type Text = Record<Lang, string>;
 
 const menuLabel: Text = { en: 'MapTrack features', id: 'Fitur MapTrack', zh: 'MapTrack 功能' };
 
-type Asset = { id: string; name: string; kind: string; site: string; status: string; x: number; y: number };
+type Asset = { no: number; name: string; category: string; tag: string; person: string; site: string; status: string; x: number; y: number };
 const assets: Asset[] = [
-  { id: 'EX-04', name: 'Excavator EX-04', kind: 'Heavy plant', site: 'Clyde North Stage 4', status: 'On site', x: 74, y: 26 },
-  { id: 'UT-11', name: 'Toyota HiLux UT-11', kind: 'Vehicle', site: 'Dandenong Yard', status: 'Moving', x: 22, y: 34 },
-  { id: 'PT-03', name: 'Angle Grinder PT-03', kind: 'Power tool', site: 'Werribee Drainage', status: 'Assigned', x: 30, y: 82 },
-  { id: 'GN-02', name: 'Generator GN-02', kind: 'Equipment', site: 'Dandenong Workshop', status: 'In repair', x: 68, y: 62 },
+  { no: 104, name: 'Hilti TE 30 Rotary Hammer', category: 'Power tool', tag: '8a41c2', person: 'Liam Carter', site: 'Docklands Tower, Level 6', status: 'Deployed', x: 72, y: 24 },
+  { no: 215, name: 'Toyota 8FGU25 Forklift', category: 'Forklift', tag: 'd2fd8b', person: 'Priya Nair', site: 'Laverton North Warehouse', status: 'Deployed', x: 46, y: 58 },
+  { no: 88, name: 'Makita 9566CV Angle Grinder', category: 'Power tool', tag: '5c90e1', person: 'Josh Kowalski', site: 'Werribee Drainage Upgrade', status: 'Deployed', x: 26, y: 80 },
+  { no: 312, name: 'Honda EU22i Generator', category: 'Generator', tag: 'f13a07', person: 'Mei Lin Tan', site: 'Dandenong Workshop', status: 'In repair', x: 80, y: 66 },
 ];
+const title = (a: Asset) => `#${a.no} - ${a.name}`;
 
 const MapScreen = () => {
   const [searching, setSearching] = useState(false);
@@ -25,37 +26,51 @@ const MapScreen = () => {
     if (searching && window.matchMedia('(hover: hover)').matches) input.current?.focus({ preventScroll: true });
   }, [searching]);
   const q = query.trim().toLowerCase();
-  const found = assets.filter(a => !q || `${a.name} ${a.kind} ${a.site}`.toLowerCase().includes(q));
+  const found = assets.filter(a => !q || `${title(a)} ${a.category} ${a.person} ${a.site}`.toLowerCase().includes(q));
   const pick = (a: Asset) => { setPicked(a); setSearching(false); setQuery(''); };
-  const pan = picked ? { transform: `translate(${50 - picked.x}%, ${42 - picked.y}%)` } : undefined;
+  const pan = picked ? { transform: `translate(${50 - picked.x}%, ${30 - picked.y}%) scale(1.15)` } : undefined;
   return (
     <>
       <div className="mt-map">
         <div className="mt-layer" style={pan}>
-          <svg viewBox="0 0 100 160" preserveAspectRatio="none" overflow="visible"><path className="mt-river" d="M-150 125 C -60 100, -20 130, 25 110 S 70 125, 110 100 S 200 80, 260 95" /></svg>
+          <svg viewBox="0 0 100 160" preserveAspectRatio="none" overflow="visible">
+            <path className="mt-bay" d="M-60 170 C -10 120, 30 150, 45 125 S 90 140, 160 170 Z" />
+            <path className="mt-road" d="M-60 40 L 160 70 M 10 -40 L 55 200 M -60 105 C 20 95, 60 110, 160 90 M 85 -40 C 70 40, 95 100, 75 200" />
+            <path className="mt-road mt-road--thin" d="M-60 15 L 160 25 M -60 75 L 160 50 M 30 -40 L 20 200 M 65 -40 L 60 200 M -60 135 L 160 120" />
+          </svg>
           {assets.map(a => (
-            <button key={a.id} type="button" aria-label={a.name} className={`mt-pin${picked?.id === a.id ? ' mt-pin--live' : ''}`} style={{ left: `${a.x}%`, top: `${a.y}%` }} onClick={() => pick(a)} />
+            <button key={a.no} type="button" aria-label={title(a)} className={`mt-pin${picked?.no === a.no ? ' mt-pin--live' : ''}`} style={{ left: `${a.x}%`, top: `${a.y}%` }} onClick={() => pick(a)} />
           ))}
         </div>
-        <button type="button" className="mt-search" onClick={() => setSearching(true)}>Search assets</button>
+        <button type="button" className="mt-search" onClick={() => setSearching(true)}><span>Search assets...</span><i>Filter</i></button>
       </div>
       {picked && !searching && (
-        <div className="mt-report" key={picked.id}>
-          <span className="mt-dot" />
-          <span><b>{picked.name}</b><small>{picked.kind} · {picked.status}</small><small>{picked.site}</small></span>
-          <button type="button" className="mt-close" aria-label="Close" onClick={() => setPicked(null)}>×</button>
+        <div className="mt-report" key={picked.no}>
+          <div className="mt-report-head">
+            <span className="mt-qr" />
+            <span><b>{title(picked)}</b><span className="mt-chips"><i>{picked.category}</i><i>{picked.tag}</i><i className="mt-status">{picked.status}</i></span></span>
+            <button type="button" className="mt-close" aria-label="Close" onClick={() => setPicked(null)}>×</button>
+          </div>
+          <dl className="mt-details">
+            <div><dt>Category</dt><dd>{picked.category}</dd></div>
+            <div><dt>Assigned to</dt><dd>{picked.person}</dd></div>
+            <div><dt>Location</dt><dd>{picked.site}</dd></div>
+          </dl>
         </div>
       )}
       {searching && (
         <div className="mt-sheet">
           <div className="mt-field">
-            <input ref={input} type="search" value={query} placeholder="Search assets" aria-label="Search assets" onChange={e => setQuery(e.target.value)} />
+            <input ref={input} type="search" value={query} placeholder="Search assets..." aria-label="Search assets" onChange={e => setQuery(e.target.value)} />
             <button type="button" onClick={() => { setSearching(false); setQuery(''); }}>Cancel</button>
           </div>
           <small className="mt-count">{found.length} assets</small>
-          <ul className="mt-list">
+          <ul className="mt-list mt-assets">
             {found.map(a => (
-              <li key={a.id}><button type="button" onClick={() => pick(a)}><span>{a.name}<small>{a.site}</small></span><i className="mt-ok">{a.status}</i></button></li>
+              <li key={a.no}><button type="button" onClick={() => pick(a)}>
+                <span className="mt-thumb" />
+                <span><b>{title(a)} <i className="mt-status">{a.status}</i></b><small>{a.category}</small><small className="mt-meta">{a.person} · {a.site}</small></span>
+              </button></li>
             ))}
           </ul>
         </div>
@@ -64,35 +79,47 @@ const MapScreen = () => {
   );
 };
 
-const fields = [['Tracks and rollers', 'Pass / Fail'], ['Hydraulic hoses', 'Pass / Fail'], ['Hour meter', 'Number'], ['Fault notes', 'Text'], ['Operator signature', 'Signature']] as const;
+const fields = [['Inspection date and time', 'Date Time'], ['Building / site', 'Location'], ['Level and position', 'Text'], ['Pressure gauge in green', 'Pass / Fail'], ['Inspector signature', 'Signature']] as const;
+const scopes = ['Asset', 'Person', 'Location', 'Task Procedure'];
 const FormScreen = () => {
   const [step, setStep] = useState<'idle' | 'scan' | 'done'>('idle');
+  const [scope, setScope] = useState(scopes[0]);
+  const [file, setFile] = useState(false);
   useEffect(() => {
     if (step !== 'scan') return;
     const t = window.setTimeout(() => setStep('done'), 1800);
     return () => window.clearTimeout(t);
   }, [step]);
-  return (
+  if (step === 'done') return (
     <>
-      <div className="m-appbar"><b>Custom form</b><span className="m-pill">{step === 'done' ? `${fields.length} fields` : 'Draft'}</span></div>
-      {step === 'done' ? (
-        <ul className="mt-list mt-fields">
-          {fields.map(([name, type], i) => (
-            <li key={name} style={{ '--i': i } as CSSProperties}><span>{name}<small>{type}</small></span><i className="mt-ai">AI</i></li>
-          ))}
-        </ul>
-      ) : (
-        <div className={`mt-photo${step === 'scan' ? ' is-scanning' : ''}`}>
-          <span className="mt-photo-title">EXCAVATOR PRE-START</span>
-          {fields.map(([name]) => <span key={name} className="mt-photo-row">{name}<i>☐</i></span>)}
-          {step === 'scan' && <span className="mt-scanline" />}
-          <small>{step === 'scan' ? 'Reading fields with AI…' : 'Photo of the paper form'}</small>
-        </div>
-      )}
-      <button type="button" className="mt-cta" disabled={step === 'scan'} onClick={() => setStep(step === 'done' ? 'idle' : 'scan')}>
-        {step === 'idle' ? 'Create fields with AI' : step === 'scan' ? 'Scanning…' : 'Scan another form'}
-      </button>
+      <div className="m-appbar"><b>Fire extinguisher inspection</b></div>
+      <div className="mt-chips mt-form-chips"><i>Draft</i><i>{scope}</i><i className="mt-status">AI prefilled</i></div>
+      <div className="mt-qhead"><span>Question</span><span>Type of response</span></div>
+      <ul className="mt-list mt-fields">
+        {fields.map(([name, type], i) => (
+          <li key={name} style={{ '--i': i } as CSSProperties}><span>{name}</span><i>{type}</i></li>
+        ))}
+      </ul>
+      <button type="button" className="mt-cta" onClick={() => { setStep('idle'); setFile(false); }}>Prefill another form</button>
     </>
+  );
+  return (
+    <div className="mt-modal">
+      <b className="mt-modal-title">Prefill Your Forms With AI</b>
+      <small>Upload a form image or PDF and let AI handle the details.</small>
+      <div className="mt-scopes" role="group" aria-label="Form available on">
+        {scopes.map(s => <button key={s} type="button" aria-pressed={s === scope} onClick={() => setScope(s)}>{s}</button>)}
+      </div>
+      <div className={`mt-drop${step === 'scan' ? ' is-scanning' : ''}`}>
+        {file ? <span className="mt-file">extinguisher-check.pdf</span> : <><b>Attach files</b><small>Drag a file here, or click to browse.</small></>}
+        {!file && <button type="button" className="mt-browse" onClick={() => setFile(true)}>+ Browse Files</button>}
+        {step === 'scan' && <><span className="mt-scanline" /><small>Reading fields with AI…</small></>}
+      </div>
+      <div className="mt-modal-foot">
+        <button type="button" disabled={step === 'scan'} onClick={() => setFile(false)}>Cancel</button>
+        <button type="button" className="mt-cta" disabled={!file || step === 'scan'} onClick={() => setStep('scan')}>{step === 'scan' ? 'Processing…' : 'Process Now'}</button>
+      </div>
+    </div>
   );
 };
 
