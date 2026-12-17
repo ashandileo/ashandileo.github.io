@@ -41,9 +41,9 @@
       "workHeading": "Built to be used",
       "openNotes": "Behind the design",
       "letsTalk": "Let’s talk",
-      "introThree": "Previously I built AI-assisted document generation and offline-first field applications for {company:maptrack} with Next.js, Supabase and OpenAI.",
-      "introTwo": "At {company:zeroone} I work fullstack on client products, building Teazzi's backend in Go, its frontend in TanStack Start, and its Moka POS integration for orders, payments and refunds, with QRIS checkout.",
-      "introOne": "I'm a software product engineer with six years of experience shipping production web and mobile products for clients in Indonesia and Australia.",
+      "introThree": "I'm also open to new opportunities, especially ....... (role / type of team / kind of product you're looking for).",
+      "introTwo": "Right now I'm at {company:zeroone}, working fullstack on client products like Teazzi, building the Go backend and the TanStack Start frontend. Before that, I helped field teams go paperless at {company:maptrack}.",
+      "introOne": "Hi, I'm Ashandi 👋 A software product engineer from Jakarta who has spent the last six years shipping web and mobile products for clients in Indonesia and Australia, from HR platforms and fleet tracking to F&B ordering.",
       "noteType": "02 / Room to read\nA quiet column. Space for the work to speak.",
       "role": "Software product engineer, from data model to interface.",
       "notePortrait": "01 / Hello\nAshandi, based in Jakarta.",
@@ -56,9 +56,9 @@
       "introNowBadge": "Kini di Zero One Group",
       "introOpenTo": "Terbuka untuk peluang baru",
       "role": "Software product engineer, dari model data sampai antarmuka.",
-      "introOne": "Saya software product engineer dengan pengalaman enam tahun membangun produk web dan mobile production untuk klien di Indonesia dan Australia.",
-      "introTwo": "Di {company:zeroone} saya bekerja fullstack di produk klien, membangun backend Teazzi dengan Go, frontend-nya dengan TanStack Start, serta integrasi Moka POS untuk pesanan, pembayaran, dan refund, dengan QRIS checkout.",
-      "introThree": "Sebelumnya saya membangun pembuatan dokumen berbasis AI dan aplikasi lapangan offline-first untuk {company:maptrack} dengan Next.js, Supabase, dan OpenAI.",
+      "introOne": "Halo, saya Ashandi 👋 Software product engineer dari Jakarta yang sudah enam tahun membangun produk web dan mobile untuk klien di Indonesia dan Australia, mulai dari platform HR, pelacakan armada, sampai pemesanan F&B.",
+      "introTwo": "Saat ini saya bekerja di {company:zeroone}, mengerjakan produk klien secara fullstack seperti Teazzi, membangun backend dengan Go dan frontend dengan TanStack Start. Sebelumnya, saya membantu tim lapangan meninggalkan kertas di {company:maptrack}.",
+      "introThree": "Saya juga sedang terbuka untuk peluang baru, terutama ....... (role / jenis tim / jenis produk yang kamu cari).",
       "letsTalk": "Mari ngobrol ↗",
       "openNotes": "Di balik desain",
       "workHeading": "Dibuat untuk dipakai",
@@ -87,9 +87,9 @@
     "zh": {
       "role": "软件产品工程师，从数据模型到界面。",
       "introOpenTo": "欢迎工作机会",
-      "introOne": "我是一名软件产品工程师，拥有六年为印度尼西亚和澳大利亚客户开发生产环境 Web 与移动产品的经验。",
-      "introTwo": "在 {company:zeroone}，我为客户产品做全栈开发：用 Go 构建 Teazzi 的后端，用 TanStack Start 构建前端，并开发用于订单、支付和退款的 Moka POS 集成，采用 QRIS checkout。",
-      "introThree": "此前，我使用 Next.js、Supabase 和 OpenAI 为 {company:maptrack} 构建了 AI 辅助文档生成和离线优先的外勤应用。",
+      "introOne": "你好，我是 Ashandi 👋 一名来自雅加达的软件产品工程师，六年来为印度尼西亚和澳大利亚的客户开发 Web 与移动产品，涵盖 HR 平台、车队追踪和餐饮点单。",
+      "introTwo": "目前我在 {company:zeroone} 为客户产品做全栈开发，例如 Teazzi：用 Go 构建后端，用 TanStack Start 构建前端。在此之前，我在 {company:maptrack} 帮助外勤团队实现无纸化。",
+      "introThree": "我也在寻找新的机会，尤其是 .......",
       "letsTalk": "聊一聊 ↗",
       "openNotes": "设计背后",
       "workHeading": "为使用而打造",
@@ -139,7 +139,8 @@
         "QR / mobile ordering for Teazzi outlets; orders go straight into the outlet's existing Moka POS."
       ],
       "oneLiner": [
-        "QR / mobile ordering for Teazzi outlets; orders go straight into the outlet's existing Moka POS."
+        "At Zero One Group I work as a fullstack engineer on Teazzi, a QR ordering app for Teazzi outlets. Alongside the product manager and designer, I build the Go API, the customer app and the back office, and I own the Moka POS integration that sends every paid order straight to the outlet's cashier. ....... (impact: number of outlets, orders, team size, etc.)",
+        "Di Zero One Group saya bekerja sebagai fullstack engineer di Teazzi, aplikasi pemesanan lewat QR untuk outlet Teazzi. Bersama product manager dan designer, saya membangun Go API, aplikasi pelanggan, dan back office, serta memegang integrasi Moka POS yang mengirim setiap pesanan yang sudah dibayar langsung ke kasir outlet. ....... (dampak: jumlah outlet, pesanan, ukuran tim, dll.)"
       ],
       "problem": [
         "Customers order and pay from their phone without the outlet changing its cashier system."
@@ -278,9 +279,8 @@
         "帮助外勤团队在没有纸质文件、也不依赖稳定信号的情况下追踪资产、提交报告。"
       ],
       "oneLiner": [
-        "Helping field teams track assets and file reports without paperwork or reliable signal.",
-        "Membantu tim lapangan melacak aset dan membuat laporan tanpa kertas dan tanpa bergantung pada sinyal.",
-        "帮助外勤团队在没有纸质文件、也不依赖稳定信号的情况下追踪资产、提交报告。"
+        "From 2024 to 2026 I freelanced for MapTrack, an Australian ....... company, as a Software Product Engineer working with ........ Field teams there tracked assets and filed reports without paperwork or reliable signal, so I built AI-generated PDF reports with OpenAI, an offline-first data layer, and an interactive asset map.",
+        "Dari 2024 sampai 2026 saya freelance untuk MapTrack, perusahaan ....... asal Australia, sebagai Software Product Engineer bersama ........ Tim lapangan mereka melacak aset dan membuat laporan tanpa kertas dan tanpa sinyal yang stabil, jadi saya membangun laporan PDF otomatis dengan OpenAI, data layer offline-first, dan peta aset interaktif."
       ],
       "built": [
         {
@@ -443,9 +443,8 @@
       "period": "Jun 2026 — Present",
       "location": "Remote (Jakarta) · Full-time",
       "summary": [
-        "Fullstack on client products: building Teazzi from backend to back office, and hardening Sampoerna's apps.",
-        "Fullstack di produk klien: membangun Teazzi dari backend sampai back office, dan memperkuat keamanan aplikasi Sampoerna.",
-        "为客户产品做全栈开发：从后端到后台管理系统构建 Teazzi，并加固 Sampoerna 的应用安全。"
+        "I joined Zero One Group as a Software Product Engineer, working fullstack on client products: building Teazzi from Go backend to back office, and fixing security findings across Sampoerna's apps. .......",
+        "Saya bergabung dengan Zero One Group sebagai Software Product Engineer, mengerjakan produk klien secara fullstack: membangun Teazzi dari backend Go sampai back office, dan memperbaiki temuan keamanan di aplikasi-aplikasi Sampoerna. ......."
       ],
       "highlights": [
         [
@@ -499,9 +498,8 @@
       "period": "Oct 2024 — May 2026",
       "location": "Remote (Australia) · Freelance",
       "summary": [
-        "Helping field teams track assets and file reports without paperwork or reliable signal.",
-        "Membantu tim lapangan melacak aset dan membuat laporan tanpa kertas dan tanpa bergantung pada sinyal.",
-        "帮助外勤团队在没有纸质文件、也不依赖稳定信号的情况下追踪资产、提交报告。"
+        "As a freelancer for MapTrack, I was the engineer they trusted with the hard parts: AI-generated reports, offline-first sync for field crews, and the asset map dispatchers use every day.",
+        "Sebagai freelancer untuk MapTrack, saya dipercaya memegang bagian tersulit: laporan otomatis berbasis AI, sinkronisasi offline-first untuk kru lapangan, dan peta aset yang dipakai dispatcher setiap hari."
       ],
       "highlights": [
         [
@@ -548,9 +546,8 @@
       "period": "Mar 2021 — Dec 2025",
       "location": "Remote (Jakarta) · Full-time",
       "summary": [
-        "Building web and mobile interfaces for Happy5 Performance and Happy5 Culture, and raising the frontend bar for the team.",
-        "Membangun antarmuka web dan mobile untuk Happy5 Performance dan Happy5 Culture, sekaligus menaikkan standar frontend tim.",
-        "为 Happy5 Performance 和 Happy5 Culture 构建 Web 与移动端界面，同时提升团队的前端水准。"
+        "After my internship I stayed at Happy5 for almost five years, building web and mobile interfaces for Happy5 Performance and Happy5 Culture, reviewing code and mentoring interns along the way.",
+        "Setelah magang, saya bertahan di Happy5 hampir lima tahun, membangun antarmuka web dan mobile untuk Happy5 Performance dan Happy5 Culture, sambil me-review kode dan membimbing intern."
       ],
       "highlights": [
         [
@@ -602,9 +599,8 @@
       "period": "May 2020 — Mar 2021",
       "location": "Remote (Jakarta) · Internship",
       "summary": [
-        "Where it started: shipping HR features real companies used, as an intern.",
-        "Awal perjalanan: merilis fitur HR yang dipakai perusahaan sungguhan, sebagai intern.",
-        "起点：作为实习生，上线了真实企业在使用的 HR 功能。"
+        "This is where it started: as an intern at Happy5, I shipped HR features real companies used, and was offered a full-time role at the end.",
+        "Di sinilah semuanya dimulai: sebagai intern di Happy5, saya merilis fitur HR yang dipakai perusahaan sungguhan, lalu diangkat menjadi karyawan full-time."
       ],
       "highlights": [
         [
@@ -630,9 +626,8 @@
       "period": "2021 — 2024",
       "location": "Remote · Freelance",
       "summary": [
-        "Short frontend engagements for ITHO Indostock, Rakamin Academy and Kodegiri.",
-        "Proyek frontend singkat untuk ITHO Indostock, Rakamin Academy, dan Kodegiri.",
-        "为 ITHO Indostock、Rakamin Academy 和 Kodegiri 完成的短期前端项目。"
+        "On the side, I took short frontend projects for ITHO Indostock, Rakamin Academy and Kodegiri. .......",
+        "Di sela-sela itu, saya mengambil proyek frontend singkat untuk ITHO Indostock, Rakamin Academy, dan Kodegiri. ......."
       ],
       "highlights": [
         [
