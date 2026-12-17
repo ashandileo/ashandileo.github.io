@@ -143,7 +143,7 @@ html:has(.deck), body:has(.deck) { background: #16130F; }
 .slide[data-card] { --card-ink: #231F20; --muted-mix: 94%; }
 .slide[data-card="intro"] { --card: #F4EDE1; }
 .slide[data-card="project"] { --card-ink: #F4EDE1; }
-.slide[data-card="experience"] { --card: #E3B75A; }
+.slide[data-card="experience"] { --card: #3E2F5B; --card-ink: #F4EDE1; }
 .slide[data-card="side"] { --card: #231F20; --card-ink: #F4EDE1; }
 .slide[data-card="writing"] { --card: #F2C9B8; }
 /* #E2552F darkened (same hue) to pass AA with cream text: 4.66:1. */
@@ -205,7 +205,7 @@ body:has(.deck[data-deck="paged"]) .deck-dots { position: fixed; right: 12px; to
   /* Dots: horizontal, bottom-center of the card, in the active card's ink. */
   body:has(.deck[data-deck="paged"]) .deck-dots { top: auto; right: auto; bottom: 22px; left: 50%; transform: translateX(-50%); grid-auto-flow: column; align-items: center; gap: 8px; }
   body:has(.deck[data-deck="paged"]) .deck-dots i.on { height: 8px; width: 22px; }
-  body:has(.deck [data-active]:is([data-card="intro"], [data-card="experience"], [data-card="writing"])) .deck-dots { color: #231F20; }
+  body:has(.deck [data-active]:is([data-card="intro"], [data-card="writing"])) .deck-dots { color: #231F20; }
 }
 
 /* Flow diagram keeps its natural size and scrolls inside its own box on narrow screens. */
@@ -286,3 +286,5 @@ body { background: var(--bg); color: var(--ink); }
   /* Sub-page controls sit above the deck dots. */
   .deck[data-deck="paged"] .pages-controls { margin-top: .75rem; }
 }
+/* Company logos are drawn for light backgrounds; on dark cards give them a small cream tile. */
+.slide[data-card]:is([data-card="experience"], [data-card="side"], [data-card="contact"], [data-card="project"]) .inline-company img { background: #F4EDE1; border-radius: 5px; padding: 2px; box-sizing: content-box; }

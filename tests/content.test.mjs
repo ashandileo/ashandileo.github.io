@@ -105,12 +105,12 @@ test('featured accents pass AA against cream',()=>{
     assert.ok(contrast(project.palette.accent,'#F4EDE1')>=4.5,`${project.slug} accent ${project.palette.accent} is ${contrast(project.palette.accent,'#F4EDE1').toFixed(2)}:1 on cream`);
   }
   // Card colors from theme.css. Contact is #E2552F darkened (same hue) to pass AA.
-  assert.ok(contrast('#E3B75A','#231F20')>=4.5,'experience card');
+  assert.ok(contrast('#3E2F5B','#F4EDE1')>=4.5,'experience card');
   assert.ok(contrast('#F2C9B8','#231F20')>=4.5,'writing card');
   assert.ok(contrast('#B94225','#F4EDE1')>=4.5,'contact card');
   assert.ok(contrast('#231F20','#F4EDE1')>=4.5,'side card');
   const css=fs.readFileSync(path.join(root,'src/styles/theme.css'),'utf8');
-  for (const hex of ['#E3B75A','#F2C9B8','#B94225','#16130F']) assert.ok(css.includes(hex),`theme.css uses ${hex}`);
+  for (const hex of ['#3E2F5B','#F2C9B8','#B94225','#16130F']) assert.ok(css.includes(hex),`theme.css uses ${hex}`);
 });
 
 // Mirrors theme.css: color-mix(in srgb, ink P%, card) is per-channel interpolation of sRGB values.
@@ -119,7 +119,7 @@ test('secondary text and chips pass AA on every card',()=>{
   const css=fs.readFileSync(path.join(root,'src/styles/theme.css'),'utf8');
   const defaultMix=Number(css.match(/\.slide\[data-card\] \{[^}]*--muted-mix: (\d+)%/)[1])/100;
   const contactMix=Number(css.match(/\[data-card="contact"\] \{[^}]*--muted-mix: (\d+)%/)[1])/100;
-  const cards=[['intro','#F4EDE1','#231F20',defaultMix],['experience','#E3B75A','#231F20',defaultMix],['side','#231F20','#F4EDE1',defaultMix],['writing','#F2C9B8','#231F20',defaultMix],['contact','#B94225','#F4EDE1',contactMix]];
+  const cards=[['intro','#F4EDE1','#231F20',defaultMix],['experience','#3E2F5B','#F4EDE1',defaultMix],['side','#231F20','#F4EDE1',defaultMix],['writing','#F2C9B8','#231F20',defaultMix],['contact','#B94225','#F4EDE1',contactMix]];
   for (const project of original.projects.filter(p=>p.featured)) {
     if (!project.palette) { assert.fail(`featured project ${project.slug} has no palette; its card color is undefined`); continue; }
     cards.push([project.slug,project.palette.accent,'#F4EDE1',defaultMix]);
