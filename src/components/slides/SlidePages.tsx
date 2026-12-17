@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 const PHONE = '(max-width: 700px)';
+const SHORT = '(max-height: 760px)';
 
 type PageDeltaEvent = CustomEvent<{ delta: 1 | -1 }>;
 
@@ -11,7 +12,8 @@ type PageDeltaEvent = CustomEvent<{ delta: 1 | -1 }>;
  */
 export function SlidePages<T>({
   items,
-  perPage,
+  perPage: perPageTall,
+  shortPerPage,
   label,
   render,
   listClassName,
@@ -20,6 +22,8 @@ export function SlidePages<T>({
 }: {
   items: T[];
   perPage: number;
+  /** Items per page on short phones (visible height up to 760px, e.g. Safari with toolbars). */
+  shortPerPage?: number;
   label: string;
   render: (item: T, index: number) => ReactNode;
   listClassName: string;
@@ -31,6 +35,8 @@ export function SlidePages<T>({
   const setAnchor = (el: HTMLElement | null) => { anchorRef.current = el; };
   const [active, setActive] = useState(false);
   const [page, setPage] = useState(0);
+  const [short, setShort] = useState(false);
+  const perPage = short && shortPerPage ? shortPerPage : perPageTall;
   const pageCount = Math.max(1, Math.ceil(items.length / perPage));
 
   const pageForHash = (): number => {
@@ -47,14 +53,17 @@ export function SlidePages<T>({
     const slide = anchor.closest<HTMLElement>('[data-slide]');
     const deck = anchor.closest<HTMLElement>('.deck');
     const mql = window.matchMedia(PHONE);
+    const shortMql = window.matchMedia(SHORT);
 
     const update = () => {
       setActive(mql.matches && deck?.dataset.deck === 'paged');
+      setShort(shortMql.matches);
       setPage(pageForHash());
     };
     update();
 
     mql.addEventListener('change', update);
+    shortMql.addEventListener('change', update);
     const observer = deck ? new MutationObserver(update) : undefined;
     if (deck) observer!.observe(deck, { attributes: true, attributeFilter: ['data-deck'] });
 
@@ -68,12 +77,13 @@ export function SlidePages<T>({
 
     return () => {
       mql.removeEventListener('change', update);
+      shortMql.removeEventListener('change', update);
       observer?.disconnect();
       slide?.removeEventListener('deckenter', onEnter);
       slide?.removeEventListener('deckpage', onPage);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pageCount]);
+  }, [pageCount, perPage]);
 
   if (!active) {
     const List = tag;

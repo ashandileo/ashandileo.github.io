@@ -76,6 +76,8 @@ html:has(.deck:not([data-deck="paged"])) { scroll-snap-type: y proximity; scroll
 .exp-detail .timeline-role { font-size: 1.4rem; }
 /* Focus moves to the slide title for screen readers; only show the ring to keyboard users. */
 .slide-title:focus:not(:focus-visible) { outline: none; }
+/* Safari treats programmatic focus as focus-visible; titles focused by the deck never show a ring. */
+.slide-title[tabindex="-1"]:focus { outline: none; }
 .side-grid { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; }
 .side-card { display: flex; flex-direction: column; gap: .5rem; height: 100%; box-sizing: border-box; padding: 1.5rem; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 12px; color: inherit; text-decoration: none; background: var(--surface); scroll-margin-top: 2rem; }
 .side-title { font-size: 1.5rem; font-weight: 700; }
@@ -276,6 +278,11 @@ body { background: var(--bg); color: var(--ink); }
   .contact-actions { order: 0; }
   #main.deck .contact-actions .email-link { font-size: 1rem; padding: .8rem 1.2rem; }
   .contact-slide .contact-inner > .colophon { margin-top: 1rem; }
+  /* Experience fits a 390x660 Safari viewport: smaller title and chips; links clear the dots. */
+  .deck[data-deck="paged"] .experience-slide .slide-title { font-size: 1.8rem; margin-bottom: .75rem; }
+  .deck[data-deck="paged"] .experience-slide .chips li { padding: .1rem .55rem; font-size: .75rem; }
+  .deck[data-deck="paged"] .experience-slide .slide-links { margin-top: .75rem; gap: .6rem; }
+  .deck[data-deck="paged"] .experience-slide .pill-link { padding: .5rem 1rem; font-size: .9rem; }
   /* Sub-page controls sit above the deck dots. */
   .deck[data-deck="paged"] .pages-controls { margin-top: .75rem; }
 }

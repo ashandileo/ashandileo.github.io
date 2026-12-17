@@ -9,7 +9,7 @@ const items = [
 export function TeazziMockup() {
   return (
     <div className="mockup mockup-teazzi" aria-hidden="true">
-      <PhoneFrame>
+      <PhoneFrame overlay={<div className="tz-pos"><span className="tz-order">Order #A12</span><span className="tz-tag">Moka POS</span></div>}>
         <div className="m-appbar"><b>Teazzi</b><span className="m-pill">Table 07</span></div>
         <div className="m-tabs"><span className="is-on">Milk tea</span><span>Fruit</span><span>Snacks</span></div>
         <ul className="tz-menu">
@@ -23,7 +23,6 @@ export function TeazziMockup() {
         </ul>
         <div className="tz-cart"><span>1 item</span><b>Rp 28.000</b></div>
       </PhoneFrame>
-      <div className="tz-pos"><span className="tz-order">Order #A12</span><span className="tz-tag">Moka POS</span></div>
     </div>
   );
 }

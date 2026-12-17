@@ -68,6 +68,7 @@ export function ExperienceSlide() {
         <SlidePages
           items={entries}
           perPage={2}
+          shortPerPage={1}
           label={t('experienceHeading')}
           tag="ol"
           listClassName="timeline"
