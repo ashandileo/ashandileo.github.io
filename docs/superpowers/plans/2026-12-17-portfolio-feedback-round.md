@@ -23,26 +23,26 @@
 
 Files: `src/components/ArticleShell.tsx`, `src/routes/writing/*`, `src/routes/credits.tsx`, `tests/browser/slides.spec.js`
 
-- [ ] Failing test: reach a slide by paging, open its detail, return by header link, footer link and browser Back; the same slide is active. Covers both featured projects and a side project.
-- [ ] One `backHref` used by header and footer. Work pages: `/#work-<slug>`; writing: `/#writing`; credits: `/#contact`.
-- [ ] Commit `fix: return to the same slide from the detail page header link`.
+- [x] Failing test: reach a slide by paging, open its detail, return by header link, footer link and browser Back; the same slide is active. Covers both featured projects and a side project.
+- [x] One `backHref` used by header and footer. Work pages: `/#work-<slug>`; writing: `/#writing`; credits: `/#contact`.
+- [x] Commit `fix: return to the same slide from the detail page header link`.
 
 ### Task 2: Intro
 
 Files: `IntroSlide.tsx`, `theme.css`, `mockups.css`, `content/site.json`, `content/schema.json`, `scripts/validate.mjs`, tests, `docs/placeholder-content.md`
 
-- [ ] Tests: portrait, three paragraphs, both CTAs and one flags element with its label; no About popup.
-- [ ] Restore the markup from `eaf1a3a`; add the flags as a second small badge on the portrait.
-- [ ] Remove what nothing uses any more: `introPitch`, `aboutMe`, the first two `stats`, intro bento CSS.
-- [ ] Commit `feat: restore the portrait intro with client country flags`.
+- [x] Tests: portrait, three paragraphs, both CTAs and one flags element with its label; no About popup.
+- [x] Restore the markup from `eaf1a3a`; add the flags as a second small badge on the portrait.
+- [x] Remove what nothing uses any more: `introPitch`, `aboutMe`, the first two `stats`, intro bento CSS.
+- [x] Commit `feat: restore the portrait intro with client country flags`.
 
 ### Task 3: Skills illustrations
 
 Files: new `SkillArt.tsx`, `SkillsSlide.tsx`, `theme.css`, content/schema/validator (drop `skills[].icon`), tests
 
-- [ ] Tests: each tile has one decorative `svg`, no emoji in the slide, tiles fill the card on desktop.
-- [ ] Four SVGs: backend (API → queue → database/POS), frontend (browser with layout), mobile (phone syncing after offline), product (sketch → release path).
-- [ ] Commit `feat: illustrate the skills tiles`.
+- [x] Tests: each tile has one decorative `svg`, no emoji in the slide, tiles fill the card on desktop.
+- [x] Four SVGs: backend (API → queue → database/POS), frontend (browser with layout), mobile (phone syncing after offline), product (sketch → release path).
+- [x] Commit `feat: illustrate the skills tiles`.
 
 ### Task 4: Teazzi demo
 
@@ -52,9 +52,9 @@ Files: new `mockups/TeazziDemo.tsx`, `mockups/teazzi/CustomerScreens.tsx`, `mock
 - One frame element, `data-device="phone|browser"`, animates width, height and radius. Sizes come from the tile (container units), so it fits any height.
 - Customer app: `login`, `outlet`, `menu`, `payment`, `tracking`, `profile`; the screens lead into each other.
 - Back office: `orders` (search/status filter), `customers` (search), `vouchers`, `banners`, `outlets` (switches with confirm), `loyalty` (four fixed tiers).
-- [ ] Tests: every menu item shows its screen in the right frame and stays on the slide; the ordering flow works; a switch asks before changing; only View detail leaves; nothing leaves the tile at 1440×900, 1280×720, 1000×800 and 800×900.
-- [ ] Commit `feat: make the Zero One slide an interactive Teazzi demo`.
+- [x] Tests: every menu item shows its screen in the right frame and stays on the slide; the ordering flow works; a switch asks before changing; only View detail leaves; nothing leaves the tile at 1440×900, 1280×720, 1000×800 and 800×900.
+- [x] Commit `feat: make the Zero One slide an interactive Teazzi demo`.
 
 ### Task 5: Verify
 
-- [ ] `npm run check`, `npm test`, full Playwright against `vite preview`, screenshots of intro, skills and Teazzi at desktop, tablet and 390×660.
+- [x] `npm run check`, `npm test`, full Playwright against `vite preview`, screenshots of intro, skills and Teazzi at desktop, tablet and 390×660.

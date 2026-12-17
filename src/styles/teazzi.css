@@ -101,7 +101,7 @@
 .tz-item > span { font-size: .86em; }
 .tz-item > span:nth-child(2) { flex: 1; min-width: 0; display: grid; gap: .15em; }
 .tz-item small { font-size: .84em; }
-.tz-cup { flex: none; width: 3.2em; height: 3.2em; }
+.tz-demo .tz-cup { flex: none; width: 3.2em; height: 3.2em; }
 .tz-demo .tz-plus { flex: none; width: 1.6em; height: 1.6em; border-radius: 50%; background: #86694F; color: #fff; line-height: 1; text-align: center; }
 .tz-demo .tz-qty { flex: none; padding: .25em .6em; border: 1px solid #C78E39; border-radius: 1em; font-size: .68em; color: #7A5312; }
 .tz-cartbar { position: absolute; left: .7em; right: .7em; bottom: 4.5em; display: flex; align-items: center; height: 2.8em; padding-left: 1em; border-radius: 2em; background: #403C39; color: #fff; font-size: .9em; }
@@ -113,7 +113,6 @@
 .tz-nav .tz-glyph { width: 1.8em; height: 1.8em; color: #A7ACB6; }
 .tz-nav [aria-current] .tz-glyph { color: #B5905E; }
 .tz-sheet-wrap { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; background: rgb(35 31 32 / .4); }
-.tz-sheet-wrap--blur { backdrop-filter: blur(3px); }
 .tz-sheet-wrap--center { justify-content: center; padding: 1em; }
 .tz-sheet { display: grid; gap: .8em; padding: 1.1em 1em 1.5em; border-radius: 1.6em 1.6em 0 0; background: #FBFBFB; }
 .tz-viewport .tz-label { letter-spacing: .06em; }
@@ -146,7 +145,7 @@
 .tz-message { flex: none; display: grid; place-items: center; min-height: 3.2em; box-sizing: border-box; padding: .4em 1em; background: #D9CEC1; font-size: .8em; text-align: center; }
 .tz-row { display: flex; justify-content: space-between; align-items: center; padding-bottom: .5em; border-bottom: 1px solid #E0E2E6; font-size: .84em; }
 .tz-row--total { border: 0; border-top: 1px solid #E0E2E6; padding: .5em 0 0; }
-.tz-detail .tz-cup { width: 2.6em; height: 2.6em; }
+.tz-demo .tz-detail .tz-cup { width: 2.6em; height: 2.6em; }
 .tz-demo .tz-detail > .tz-primary { margin-top: auto; }
 
 /* Profile */

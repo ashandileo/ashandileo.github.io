@@ -159,7 +159,7 @@ function Menu({ go, order, setOrder }: CustomerProps) {
             <div className="tz-item"><Cup tone={picked.tone} /><span><span>{picked.name}</span><small>{picked.note}</small><span>{rupiah(picked.price)}</span></span><button type="button" className="tz-x" aria-label="Close" onClick={() => setPicked(null)}>×</button></div>
             <small className="tz-label">SUGAR LEVEL</small>
             <div className="tz-options" role="group" aria-label="Sugar level">{sugars.map(s => <button key={s} type="button" aria-pressed={s === sugar} onClick={() => setSugar(s)}>{s}</button>)}</div>
-            <button type="button" className="tz-primary tz-add" onClick={add}>Add to order</button>
+            <button type="button" className="tz-primary" onClick={add}>Add to order</button>
           </div>
         </div>
       )}
@@ -195,7 +195,7 @@ function Payment({ go, order }: CustomerProps) {
         <button type="button" className="tz-primary" onClick={() => go('tracking')}>Check Order Status</button>
       </div>
       {paid && (
-        <div className="tz-sheet-wrap tz-sheet-wrap--blur">
+        <div className="tz-sheet-wrap">
           <div className="tz-sheet tz-success" role="status">
             <i><Glyph name="check" /></i><b>Payment successful!</b><small>Your order has been received</small>
             <button type="button" className="tz-primary" onClick={() => go('tracking')}>Check Order Status</button>
