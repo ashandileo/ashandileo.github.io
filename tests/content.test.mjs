@@ -60,12 +60,20 @@ test('unsafe URLs, duplicate slugs, missing translations, and invalid dates have
     [s=>s.projects[0].diagram={nodes:[{id:'a',label:'A',tone:'accent'},{id:'b',label:'B',tone:'ink'}],edges:[['a','b'],['b','a']]},/diagram.edges/],
     [s=>s.projects[0].palette={accent:'blue'},/palette.accent/],
     [s=>s.projects[0].oneLiner=[],/oneLiner/],
+    [s=>s.projects[0].stories=[],/stories/],
+    [s=>s.projects[0].stories=[{title:['x']}],/stories\[0\]\.detail/],
+    [s=>s.projects[0].stories=[{title:['x'],detail:['y'],icon:5}],/stories\[0\]\.icon/],
+    [s=>s.projects[0].slideTitle='',/slideTitle/],
   ]) {
     const site=structuredClone(original); mutate(site);
     assert.throws(()=>validate(site),pattern);
   }
 });
 
+test('featured projects tell their story',()=>{
+  for (const slug of ['teazzi','maptrack']) assert.ok(original.projects.find(p=>p.slug===slug).stories?.length>=4,`${slug} stories`);
+  assert.equal(original.projects.find(p=>p.slug==='teazzi').slideTitle,'Zero One Group');
+});
 test('featured projects are Teazzi then MapTrack',()=>{
   assert.deepEqual(original.projects.filter(p=>p.featured).map(p=>p.slug),['teazzi','maptrack']);
 });

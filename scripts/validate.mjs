@@ -89,6 +89,17 @@ export function validate(site) {
             group.items.forEach((entry,n)=>loc(entry,`${key}.built[${g}].items[${n}]`));
           });
         }
+        if (item.slideTitle !== undefined) text(item.slideTitle,`${key}.slideTitle`);
+        if (item.stories !== undefined) {
+          if (!Array.isArray(item.stories) || !item.stories.length) fail(`${key}.stories`,'must be a non-empty list of stories');
+          item.stories.forEach((story,n)=>{
+            const sk = `${key}.stories[${n}]`;
+            if (!story || typeof story !== 'object') fail(sk,'must be an object with title and detail');
+            loc(story.title,`${sk}.title`);
+            loc(story.detail,`${sk}.detail`);
+            if (story.icon !== undefined) text(story.icon,`${sk}.icon`);
+          });
+        }
         if (item.diagram !== undefined) {
           const diagram = item.diagram;
           if (!diagram || !Array.isArray(diagram.nodes) || !diagram.nodes.length) fail(`${key}.diagram.nodes`,'must be a non-empty list');

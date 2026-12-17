@@ -10,11 +10,13 @@ export type Palette = { accent: string; accent2: string; accent3: string; ink?: 
 export type FlowNode = { id: string; label: string; tone: 'accent' | 'accent2' | 'accent3' | 'ink' };
 export type Diagram = { nodes: FlowNode[]; edges: [string, string][] };
 export type BuiltGroup = { title: Localized; items: Localized[] };
+export type Story = { icon?: string; title: Localized; detail: Localized };
 export type Project = {
   slug: string; title: string; description: Localized; label: string; companyId: string;
   sector: string; role: string; year: string; image?: string; body: string[]; contributions: string[];
   featured?: boolean; palette?: Palette; oneLiner?: Localized; problem?: Localized; built?: BuiltGroup[];
   diagram?: Diagram; stack?: string[]; period?: string; experienceIndex?: number;
+  stories?: Story[]; slideTitle?: string;
 };
 type Article = {
   slug: string; title: string; description: Localized; url?: string; image: string;

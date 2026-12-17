@@ -255,6 +255,64 @@
         "Customer app in React 19 with WhatsApp OTP login and QRIS checkout",
         "Backoffice for orders, customers, vouchers and loyalty tiers",
         "Go API pushing paid orders to Moka POS with queues and retry"
+      ],
+      "slideTitle": "Zero One Group",
+      "stories": [
+        {
+          "icon": "👋",
+          "title": [
+            "I joined Zero One as a Software Product Engineer.",
+            "Saya bergabung dengan Zero One sebagai Software Product Engineer."
+          ],
+          "detail": [
+            "I work fullstack on client products, alongside the product manager and designer.",
+            "Saya bekerja fullstack di produk klien, bersama product manager dan designer."
+          ]
+        },
+        {
+          "icon": "🧋",
+          "title": [
+            "Then I built Teazzi, a QR ordering app for Teazzi outlets.",
+            "Lalu saya membangun Teazzi, aplikasi pemesanan lewat QR untuk outlet Teazzi."
+          ],
+          "detail": [
+            "That meant the Go API, the customer PWA with QRIS checkout and live order tracking, and the back office for orders, vouchers and refunds.",
+            "Itu berarti Go API, PWA pelanggan dengan QRIS checkout dan pelacakan pesanan langsung, serta back office untuk pesanan, voucher, dan refund."
+          ]
+        },
+        {
+          "icon": "🔌",
+          "title": [
+            "I connected it to the outlet's cashier through Moka POS.",
+            "Saya menghubungkannya ke kasir outlet lewat Moka POS."
+          ],
+          "detail": [
+            "The integration syncs orders, payments and refunds, so every paid order lands straight at the cashier.",
+            "Integrasinya menyinkronkan pesanan, pembayaran, dan refund, sehingga setiap pesanan yang dibayar langsung masuk ke kasir."
+          ]
+        },
+        {
+          "icon": "🛡️",
+          "title": [
+            "Along the way I fixed security findings for Sampoerna.",
+            "Di sela itu saya memperbaiki temuan keamanan untuk Sampoerna."
+          ],
+          "detail": [
+            "It covered several of their apps, ....... (which apps, what was found, and the stack), and each fix was verified with QA.",
+            "Ini mencakup beberapa aplikasi mereka, ....... (aplikasi mana, temuan apa, dan stack-nya), dan setiap perbaikan diverifikasi bersama QA."
+          ]
+        },
+        {
+          "icon": "📈",
+          "title": [
+            "So far, the impact is .......",
+            "Sejauh ini, dampaknya adalah ......."
+          ],
+          "detail": [
+            "....... (outlets, orders, team size).",
+            "....... (outlet, pesanan, ukuran tim)."
+          ]
+        }
       ]
     },
     {
@@ -320,6 +378,52 @@
         "Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams.",
         "Rebuilt the data layer on TanStack DB for offline-first use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.",
         "Built an interactive asset map with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables."
+      ],
+      "stories": [
+        {
+          "icon": "👋",
+          "title": [
+            "I freelanced for MapTrack from 2024 to 2026.",
+            "Saya freelance untuk MapTrack dari 2024 sampai 2026."
+          ],
+          "detail": [
+            "They are an Australian ....... company, and I worked as a Software Product Engineer with ........",
+            "Mereka perusahaan ....... asal Australia, dan saya bekerja sebagai Software Product Engineer bersama ........"
+          ]
+        },
+        {
+          "icon": "📄",
+          "title": [
+            "I built AI-generated PDF reports with OpenAI.",
+            "Saya membangun laporan PDF otomatis dengan OpenAI."
+          ],
+          "detail": [
+            "Field teams could file reports without paperwork.",
+            "Tim lapangan bisa membuat laporan tanpa kertas."
+          ]
+        },
+        {
+          "icon": "📶",
+          "title": [
+            "I made the data layer offline-first.",
+            "Saya membuat data layer yang offline-first."
+          ],
+          "detail": [
+            "Field crews could keep working without reliable signal.",
+            "Kru lapangan tetap bisa bekerja tanpa sinyal yang stabil."
+          ]
+        },
+        {
+          "icon": "🗺️",
+          "title": [
+            "I built an interactive asset map.",
+            "Saya membangun peta aset interaktif."
+          ],
+          "detail": [
+            "Dispatchers use it to track assets.",
+            "Dispatcher memakainya untuk melacak aset."
+          ]
+        }
       ]
     },
     {
