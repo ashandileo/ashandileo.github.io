@@ -17,6 +17,13 @@
 }
 .intro-badge::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .45rem; border-radius: 50%; background: #79B64C; vertical-align: .05em; }
 
+/* Client countries: a lighter second badge on the portrait's other corner. */
+.intro-clients {
+  position: absolute; left: -1.5rem; top: 1.5rem; transform: rotate(-4deg);
+  padding: .45rem .8rem; border-radius: 999px; font-size: .82rem; font-weight: 600; white-space: nowrap;
+  background: #FFFDF8; color: #231F20; box-shadow: 0 10px 24px -12px rgb(35 31 32 / .55);
+}
+
 /* ---------- Shared mockup chrome ---------- */
 .mockup {
   --m-accent: var(--card, #203D96);
@@ -218,10 +225,12 @@
 .side-mock .mockup { --m-accent: var(--accent); position: absolute; left: 0; right: 0; top: .9rem; }
 .side-mock .phone { --pw: 8.5rem; }
 @media (max-width: 700px) {
-  .intro-portrait { width: min(9rem, 42vw, 22svh); margin-top: .5rem; }
-  /* Badge hangs below the photo so it never covers the face. */
-  .intro-portrait { margin-bottom: .9rem; }
-  .intro-badge { display: block; font-size: .72rem; right: 50%; bottom: -.95rem; transform: translateX(50%) rotate(3deg); }
+  .intro-portrait { width: min(8rem, 42vw, 17svh); margin-top: .5rem; }
+  /* The two badges sit beside the small photo, on two lines, so they never cover the face. */
+  .intro-badge, .intro-clients { top: 50%; bottom: auto; box-sizing: border-box; width: 6rem; padding: .4rem .5rem; border-radius: 12px; font-size: .7rem; line-height: 1.3; text-align: center; white-space: normal; }
+  .intro-badge { right: calc(100% + .7rem); transform: translateY(-50%) rotate(-2deg); }
+  .intro-clients { left: calc(100% + .7rem); transform: translateY(-50%) rotate(5deg); }
+  .intro-clients > span { display: block; font-size: 1rem; }
   /* Phone: a readable phone peeks from the top of a box sized to the space the text leaves. */
   .deck[data-deck="paged"] .project-slide .slide-visual {
     height: clamp(150px, calc(100svh - 500px), 350px); overflow: hidden; place-items: start center;

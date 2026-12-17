@@ -18,7 +18,7 @@ test('prerendered homepage carries content/site.json into HTML, and metadata',{s
   assert.ok(html.includes(`<link rel="canonical" href="${original.meta.url}"`));
   // Translations ship in the app bundle; the prerender is English with no legacy runtime globals.
   assert.doesNotMatch(html,/window\.portfolioData|\/assets\/folio\/home\.js/);
-  assert.ok(html.replace(/&#(39|x27);/g,"'").replace(/&amp;/g,'&').includes(original.copy.en.introPitch.slice(0,40)),'English copy is prerendered');
+  assert.ok(html.replace(/&#(39|x27);/g,"'").replace(/&amp;/g,'&').includes(original.copy.en.introOne.slice(0,40)),'English copy is prerendered');
   for (const project of original.projects) assert.ok(fs.existsSync(path.join(dist,'work',project.slug,'index.html')),`work page for ${project.slug}`);
   for (const article of original.articles) assert.equal(fs.existsSync(path.join(dist,'writing',article.slug)),!article.url,'only local articles get a page');
   assert.match(fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8'),new RegExp(original.meta.url.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'credits/'));
@@ -167,7 +167,7 @@ test('no placeholder dots remain',()=>{
   assert.doesNotMatch(fs.readFileSync(path.join(root,'content/site.json'),'utf8'),/\.{3,}/);
 });
 test('stats, skills and project tiles are complete',()=>{
-  assert.equal(original.stats?.length,3);
+  assert.equal(original.stats?.length,1);
   for (const s of original.stats) { assert.ok(s.value); assert.ok(isLoc(s.label)); }
   assert.deepEqual(original.skills?.map(s=>s.id),['backend','frontend','mobile','product']);
   for (const s of original.skills) { assert.ok(isLoc(s.title)); assert.ok(isLoc(s.line)); assert.ok(s.tools.length); }
@@ -176,7 +176,7 @@ test('stats, skills and project tiles are complete',()=>{
     for (const s of p.stats) assert.ok(isLoc(s.label));
     for (const f of p.features) { assert.ok(f.icon); assert.ok(isLoc(f.label)); }
   }
-  for (const k of ['introPitch','skillsHeading','seeStory','aboutMe','downloadCv']) for (const l of ['en','id','zh']) assert.ok(original.copy[l][k],`copy.${l}.${k}`);
+  for (const k of ['skillsHeading','seeStory','downloadCv']) for (const l of ['en','id','zh']) assert.ok(original.copy[l][k],`copy.${l}.${k}`);
 });
 test('validator rejects a missing zh skill line',()=>{
   const clone=structuredClone(original); clone.skills[0].line=['a','b'];

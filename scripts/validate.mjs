@@ -158,12 +158,12 @@ export function validate(site) {
     value.forEach((v,n)=>text(v,`${k}[${n}]`));
   };
   const stat = (s,k) => { if (!s || typeof s !== 'object') fail(k,'must be an object with value and label'); text(s.value,`${k}.value`); loc3(s.label,`${k}.label`); };
-  if (!Array.isArray(site.stats) || site.stats.length !== 3) fail('stats','must be a list of exactly 3 stats');
+  if (!Array.isArray(site.stats) || site.stats.length !== 1) fail('stats','must hold exactly one stat, the client countries badge');
   site.stats.forEach((s,i)=>stat(s,`stats[${i}]`));
   const skillIds = ['backend','frontend','mobile','product'];
   if (!Array.isArray(site.skills) || site.skills.map(s=>s?.id).join() !== skillIds.join()) fail('skills',`must list skills ${skillIds.join(', ')} in that order`);
   site.skills.forEach((s,i)=>{
-    text(s.icon,`skills[${i}].icon`); loc3(s.title,`skills[${i}].title`); loc3(s.line,`skills[${i}].line`);
+    loc3(s.title,`skills[${i}].title`); loc3(s.line,`skills[${i}].line`);
     if (!Array.isArray(s.tools) || !s.tools.length) fail(`skills[${i}].tools`,'must be a non-empty list');
     s.tools.forEach((t,j)=>text(t,`skills[${i}].tools[${j}]`));
   });
@@ -174,7 +174,7 @@ export function validate(site) {
     if (!Array.isArray(p.features) || p.features.length !== 2) fail(`${k}.features`,'featured projects need exactly 2 features');
     p.features.forEach((f,i)=>{ text(f?.icon,`${k}.features[${i}].icon`); loc3(f.label,`${k}.features[${i}].label`); });
   });
-  for (const key of ['introPitch','skillsHeading','seeStory','aboutMe','downloadCv']) for (const locale of locales) text(site.copy[locale][key],`copy.${locale}.${key}`);
+  for (const key of ['skillsHeading','seeStory','downloadCv']) for (const locale of locales) text(site.copy[locale][key],`copy.${locale}.${key}`);
   site.socials.forEach((link,i)=>{ text(link.label,`socials[${i}].label`); url(link.url,`socials[${i}].url`); });
   site.experience.forEach((item,i)=>{
     if(!site.companies[item.companyId]) fail(`experience[${i}].companyId`,'must match an ID in companies');

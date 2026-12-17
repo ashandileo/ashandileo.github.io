@@ -1,8 +1,9 @@
 import { localized, site } from '../../lib/site';
 import { Copy, usePortfolio } from '../home/PortfolioContext';
+import { SkillArt } from './SkillArt';
 import { Tile } from './Tile';
 
-/** "What I do": four skill tiles, each one line and a few tools. */
+/** "What I do": four skill tiles, each a drawing, one line and a few tools. */
 export function SkillsSlide() {
   const { lang } = usePortfolio();
   return (
@@ -11,8 +12,8 @@ export function SkillsSlide() {
         <div className="bento">
           <div className="bento-head"><Copy k="skillsHeading" as="h2" id="skills-title" className="slide-title" /></div>
           {site.skills.map(skill => (
-            <Tile key={skill.id} rows={2} className="skill-tile">
-              <span className="tile-icon" aria-hidden="true">{skill.icon}</span>
+            <Tile key={skill.id} className="skill-tile">
+              <SkillArt id={skill.id} />
               <h3 className="tile-title">{localized(skill.title, lang)}</h3>
               <p className="skill-line">{localized(skill.line, lang)}</p>
               <p className="tile-tools">{skill.tools.join(' · ')}</p>

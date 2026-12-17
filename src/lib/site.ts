@@ -14,7 +14,7 @@ export type BuiltGroup = { title: Localized; items: Localized[] };
 export type Story = { id: string; icon?: string; title: Localized; body: Localized; long: Localized[]; visual?: string };
 export type Stat = { value: string; label: Localized };
 export type Feature = { icon: string; label: Localized };
-export type Skill = { id: string; icon: string; title: Localized; line: Localized; tools: string[] };
+export type Skill = { id: string; title: Localized; line: Localized; tools: string[] };
 export type Project = {
   slug: string; title: string; description: Localized; label: string; companyId: string;
   sector: string; role: string; year: string; image?: string; body: string[]; contributions: string[];

@@ -51,10 +51,8 @@
       "experienceAside": "2020 — Present",
       "experienceIntro": "Six years shipping production web and mobile products for clients in Indonesia and Australia, across HR, fleet tracking, education, and commerce, growing from intern to fullstack product engineer.",
       "demoNotice": "Independent project by Ashandi Leonadi.",
-      "introPitch": "I build products from the database to the interface.",
       "skillsHeading": "What I do",
       "seeStory": "See the story →",
-      "aboutMe": "About me",
       "downloadCv": "Download CV ↓"
     },
     "id": {
@@ -88,10 +86,8 @@
       "experienceAside": "2020 — Sekarang",
       "experienceIntro": "Enam tahun membangun produk web dan mobile production untuk klien di Indonesia dan Australia, di bidang HR, pelacakan armada, edukasi, dan commerce, dari intern hingga fullstack product engineer.",
       "demoNotice": "Proyek independen oleh Ashandi Leonadi.",
-      "introPitch": "Saya membangun produk dari database sampai tampilan.",
       "skillsHeading": "Yang saya kerjakan",
       "seeStory": "Lihat cerita →",
-      "aboutMe": "Tentang saya",
       "downloadCv": "Unduh CV ↓",
       "loadingRole": "Desain & pengembangan",
       "loadingDetail": "Tempat bereksperimen dengan loading state dan umpan balik antarmuka."
@@ -128,10 +124,8 @@
       "experienceAside": "2020 — 至今",
       "experienceIntro": "六年来为印度尼西亚和澳大利亚的客户开发生产环境的 Web 和移动产品，覆盖 HR、车队追踪、教育和电商领域，从实习生成长为全栈产品工程师。",
       "demoNotice": "Ashandi Leonadi 的独立项目。",
-      "introPitch": "我从数据库到界面完整地打造产品。",
       "skillsHeading": "我做什么",
       "seeStory": "查看故事 →",
-      "aboutMe": "关于我",
       "downloadCv": "下载简历 ↓",
       "introNowBadge": "现就职于 Zero One Group"
     }
@@ -1009,22 +1003,6 @@
   },
   "stats": [
     {
-      "value": "6 yrs",
-      "label": [
-        "shipping products",
-        "merilis produk",
-        "交付产品"
-      ]
-    },
-    {
-      "value": "12+",
-      "label": [
-        "products shipped",
-        "produk dirilis",
-        "已上线产品"
-      ]
-    },
-    {
       "value": "🇮🇩 🇦🇺",
       "label": [
         "clients in 2 countries",
@@ -1036,7 +1014,6 @@
   "skills": [
     {
       "id": "backend",
-      "icon": "⚙️",
       "title": [
         "Backend",
         "Backend",
@@ -1056,7 +1033,6 @@
     },
     {
       "id": "frontend",
-      "icon": "🖥️",
       "title": [
         "Frontend",
         "Frontend",
@@ -1076,7 +1052,6 @@
     },
     {
       "id": "mobile",
-      "icon": "📱",
       "title": [
         "Mobile",
         "Mobile",
@@ -1095,7 +1070,6 @@
     },
     {
       "id": "product",
-      "icon": "🧭",
       "title": [
         "Product",
         "Product",

@@ -854,8 +854,8 @@
     },
     "stats": {
       "type": "array",
-      "minItems": 3,
-      "maxItems": 3,
+      "minItems": 1,
+      "maxItems": 1,
       "items": {
         "type": "object",
         "required": [
@@ -876,7 +876,7 @@
           }
         }
       },
-      "description": "Intro stat tiles."
+      "description": "Client countries badge on the intro."
     },
     "skills": {
       "type": "array",
@@ -885,16 +885,12 @@
         "type": "object",
         "required": [
           "id",
-          "icon",
           "title",
           "line",
           "tools"
         ],
         "properties": {
           "id": {
-            "type": "string"
-          },
-          "icon": {
             "type": "string"
           },
           "title": {

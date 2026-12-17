@@ -174,13 +174,15 @@ test('every way back from a detail page returns to its slide', async ({ page }, 
   };
   for (const [slide, slug] of [['work-teazzi', 'teazzi'], ['work-maptrack', 'maptrack'], ['side-projects', 'shopbot-assistant']]) {
     for (const [name, back] of Object.entries(ways)) {
-      // Reach the slide by paging, so nothing but the deck itself put it in the URL.
+      // Page into the slide from the one before it, as a visitor does, instead of opening its URL.
       await page.goto('/#intro');
+      const ids = await sectionIds(page);
+      await page.goto('/#' + ids[ids.indexOf(slide) - 1]);
       await page.reload();
-      await expect(active(page)).toHaveAttribute('id', 'intro');
-      const steps = (await sectionIds(page)).indexOf(slide);
-      for (let i = 0; i < steps; i++) { await page.keyboard.press('PageDown'); await settled(page); }
+      await expect(active(page)).toHaveAttribute('id', ids[ids.indexOf(slide) - 1]);
+      await page.keyboard.press('PageDown');
       await expect(active(page)).toHaveAttribute('id', slide);
+      await settled(page);
       await page.locator(`[data-zoom-source="${slug}"]`).click();
       await expect(page).toHaveURL(new RegExp(`/work/${slug}/$`));
       await back();
@@ -687,16 +689,28 @@ test('dots match slide count and last slide disables next', async ({ page }, tes
   await expect(page.locator('[data-deck-next]')).toBeDisabled();
 });
 
-test('about popup opens from intro and returns focus', async ({ page }) => {
-  await page.goto('/');
-  const opener = page.locator('#about-open');
-  await opener.click();
-  const dialog = page.locator('.about-dialog');
-  await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('Right now I');
-  await page.keyboard.press('Escape');
-  await expect(dialog).toBeHidden();
-  await expect(opener).toBeFocused();
+test('intro shows the full introduction, portrait and client countries', async ({ page }) => {
+  const site = JSON.parse(readFileSync(new URL('../../content/site.json', import.meta.url), 'utf8'));
+  await page.goto('/#intro');
+  const intro = page.locator('#intro');
+  for (const key of ['introOne', 'introTwo', 'introThree']) await expect(intro).toContainText(site.copy.en[key].split('{')[0].slice(0, 30));
+  await expect(intro.locator('.intro-portrait img')).toBeVisible();
+  await expect(intro.locator('.intro-ctas .slide-more')).toHaveAttribute('href', '#work-teazzi');
+  await expect(intro.locator('.intro-clients')).toHaveCount(1);
+  await expect(intro.locator('.intro-clients')).toContainText(site.stats[0].value);
+  await expect(intro.locator('.intro-clients')).toContainText('clients in 2 countries');
+});
+
+test('skills tiles are illustrated without emoji', async ({ page }, testInfo) => {
+  await page.goto('/#skills');
+  const tiles = page.locator('#skills .skill-tile');
+  await expect(tiles).toHaveCount(4);
+  for (let i = 0; i < 4; i++) await expect(tiles.nth(i).locator('svg.skill-art[aria-hidden="true"]')).toBeVisible();
+  expect(await page.locator('#skills').textContent()).not.toMatch(/\p{Extended_Pictographic}/u);
+  if (testInfo.project.name !== 'desktop') return;
+  await page.waitForTimeout(900);
+  const share = await page.evaluate(() => document.querySelector('#skills .skill-tile').getBoundingClientRect().height / document.querySelector('#skills .slide-inner').getBoundingClientRect().height);
+  expect(share).toBeGreaterThan(.55);
 });
 
 test.describe('phone bento', () => {
