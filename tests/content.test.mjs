@@ -161,3 +161,25 @@ test('mockup registry covers known slugs only, so unknown slugs fall back to sin
   assert.equal(registry['unknown-slug'],undefined);
   for (const key of keys) assert.ok(original.projects.some(p=>p.slug===key),`${key} is a project slug`);
 });
+
+const isLoc = v => Array.isArray(v) && v.length === 3 && v.every(s => typeof s === 'string' && s.trim());
+test('no placeholder dots remain',()=>{
+  assert.doesNotMatch(fs.readFileSync(path.join(root,'content/site.json'),'utf8'),/\.{3,}/);
+});
+test('stats, skills and project tiles are complete',()=>{
+  assert.equal(original.stats?.length,3);
+  for (const s of original.stats) { assert.ok(s.value); assert.ok(isLoc(s.label)); }
+  assert.deepEqual(original.skills?.map(s=>s.id),['backend','frontend','mobile','product']);
+  for (const s of original.skills) { assert.ok(isLoc(s.title)); assert.ok(isLoc(s.line)); assert.ok(s.tools.length); }
+  for (const p of original.projects.filter(p=>p.featured)) {
+    assert.equal(p.stats?.length,2,p.slug); assert.equal(p.features?.length,2,p.slug);
+    for (const s of p.stats) assert.ok(isLoc(s.label));
+    for (const f of p.features) { assert.ok(f.icon); assert.ok(isLoc(f.label)); }
+  }
+  for (const k of ['introPitch','skillsHeading','seeStory','aboutMe','downloadCv']) for (const l of ['en','id','zh']) assert.ok(original.copy[l][k],`copy.${l}.${k}`);
+});
+test('validator rejects a missing zh skill line',()=>{
+  const clone=structuredClone(original); clone.skills[0].line=['a','b'];
+  assert.throws(()=>validate(clone),/skills\[0\]\.line/);
+});
+test('articles: at least three',()=>{ assert.ok(original.articles.length>=3); });

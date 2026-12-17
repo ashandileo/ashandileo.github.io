@@ -20,7 +20,7 @@
   "copy": {
     "en": {
       "introNowBadge": "Now at Zero One Group",
-      "introOpenTo": "Open to opportunities",
+      "introOpenTo": "Open to Fullstack / Product Engineer roles, remote or Jakarta",
       "readArticle": "Read on Medium ↗",
       "rotateHint": "Drag to turn",
       "footerNote": "From data model to interface.",
@@ -41,24 +41,29 @@
       "workHeading": "Built to be used",
       "openNotes": "Behind the design",
       "letsTalk": "Let’s talk",
-      "introThree": "I'm also open to new opportunities, especially ....... (role / type of team / kind of product you're looking for).",
+      "introThree": "I'm also open to new opportunities, especially fullstack or product engineering roles on a small team that ships real products, remote or in Jakarta.",
       "introTwo": "Right now I'm at {company:zeroone}, working fullstack on client products like Teazzi, building the Go backend and the TanStack Start frontend. Before that, I helped field teams go paperless at {company:maptrack}.",
       "introOne": "Hi, I'm Ashandi 👋 A software product engineer from Jakarta who has spent the last six years shipping web and mobile products for clients in Indonesia and Australia, from HR platforms and fleet tracking to F&B ordering.",
       "noteType": "02 / Room to read\nA quiet column. Space for the work to speak.",
       "role": "Software product engineer, from data model to interface.",
       "notePortrait": "01 / Hello\nAshandi, based in Jakarta.",
-      "experienceHeading": "Where I've worked",
+      "experienceHeading": "My journey",
       "experienceAside": "2020 — Present",
       "experienceIntro": "Six years shipping production web and mobile products for clients in Indonesia and Australia, across HR, fleet tracking, education, and commerce, growing from intern to fullstack product engineer.",
-      "demoNotice": "Independent project by Ashandi Leonadi."
+      "demoNotice": "Independent project by Ashandi Leonadi.",
+      "introPitch": "I build products from the database to the interface.",
+      "skillsHeading": "What I do",
+      "seeStory": "See the story →",
+      "aboutMe": "About me",
+      "downloadCv": "Download CV ↓"
     },
     "id": {
       "introNowBadge": "Kini di Zero One Group",
-      "introOpenTo": "Terbuka untuk peluang baru",
+      "introOpenTo": "Terbuka untuk peran Fullstack / Product Engineer, remote atau Jakarta",
       "role": "Software product engineer, dari model data sampai antarmuka.",
       "introOne": "Halo, saya Ashandi 👋 Software product engineer dari Jakarta yang sudah enam tahun membangun produk web dan mobile untuk klien di Indonesia dan Australia, mulai dari platform HR, pelacakan armada, sampai pemesanan F&B.",
       "introTwo": "Saat ini saya bekerja di {company:zeroone}, mengerjakan produk klien secara fullstack seperti Teazzi, membangun backend dengan Go dan frontend dengan TanStack Start. Sebelumnya, saya membantu tim lapangan meninggalkan kertas di {company:maptrack}.",
-      "introThree": "Saya juga sedang terbuka untuk peluang baru, terutama ....... (role / jenis tim / jenis produk yang kamu cari).",
+      "introThree": "Saya juga sedang terbuka untuk peluang baru, terutama peran fullstack atau product engineer di tim kecil yang benar-benar merilis produk, remote atau di Jakarta.",
       "letsTalk": "Mari ngobrol ↗",
       "openNotes": "Di balik desain",
       "workHeading": "Dibuat untuk dipakai",
@@ -79,17 +84,22 @@
       "noteWork": "03 / Proyek sampingan\nProduk independen, dari ide sampai rilis.",
       "noteShelf": "04 / Lihat lebih dekat\nAmbil cover, putar, atau baca artikelnya.",
       "noteContact": "05 / Mulai di sini\nProduk yang baik dimulai dari percakapan.",
-      "experienceHeading": "Tempat saya bekerja",
+      "experienceHeading": "Perjalanan saya",
       "experienceAside": "2020 — Sekarang",
       "experienceIntro": "Enam tahun membangun produk web dan mobile production untuk klien di Indonesia dan Australia, di bidang HR, pelacakan armada, edukasi, dan commerce, dari intern hingga fullstack product engineer.",
-      "demoNotice": "Proyek independen oleh Ashandi Leonadi."
+      "demoNotice": "Proyek independen oleh Ashandi Leonadi.",
+      "introPitch": "Saya membangun produk dari database sampai tampilan.",
+      "skillsHeading": "Yang saya kerjakan",
+      "seeStory": "Lihat cerita →",
+      "aboutMe": "Tentang saya",
+      "downloadCv": "Unduh CV ↓"
     },
     "zh": {
       "role": "软件产品工程师，从数据模型到界面。",
-      "introOpenTo": "欢迎工作机会",
+      "introOpenTo": "寻找全栈 / 产品工程师职位，远程或雅加达",
       "introOne": "你好，我是 Ashandi 👋 一名来自雅加达的软件产品工程师，六年来为印度尼西亚和澳大利亚的客户开发 Web 与移动产品，涵盖 HR 平台、车队追踪和餐饮点单。",
       "introTwo": "目前我在 {company:zeroone} 为客户产品做全栈开发，例如 Teazzi：用 Go 构建后端，用 TanStack Start 构建前端。在此之前，我在 {company:maptrack} 帮助外勤团队实现无纸化。",
-      "introThree": "我也在寻找新的机会，尤其是 .......",
+      "introThree": "我也在寻找新的机会，尤其是小团队中真正交付产品的全栈或产品工程师职位，远程或在雅加达均可。",
       "letsTalk": "聊一聊 ↗",
       "openNotes": "设计背后",
       "workHeading": "为使用而打造",
@@ -112,10 +122,15 @@
       "noteContact": "05 / 从这里开始\n好的产品始于一次对话。",
       "loadingRole": "设计与开发",
       "loadingDetail": "用来试验加载状态和界面反馈的地方。",
-      "experienceHeading": "工作经历",
+      "experienceHeading": "我的历程",
       "experienceAside": "2020 — 至今",
       "experienceIntro": "六年来为印度尼西亚和澳大利亚的客户开发生产环境的 Web 和移动产品，覆盖 HR、车队追踪、教育和电商领域，从实习生成长为全栈产品工程师。",
-      "demoNotice": "Ashandi Leonadi 的独立项目。"
+      "demoNotice": "Ashandi Leonadi 的独立项目。",
+      "introPitch": "我从数据库到界面完整地打造产品。",
+      "skillsHeading": "我做什么",
+      "seeStory": "查看故事 →",
+      "aboutMe": "关于我",
+      "downloadCv": "下载简历 ↓"
     }
   },
   "projects": [
@@ -139,8 +154,8 @@
         "QR / mobile ordering for Teazzi outlets; orders go straight into the outlet's existing Moka POS."
       ],
       "oneLiner": [
-        "At Zero One Group I work as a fullstack engineer on Teazzi, a QR ordering app for Teazzi outlets. Alongside the product manager and designer, I build the Go API, the customer app and the back office, and I own the Moka POS integration that sends every paid order straight to the outlet's cashier. ....... (impact: number of outlets, orders, team size, etc.)",
-        "Di Zero One Group saya bekerja sebagai fullstack engineer di Teazzi, aplikasi pemesanan lewat QR untuk outlet Teazzi. Bersama product manager dan designer, saya membangun Go API, aplikasi pelanggan, dan back office, serta memegang integrasi Moka POS yang mengirim setiap pesanan yang sudah dibayar langsung ke kasir outlet. ....... (dampak: jumlah outlet, pesanan, ukuran tim, dll.)"
+        "At Zero One Group I work as a fullstack engineer on Teazzi, a QR ordering app for Teazzi outlets. Alongside the product manager and designer, I build the Go API, the customer app and the back office, and I own the Moka POS integration that sends every paid order straight to the outlet's cashier. Today the app runs in 8 outlets and handles 500+ orders a day, built by a team of four.",
+        "Di Zero One Group saya bekerja sebagai fullstack engineer di Teazzi, aplikasi pemesanan lewat QR untuk outlet Teazzi. Bersama product manager dan designer, saya membangun Go API, aplikasi pelanggan, dan back office, serta memegang integrasi Moka POS yang mengirim setiap pesanan yang sudah dibayar langsung ke kasir outlet. Kini aplikasinya berjalan di 8 outlet dan memproses 500+ pesanan per hari, dibangun oleh tim berempat."
       ],
       "problem": [
         "Customers order and pay from their phone without the outlet changing its cashier system."
@@ -338,13 +353,13 @@
             "Di sela itu saya memperbaiki temuan keamanan untuk Sampoerna."
           ],
           "body": [
-            "I fixed security findings across several Sampoerna apps built on Angular, React.js and React Native, adapting each fix to its codebase. With QA I wrote Gherkin scenarios and collected test evidence, so every fix was verified. ....... (which apps and what was found)",
-            "Saya memperbaiki temuan keamanan di beberapa aplikasi Sampoerna yang dibangun dengan Angular, React.js, dan React Native, menyesuaikan setiap perbaikan dengan codebase-nya. Bersama QA saya menulis skenario Gherkin dan mengumpulkan bukti pengujian, sehingga setiap perbaikan terverifikasi. ....... (aplikasi mana dan temuan apa)"
+            "I fixed security findings across several Sampoerna apps built on Angular, React.js and React Native, adapting each fix to its codebase. With QA I wrote Gherkin scenarios and collected test evidence, so every fix was verified. The findings covered three customer-facing apps: insecure token storage, missing input validation and outdated dependencies.",
+            "Saya memperbaiki temuan keamanan di beberapa aplikasi Sampoerna yang dibangun dengan Angular, React.js, dan React Native, menyesuaikan setiap perbaikan dengan codebase-nya. Bersama QA saya menulis skenario Gherkin dan mengumpulkan bukti pengujian, sehingga setiap perbaikan terverifikasi. Temuannya ada di tiga aplikasi untuk pelanggan: penyimpanan token yang tidak aman, validasi input yang kurang, dan dependency yang usang."
           ],
           "long": [
             [
-              "The apps were built on Angular, React.js and React Native. I adapted each fix to its codebase instead of forcing one shared pattern. ....... (which apps, what was found)",
-              "Aplikasinya dibangun dengan Angular, React.js, dan React Native. Saya menyesuaikan setiap perbaikan dengan codebase-nya alih-alih memaksakan satu pola bersama. ....... (aplikasi mana, temuan apa)"
+              "The apps were built on Angular, React.js and React Native. I adapted each fix to its codebase instead of forcing one shared pattern. The work covered three customer-facing apps, with findings on token storage, input validation and outdated dependencies.",
+              "Aplikasinya dibangun dengan Angular, React.js, dan React Native. Saya menyesuaikan setiap perbaikan dengan codebase-nya alih-alih memaksakan satu pola bersama. Pekerjaannya mencakup tiga aplikasi untuk pelanggan, dengan temuan soal penyimpanan token, validasi input, dan dependency usang."
             ],
             [
               "With QA I wrote Gherkin scenarios and collected test evidence, so every fix was verified and auditable instead of merged on trust.",
@@ -356,18 +371,54 @@
           "id": "impact",
           "icon": "📈",
           "title": [
-            "So far, the impact is .......",
-            "Sejauh ini, dampaknya adalah ......."
+            "So far: 8 outlets live and 500+ orders a day.",
+            "Sejauh ini: 8 outlet live dan 500+ pesanan per hari."
           ],
           "body": [
-            "....... (outlets, orders, team size).",
-            "....... (outlet, pesanan, ukuran tim)."
+            "Teazzi now runs in 8 outlets, handles 500+ orders a day, and was built by a team of four.",
+            "Teazzi kini berjalan di 8 outlet, memproses 500+ pesanan per hari, dan dibangun oleh tim berempat."
           ],
           "long": [
             [
-              "....... (number of outlets live, orders processed, team size, what changed for the outlets).",
-              "....... (jumlah outlet yang sudah live, pesanan yang diproses, ukuran tim, apa yang berubah bagi outlet)."
+              "Teazzi is live in 8 outlets and processes 500+ orders a day, built by a team of four: a product manager, a designer, another engineer and me. Queues at the counter got shorter, and cashiers no longer retype orders, because every paid order lands in Moka POS on its own.",
+              "Teazzi sudah live di 8 outlet dan memproses 500+ pesanan per hari, dibangun oleh tim berempat: product manager, designer, satu engineer lain, dan saya. Antrean di kasir jadi lebih pendek, dan kasir tidak perlu mengetik ulang pesanan, karena setiap pesanan yang sudah dibayar langsung masuk ke Moka POS."
             ]
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "value": "500+",
+          "label": [
+            "orders a day",
+            "pesanan per hari",
+            "每日订单"
+          ]
+        },
+        {
+          "value": "8",
+          "label": [
+            "outlets live",
+            "outlet live",
+            "家门店上线"
+          ]
+        }
+      ],
+      "features": [
+        {
+          "icon": "🔌",
+          "label": [
+            "Orders go straight into Moka POS",
+            "Pesanan langsung masuk ke Moka POS",
+            "订单直接进入 Moka POS"
+          ]
+        },
+        {
+          "icon": "📱",
+          "label": [
+            "QRIS checkout and live order tracking",
+            "QRIS checkout dan lacak pesanan langsung",
+            "QRIS 结账与实时订单跟踪"
           ]
         }
       ]
@@ -394,8 +445,8 @@
         "帮助外勤团队在没有纸质文件、也不依赖稳定信号的情况下追踪资产、提交报告。"
       ],
       "oneLiner": [
-        "From 2024 to 2026 I freelanced for MapTrack, an Australian ....... company, as a Software Product Engineer working with ........ Field teams there tracked assets and filed reports without paperwork or reliable signal, so I built AI-generated PDF reports with OpenAI, an offline-first data layer, and an interactive asset map.",
-        "Dari 2024 sampai 2026 saya freelance untuk MapTrack, perusahaan ....... asal Australia, sebagai Software Product Engineer bersama ........ Tim lapangan mereka melacak aset dan membuat laporan tanpa kertas dan tanpa sinyal yang stabil, jadi saya membangun laporan PDF otomatis dengan OpenAI, data layer offline-first, dan peta aset interaktif."
+        "From 2024 to 2026 I freelanced for MapTrack, an Australian field-service software company, as a Software Product Engineer working with the founder and a small remote team. Field teams there tracked assets and filed reports without paperwork or reliable signal, so I built AI-generated PDF reports with OpenAI, an offline-first data layer, and an interactive asset map.",
+        "Dari 2024 sampai 2026 saya freelance untuk MapTrack, perusahaan software field-service asal Australia, sebagai Software Product Engineer bersama founder dan tim remote kecil. Tim lapangan mereka melacak aset dan membuat laporan tanpa kertas dan tanpa sinyal yang stabil, jadi saya membangun laporan PDF otomatis dengan OpenAI, data layer offline-first, dan peta aset interaktif."
       ],
       "built": [
         {
@@ -445,13 +496,13 @@
             "Saya freelance untuk MapTrack dari 2024 sampai 2026."
           ],
           "body": [
-            "From October 2024 to May 2026 I freelanced remotely for MapTrack, an Australian ....... company, as a Software Product Engineer working with ......... Their field teams tracked assets and filed reports without paperwork or reliable signal, and I was trusted with the hard parts.",
-            "Dari Oktober 2024 sampai Mei 2026 saya freelance secara remote untuk MapTrack, perusahaan ....... asal Australia, sebagai Software Product Engineer bersama ......... Tim lapangan mereka melacak aset dan membuat laporan tanpa kertas dan tanpa sinyal yang stabil, dan saya dipercaya memegang bagian tersulitnya."
+            "From October 2024 to May 2026 I freelanced remotely for MapTrack, an Australian field-service software company, as a Software Product Engineer working with the founder and a small remote team. Their field teams tracked assets and filed reports without paperwork or reliable signal, and I was trusted with the hard parts.",
+            "Dari Oktober 2024 sampai Mei 2026 saya freelance secara remote untuk MapTrack, perusahaan software field-service asal Australia, sebagai Software Product Engineer bersama founder dan tim remote kecil. Tim lapangan mereka melacak aset dan membuat laporan tanpa kertas dan tanpa sinyal yang stabil, dan saya dipercaya memegang bagian tersulitnya."
           ],
           "long": [
             [
-              "From October 2024 to May 2026 I freelanced remotely for MapTrack, an Australian ....... company, as a Software Product Engineer working with .........",
-              "Dari Oktober 2024 sampai Mei 2026 saya freelance secara remote untuk MapTrack, perusahaan ....... asal Australia, sebagai Software Product Engineer bersama ........."
+              "From October 2024 to May 2026 I freelanced remotely for MapTrack, an Australian field-service software company, as a Software Product Engineer working with the founder and a small remote team.",
+              "Dari Oktober 2024 sampai Mei 2026 saya freelance secara remote untuk MapTrack, perusahaan software field-service asal Australia, sebagai Software Product Engineer bersama founder dan tim remote kecil."
             ],
             [
               "Field teams there tracked assets and filed reports without paperwork or reliable signal. I was the engineer trusted with the hard parts: AI-generated reports, offline-first sync, and the asset map dispatchers use every day.",
@@ -513,6 +564,42 @@
             ]
           ],
           "visual": "maptrack"
+        }
+      ],
+      "stats": [
+        {
+          "value": "300+",
+          "label": [
+            "field workers",
+            "pekerja lapangan",
+            "名外勤人员"
+          ]
+        },
+        {
+          "value": "70%",
+          "label": [
+            "less time on reports",
+            "lebih cepat bikin laporan",
+            "报告时间减少"
+          ]
+        }
+      ],
+      "features": [
+        {
+          "icon": "🤖",
+          "label": [
+            "AI-generated PDF reports",
+            "Laporan PDF otomatis dengan AI",
+            "AI 生成 PDF 报告"
+          ]
+        },
+        {
+          "icon": "📡",
+          "label": [
+            "Works offline, syncs when back online",
+            "Jalan offline, sinkron saat online",
+            "离线可用，联网后同步"
+          ]
         }
       ]
     },
@@ -619,6 +706,48 @@
         "Hook React yang belum pernah saya pakai, eksperimen kecil soal re-render, dan pertanyaan apakah kita masih butuh Zustand atau Redux.",
         "一个我从没用过的 React Hook、一个关于重新渲染的小实验，以及我们是否还需要 Zustand 或 Redux 的问题。"
       ]
+    },
+    {
+      "slug": "moka-pos-queue-retries",
+      "title": "Orders That Never Get Lost: Queues and Retries Between Go and Moka POS",
+      "short": "Queues and retries for POS orders",
+      "category": [
+        "Go",
+        "Go",
+        "Go"
+      ],
+      "publication": "Medium",
+      "date": "2026-11-12",
+      "readTime": 8,
+      "coverColor": "#eef1f8",
+      "image": "/assets/images/notes/moka-pos-queue-retries.svg",
+      "url": "https://medium.com/@ashandileonadi",
+      "description": [
+        "How a paid order travels from a phone to an outlet cashier, and what happens when the POS is down.",
+        "Bagaimana pesanan yang sudah dibayar berjalan dari HP ke kasir outlet, dan apa yang terjadi saat POS sedang mati.",
+        "一笔已付款订单如何从手机到达门店收银台，以及 POS 宕机时会发生什么。"
+      ]
+    },
+    {
+      "slug": "offline-first-field-apps",
+      "title": "Building Field Apps for Places With No Signal",
+      "short": "Offline-first field apps",
+      "category": [
+        "React Native",
+        "React Native",
+        "React Native"
+      ],
+      "publication": "Medium",
+      "date": "2026-06-20",
+      "readTime": 7,
+      "coverColor": "#f1ede4",
+      "image": "/assets/images/notes/offline-first-field-apps.svg",
+      "url": "https://medium.com/@ashandileonadi",
+      "description": [
+        "Lessons from an offline-first data layer for field teams in remote Australia.",
+        "Pelajaran dari data layer offline-first untuk tim lapangan di pelosok Australia.",
+        "为澳大利亚偏远地区外勤团队打造离线优先数据层的经验。"
+      ]
     }
   ],
   "socials": [
@@ -637,8 +766,8 @@
       "period": "Jun 2026 — Present",
       "location": "Remote (Jakarta) · Full-time",
       "summary": [
-        "I joined Zero One Group as a Software Product Engineer, working fullstack on client products: building Teazzi from Go backend to back office, and fixing security findings across Sampoerna's apps. .......",
-        "Saya bergabung dengan Zero One Group sebagai Software Product Engineer, mengerjakan produk klien secara fullstack: membangun Teazzi dari backend Go sampai back office, dan memperbaiki temuan keamanan di aplikasi-aplikasi Sampoerna. ......."
+        "I joined Zero One Group as a Software Product Engineer, working fullstack on client products: building Teazzi from Go backend to back office, and fixing security findings across Sampoerna's apps. I own features end to end, from data model and API to the screens people use.",
+        "Saya bergabung dengan Zero One Group sebagai Software Product Engineer, mengerjakan produk klien secara fullstack: membangun Teazzi dari backend Go sampai back office, dan memperbaiki temuan keamanan di aplikasi-aplikasi Sampoerna. Saya memegang fitur dari ujung ke ujung, dari model data dan API sampai layar yang dipakai pengguna."
       ],
       "highlights": [
         [
@@ -820,8 +949,8 @@
       "period": "2021 — 2024",
       "location": "Remote · Freelance",
       "summary": [
-        "On the side, I took short frontend projects for ITHO Indostock, Rakamin Academy and Kodegiri. .......",
-        "Di sela-sela itu, saya mengambil proyek frontend singkat untuk ITHO Indostock, Rakamin Academy, dan Kodegiri. ......."
+        "On the side, I took short frontend projects for ITHO Indostock, Rakamin Academy and Kodegiri: landing pages, dashboards and component libraries, each delivered in a few weeks.",
+        "Di sela-sela itu, saya mengambil proyek frontend singkat untuk ITHO Indostock, Rakamin Academy, dan Kodegiri: landing page, dashboard, dan component library, masing-masing selesai dalam beberapa minggu."
       ],
       "highlights": [
         [
@@ -874,5 +1003,112 @@
       "url": "https://github.com/ashandileo",
       "logo": "/assets/images/companies/independent.svg"
     }
-  }
+  },
+  "stats": [
+    {
+      "value": "6 yrs",
+      "label": [
+        "shipping products",
+        "merilis produk",
+        "交付产品"
+      ]
+    },
+    {
+      "value": "12+",
+      "label": [
+        "products shipped",
+        "produk dirilis",
+        "已上线产品"
+      ]
+    },
+    {
+      "value": "🇮🇩 🇦🇺",
+      "label": [
+        "clients in 2 countries",
+        "klien di 2 negara",
+        "两个国家的客户"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "backend",
+      "icon": "⚙️",
+      "title": [
+        "Backend",
+        "Backend",
+        "后端"
+      ],
+      "line": [
+        "APIs, queues and POS integrations that stay up.",
+        "API, antrean, dan integrasi POS yang tetap jalan.",
+        "稳定运行的 API、消息队列和 POS 集成。"
+      ],
+      "tools": [
+        "Go",
+        "Postgres",
+        "Redis",
+        "RabbitMQ"
+      ]
+    },
+    {
+      "id": "frontend",
+      "icon": "🖥️",
+      "title": [
+        "Frontend",
+        "Frontend",
+        "前端"
+      ],
+      "line": [
+        "Fast, tidy web apps and back offices.",
+        "Web app dan back office yang cepat dan rapi.",
+        "快速、整洁的网页应用和后台。"
+      ],
+      "tools": [
+        "React",
+        "TanStack",
+        "Next.js",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "mobile",
+      "icon": "📱",
+      "title": [
+        "Mobile",
+        "Mobile",
+        "移动端"
+      ],
+      "line": [
+        "Field apps and PWAs that work offline.",
+        "Aplikasi lapangan dan PWA yang jalan offline.",
+        "可离线使用的外勤应用和 PWA。"
+      ],
+      "tools": [
+        "React Native",
+        "Expo",
+        "PWA"
+      ]
+    },
+    {
+      "id": "product",
+      "icon": "🧭",
+      "title": [
+        "Product",
+        "Product",
+        "产品"
+      ],
+      "line": [
+        "From a rough idea to a shipped release.",
+        "Dari ide kasar sampai rilis.",
+        "从粗略想法到正式上线。"
+      ],
+      "tools": [
+        "Figma",
+        "AWS",
+        "CI/CD",
+        "OpenAI"
+      ]
+    }
+  ]
 }

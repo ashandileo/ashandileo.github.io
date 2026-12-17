@@ -12,12 +12,15 @@ export type Diagram = { nodes: FlowNode[]; edges: [string, string][] };
 export type BuiltGroup = { title: Localized; items: Localized[] };
 /** A step in a project's story: `title` on the slide, `body` in the popup, `long` paragraphs on the detail page. `visual` is a mockup key. */
 export type Story = { id: string; icon?: string; title: Localized; body: Localized; long: Localized[]; visual?: string };
+export type Stat = { value: string; label: Localized };
+export type Feature = { icon: string; label: Localized };
+export type Skill = { id: string; icon: string; title: Localized; line: Localized; tools: string[] };
 export type Project = {
   slug: string; title: string; description: Localized; label: string; companyId: string;
   sector: string; role: string; year: string; image?: string; body: string[]; contributions: string[];
   featured?: boolean; palette?: Palette; oneLiner?: Localized; problem?: Localized; built?: BuiltGroup[];
   diagram?: Diagram; stack?: string[]; period?: string; experienceIndex?: number;
-  stories?: Story[]; slideTitle?: string;
+  stories?: Story[]; slideTitle?: string; stats?: Stat[]; features?: Feature[];
 };
 type Article = {
   slug: string; title: string; description: Localized; url?: string; image: string;
@@ -33,6 +36,7 @@ type Site = {
   meta: { url: string; description: string; image: string };
   copy: Record<string, Record<string, string>>;
   projects: Project[]; articles: Article[];
+  stats: Stat[]; skills: Skill[];
   socials: { label: string; url: string }[];
   experience: Experience[];
   companies: Record<string, Company>;
