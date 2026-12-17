@@ -286,5 +286,5 @@ body { background: var(--bg); color: var(--ink); }
   /* Sub-page controls sit above the deck dots. */
   .deck[data-deck="paged"] .pages-controls { margin-top: .75rem; }
 }
-/* Company logos are drawn for light backgrounds; on dark cards give them a small cream tile. */
-.slide[data-card]:is([data-card="experience"], [data-card="side"], [data-card="contact"], [data-card="project"]) .inline-company img { background: #F4EDE1; border-radius: 5px; padding: 2px; box-sizing: content-box; }
+/* Company logos are drawn for light backgrounds; on dark cards render them as solid cream/white marks. */
+.slide[data-card]:is([data-card="experience"], [data-card="side"], [data-card="contact"], [data-card="project"]) .inline-company img { filter: brightness(0) invert(1); opacity: .92; }
