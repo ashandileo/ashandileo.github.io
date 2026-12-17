@@ -292,3 +292,31 @@ body { background: var(--bg); color: var(--ink); }
 .slide[data-card]:is([data-card="experience"], [data-card="side"], [data-card="contact"], [data-card="project"]) .inline-company img { filter: brightness(0) invert(1); opacity: .92; mix-blend-mode: normal; }
 /* The independent/freelance mark is a filled tile with letters: invert it to a light tile instead of flattening it to white. */
 .slide[data-card]:is([data-card="experience"], [data-card="side"], [data-card="contact"], [data-card="project"]) .inline-company img[src$="independent.svg"] { filter: invert(1); }
+
+/* Opening (Opener.tsx): section cards are dealt into a pile, then the cream one grows into
+   the real intro card. html[data-opening] is deal -> reveal, or skip on any input. */
+.opener { display: none; }
+html[data-opening] .opener { display: block; position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #16130F; pointer-events: none; }
+/* Same box as a paged card (padding of .deck[data-deck="paged"] > .slide), scaled down. */
+.opener-card { --pile-y: -4svh; position: absolute; inset: 56px 32px 32px; border-radius: 28px; translate: 0 var(--pile-y); rotate: var(--tilt); scale: .3; animation: opener-deal .7s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 70ms) backwards; }
+.opener-name { position: absolute; top: calc(50% + 17svh); left: 0; right: 0; margin: 0; overflow: hidden; text-align: center; color: #F4EDE1; font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.4; }
+.opener-name span { display: block; animation: opener-rise .7s cubic-bezier(.16, 1, .3, 1) .45s backwards; }
+html[data-opening="reveal"] .opener-card--intro { animation: opener-deal .7s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 70ms) backwards, opener-grow .75s cubic-bezier(.76, 0, .24, 1) forwards; }
+html[data-opening="reveal"] .opener-name { animation: opener-out .2s ease-out forwards; }
+html[data-opening="reveal"] .opener { animation: opener-out .25s ease-out .75s forwards; }
+html[data-opening="skip"] .opener { animation: opener-out .2s ease-out forwards; }
+/* The real card's content follows once the grown card has handed over. */
+html[data-opening="reveal"] .intro-slide :is(.slide-text > *, .intro-portrait) { animation: opener-content .5s cubic-bezier(.16, 1, .3, 1) .8s backwards; }
+html[data-opening="reveal"] .intro-slide .slide-text > :nth-child(2) { animation-delay: .85s; }
+html[data-opening="reveal"] .intro-slide .slide-text > :nth-child(3) { animation-delay: .91s; }
+html[data-opening="reveal"] .intro-slide .slide-text > :nth-child(4) { animation-delay: .97s; }
+html[data-opening="reveal"] .intro-slide .slide-text > :nth-child(5) { animation-delay: 1.03s; }
+@keyframes opener-deal { from { translate: 0 110svh; rotate: calc(var(--tilt) * 4); } }
+@keyframes opener-rise { from { translate: 0 110%; } }
+@keyframes opener-grow { to { translate: 0 0; rotate: 0deg; scale: 1; } }
+@keyframes opener-out { to { opacity: 0; } }
+@keyframes opener-content { from { opacity: 0; translate: 0 24px; } }
+@media (max-width: 700px) {
+  .opener-card { inset: 52px 10px 10px; border-radius: 22px; scale: .36; }
+}
+@media (prefers-reduced-motion: reduce) { html[data-opening] .opener { display: none; } }

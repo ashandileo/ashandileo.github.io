@@ -6,6 +6,7 @@ import { BookDialog, ShelfProvider } from '../home/Writing';
 import { ContactSlide } from './ContactSlide';
 import { ExperienceSlide } from './ExperienceSlide';
 import { IntroSlide } from './IntroSlide';
+import { Opener } from './Opener';
 import { ProjectSlide } from './ProjectSlide';
 import { SideProjectsSlide } from './SideProjectsSlide';
 import { usePagedDeck } from './usePagedDeck';
@@ -17,6 +18,7 @@ export function SlideDeck() {
   usePagedDeck(deck);
   return (
     <ShelfProvider>
+      <Opener />
       <a className="skip-link" href="#main">{ui.skipToContent}</a>
       <header className="deck-masthead"><Masthead /></header>
       <main className="deck" ref={deck} id="main">

@@ -488,3 +488,22 @@ test('writing slide uses the card layout', async ({ page }) => {
   await page.goto('/#writing');
   await expect(page.locator('#writing .slide-visual')).toHaveCount(1);
 });
+
+test('opening plays once, then hands over to the intro card', async ({ page }, testInfo) => {
+  skipReduced(testInfo);
+  const opening = () => page.evaluate(() => document.documentElement.dataset.opening ?? null);
+  await page.goto('/', { waitUntil: 'commit' });
+  await expect(page.locator('.opener')).toBeVisible();
+  await expect(page.locator('.opener')).toBeHidden({ timeout: 8000 });
+  await expect(active(page)).toHaveAttribute('id', 'intro');
+  await page.reload();
+  expect(await opening()).toBeNull();
+});
+
+test('opening is skipped for deep links and reduced motion', async ({ page }) => {
+  await page.goto('/#contact', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.opener')).toBeHidden({ timeout: 100 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.opener')).toBeHidden({ timeout: 100 });
+});

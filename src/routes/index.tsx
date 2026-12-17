@@ -37,6 +37,8 @@ export const Route = createFileRoute('/')({
       { rel: 'stylesheet', href: '/assets/folio/enhancements/golden.css' },
       { rel: 'stylesheet', href: '/assets/folio/enhancements/typography.css' },
     ],
+    // The stage color must be there before the deck is parsed, or the first paint flashes cream.
+    styles: [{ children: 'html:root{background:#16130F}' }],
     scripts: [
       { type: 'application/ld+json', children: structuredData() },
     ],
