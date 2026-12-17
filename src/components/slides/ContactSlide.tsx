@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react';
 import { site } from '../../lib/site';
 import { ActionContent } from '../home/Action';
-import { Copy, Html, usePortfolio } from '../home/PortfolioContext';
+import { Copy, usePortfolio } from '../home/PortfolioContext';
 
 export function ContactSlide() {
-  const { t, ui } = usePortfolio();
+  const { ui } = usePortfolio();
   return (
     <section className="slide contact-slide" id="contact" data-slide data-card="contact" aria-labelledby="contact-title">
       <div className="slide-inner contact-inner">
@@ -23,7 +23,6 @@ export function ContactSlide() {
         </div>
         <div className="colophon">
           <span>© <span id="year" suppressHydrationWarning>{new Date().getFullYear()}</span> {site.profile.name}</span>
-          <Html html={t('footerNote')} />
           <a href="/credits/">{ui.credits}</a>
         </div>
       </div>

@@ -89,9 +89,6 @@
             "rotateHint": {
               "type": "string"
             },
-            "footerNote": {
-              "type": "string"
-            },
             "contactCopy": {
               "type": "string"
             },
@@ -177,7 +174,6 @@
           "required": [
             "readArticle",
             "rotateHint",
-            "footerNote",
             "contactCopy",
             "contactHeading",
             "noteContact",
@@ -258,9 +254,6 @@
             "contactCopy": {
               "type": "string"
             },
-            "footerNote": {
-              "type": "string"
-            },
             "rotateHint": {
               "type": "string"
             },
@@ -312,7 +305,6 @@
             "viewCv",
             "contactHeading",
             "contactCopy",
-            "footerNote",
             "rotateHint",
             "readArticle",
             "notePortrait",
@@ -377,9 +369,6 @@
             "contactCopy": {
               "type": "string"
             },
-            "footerNote": {
-              "type": "string"
-            },
             "rotateHint": {
               "type": "string"
             },
@@ -431,7 +420,6 @@
             "viewCv",
             "contactHeading",
             "contactCopy",
-            "footerNote",
             "rotateHint",
             "readArticle",
             "notePortrait",
