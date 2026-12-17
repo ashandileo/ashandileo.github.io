@@ -178,6 +178,17 @@ html:has(.deck), body:has(.deck) { background: #16130F; }
 .slide-text { min-width: 0; }
 .slide-visual { min-width: 0; display: grid; place-items: center; }
 .slide[data-card] .slide-more { color: var(--card-ink); }
+.intro-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; margin-top: 1.5rem; }
+.deck .slide .intro-ctas .slide-more { margin-top: 0; }
+.intro-open { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .85rem; border: 1px solid var(--card-ink); border-radius: 999px; color: var(--card-ink); font-size: .9rem; font-weight: 600; text-decoration: none; }
+.intro-open::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: #2E8B57; }
+.intro-open:hover { text-decoration: underline; }
+/* Phones: small enough to share one row with the work link, so the card gains no height. */
+@media (max-width: 700px) {
+  .intro-ctas { gap: .4rem .6rem; margin-top: .85rem; }
+  .intro-ctas .slide-more { font-size: .88rem; }
+  .intro-open { font-size: .78rem; padding: .25rem .6rem; gap: .35rem; }
+}
 /* Outlined chips: text sits on the card color itself, so it keeps the card's AA contrast. */
 .slide[data-card] .chips li { background: transparent; border: 1px solid var(--card-ink); color: var(--card-ink); }
 .slide[data-card] .side-card { border-top-color: var(--line); }
@@ -340,6 +351,7 @@ html[data-opening="reveal"] .intro-slide .slide-text > :nth-child(5) { animation
   .deck[data-deck="paged"] .intro-slide .slide-oneliner { font-size: .95rem; margin-bottom: .6rem; }
   .deck[data-deck="paged"] .intro-slide .slide-body { font-size: .9rem; margin-bottom: .6rem; }
   .deck[data-deck="paged"] .intro-slide .slide-links { margin-top: .5rem; }
+  .deck[data-deck="paged"] .intro-ctas { margin-top: .5rem; }
 }
 @media (max-width: 700px) and (max-height: 700px) {
   .deck[data-deck="paged"] .intro-slide .intro-portrait { width: 12svh; }

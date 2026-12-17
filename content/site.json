@@ -20,6 +20,7 @@
   "copy": {
     "en": {
       "introNowBadge": "Now at Zero One Group",
+      "introOpenTo": "Open to opportunities",
       "readArticle": "Read on Medium ↗",
       "rotateHint": "Drag to turn",
       "footerNote": "From data model to interface.",
@@ -53,6 +54,7 @@
     },
     "id": {
       "introNowBadge": "Kini di Zero One Group",
+      "introOpenTo": "Terbuka untuk peluang baru",
       "role": "Software product engineer, dari model data sampai antarmuka.",
       "introOne": "Saya software product engineer dengan pengalaman enam tahun membangun produk web dan mobile production untuk klien di Indonesia dan Australia.",
       "introTwo": "Di {company:zeroone} saya bekerja fullstack di produk klien, membangun backend Teazzi dengan Go, frontend-nya dengan TanStack Start, serta integrasi Moka POS untuk pesanan, pembayaran, dan refund, dengan QRIS checkout.",
@@ -84,6 +86,7 @@
     },
     "zh": {
       "role": "软件产品工程师，从数据模型到界面。",
+      "introOpenTo": "欢迎工作机会",
       "introOne": "我是一名软件产品工程师，拥有六年为印度尼西亚和澳大利亚客户开发生产环境 Web 与移动产品的经验。",
       "introTwo": "在 {company:zeroone}，我为客户产品做全栈开发：用 Go 构建 Teazzi 的后端，用 TanStack Start 构建前端，并开发用于订单、支付和退款的 Moka POS 集成，采用 QRIS checkout。",
       "introThree": "此前，我使用 Next.js、Supabase 和 OpenAI 为 {company:maptrack} 构建了 AI 辅助文档生成和离线优先的外勤应用。",

@@ -488,6 +488,16 @@ test('intro badge is translated', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
 });
 
+test('intro says I am open to opportunities and links to contact', async ({ page }) => {
+  const site = JSON.parse(readFileSync(new URL('../../content/site.json', import.meta.url), 'utf8'));
+  await page.goto('/#intro');
+  const open = page.locator('#intro .intro-open');
+  await expect(open).toHaveText(site.copy.en.introOpenTo);
+  await open.click();
+  await expect(page).toHaveURL(/#contact$/);
+  await expect(page.locator('#contact-title')).toBeInViewport();
+});
+
 test('missing mockup renders single column', async ({ page }) => {
   await page.goto('/');
   expect(await page.locator('.slide-inner--single .slide-visual').count()).toBe(0);
