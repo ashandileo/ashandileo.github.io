@@ -1,6 +1,7 @@
 import { useRef, useState, type MouseEvent } from 'react';
 import { localized, type Story } from '../../lib/site';
 import { Copy, usePortfolio } from '../home/PortfolioContext';
+import { FeatureArt } from './FeatureArt';
 import { StoryDialog } from './StoryDialog';
 
 /**
@@ -48,7 +49,7 @@ export function StoryChain({ stories, slug, variant = 'list', className }: { sto
         {stories.map((story, i) => (
           <li className="story" key={story.id}>
             <button type="button" className="story-toggle" aria-haspopup="dialog" onClick={e => open(e, i)}>
-              {story.icon && <span className="story-icon" aria-hidden="true">{story.icon}</span>}
+              {story.icon && <FeatureArt id={story.icon} />}
               <span className="story-title">{localized(story.title, lang)}</span>
             </button>
           </li>

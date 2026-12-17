@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { localized, type Project } from '../lib/site';
+import { FeatureArt } from './slides/FeatureArt';
 import { mockupFor } from './slides/mockups';
 
 /** The project's stories as ordered sections; each section id is the story id, so `#<id>` links land on it. */
@@ -18,7 +19,7 @@ export function StorySections({ project }: { project: Project }) {
         const Visual = story.visual ? mockupFor(story.visual) : undefined;
         return (
           <section key={story.id} id={story.id} className="story-section">
-            {story.icon && <p className="story-section-icon" aria-hidden="true">{story.icon}</p>}
+            {story.icon && <FeatureArt id={story.icon} />}
             <h2>{en(story.title)}</h2>
             {Visual && <div className="story-section-visual" aria-hidden="true" inert><Visual /></div>}
             {story.long.map(paragraph => <p key={en(paragraph)}>{en(paragraph)}</p>)}

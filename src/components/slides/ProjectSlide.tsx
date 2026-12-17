@@ -3,6 +3,7 @@ import { localized, site, type Project } from '../../lib/site';
 import { usePortfolio } from '../home/PortfolioContext';
 import { useZoomNavigate } from './useZoomNavigate';
 import { isInteractiveMockup, slideMockupFor } from './mockups';
+import { FeatureArt } from './FeatureArt';
 import { StoryChain } from './StoryChain';
 import { StatTile, Tile } from './Tile';
 
@@ -44,7 +45,7 @@ export function ProjectSlide({ project }: { project: Project }) {
           {project.stats?.map((stat, i) => <StatTile key={i} stat={stat} />)}
           {project.features?.map((f, i) => (
             <Tile key={i} className="project-feature">
-              <span className="tile-icon" aria-hidden="true">{f.icon}</span>
+              <FeatureArt id={f.icon} />
               <span className="tile-title">{localized(f.label, lang)}</span>
             </Tile>
           ))}

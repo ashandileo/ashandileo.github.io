@@ -5,9 +5,13 @@ import { fileURLToPath } from 'node:url';
 // Order matters: translated arrays in content/site.json follow this order.
 export const locales = ['en','id','zh'];
 
+// Drawings in src/components/slides/FeatureArt.tsx.
+const icons = ['pos','qris','report','offline','badge','tea','shield','growth','laptop','map'];
+
 export function validate(site) {
   const fail = (key, message) => { throw new Error(`content/site.json → ${key}: ${message}`); };
   const text = (value,key) => { if (typeof value !== 'string' || !value.trim()) fail(key,'must be a non-empty string'); };
+  const icon = (value,key) => { if (!icons.includes(value)) fail(key,`must be one of ${icons.join(', ')}`); };
   const url = (value,key) => {
     text(value,key);
     if (/\s|[<>"'`\\]/u.test(value)) fail(key,'must be a URL without spaces or markup');
@@ -105,7 +109,7 @@ export function validate(site) {
             if (!Array.isArray(story.long) || !story.long.length) fail(`${sk}.long`,'must be a non-empty list of paragraphs');
             story.long.forEach((para,m)=>loc(para,`${sk}.long[${m}]`));
             if (story.visual !== undefined && !visuals.includes(story.visual)) fail(`${sk}.visual`,`must be one of ${visuals.join(', ')}`);
-            if (story.icon !== undefined) text(story.icon,`${sk}.icon`);
+            if (story.icon !== undefined) icon(story.icon,`${sk}.icon`);
           });
         }
         if (item.diagram !== undefined) {
@@ -170,7 +174,7 @@ export function validate(site) {
     if (!Array.isArray(p.stats) || p.stats.length !== 2) fail(`${k}.stats`,'featured projects need exactly 2 stats');
     p.stats.forEach((s,i)=>stat(s,`${k}.stats[${i}]`));
     if (!Array.isArray(p.features) || p.features.length !== 2) fail(`${k}.features`,'featured projects need exactly 2 features');
-    p.features.forEach((f,i)=>{ text(f?.icon,`${k}.features[${i}].icon`); loc3(f.label,`${k}.features[${i}].label`); });
+    p.features.forEach((f,i)=>{ icon(f?.icon,`${k}.features[${i}].icon`); loc3(f.label,`${k}.features[${i}].label`); });
   });
   for (const key of ['skillsHeading','seeStory','downloadCv']) for (const locale of locales) text(site.copy[locale][key],`copy.${locale}.${key}`);
   site.socials.forEach((link,i)=>{ text(link.label,`socials[${i}].label`); url(link.url,`socials[${i}].url`); });

@@ -269,7 +269,7 @@
       "stories": [
         {
           "id": "joining",
-          "icon": "👋",
+          "icon": "badge",
           "title": [
             "I joined Zero One as a Software Product Engineer.",
             "Saya bergabung dengan Zero One sebagai Software Product Engineer."
@@ -291,7 +291,7 @@
         },
         {
           "id": "teazzi",
-          "icon": "🧋",
+          "icon": "tea",
           "title": [
             "Then I built Teazzi, a QR ordering app for Teazzi outlets.",
             "Lalu saya membangun Teazzi, aplikasi pemesanan lewat QR untuk outlet Teazzi."
@@ -318,7 +318,7 @@
         },
         {
           "id": "moka",
-          "icon": "🔌",
+          "icon": "pos",
           "title": [
             "I connected it to the outlet's cashier through Moka POS.",
             "Saya menghubungkannya ke kasir outlet lewat Moka POS."
@@ -341,7 +341,7 @@
         },
         {
           "id": "sampoerna",
-          "icon": "🛡️",
+          "icon": "shield",
           "title": [
             "Along the way I fixed security findings for Sampoerna.",
             "Di sela itu saya memperbaiki temuan keamanan untuk Sampoerna."
@@ -363,7 +363,7 @@
         },
         {
           "id": "impact",
-          "icon": "📈",
+          "icon": "growth",
           "title": [
             "So far: 8 outlets live and 500+ orders a day.",
             "Sejauh ini: 8 outlet live dan 500+ pesanan per hari."
@@ -400,7 +400,7 @@
       ],
       "features": [
         {
-          "icon": "🔌",
+          "icon": "pos",
           "label": [
             "Orders go straight into Moka POS",
             "Pesanan langsung masuk ke Moka POS",
@@ -408,7 +408,7 @@
           ]
         },
         {
-          "icon": "📱",
+          "icon": "qris",
           "label": [
             "QRIS checkout and live order tracking",
             "QRIS checkout dan lacak pesanan langsung",
@@ -484,7 +484,7 @@
       "stories": [
         {
           "id": "joining",
-          "icon": "👋",
+          "icon": "laptop",
           "title": [
             "I freelanced for MapTrack from 2024 to 2026.",
             "Saya freelance untuk MapTrack dari 2024 sampai 2026."
@@ -506,7 +506,7 @@
         },
         {
           "id": "reports",
-          "icon": "📄",
+          "icon": "report",
           "title": [
             "I built AI-generated PDF reports with OpenAI.",
             "Saya membangun laporan PDF otomatis dengan OpenAI."
@@ -524,7 +524,7 @@
         },
         {
           "id": "offline",
-          "icon": "📶",
+          "icon": "offline",
           "title": [
             "I made the data layer offline-first.",
             "Saya membuat data layer yang offline-first."
@@ -542,7 +542,7 @@
         },
         {
           "id": "map",
-          "icon": "🗺️",
+          "icon": "map",
           "title": [
             "I built an interactive asset map.",
             "Saya membangun peta aset interaktif."
@@ -580,7 +580,7 @@
       ],
       "features": [
         {
-          "icon": "🤖",
+          "icon": "report",
           "label": [
             "AI-generated PDF reports",
             "Laporan PDF otomatis dengan AI",
@@ -588,7 +588,7 @@
           ]
         },
         {
-          "icon": "📡",
+          "icon": "offline",
           "label": [
             "Works offline, syncs when back online",
             "Jalan offline, sinkron saat online",

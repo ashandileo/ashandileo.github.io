@@ -1,6 +1,7 @@
 import { useEffect, useRef, type MouseEvent } from 'react';
 import { localized, type Story } from '../../lib/site';
 import { usePortfolio } from '../home/PortfolioContext';
+import { FeatureArt } from './FeatureArt';
 import { mockupFor } from './mockups';
 
 /** Modal with the fuller story, its mockup, and a link to the matching section on the detail page. */
@@ -40,9 +41,8 @@ export function StoryDialog({ story, slug, onClose, position, onPrev, onNext }: 
       {story && (
         <div className="story-dialog-inner">
           <button type="button" className="story-dialog-close" aria-label={ui.close} onClick={() => ref.current?.close()}>✕</button>
-          <h3 id={titleId} className="story-dialog-title">
-            {story.icon && <span aria-hidden="true">{story.icon} </span>}{localized(story.title, lang)}
-          </h3>
+          {story.icon && <FeatureArt id={story.icon} />}
+          <h3 id={titleId} className="story-dialog-title">{localized(story.title, lang)}</h3>
           {Visual && <div className="story-dialog-visual" aria-hidden="true" inert><Visual /></div>}
           <p className="story-dialog-body">{localized(story.body, lang)}</p>
           <a className="story-dialog-more" href={`/work/${slug}/#${story.id}`}>{ui.readMore}</a>

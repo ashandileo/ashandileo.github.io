@@ -174,7 +174,7 @@ test('stats, skills and project tiles are complete',()=>{
   for (const p of original.projects.filter(p=>p.featured)) {
     assert.equal(p.stats?.length,2,p.slug); assert.equal(p.features?.length,2,p.slug);
     for (const s of p.stats) assert.ok(isLoc(s.label));
-    for (const f of p.features) { assert.ok(f.icon); assert.ok(isLoc(f.label)); }
+    for (const f of p.features) { assert.match(f.icon,/^(pos|qris|report|offline)$/); assert.ok(isLoc(f.label)); }
   }
   for (const k of ['skillsHeading','seeStory','downloadCv']) for (const l of ['en','id','zh']) assert.ok(original.copy[l][k],`copy.${l}.${k}`);
 });
