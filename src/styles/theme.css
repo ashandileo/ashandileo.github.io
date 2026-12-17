@@ -488,7 +488,8 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
 
 /* Project bento */
 .project-bento { grid-template-rows: auto auto auto; }
-.project-head .slide-title { font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.05; margin: 0 0 .5rem; }
+/* Needs the .deck prefix to beat the full-width slide title size; capped by height too, so the tiles always fit the card. */
+.deck .slide[data-card] .project-head .slide-title { font-size: clamp(2rem, min(4.4vw, 8svh), 6rem); line-height: 1.05; margin: 0 0 .75rem; }
 .project-head .slide-oneliner { font-size: clamp(1rem, 1.6vw, 1.25rem); margin: 0 0 1rem; color: var(--card-ink); }
 .project-head .slide-kicker { margin-bottom: .6rem; }
 .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; margin-top: auto; }
@@ -517,7 +518,6 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
   .project-bento .project-head { grid-column: 1 / -1; }
   .project-bento .project-visual { display: none; }
   .project-bento .project-feature .tile-title { font-size: .82rem; }
-  .project-head .slide-title { font-size: 2rem; }
   .project-head .slide-oneliner { font-size: .92rem; }
   .story-open { padding: .45rem .9rem; font-size: .9rem; }
 }
@@ -551,7 +551,6 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
 @media (max-width: 700px) { .deck[data-deck="paged"] > .experience-slide > .slide-inner { padding-top: .75rem; } }
 @media (min-width: 701px) and (max-height: 760px) {
   .project-bento { gap: 8px; }
-  .project-head .slide-title { font-size: 2.4rem; line-height: 1.05; }
   .project-head .slide-kicker { margin-bottom: .35rem; }
   .project-head .slide-oneliner { font-size: .95rem; }
   .project-feature .tile-icon { font-size: 1.2rem; }

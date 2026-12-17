@@ -452,7 +452,7 @@ test.describe('horizontal sub-pages', () => {
   });
 });
 
-for (const size of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 390, height: 844 }])
+for (const size of [{ width: 1440, height: 900 }, { width: 1470, height: 836 }, { width: 1280, height: 720 }, { width: 390, height: 844 }])
 test(`every section fits the viewport at ${size.width}x${size.height}`, async ({ page }, testInfo) => {
   skipReduced(testInfo);
   test.skip(testInfo.project.name !== 'mobile' && testInfo.project.name !== 'desktop', 'Only desktop and mobile paged layouts');
