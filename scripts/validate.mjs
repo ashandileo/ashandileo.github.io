@@ -160,12 +160,10 @@ export function validate(site) {
   const stat = (s,k) => { if (!s || typeof s !== 'object') fail(k,'must be an object with value and label'); text(s.value,`${k}.value`); loc3(s.label,`${k}.label`); };
   if (!Array.isArray(site.stats) || site.stats.length !== 1) fail('stats','must hold exactly one stat, the client countries badge');
   site.stats.forEach((s,i)=>stat(s,`stats[${i}]`));
-  const skillIds = ['backend','frontend','mobile','product'];
+  const skillIds = ['orders','operations','field','reports'];
   if (!Array.isArray(site.skills) || site.skills.map(s=>s?.id).join() !== skillIds.join()) fail('skills',`must list skills ${skillIds.join(', ')} in that order`);
   site.skills.forEach((s,i)=>{
-    loc3(s.title,`skills[${i}].title`); loc3(s.line,`skills[${i}].line`);
-    if (!Array.isArray(s.tools) || !s.tools.length) fail(`skills[${i}].tools`,'must be a non-empty list');
-    s.tools.forEach((t,j)=>text(t,`skills[${i}].tools[${j}]`));
+    loc3(s.title,`skills[${i}].title`); loc3(s.line,`skills[${i}].line`); loc3(s.context,`skills[${i}].context`);
   });
   site.projects.filter(p=>p.featured).forEach(p=>{
     const k=`projects.${p.slug}`;

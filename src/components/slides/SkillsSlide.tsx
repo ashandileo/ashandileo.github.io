@@ -3,7 +3,7 @@ import { Copy, usePortfolio } from '../home/PortfolioContext';
 import { SkillArt } from './SkillArt';
 import { Tile } from './Tile';
 
-/** "What I do": four skill tiles, each a drawing, one line and a few tools. */
+/** Four business needs, each with a drawing, what was built for it, and the client it was for. */
 export function SkillsSlide() {
   const { lang } = usePortfolio();
   return (
@@ -16,7 +16,7 @@ export function SkillsSlide() {
               <SkillArt id={skill.id} />
               <h3 className="tile-title">{localized(skill.title, lang)}</h3>
               <p className="skill-line">{localized(skill.line, lang)}</p>
-              <p className="tile-tools">{skill.tools.join(' · ')}</p>
+              <p className="tile-tools">{localized(skill.context, lang)}</p>
             </Tile>
           ))}
         </div>

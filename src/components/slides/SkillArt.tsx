@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 
-/* One drawing per skill. Colors come from the .skill-art classes in theme.css:
+/* One drawing per business need. Colors come from the .skill-art classes in theme.css:
    a-line (cream stroke), a-fill (cream), a-soft (faint cream), a-gold and a-blue (Teazzi accents). */
 
-/** Requests leave the API, wait in a queue, and land in the database. */
-const Backend = () => (
+/** An order leaves the app, waits in a queue, and is matched with the stored record. */
+const Orders = () => (
   <>
     <path className="a-line a-dash" d="M62 52H88M150 52H178M201 74V104M178 128H150M88 128H62" />
     <rect className="a-blue a-edge" x="16" y="32" width="46" height="40" rx="9" />
@@ -23,7 +23,7 @@ const Backend = () => (
 );
 
 /** A back office window with a chart, and the phone view of the same product in front. */
-const Frontend = () => (
+const Operations = () => (
   <>
     <rect className="a-soft a-edge" x="16" y="22" width="184" height="128" rx="12" />
     <path className="a-line" d="M16 44h184" />
@@ -41,7 +41,7 @@ const Frontend = () => (
 );
 
 /** A field phone keeps its records on the device, then syncs them up. */
-const Mobile = () => (
+const Field = () => (
   <>
     <rect className="a-soft a-edge" x="34" y="14" width="84" height="152" rx="16" />
     <rect className="a-fill" x="62" y="22" width="28" height="5" rx="2.5" />
@@ -58,12 +58,13 @@ const Mobile = () => (
   </>
 );
 
-/** A rough sketch on paper, along the path, to a shipped screen. */
-const Product = () => (
+/** A form filled in by hand, along the path, to a finished report. */
+const Reports = () => (
   <>
     <g transform="rotate(-6 52 70)">
       <rect className="a-fill" x="18" y="24" width="72" height="92" rx="6" />
-      <rect className="a-ink" x="28" y="36" width="52" height="28" rx="2" strokeDasharray="4 3" /><path className="a-ink" d="M28 36l52 28M80 36L28 64M28 76c8-3 12 3 20 0s14 2 22 0M28 88c7-3 14 2 24 0M28 101h18" />
+      <rect className="a-ink" x="28" y="36" width="10" height="10" rx="2" /><rect className="a-ink" x="28" y="56" width="10" height="10" rx="2" /><rect className="a-ink" x="28" y="76" width="10" height="10" rx="2" />
+      <path className="a-ink" d="M30 41l3 3 6-8M30 61l3 3 6-8M46 42c7-3 11 3 18 0s10 2 15 0M46 62c6-3 11 2 22 0M46 82c5-3 9 2 14 0M28 102h24" />
     </g>
     <path className="a-gold" d="M86 92l26-34 11 8-26 34-13 6z" /><path className="a-card" d="M84 106l3-14 10 8z" />
     <path className="a-line a-dash" d="M60 134c10 26 56 26 68 4s16-30 24-30" />
@@ -75,7 +76,7 @@ const Product = () => (
   </>
 );
 
-const art: Record<string, () => ReactNode> = { backend: Backend, frontend: Frontend, mobile: Mobile, product: Product };
+const art: Record<string, () => ReactNode> = { orders: Orders, operations: Operations, field: Field, reports: Reports };
 
 export function SkillArt({ id }: { id: string }) {
   const Drawing = art[id];

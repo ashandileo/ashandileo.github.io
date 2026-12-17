@@ -169,8 +169,8 @@ test('no placeholder dots remain',()=>{
 test('stats, skills and project tiles are complete',()=>{
   assert.equal(original.stats?.length,1);
   for (const s of original.stats) { assert.ok(s.value); assert.ok(isLoc(s.label)); }
-  assert.deepEqual(original.skills?.map(s=>s.id),['backend','frontend','mobile','product']);
-  for (const s of original.skills) { assert.ok(isLoc(s.title)); assert.ok(isLoc(s.line)); assert.ok(s.tools.length); }
+  assert.deepEqual(original.skills?.map(s=>s.id),['orders','operations','field','reports']);
+  for (const s of original.skills) { assert.ok(isLoc(s.title)); assert.ok(isLoc(s.line)); assert.ok(isLoc(s.context)); }
   for (const p of original.projects.filter(p=>p.featured)) {
     assert.equal(p.stats?.length,2,p.slug); assert.equal(p.features?.length,2,p.slug);
     for (const s of p.stats) assert.ok(isLoc(s.label));

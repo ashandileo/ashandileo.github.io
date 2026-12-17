@@ -880,14 +880,14 @@
     },
     "skills": {
       "type": "array",
-      "description": "Skills slide tiles: backend, frontend, mobile, product.",
+      "description": "Business need tiles: orders, operations, field, reports. Title is the need, line is what was built, context is the client and area.",
       "items": {
         "type": "object",
         "required": [
           "id",
           "title",
           "line",
-          "tools"
+          "context"
         ],
         "properties": {
           "id": {
@@ -909,11 +909,13 @@
             "minItems": 3,
             "maxItems": 3
           },
-          "tools": {
+          "context": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "minItems": 3,
+            "maxItems": 3
           }
         }
       }
