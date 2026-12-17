@@ -27,7 +27,7 @@ export function StoryChain({ stories }: { stories: Story[] }) {
               {story.icon && <span className="story-icon" aria-hidden="true">{story.icon}</span>}
               <span className="story-title">{localized(story.title, lang)}</span>
             </button>
-            <p id={detailId} className="story-detail" hidden={!isOpen}>{localized(story.detail, lang)}</p>
+            <p id={detailId} className="story-detail" hidden={!isOpen}>{localized(story.body, lang)}</p>
           </li>
         );
       })}

@@ -10,7 +10,8 @@ export type Palette = { accent: string; accent2: string; accent3: string; ink?: 
 export type FlowNode = { id: string; label: string; tone: 'accent' | 'accent2' | 'accent3' | 'ink' };
 export type Diagram = { nodes: FlowNode[]; edges: [string, string][] };
 export type BuiltGroup = { title: Localized; items: Localized[] };
-export type Story = { icon?: string; title: Localized; detail: Localized };
+/** A step in a project's story: `title` on the slide, `body` in the popup, `long` paragraphs on the detail page. `visual` is a mockup key. */
+export type Story = { id: string; icon?: string; title: Localized; body: Localized; long: Localized[]; visual?: string };
 export type Project = {
   slug: string; title: string; description: Localized; label: string; companyId: string;
   sector: string; role: string; year: string; image?: string; body: string[]; contributions: string[];

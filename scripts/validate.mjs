@@ -92,11 +92,19 @@ export function validate(site) {
         if (item.slideTitle !== undefined) text(item.slideTitle,`${key}.slideTitle`);
         if (item.stories !== undefined) {
           if (!Array.isArray(item.stories) || !item.stories.length) fail(`${key}.stories`,'must be a non-empty list of stories');
+          const storyIds = new Set();
+          const visuals = ['teazzi','maptrack','shopbot-assistant','expense-tracker','stoqu-inamawangi'];
           item.stories.forEach((story,n)=>{
             const sk = `${key}.stories[${n}]`;
-            if (!story || typeof story !== 'object') fail(sk,'must be an object with title and detail');
+            if (!story || typeof story !== 'object') fail(sk,'must be an object with id, title, body and long');
+            if (typeof story.id !== 'string' || !/^[a-z0-9-]+$/.test(story.id)) fail(`${sk}.id`,'use lowercase letters, digits and hyphens');
+            if (storyIds.has(story.id)) fail(`${sk}.id`,'must be unique within the project');
+            storyIds.add(story.id);
             loc(story.title,`${sk}.title`);
-            loc(story.detail,`${sk}.detail`);
+            loc(story.body,`${sk}.body`);
+            if (!Array.isArray(story.long) || !story.long.length) fail(`${sk}.long`,'must be a non-empty list of paragraphs');
+            story.long.forEach((para,m)=>loc(para,`${sk}.long[${m}]`));
+            if (story.visual !== undefined && !visuals.includes(story.visual)) fail(`${sk}.visual`,`must be one of ${visuals.join(', ')}`);
             if (story.icon !== undefined) text(story.icon,`${sk}.icon`);
           });
         }

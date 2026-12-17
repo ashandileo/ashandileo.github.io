@@ -259,58 +259,115 @@
       "slideTitle": "Zero One Group",
       "stories": [
         {
+          "id": "joining",
           "icon": "👋",
           "title": [
             "I joined Zero One as a Software Product Engineer.",
             "Saya bergabung dengan Zero One sebagai Software Product Engineer."
           ],
-          "detail": [
-            "I work fullstack on client products, alongside the product manager and designer.",
-            "Saya bekerja fullstack di produk klien, bersama product manager dan designer."
+          "body": [
+            "In June 2026 I joined Zero One Group as a Software Product Engineer, working remotely from Jakarta, full-time. I work fullstack on client products, alongside the product manager and designer. Two engagements so far: building Teazzi, and fixing security findings for Sampoerna.",
+            "Pada Juni 2026 saya bergabung dengan Zero One Group sebagai Software Product Engineer, bekerja remote dari Jakarta secara full-time. Saya mengerjakan produk klien secara fullstack, bersama product manager dan designer. Sejauh ini ada dua proyek: membangun Teazzi, dan memperbaiki temuan keamanan untuk Sampoerna."
+          ],
+          "long": [
+            [
+              "I joined Zero One Group in June 2026 as a Software Product Engineer, remote from Jakarta and full-time. My work is fullstack on client products: backend in Go, frontend in TanStack Start, alongside the product manager and designer.",
+              "Saya bergabung dengan Zero One Group pada Juni 2026 sebagai Software Product Engineer, remote dari Jakarta dan full-time. Pekerjaan saya fullstack di produk klien: backend dengan Go, frontend dengan TanStack Start, bersama product manager dan designer."
+            ],
+            [
+              "Beyond my own tickets, I review teammates' pull requests against each ticket's requirements and the codebase's conventions, and run product reviews on finished features before release.",
+              "Di luar tiket saya sendiri, saya me-review pull request rekan tim berdasarkan requirement tiket dan konvensi codebase, serta menjalankan product review untuk fitur yang selesai sebelum rilis."
+            ]
           ]
         },
         {
+          "id": "teazzi",
           "icon": "🧋",
           "title": [
             "Then I built Teazzi, a QR ordering app for Teazzi outlets.",
             "Lalu saya membangun Teazzi, aplikasi pemesanan lewat QR untuk outlet Teazzi."
           ],
-          "detail": [
-            "That meant the Go API, the customer PWA with QRIS checkout and live order tracking, and the back office for orders, vouchers and refunds.",
-            "Itu berarti Go API, PWA pelanggan dengan QRIS checkout dan pelacakan pesanan langsung, serta back office untuk pesanan, voucher, dan refund."
-          ]
+          "body": [
+            "Teazzi lets customers order and pay from their phone without the outlet changing its cashier system. I build the Go API, the customer PWA and the back office. Customers log in with WhatsApp OTP, pick an outlet, customise their menu, pay with QRIS and track the order live.",
+            "Teazzi memungkinkan pelanggan memesan dan membayar dari HP tanpa outlet mengganti sistem kasirnya. Saya membangun Go API, PWA pelanggan, dan back office. Pelanggan login dengan OTP WhatsApp, memilih outlet, mengatur menu, membayar dengan QRIS, dan melacak pesanan secara langsung."
+          ],
+          "long": [
+            [
+              "The problem: customers should order and pay from their phone without the outlet changing its cashier system.",
+              "Masalahnya: pelanggan harus bisa memesan dan membayar dari HP tanpa outlet mengganti sistem kasirnya."
+            ],
+            [
+              "The customer app is a PWA on React 19 and TanStack Router: WhatsApp OTP login and outlet selection, a menu with customisation, vouchers and QRIS checkout, then live order tracking, history and refund detail.",
+              "Aplikasi pelanggan berupa PWA dengan React 19 dan TanStack Router: login OTP WhatsApp dan pemilihan outlet, menu dengan kustomisasi, voucher dan QRIS checkout, lalu pelacakan pesanan langsung, riwayat, dan detail refund."
+            ],
+            [
+              "I own the back office end to end for the operations team: orders with outlet filter, detail and manual refund; customers, vouchers and loyalty tiers with voucher rewards; promo banners, menu categories and outlets.",
+              "Saya memegang back office dari ujung ke ujung untuk tim operasional: pesanan dengan filter outlet, detail, dan refund manual; pelanggan, voucher, dan tier loyalitas dengan hadiah voucher; banner promo, kategori menu, dan outlet."
+            ]
+          ],
+          "visual": "teazzi"
         },
         {
+          "id": "moka",
           "icon": "🔌",
           "title": [
             "I connected it to the outlet's cashier through Moka POS.",
             "Saya menghubungkannya ke kasir outlet lewat Moka POS."
           ],
-          "detail": [
-            "The integration syncs orders, payments and refunds, so every paid order lands straight at the cashier.",
-            "Integrasinya menyinkronkan pesanan, pembayaran, dan refund, sehingga setiap pesanan yang dibayar langsung masuk ke kasir."
-          ]
+          "body": [
+            "I built the Moka POS integration in Go. Paid orders are pushed to Moka through queues with retry, and Moka's callbacks update the order status. Orders, payments and refunds stay in sync, so every paid order lands straight at the cashier.",
+            "Saya membangun integrasi Moka POS dengan Go. Pesanan yang sudah dibayar dikirim ke Moka lewat antrean dengan retry, dan callback dari Moka memperbarui status pesanan. Pesanan, pembayaran, dan refund tetap sinkron, sehingga setiap pesanan yang dibayar langsung masuk ke kasir."
+          ],
+          "long": [
+            [
+              "Paid orders are pushed to Moka via queues with retry, so a slow or failing POS call never loses an order.",
+              "Pesanan yang sudah dibayar dikirim ke Moka lewat antrean dengan retry, sehingga panggilan POS yang lambat atau gagal tidak membuat pesanan hilang."
+            ],
+            [
+              "Moka callbacks (accept, complete, reject) update the order status the customer sees. WhatsApp notifications and a scheduled Moka outlet and menu sync round it out.",
+              "Callback Moka (accept, complete, reject) memperbarui status pesanan yang dilihat pelanggan. Notifikasi WhatsApp dan sinkronisasi outlet serta menu Moka terjadwal melengkapinya."
+            ]
+          ],
+          "visual": "teazzi"
         },
         {
+          "id": "sampoerna",
           "icon": "🛡️",
           "title": [
             "Along the way I fixed security findings for Sampoerna.",
             "Di sela itu saya memperbaiki temuan keamanan untuk Sampoerna."
           ],
-          "detail": [
-            "It covered several of their apps, ....... (which apps, what was found, and the stack), and each fix was verified with QA.",
-            "Ini mencakup beberapa aplikasi mereka, ....... (aplikasi mana, temuan apa, dan stack-nya), dan setiap perbaikan diverifikasi bersama QA."
+          "body": [
+            "I fixed security findings across several Sampoerna apps built on Angular, React.js and React Native, adapting each fix to its codebase. With QA I wrote Gherkin scenarios and collected test evidence, so every fix was verified. ....... (which apps and what was found)",
+            "Saya memperbaiki temuan keamanan di beberapa aplikasi Sampoerna yang dibangun dengan Angular, React.js, dan React Native, menyesuaikan setiap perbaikan dengan codebase-nya. Bersama QA saya menulis skenario Gherkin dan mengumpulkan bukti pengujian, sehingga setiap perbaikan terverifikasi. ....... (aplikasi mana dan temuan apa)"
+          ],
+          "long": [
+            [
+              "The apps were built on Angular, React.js and React Native. I adapted each fix to its codebase instead of forcing one shared pattern. ....... (which apps, what was found)",
+              "Aplikasinya dibangun dengan Angular, React.js, dan React Native. Saya menyesuaikan setiap perbaikan dengan codebase-nya alih-alih memaksakan satu pola bersama. ....... (aplikasi mana, temuan apa)"
+            ],
+            [
+              "With QA I wrote Gherkin scenarios and collected test evidence, so every fix was verified and auditable instead of merged on trust.",
+              "Bersama QA saya menulis skenario Gherkin dan mengumpulkan bukti pengujian, sehingga setiap perbaikan terverifikasi dan bisa diaudit, bukan di-merge atas dasar kepercayaan."
+            ]
           ]
         },
         {
+          "id": "impact",
           "icon": "📈",
           "title": [
             "So far, the impact is .......",
             "Sejauh ini, dampaknya adalah ......."
           ],
-          "detail": [
+          "body": [
             "....... (outlets, orders, team size).",
             "....... (outlet, pesanan, ukuran tim)."
+          ],
+          "long": [
+            [
+              "....... (number of outlets live, orders processed, team size, what changed for the outlets).",
+              "....... (jumlah outlet yang sudah live, pesanan yang diproses, ukuran tim, apa yang berubah bagi outlet)."
+            ]
           ]
         }
       ]
@@ -381,48 +438,81 @@
       ],
       "stories": [
         {
+          "id": "joining",
           "icon": "👋",
           "title": [
             "I freelanced for MapTrack from 2024 to 2026.",
             "Saya freelance untuk MapTrack dari 2024 sampai 2026."
           ],
-          "detail": [
-            "They are an Australian ....... company, and I worked as a Software Product Engineer with ........",
-            "Mereka perusahaan ....... asal Australia, dan saya bekerja sebagai Software Product Engineer bersama ........"
+          "body": [
+            "From October 2024 to May 2026 I freelanced remotely for MapTrack, an Australian ....... company, as a Software Product Engineer working with ......... Their field teams tracked assets and filed reports without paperwork or reliable signal, and I was trusted with the hard parts.",
+            "Dari Oktober 2024 sampai Mei 2026 saya freelance secara remote untuk MapTrack, perusahaan ....... asal Australia, sebagai Software Product Engineer bersama ......... Tim lapangan mereka melacak aset dan membuat laporan tanpa kertas dan tanpa sinyal yang stabil, dan saya dipercaya memegang bagian tersulitnya."
+          ],
+          "long": [
+            [
+              "From October 2024 to May 2026 I freelanced remotely for MapTrack, an Australian ....... company, as a Software Product Engineer working with .........",
+              "Dari Oktober 2024 sampai Mei 2026 saya freelance secara remote untuk MapTrack, perusahaan ....... asal Australia, sebagai Software Product Engineer bersama ........."
+            ],
+            [
+              "Field teams there tracked assets and filed reports without paperwork or reliable signal. I was the engineer trusted with the hard parts: AI-generated reports, offline-first sync, and the asset map dispatchers use every day.",
+              "Tim lapangan di sana melacak aset dan membuat laporan tanpa kertas dan tanpa sinyal yang stabil. Saya dipercaya memegang bagian tersulit: laporan otomatis berbasis AI, sinkronisasi offline-first, dan peta aset yang dipakai dispatcher setiap hari."
+            ]
           ]
         },
         {
+          "id": "reports",
           "icon": "📄",
           "title": [
             "I built AI-generated PDF reports with OpenAI.",
             "Saya membangun laporan PDF otomatis dengan OpenAI."
           ],
-          "detail": [
-            "Field teams could file reports without paperwork.",
-            "Tim lapangan bisa membuat laporan tanpa kertas."
+          "body": [
+            "Field teams used to prepare reports by hand. I built an OpenAI-powered system that turns custom form definitions into print-ready PDF reports, replacing that manual step.",
+            "Dulu tim lapangan menyiapkan laporan secara manual. Saya membangun sistem berbasis OpenAI yang mengubah definisi form kustom menjadi laporan PDF siap cetak, menggantikan langkah manual itu."
+          ],
+          "long": [
+            [
+              "Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams.",
+              "Membangun sistem pembuatan PDF berbasis OpenAI yang mengubah definisi form kustom menjadi laporan siap cetak, menggantikan langkah persiapan manual bagi tim lapangan."
+            ]
           ]
         },
         {
+          "id": "offline",
           "icon": "📶",
           "title": [
             "I made the data layer offline-first.",
             "Saya membuat data layer yang offline-first."
           ],
-          "detail": [
-            "Field crews could keep working without reliable signal.",
-            "Kru lapangan tetap bisa bekerja tanpa sinyal yang stabil."
+          "body": [
+            "Crews often work where signal is weak. I rebuilt the data layer on TanStack DB so they keep recording offline and everything syncs automatically once connectivity returns.",
+            "Kru sering bekerja di area bersinyal lemah. Saya membangun ulang data layer dengan TanStack DB supaya mereka tetap bisa mencatat secara offline, dan semuanya sinkron otomatis saat koneksi kembali."
+          ],
+          "long": [
+            [
+              "Rebuilt the data layer on TanStack DB for offline-first use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.",
+              "Membangun ulang data layer dengan TanStack DB untuk penggunaan offline-first, sehingga kru lapangan tetap bisa mencatat di area bersinyal lemah dan sinkron otomatis saat koneksi kembali."
+            ]
           ]
         },
         {
+          "id": "map",
           "icon": "🗺️",
           "title": [
             "I built an interactive asset map.",
             "Saya membangun peta aset interaktif."
           ],
-          "detail": [
-            "Dispatchers use it to track assets.",
-            "Dispatcher memakainya untuk melacak aset."
-          ]
+          "body": [
+            "Dispatchers used to cross-reference tables to find a vehicle. The map I built handles overlapping markers, layered filters and a detail drawer, so they inspect a vehicle straight from the map.",
+            "Dulu dispatcher harus mencocokkan tabel untuk menemukan kendaraan. Peta yang saya bangun menangani marker bertumpuk, filter berlapis, dan detail drawer, sehingga mereka bisa memeriksa kendaraan langsung dari peta."
+          ],
+          "long": [
+            [
+              "Built an interactive asset map with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables.",
+              "Membangun peta aset interaktif dengan penanganan marker bertumpuk, filter berlapis, dan detail drawer, sehingga dispatcher bisa memeriksa kendaraan langsung dari peta tanpa mencocokkan tabel."
+            ]
+          ],
+          "visual": "maptrack"
         }
       ]
     },

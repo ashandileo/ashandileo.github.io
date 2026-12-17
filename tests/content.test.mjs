@@ -61,8 +61,12 @@ test('unsafe URLs, duplicate slugs, missing translations, and invalid dates have
     [s=>s.projects[0].palette={accent:'blue'},/palette.accent/],
     [s=>s.projects[0].oneLiner=[],/oneLiner/],
     [s=>s.projects[0].stories=[],/stories/],
-    [s=>s.projects[0].stories=[{title:['x']}],/stories\[0\]\.detail/],
-    [s=>s.projects[0].stories=[{title:['x'],detail:['y'],icon:5}],/stories\[0\]\.icon/],
+    [s=>s.projects[0].stories=[{id:'a',title:['x']}],/stories\[0\]\.body/],
+    [s=>s.projects[0].stories=[{id:'a',title:['x'],body:['y']}],/stories\[0\]\.long/],
+    [s=>s.projects[0].stories=[{id:'Bad Id',title:['x'],body:['y'],long:[['z']]}],/stories\[0\]\.id/],
+    [s=>s.projects[0].stories=[{id:'a',title:['x'],body:['y'],long:[['z']]},{id:'a',title:['x'],body:['y'],long:[['z']]}],/stories\[1\]\.id/],
+    [s=>s.projects[0].stories=[{id:'a',title:['x'],body:['y'],long:[['z']],visual:'nope'}],/stories\[0\]\.visual/],
+    [s=>s.projects[0].stories=[{id:'a',title:['x'],body:['y'],long:[['z']],icon:5}],/stories\[0\]\.icon/],
     [s=>s.projects[0].slideTitle='',/slideTitle/],
   ]) {
     const site=structuredClone(original); mutate(site);
@@ -71,7 +75,11 @@ test('unsafe URLs, duplicate slugs, missing translations, and invalid dates have
 });
 
 test('featured projects tell their story',()=>{
-  for (const slug of ['teazzi','maptrack']) assert.ok(original.projects.find(p=>p.slug===slug).stories?.length>=4,`${slug} stories`);
+  for (const slug of ['teazzi','maptrack']) {
+    const stories=original.projects.find(p=>p.slug===slug).stories;
+    assert.ok(stories?.length>=4,`${slug} stories`);
+    for (const st of stories) assert.ok(st.id&&st.body&&st.long?.length,`${slug} story ${st.id} has id, body, long`);
+  }
   assert.equal(original.projects.find(p=>p.slug==='teazzi').slideTitle,'Zero One Group');
 });
 test('featured projects are Teazzi then MapTrack',()=>{
