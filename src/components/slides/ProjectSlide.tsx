@@ -4,6 +4,7 @@ import { usePortfolio } from '../home/PortfolioContext';
 import { useZoomNavigate } from './useZoomNavigate';
 import { isInteractiveMockup, mockupFor } from './mockups';
 import { StoryChain } from './StoryChain';
+import { StatTile, Tile } from './Tile';
 
 export const paletteStyle = (project: Project) => {
   const p = project.palette;
@@ -14,6 +15,7 @@ export const paletteStyle = (project: Project) => {
 const cardStyle = (project: Project) =>
   ({ ...paletteStyle(project), ...(project.palette && { '--card': project.palette.accent }) }) as CSSProperties;
 
+/** Featured project as bento tiles: title, mockup, two stats, two features, story popup and detail link. */
 export function ProjectSlide({ project }: { project: Project }) {
   const { lang, ui } = usePortfolio();
   const zoom = useZoomNavigate();
@@ -22,31 +24,32 @@ export function ProjectSlide({ project }: { project: Project }) {
   const role = (project.experienceIndex !== undefined ? site.experience[project.experienceIndex]?.role : undefined) ?? project.role;
   const kicker = [role, project.period ?? project.year].join(' · ');
   const stories = project.stories?.length ? project.stories : undefined;
-  // A card with stories holds buttons, so it cannot itself be a link.
-  const interactive = isInteractiveMockup(project.slug) || !!stories;
-  // With a non-interactive mockup the cover link spans the whole card, so the mockup still opens the detail page.
-  const coverCard = !!stories && !isInteractiveMockup(project.slug);
-  const cardClass = `project-card slide-inner${Mockup ? '' : ' slide-inner--single'}${coverCard ? ' project-card--cover' : ''}`;
+  // With a non-interactive mockup a cover link spans the whole card, so clicking anywhere opens the detail page.
+  const cover = !isInteractiveMockup(project.slug);
   const link = { href: `/work/${project.slug}/`, 'data-zoom-source': project.slug, onClick: (e: MouseEvent<HTMLAnchorElement>) => zoom(e, project.slug) };
-  const content = (
-    <>
-      <div className="slide-text">
-        <p className="slide-kicker">{kicker}</p>
-        <h2 id={titleId} className="slide-title">{project.slideTitle ?? project.title}</h2>
-        {stories
-          ? <StoryChain stories={stories} slug={project.slug} />
-          : <p className="slide-oneliner">{localized(project.oneLiner ?? project.description, lang)}</p>}
-        {project.stack && <ul className="chips" aria-label={ui.stack}>{project.stack.map(t => <li key={t}>{t}</li>)}</ul>}
-        {interactive
-          ? <a className="slide-more slide-more--cover" aria-describedby={titleId} {...link}>{ui.viewDetail}</a>
-          : <span className="slide-more">{ui.viewDetail}</span>}
-      </div>
-      {Mockup && <div className="slide-visual"><Mockup /></div>}
-    </>
-  );
   return (
     <section className="slide project-slide" id={`work-${project.slug}`} data-slide data-card="project" aria-labelledby={titleId} style={cardStyle(project)}>
-      {interactive ? <div className={cardClass}>{content}</div> : <a className={cardClass} {...link}>{content}</a>}
+      <div className={`project-card slide-inner slide-inner--bento${cover ? ' project-card--cover' : ''}`}>
+        <div className="bento project-bento">
+          <Tile span={2} className="slide-text project-head">
+            <p className="slide-kicker">{kicker}</p>
+            <h2 id={titleId} className="slide-title">{project.slideTitle ?? project.title}</h2>
+            <p className="slide-oneliner">{localized(project.description, lang)}</p>
+            <div className="project-actions">
+              {stories && <StoryChain stories={stories} slug={project.slug} variant="button" />}
+              <a className={`slide-more${cover ? ' slide-more--cover' : ''}`} aria-describedby={titleId} {...link}>{ui.viewDetail}</a>
+            </div>
+          </Tile>
+          {Mockup && <Tile span={2} rows={3} tone="plain" className="slide-visual project-visual"><Mockup /></Tile>}
+          {project.stats?.map((stat, i) => <StatTile key={i} stat={stat} />)}
+          {project.features?.map((f, i) => (
+            <Tile key={i} className="project-feature">
+              <span className="tile-icon" aria-hidden="true">{f.icon}</span>
+              <span className="tile-title">{localized(f.label, lang)}</span>
+            </Tile>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

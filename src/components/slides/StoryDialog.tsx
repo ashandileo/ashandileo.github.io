@@ -4,7 +4,10 @@ import { usePortfolio } from '../home/PortfolioContext';
 import { mockupFor } from './mockups';
 
 /** Modal with the fuller story, its mockup, and a link to the matching section on the detail page. */
-export function StoryDialog({ story, slug, onClose }: { story: Story | null; slug: string; onClose: () => void }) {
+export function StoryDialog({ story, slug, onClose, position, onPrev, onNext }: {
+  story: Story | null; slug: string; onClose: () => void;
+  position?: { index: number; total: number }; onPrev?: () => void; onNext?: () => void;
+}) {
   const { lang, ui } = usePortfolio();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -31,6 +34,13 @@ export function StoryDialog({ story, slug, onClose }: { story: Story | null; slu
           {Visual && <div className="story-dialog-visual" aria-hidden="true" inert><Visual /></div>}
           <p className="story-dialog-body">{localized(story.body, lang)}</p>
           <a className="story-dialog-more" href={`/work/${slug}/#${story.id}`}>{ui.readMore}</a>
+          {position && (onPrev || onNext) && (
+            <div className="story-dialog-steps">
+              <button type="button" className="story-dialog-prev" aria-label={ui.previousStory} disabled={!onPrev} onClick={onPrev}>←</button>
+              <span className="story-dialog-count">{position.index + 1} / {position.total}</span>
+              <button type="button" className="story-dialog-next" aria-label={ui.nextStory} disabled={!onNext} onClick={onNext}>→</button>
+            </div>
+          )}
         </div>
       )}
     </dialog>

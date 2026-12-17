@@ -3,7 +3,7 @@ import { localized, type Stat } from '../../lib/site';
 import { usePortfolio } from '../home/PortfolioContext';
 
 export type TileTone = 'plain' | 'accent' | 'accent2' | 'dark' | 'glass';
-type TileProps = HTMLAttributes<HTMLElement> & { tone?: TileTone; span?: 1 | 2 | 3 | 4; rows?: 1 | 2; children?: ReactNode };
+type TileProps = HTMLAttributes<HTMLElement> & { tone?: TileTone; span?: 1 | 2 | 3 | 4; rows?: 1 | 2 | 3; children?: ReactNode };
 
 /** One rounded box of a bento grid. `span`/`rows` set its grid size on wide screens. */
 export function Tile({ tone = 'glass', span, rows, className, style, children, ...rest }: TileProps) {

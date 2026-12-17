@@ -576,19 +576,27 @@ test('MapTrack menu switches the phone screen without leaving the slide', async 
   await expect(page).toHaveURL(/\/work\/maptrack\/$/);
 });
 
-test('story popup opens from the work slides', async ({ page }, testInfo) => {
+test('see the story walks through every story', async ({ page }, testInfo) => {
+  const site = JSON.parse(readFileSync(new URL('../../content/site.json', import.meta.url), 'utf8'));
+  const stories = site.projects.find(p => p.slug === 'teazzi').stories;
   await page.goto('/#work-teazzi');
   const sec = page.locator('#work-teazzi');
   await expect(sec.locator('.slide-title')).toHaveText('Zero One Group');
-  const buttons = sec.locator('.story-chain .story button');
-  await expect(buttons).toHaveCount(5);
-  for (let i = 0; i < 5; i++) await expect(buttons.nth(i)).toHaveAttribute('aria-haspopup', 'dialog');
+  await expect(sec.locator('.story-chain')).toHaveCount(0);
+  await expect(sec.locator('.chips')).toHaveCount(0);
+  const opener = sec.locator('.story-open');
+  await expect(opener).toHaveAttribute('aria-haspopup', 'dialog');
   const dialog = page.locator('dialog.story-dialog[open]');
-  const second = buttons.nth(1);
-  await second.click();
-  await expect(dialog).toHaveCount(1);
-  await expect(dialog).toContainText('Then I built Teazzi');
-  await expect(dialog.locator('.story-dialog-more')).toHaveAttribute('href', '/work/teazzi/#teazzi');
+  await opener.click();
+  await expect(dialog.locator('.story-dialog-title')).toContainText(stories[0].title[0]);
+  await expect(dialog.locator('.story-dialog-prev')).toBeDisabled();
+  for (let i = 1; i < stories.length; i++) {
+    await dialog.locator('.story-dialog-next').click();
+    await expect(dialog.locator('.story-dialog-title')).toContainText(stories[i].title[0]);
+    await expect(dialog.locator('.story-dialog-count')).toHaveText(`${i + 1} / ${stories.length}`);
+  }
+  await expect(dialog.locator('.story-dialog-next')).toBeDisabled();
+  await expect(dialog.locator('.story-dialog-more')).toHaveAttribute('href', `/work/teazzi/#${stories.at(-1).id}`);
   if (testInfo.project.name === 'mobile') {
     const box = await dialog.evaluate(d => {
       const r = d.getBoundingClientRect();
@@ -598,39 +606,33 @@ test('story popup opens from the work slides', async ({ page }, testInfo) => {
   }
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
-  await expect(second).toBeFocused();
-  await second.click();
-  await expect(dialog).toHaveCount(1);
+  await expect(opener).toBeFocused();
+  await opener.click();
   await page.mouse.click(3, 3);
-  await expect(dialog).toHaveCount(0);
-  await buttons.nth(0).click();
-  await dialog.locator('.story-dialog-close').click();
   await expect(dialog).toHaveCount(0);
   await expect(page).toHaveURL(/#work-teazzi$/);
 
   await page.locator('#language-toggle').click();
   await page.locator('[data-locale="id"]').click();
-  await buttons.nth(0).click();
-  await expect(dialog).toContainText('Saya bergabung dengan Zero One');
+  await opener.click();
+  await expect(dialog).toContainText(stories[0].body[1].slice(0, 20));
   await page.keyboard.press('Escape');
   await page.locator('#language-toggle').click();
   await page.locator('[data-locale="en"]').click();
 
-  await page.reload();
-  await sec.locator('.slide-visual').click({ force: true }); // the cover link overlays the mockup
-  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
-
   await page.goto('/#work-maptrack');
   const url = page.url();
-  await page.locator('#work-maptrack .story-chain .story button').first().click();
+  await page.locator('#work-maptrack .story-open').click();
   await expect(dialog).toHaveCount(1);
   await expect(page).toHaveURL(url);
-  await expect(page.locator('#side-projects .story-chain')).toHaveCount(0);
+  await expect(page.locator('#side-projects .story-open')).toHaveCount(0);
 });
 
 test('story visuals are decorative: nothing inside them takes focus', async ({ page }) => {
   await page.goto('/#work-maptrack');
-  await page.locator('#work-maptrack .story-chain .story button').last().click();
+  await page.locator('#work-maptrack .story-open').click();
+  const next = page.locator('dialog.story-dialog[open] .story-dialog-next');
+  while (await next.isEnabled()) await next.click();
   const visual = page.locator('dialog.story-dialog[open] .story-dialog-visual');
   await expect(visual.locator('button').first()).toBeAttached();
   await visual.locator('button').first().focus();
@@ -639,4 +641,48 @@ test('story visuals are decorative: nothing inside them takes focus', async ({ p
   const section = page.locator('#map .story-section-visual');
   await section.locator('button').first().focus();
   expect(await section.evaluate(v => v.contains(document.activeElement))).toBe(false);
+});
+
+test('dots match slide count and last slide disables next', async ({ page }, testInfo) => {
+  skipReduced(testInfo);
+  await page.goto('/#contact');
+  await expect(page.locator('#contact')).toHaveAttribute('data-active', '');
+  expect(await page.locator('.deck-dots i').count()).toBe(await page.locator('[data-slide]').count());
+  await expect(page.locator('[data-deck-next]')).toBeDisabled();
+});
+
+test('about popup opens from intro and returns focus', async ({ page }) => {
+  await page.goto('/');
+  const opener = page.locator('#about-open');
+  await opener.click();
+  const dialog = page.locator('.about-dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText('Right now I');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(opener).toBeFocused();
+});
+
+test.describe('phone bento', () => {
+  test.use({ viewport: { width: 390, height: 660 } });
+  test('bento tiles fit inside every slide on a phone', async ({ page }, testInfo) => {
+    skipReduced(testInfo);
+    await page.goto('/');
+    expect(await page.locator('[data-slide] .bento').count()).toBeGreaterThan(0);
+    for (const id of await sectionIds(page)) {
+      if (!(await page.locator(`#${id} .bento`).count())) continue;
+      await page.goto(`/#${id}`); await page.reload();
+      await expect(page.locator(`#${id}`)).toHaveAttribute('data-active', '');
+      await page.waitForTimeout(400);
+      const bad = await page.evaluate(i => {
+        const card = document.querySelector(`#${i} > .slide-inner`).getBoundingClientRect();
+        return [...document.querySelectorAll(`#${i} .tile`)].filter(t => {
+          const pages = t.closest('[data-page]'); if (pages && pages.hasAttribute('hidden')) return false;
+          const r = t.getBoundingClientRect(); if (!r.width) return false;
+          return r.bottom > card.bottom + 1 || r.right > card.right + 1 || r.top < card.top - 1;
+        }).map(t => t.className);
+      }, id);
+      expect(bad, id).toEqual([]);
+    }
+  });
 });

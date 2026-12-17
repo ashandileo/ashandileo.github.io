@@ -18,7 +18,7 @@ test('prerendered homepage carries content/site.json into HTML, and metadata',{s
   assert.ok(html.includes(`<link rel="canonical" href="${original.meta.url}"`));
   // Translations ship in the app bundle; the prerender is English with no legacy runtime globals.
   assert.doesNotMatch(html,/window\.portfolioData|\/assets\/folio\/home\.js/);
-  assert.ok(html.replace(/&#(39|x27);/g,"'").replace(/&amp;/g,'&').includes(original.copy.en.introOne.slice(0,40)),'English copy is prerendered');
+  assert.ok(html.replace(/&#(39|x27);/g,"'").replace(/&amp;/g,'&').includes(original.copy.en.introPitch.slice(0,40)),'English copy is prerendered');
   for (const project of original.projects) assert.ok(fs.existsSync(path.join(dist,'work',project.slug,'index.html')),`work page for ${project.slug}`);
   for (const article of original.articles) assert.equal(fs.existsSync(path.join(dist,'writing',article.slug)),!article.url,'only local articles get a page');
   assert.match(fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8'),new RegExp(original.meta.url.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'credits/'));
@@ -27,7 +27,7 @@ test('prerendered homepage carries content/site.json into HTML, and metadata',{s
 test('homepage prerenders slides in order',{skip:!built&&'run npm run build first'},()=>{
   const html=fs.readFileSync(path.join(dist,'index.html'),'utf8');
   const ids=[...html.matchAll(/<section[^>]*>/g)].map(m=>m[0]).filter(tag=>/\bdata-slide\b/.test(tag)).map(tag=>tag.match(/\bid="([^"]+)"/)[1]);
-  assert.deepEqual(ids,['intro','work-teazzi','work-maptrack','experience','side-projects','writing','contact']);
+  assert.deepEqual(ids,['intro','skills','work-teazzi','work-maptrack','experience','side-projects','writing','contact']);
   const text=html.replace(/&#(39|x27);/g,"'").replace(/&amp;/g,'&');
   for (const item of original.experience) { assert.ok(text.includes(item.role),`role ${item.role}`); assert.ok(text.includes(item.period),`period ${item.period}`); }
   assert.ok(html.includes('href="/work/teazzi/"'));

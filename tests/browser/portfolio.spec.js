@@ -10,7 +10,7 @@ const openSection=async(page,id)=>{
   await expect.poll(()=>page.evaluate(i=>!document.querySelector('[data-deck="paged"]')||document.activeElement?.id===document.getElementById(i).getAttribute('aria-labelledby'),id)).toBe(true);
 };
 
-const slideIds=['intro','work-teazzi','work-maptrack','experience','side-projects','writing','contact'];
+const slideIds=['intro','skills','work-teazzi','work-maptrack','experience','side-projects','writing','contact'];
 
 test('portfolio renders slides, changes language, opens a cover and follows project links',async({page})=>{
   const errors=[];
@@ -21,7 +21,7 @@ test('portfolio renders slides, changes language, opens a cover and follows proj
   expect(await page.locator('[data-slide]').evaluateAll(nodes=>nodes.map(n=>n.id))).toEqual(slideIds);
   await expect(page.locator('.timeline-item')).toHaveCount(5);
   await expect(page.locator('#side-projects .side-card')).toHaveCount(3);
-  await expect(page.locator('#book-lineup article')).toHaveCount(1);
+  await expect(page.locator('#book-lineup article')).toHaveCount(3);
   // The flow diagram lives on the detail page only (colorful-card spec).
   await expect(page.locator('#work-teazzi svg.flow-diagram')).toHaveCount(0);
   await expect(page.locator('#work-maptrack svg.flow-diagram')).toHaveCount(0);
@@ -90,7 +90,8 @@ test('detail page tells the story in sections', async ({ page }) => {
   expect(after).toEqual({ diagram: true, stack: true });
 
   await page.goto('/#work-teazzi');
-  await page.locator('#work-teazzi .story-chain .story button').nth(2).click();
+  await page.locator('#work-teazzi .story-open').click();
+  for (let i = 0; i < 2; i++) await page.locator('dialog.story-dialog[open] .story-dialog-next').click();
   await page.locator('dialog.story-dialog[open] .story-dialog-more').click();
   await expect(page).toHaveURL(new RegExp(`/work/teazzi/#${teazzi[2].id}$`));
   await expect(page.locator(`#${teazzi[2].id}`)).toBeInViewport();
