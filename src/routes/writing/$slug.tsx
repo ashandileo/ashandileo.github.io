@@ -22,7 +22,7 @@ function Article() {
   const { slug } = Route.useLoaderData();
   const article = local().find(a => a.slug === slug)!;
   return (
-    <ArticleShell heading={article.title} description={article.description[0]}>
+    <ArticleShell heading={article.title} description={article.description[0]} backTo="writing">
       <p>{site.profile.name} · {article.date} · {article.readTime} min read</p>
       {(article.body ?? []).map((text, i) => <p key={i}>{text}</p>)}
     </ArticleShell>

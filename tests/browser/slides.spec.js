@@ -164,6 +164,39 @@ test('back from detail returns to section', async ({ page }, testInfo) => {
   await expect(active(page)).toHaveAttribute('id', 'work-teazzi');
 });
 
+test('every way back from a detail page returns to its slide', async ({ page }, testInfo) => {
+  skipReduced(testInfo);
+  test.setTimeout(90000);
+  const ways = {
+    header: () => page.locator('main header nav a').first().click(),
+    footer: () => page.locator('main footer a', { hasText: 'Back to portfolio' }).click(),
+    browser: () => page.goBack(),
+  };
+  for (const [slide, slug] of [['work-teazzi', 'teazzi'], ['work-maptrack', 'maptrack'], ['side-projects', 'shopbot-assistant']]) {
+    for (const [name, back] of Object.entries(ways)) {
+      // Reach the slide by paging, so nothing but the deck itself put it in the URL.
+      await page.goto('/#intro');
+      await page.reload();
+      await expect(active(page)).toHaveAttribute('id', 'intro');
+      const steps = (await sectionIds(page)).indexOf(slide);
+      for (let i = 0; i < steps; i++) { await page.keyboard.press('PageDown'); await settled(page); }
+      await expect(active(page)).toHaveAttribute('id', slide);
+      await page.locator(`[data-zoom-source="${slug}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`/work/${slug}/$`));
+      await back();
+      await expect(active(page), `${slug} via ${name}`).toHaveAttribute('id', slide);
+    }
+  }
+});
+
+test('writing and credits pages link back to their slide', async ({ page }) => {
+  for (const [path, href] of [['/writing/', '/#writing'], ['/credits/', '/#contact']]) {
+    await page.goto(path);
+    await expect(page.locator('main header nav a').first()).toHaveAttribute('href', href);
+    await expect(page.locator('main footer a').last()).toHaveAttribute('href', href);
+  }
+});
+
 test('reduced motion disables deck motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
