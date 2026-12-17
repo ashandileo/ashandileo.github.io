@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 // Paged deck shows one section at a time; a hash change opens it (and scrolls to it when paging is off).
 const openSection=async(page,id)=>{
@@ -66,4 +67,36 @@ test('readable HTML and local navigation survive disabled JavaScript',async({bro
   await page.locator('#work-teazzi a[data-zoom-source="teazzi"]').click();
   await expect(page.locator('h1')).toHaveText('Teazzi');
   await context.close();
+});
+
+test('detail page tells the story in sections', async ({ page }) => {
+  const site = JSON.parse(readFileSync(new URL('../../content/site.json', import.meta.url), 'utf8'));
+  const stories = slug => site.projects.find(p => p.slug === slug).stories;
+  const teazzi = stories('teazzi');
+  await page.goto('/work/teazzi/');
+  const sections = page.locator('.story-section');
+  await expect(sections).toHaveCount(teazzi.length);
+  for (let i = 0; i < teazzi.length; i++) {
+    await expect(sections.nth(i)).toHaveAttribute('id', teazzi[i].id);
+    await expect(sections.nth(i).locator('h2')).toHaveText(teazzi[i].title[0]);
+    await expect(sections.nth(i).locator('.story-section-visual')).toHaveCount(teazzi[i].visual ? 1 : 0);
+  }
+  await expect(page.locator('h2', { hasText: /^Problem$/ })).toHaveCount(0);
+  const after = await page.evaluate(() => {
+    const last = [...document.querySelectorAll('.story-section')].at(-1);
+    const follows = el => el && !!(last.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+    return { diagram: follows(document.querySelector('svg.flow-diagram')), stack: follows(document.querySelector('.work-stack')) };
+  });
+  expect(after).toEqual({ diagram: true, stack: true });
+
+  await page.goto('/#work-teazzi');
+  await page.locator('#work-teazzi .story-chain .story button').nth(2).click();
+  await page.locator('dialog.story-dialog[open] .story-dialog-more').click();
+  await expect(page).toHaveURL(new RegExp(`/work/teazzi/#${teazzi[2].id}$`));
+  await expect(page.locator(`#${teazzi[2].id}`)).toBeInViewport();
+
+  const maptrack = stories('maptrack');
+  const lastId = maptrack.at(-1).id;
+  await page.goto(`/work/maptrack/#${lastId}`);
+  await expect(page.locator(`#${lastId}`)).toBeInViewport();
 });

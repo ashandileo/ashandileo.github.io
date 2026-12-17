@@ -103,7 +103,7 @@ test('Teazzi detail is prerendered with sections and diagram',{skip:!built&&'run
   const html=fs.readFileSync(path.join(dist,'work/teazzi/index.html'),'utf8');
   assert.match(html,/Teazzi/);
   assert.match(html,/QRIS checkout/);
-  for (const g of teazzi.built) assert.ok(html.includes(g.title[0]),g.title[0]);
+  for (const st of teazzi.stories) assert.ok(html.includes(`id="${st.id}"`),st.id);
   assert.match(html,/role="img"/);
   assert.match(html,/style="[^"]*#203D96/);
   assert.match(html,/data-work-hero="teazzi"/);

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Lang } from '../../../lib/i18n';
-import { usePortfolio } from '../../home/PortfolioContext';
+import { usePortfolioLang } from '../../home/PortfolioContext';
 import { PhoneFrame } from './PhoneFrame';
 
 type Text = Record<Lang, string>;
@@ -162,7 +162,7 @@ const features: { id: string; label: Text; hint: Text; screen: ReactNode }[] = [
 
 /** Feature menu beside a phone; choosing a feature swaps the screen; the screens themselves are small working demos. */
 export function MapTrackMockup() {
-  const { lang } = usePortfolio();
+  const lang = usePortfolioLang();
   const [current, setCurrent] = useState(features[0]);
   return (
     <div className="mt-demo">

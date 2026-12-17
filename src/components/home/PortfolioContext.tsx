@@ -43,6 +43,11 @@ export function usePortfolio() {
   return value;
 }
 
+/** The portfolio's language, or English outside the home page (detail pages are English-only). */
+export function usePortfolioLang() {
+  return useContext(Context)?.lang ?? 'en';
+}
+
 export function PortfolioProvider({ children }: { children: ReactNode }) {
   // The prerendered HTML is English; the visitor's language applies after hydration.
   const [lang, setLang] = useState<Lang>('en');

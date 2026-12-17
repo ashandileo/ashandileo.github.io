@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { ArticleShell, articleHead } from '../../components/ArticleShell';
+import { StorySections } from '../../components/StorySections';
 import { FlowDiagram } from '../../components/slides/FlowDiagram';
 import { paletteStyle } from '../../components/slides/ProjectSlide';
 import { useZoomArrival } from '../../components/slides/useZoomNavigate';
@@ -36,13 +37,17 @@ function CaseStudy({ project }: { project: (typeof site.projects)[number] }) {
   const kicker = [site.companies[project.companyId].name, project.period ?? project.year].join(' · ');
   return (
     <ArticleShell heading={project.title} description={en(project.oneLiner ?? project.description)} heroSlug={project.slug} articleStyle={style} kicker={kicker}>
-      {project.problem && <section><h2>Problem</h2><p>{en(project.problem)}</p></section>}
-      {project.built?.map(g => (
-        <section key={en(g.title)}>
-          <h2>{en(g.title)}</h2>
-          <ul>{g.items.map(i => <li key={en(i)}>{en(i)}</li>)}</ul>
-        </section>
-      ))}
+      {project.stories?.length ? <StorySections project={project} /> : (
+        <>
+          {project.problem && <section><h2>Problem</h2><p>{en(project.problem)}</p></section>}
+          {project.built?.map(g => (
+            <section key={en(g.title)}>
+              <h2>{en(g.title)}</h2>
+              <ul>{g.items.map(i => <li key={en(i)}>{en(i)}</li>)}</ul>
+            </section>
+          ))}
+        </>
+      )}
       {project.diagram && p && <section><FlowDiagram diagram={project.diagram} palette={p} focusable /></section>}
       {project.stack && <ul className="work-stack" aria-label="Stack">{project.stack.map(t => <li key={t}>{t}</li>)}</ul>}
     </ArticleShell>
