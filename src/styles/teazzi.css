@@ -14,6 +14,11 @@
 }
 .tz-stage { display: grid; place-items: center; min-width: 0; }
 
+/* Autoplay's tap dot (useAutoplay.ts): travels to each control it presses, hidden while the visitor is in charge. */
+.tz-demo { position: relative; }
+.tz-tap { position: absolute; z-index: 3; top: -.8rem; left: -.8rem; width: 1.6rem; height: 1.6rem; box-sizing: border-box; border: 2px solid #fff; border-radius: 50%; background: rgb(20 17 18 / .35); box-shadow: 0 2px 8px rgb(0 0 0 / .35); translate: 50cqw 50cqh; opacity: 0; pointer-events: none; transition: translate .4s cubic-bezier(.4, 0, .2, 1), opacity .25s; }
+.tz-demo[data-auto] .tz-tap { opacity: 1; }
+
 /* Feature menu: MapTrack's pills, tighter, in two groups. */
 .tz-features { display: grid; gap: clamp(.5rem, 2.5cqh, 1.25rem); }
 .tz-features > div { display: grid; gap: clamp(0px, .4cqh, .2rem); }

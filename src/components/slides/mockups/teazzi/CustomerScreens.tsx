@@ -6,7 +6,8 @@ import { Glyph } from './Glyph';
 export type CustomerScreen = 'login' | 'outlet' | 'menu' | 'payment' | 'tracking' | 'profile';
 /** What the visitor picked so far; it carries over from one screen to the next. */
 export type Order = { outlet: string; cart: Record<string, number> };
-export type CustomerProps = { go: (screen: CustomerScreen) => void; order: Order; setOrder: (order: Order) => void };
+/** `auto`: the demo is playing itself, so its updates should not be announced. */
+export type CustomerProps = { go: (screen: CustomerScreen) => void; order: Order; setOrder: (order: Order) => void; auto: boolean };
 
 const rupiah = (n: number) => `Rp${n.toLocaleString('id-ID')}`;
 
@@ -177,11 +178,11 @@ const qr = (() => {
   for (const [x, y] of [[0, 0], [18, 0], [0, 18]]) d += `M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z`;
   return d;
 })();
-function Payment({ go, order }: CustomerProps) {
+function Payment({ go, order, auto }: CustomerProps) {
   const [paid, setPaid] = useState(false);
   useEffect(() => {
     // The real screen updates by itself once the payment arrives; here it arrives after a moment.
-    const timer = window.setTimeout(() => setPaid(true), 3500);
+    const timer = window.setTimeout(() => setPaid(true), 2500);
     return () => window.clearTimeout(timer);
   }, []);
   const total = linesOrSample(order.cart).reduce((sum, l) => sum + l.price * l.qty, 0);
@@ -196,7 +197,7 @@ function Payment({ go, order }: CustomerProps) {
       </div>
       {paid && (
         <div className="tz-sheet-wrap">
-          <div className="tz-sheet tz-success" role="status">
+          <div className="tz-sheet tz-success" role={auto ? undefined : 'status'}>
             <i><Glyph name="check" /></i><b>Payment successful!</b><small>Your order has been received</small>
             <button type="button" className="tz-primary" onClick={() => go('tracking')}>Check Order Status</button>
           </div>
@@ -211,11 +212,11 @@ const steps = [
   { name: 'Preparing', icon: 'cup', time: '14:06', message: "We'll let you know on WhatsApp when your order is ready." },
   { name: 'Completed', icon: 'check', time: '14:13', message: 'Your order is ready for pick up!' },
 ] as const;
-function Tracking({ go, order, setOrder }: CustomerProps) {
+function Tracking({ go, order, setOrder, auto }: CustomerProps) {
   const [step, setStep] = useState(0);
   useEffect(() => {
     if (step === steps.length - 1) return;
-    const timer = window.setTimeout(() => setStep(step + 1), 2200);
+    const timer = window.setTimeout(() => setStep(step + 1), 1500);
     return () => window.clearTimeout(timer);
   }, [step]);
   const lines = linesOrSample(order.cart);
@@ -228,7 +229,7 @@ function Tracking({ go, order, setOrder }: CustomerProps) {
           {steps.map((s, i) => <li key={s.name} data-done={i <= step ? '' : undefined}><i><Glyph name={s.icon} /></i><span>{s.name}</span><em>{i <= step ? s.time : ''}</em></li>)}
         </ol>
       </div>
-      <div className="tz-message" role="status">{steps[step].message}</div>
+      <div className="tz-message" role={auto ? undefined : 'status'}>{steps[step].message}</div>
       <div className="tz-body tz-detail">
         <span className="tz-row"><small>PICK UP LOCATION</small>{order.outlet}</span>
         {lines.map(l => <span key={l.name} className="tz-item"><Cup tone={l.tone} /><span><span>{l.name}</span><small>{l.qty}x</small></span><span>{rupiah(l.price * l.qty)}</span></span>)}

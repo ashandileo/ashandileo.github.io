@@ -556,6 +556,35 @@ test('Teazzi demo: log in, order, pay and track', async ({ page }, testInfo) => 
   await expect(screen).toContainText('Your order is ready for pick up!', { timeout: 8000 });
 });
 
+test('Teazzi demo plays itself until the visitor steps in', async ({ page }, testInfo) => {
+  noPhone(testInfo);
+  test.setTimeout(120000);
+  const still = testInfo.project.name === 'reduced-motion';
+  await page.goto('/#work-teazzi');
+  const demo = page.locator('#work-teazzi .tz-demo');
+  const screen = demo.locator('[data-screen]');
+  if (still) {
+    await page.waitForTimeout(6000);
+    await expect(demo).not.toHaveAttribute('data-auto');
+    await expect(screen).toHaveAttribute('data-screen', 'menu');
+    return;
+  }
+  await expect(demo).toHaveAttribute('data-auto', '', { timeout: 8000 });
+  await expect(screen).toContainText('stamps', { timeout: 8000 });
+  // Stepping in pauses it; leaving lets it carry on.
+  const box = await demo.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(demo).not.toHaveAttribute('data-auto');
+  await page.mouse.move(2, 2);
+  await expect(demo).toHaveAttribute('data-auto', '', { timeout: 5000 });
+  for (const id of ['payment', 'tracking', 'profile', 'orders', 'customers', 'outlets', 'banners', 'vouchers', 'loyalty', 'login', 'outlet', 'menu']) {
+    await expect(screen).toHaveAttribute('data-screen', id, { timeout: 15000 });
+  }
+  // Another slide on top stops it.
+  await page.keyboard.press('ArrowDown');
+  await expect(demo).not.toHaveAttribute('data-auto', { timeout: 5000 });
+});
+
 test('Teazzi back office: filters narrow the list and switches ask first', async ({ page }, testInfo) => {
   noPhone(testInfo);
   await page.goto('/#work-teazzi');
