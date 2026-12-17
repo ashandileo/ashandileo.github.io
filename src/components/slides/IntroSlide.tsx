@@ -20,7 +20,7 @@ export function IntroSlide() {
         </div>
         <div className="slide-visual">
           <figure className="intro-portrait">
-            <img src="/assets/images/portrait.webp" alt="" width="320" height="400" />
+            <img src="/assets/images/portrait-cartoon.svg" alt="" width="320" height="400" />
             <span className="intro-clients"><span aria-hidden="true">{clients.value}</span> {localized(clients.label, lang)}</span>
             <Copy k="introNowBadge" as="span" className="intro-badge" />
           </figure>

@@ -1,8 +1,9 @@
 # Assets and ownership
 
-The template ships one photographic portrait style in
+The intro uses a cartoon portrait in
+`public/assets/images/portrait-cartoon.svg`, drawn from the original photo in
 `public/assets/images/portrait.webp`.
-It is Ashandi Leonadi's portrait and is not covered by the code license. Replace
+Each is Ashandi Leonadi's portrait and is not covered by the code license. Replace
 it with your own photo if you reuse this site as a template.
 
 The geometric book covers and six project illustrations were authored for this
