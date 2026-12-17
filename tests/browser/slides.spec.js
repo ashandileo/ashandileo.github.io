@@ -576,47 +576,54 @@ test('MapTrack menu switches the phone screen without leaving the slide', async 
   await expect(page).toHaveURL(/\/work\/maptrack\/$/);
 });
 
-test('stories expand on the work slides', async ({ page }, testInfo) => {
+test('story popup opens from the work slides', async ({ page }, testInfo) => {
   await page.goto('/#work-teazzi');
   const sec = page.locator('#work-teazzi');
   await expect(sec.locator('.slide-title')).toHaveText('Zero One Group');
-  const stories = sec.locator('.story-chain .story');
-  await expect(stories).toHaveCount(5);
-  for (let i = 0; i < 5; i++) await expect(stories.nth(i).locator('button')).toHaveAttribute('aria-expanded', 'false');
-  const first = stories.nth(0).locator('button');
-  const second = stories.nth(1).locator('button');
-  await first.click();
-  await expect(first).toHaveAttribute('aria-expanded', 'true');
-  await expect(stories.nth(0).locator('p')).toBeVisible();
+  const buttons = sec.locator('.story-chain .story button');
+  await expect(buttons).toHaveCount(5);
+  for (let i = 0; i < 5; i++) await expect(buttons.nth(i)).toHaveAttribute('aria-haspopup', 'dialog');
+  const dialog = page.locator('dialog.story-dialog[open]');
+  const second = buttons.nth(1);
   await second.click();
-  await expect(second).toHaveAttribute('aria-expanded', 'true');
-  await expect(first).toHaveAttribute('aria-expanded', 'true');
+  await expect(dialog).toHaveCount(1);
+  await expect(dialog).toContainText('Then I built Teazzi');
+  await expect(dialog.locator('.story-dialog-more')).toHaveAttribute('href', '/work/teazzi/#teazzi');
   if (testInfo.project.name === 'mobile') {
-    const fits = await page.evaluate(() => {
-      const s = document.querySelector('[data-slide][data-active]');
-      return s.scrollHeight <= s.clientHeight + 1;
+    const box = await dialog.evaluate(d => {
+      const r = d.getBoundingClientRect();
+      return { fits: r.top >= 0 && r.bottom <= innerHeight + 1, scrolls: d.scrollHeight <= d.clientHeight + 1 || getComputedStyle(d).overflowY === 'auto' };
     });
-    expect(fits).toBe(true);
+    expect(box).toEqual({ fits: true, scrolls: true });
   }
-  const third = stories.nth(2).locator('button');
-  await third.focus();
-  await page.keyboard.press('Enter');
-  await expect(third).toHaveAttribute('aria-expanded', 'true');
-  await page.keyboard.press('Enter');
-  await expect(third).toHaveAttribute('aria-expanded', 'false');
-
-  // Story clicks never navigate; the mockup (non-story part of the card) does.
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(second).toBeFocused();
+  await second.click();
+  await expect(dialog).toHaveCount(1);
+  await page.mouse.click(3, 3);
+  await expect(dialog).toHaveCount(0);
+  await buttons.nth(0).click();
+  await dialog.locator('.story-dialog-close').click();
+  await expect(dialog).toHaveCount(0);
   await expect(page).toHaveURL(/#work-teazzi$/);
-  await page.reload(); // collapsed stories keep the mockup fully in view on mobile
-  const mockup = sec.locator('.slide-visual');
-  await mockup.click({ force: true }); // the cover link overlays it, so the click lands on the link
+
+  await page.locator('#language-toggle').click();
+  await page.locator('[data-locale="id"]').click();
+  await buttons.nth(0).click();
+  await expect(dialog).toContainText('Saya bergabung dengan Zero One');
+  await page.keyboard.press('Escape');
+  await page.locator('#language-toggle').click();
+  await page.locator('[data-locale="en"]').click();
+
+  await page.reload();
+  await sec.locator('.slide-visual').click({ force: true }); // the cover link overlays the mockup
   await expect(page).toHaveURL(/\/work\/teazzi\/$/);
 
   await page.goto('/#work-maptrack');
   const url = page.url();
-  const mt = page.locator('#work-maptrack .story-chain .story button').first();
-  await mt.click();
-  await expect(mt).toHaveAttribute('aria-expanded', 'true');
+  await page.locator('#work-maptrack .story-chain .story button').first().click();
+  await expect(dialog).toHaveCount(1);
   await expect(page).toHaveURL(url);
   await expect(page.locator('#side-projects .story-chain')).toHaveCount(0);
 });

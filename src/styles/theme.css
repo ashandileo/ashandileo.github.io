@@ -48,10 +48,18 @@ html:has(.deck:not([data-deck="paged"])) { scroll-snap-type: y proximity; scroll
 .story { border-left: 3px solid var(--accent-2); padding-left: .85rem; }
 .story-toggle { display: flex; align-items: baseline; gap: .5rem; width: 100%; padding: .15rem 0; border: 0; background: none; color: inherit; font: inherit; font-size: clamp(1rem, 1.6vw, 1.2rem); font-weight: 600; line-height: 1.35; text-align: left; cursor: pointer; transition: opacity .2s ease; }
 .story-toggle:hover { opacity: .8; }
-.story-toggle::after { content: '+'; margin-left: auto; padding-left: .75rem; }
-.story-toggle[aria-expanded="true"]::after { content: '\2212'; }
-.story-detail { font-size: clamp(.95rem, 1.4vw, 1.1rem); line-height: 1.4; color: var(--ink-muted); margin: .25rem 0 .35rem; }
-@media (prefers-reduced-motion: reduce) { .story-toggle { transition: none; } }
+.story-toggle::after { content: '\2197'; margin-left: auto; padding-left: .75rem; }
+.story-dialog { width: min(36rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; padding: 0; border: 0; border-radius: 1.25rem; background: var(--card, var(--accent)); color: var(--card-ink, #F4EDE1); box-shadow: 0 1.5rem 4rem rgb(0 0 0 / .35); }
+.story-dialog::backdrop { background: rgb(0 0 0 / .45); }
+.story-dialog[open] { animation: story-in .25s cubic-bezier(.22,1,.36,1); }
+@keyframes story-in { from { opacity: 0; transform: translateY(.75rem) scale(.97); } }
+.story-dialog-inner { position: relative; padding: 1.5rem; display: grid; gap: 1rem; }
+.story-dialog-close { position: absolute; top: .75rem; right: .75rem; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / .15); color: inherit; font: inherit; cursor: pointer; }
+.story-dialog-title { margin: 0; padding-right: 2.5rem; font-size: clamp(1.2rem, 2.2vw, 1.5rem); line-height: 1.25; }
+.story-dialog-visual { max-height: 18rem; overflow: hidden; border-radius: .75rem; display: flex; justify-content: center; }
+.story-dialog-body { margin: 0; line-height: 1.5; }
+.story-dialog-more { justify-self: start; color: inherit; font-weight: 600; text-underline-offset: .2em; }
+@media (prefers-reduced-motion: reduce) { .story-toggle { transition: none; } .story-dialog[open] { animation: none; } }
 .slide-more { color: var(--accent); font-weight: 600; display: inline-block; margin-top: 1.5rem; }
 .slide-links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; }
 .deck-masthead { position: absolute; top: clamp(1rem, 3vw, 2rem); left: clamp(1.5rem, 5vw, 5rem); right: clamp(1.5rem, 5vw, 5rem); z-index: 5; }
@@ -134,7 +142,6 @@ body:has(.deck [data-active]:is([data-card="intro"], [data-card="writing"])) .de
   .deck[data-deck="paged"] .slide-oneliner { font-size: 1rem; line-height: 1.35; margin-bottom: 1rem; }
   .deck[data-deck="paged"] .story-chain { margin-bottom: 1rem; gap: .3rem; }
   .deck[data-deck="paged"] .story-toggle { font-size: .95rem; }
-  .deck[data-deck="paged"] .story-detail { font-size: .9rem; line-height: 1.35; }
   .deck[data-deck="paged"] .slide-body { margin-bottom: 1rem; font-size: .95rem; }
   .deck[data-deck="paged"] .slide-kicker { margin-bottom: .6rem; }
   .deck[data-deck="paged"] .slide-links { margin-top: 1rem; gap: 1rem; }

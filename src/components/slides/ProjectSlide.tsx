@@ -34,7 +34,7 @@ export function ProjectSlide({ project }: { project: Project }) {
         <p className="slide-kicker">{kicker}</p>
         <h2 id={titleId} className="slide-title">{project.slideTitle ?? project.title}</h2>
         {stories
-          ? <StoryChain stories={stories} />
+          ? <StoryChain stories={stories} slug={project.slug} />
           : <p className="slide-oneliner">{localized(project.oneLiner ?? project.description, lang)}</p>}
         {project.stack && <ul className="chips" aria-label={ui.stack}>{project.stack.map(t => <li key={t}>{t}</li>)}</ul>}
         {interactive
