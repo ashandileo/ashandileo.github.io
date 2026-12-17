@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { usePortfolio } from '../home/PortfolioContext';
 import { featuredProjects } from '../../lib/site';
+import { Icon } from '../Icon';
 import { Masthead } from '../home/Masthead';
 import { BookDialog, ShelfProvider } from '../home/Writing';
 import { ContactSlide } from './ContactSlide';
@@ -29,6 +30,11 @@ export function SlideDeck() {
         <WritingSlide />
         <ContactSlide />
       </main>
+      {/* Shown only in paged mode; usePagedDeck wires the clicks and the disabled state. */}
+      <nav className="deck-nav" aria-label={ui.sectionNav}>
+        <button type="button" data-deck-prev aria-label={ui.previousSection}><Icon name="chevron-down" size={18} /></button>
+        <button type="button" data-deck-next aria-label={ui.nextSection}><Icon name="chevron-down" size={18} /></button>
+      </nav>
       <nav className="deck-dots" aria-hidden="true">
         {Array.from({ length: featuredProjects.length + 4 }, (_, i) => <i key={i} />)}
       </nav>

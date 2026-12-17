@@ -71,6 +71,10 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
             let onKey: ((e: KeyboardEvent) => void) | undefined;
             let onHash: (() => void) | undefined;
             let onWheel: (() => void) | undefined;
+            let onPrev: (() => void) | undefined;
+            let onNext: (() => void) | undefined;
+            const prevButton = document.querySelector<HTMLButtonElement>('[data-deck-prev]');
+            const nextButton = document.querySelector<HTMLButtonElement>('[data-deck-next]');
             try {
               const slides = gsap.utils.toArray<HTMLElement>('[data-slide]', root);
               if (slides.length < 2) throw new Error('no slides');
@@ -95,6 +99,8 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
                   s.removeAttribute('data-behind');
                 });
                 dots.forEach((d, i) => d.classList.toggle('on', i === n));
+                if (prevButton) prevButton.disabled = n === 0;
+                if (nextButton) nextButton.disabled = n === slides.length - 1;
               };
               // The previous section peeks behind the active card once it is at rest.
               const rest = (n: number) => slides[n - 1]?.setAttribute('data-behind', '');
@@ -200,6 +206,12 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
               };
               window.addEventListener('keydown', onKey);
 
+              // Like keys, a click is one deliberate step, so it skips the wheel cooldown.
+              onPrev = () => go(cur - 1, true);
+              onNext = () => go(cur + 1, true);
+              prevButton?.addEventListener('click', onPrev);
+              nextButton?.addEventListener('click', onNext);
+
               onHash = () => {
                 const target = hashSection(root);
                 const n = target ? slides.indexOf(target) : -1;
@@ -219,6 +231,8 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
               window.clearTimeout(cooldown);
               if (onKey) window.removeEventListener('keydown', onKey);
               if (onHash) window.removeEventListener('hashchange', onHash);
+              if (onPrev) prevButton?.removeEventListener('click', onPrev);
+              if (onNext) nextButton?.removeEventListener('click', onNext);
               if (onWheel) window.removeEventListener('wheel', onWheel);
               clean();
             };

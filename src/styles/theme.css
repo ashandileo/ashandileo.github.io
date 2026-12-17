@@ -95,6 +95,16 @@ html:has(.deck[data-deck="paged"]) { overflow: hidden; overscroll-behavior: none
 .deck-dots i.on { background: currentColor; height: 22px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
+/* Previous / next section buttons: bottom-right of the card, aligned with its content edge. */
+.deck-nav { display: none; }
+body:has(.deck[data-deck="paged"]) .deck-nav { position: fixed; right: calc(32px + clamp(1.5rem, 4vw, 3.5rem)); bottom: 60px; display: flex; gap: 8px; z-index: 9; color: #F4EDE1; }
+body:has(.deck [data-active]:is([data-card="intro"], [data-card="writing"])) .deck-nav { color: #231F20; }
+.deck-nav button { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; transition: background-color .2s, opacity .2s; }
+.deck-nav button:hover:not(:disabled) { background: color-mix(in srgb, currentColor 14%, transparent); }
+.deck-nav button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.deck-nav button:disabled { opacity: .3; cursor: default; }
+.deck-nav [data-deck-prev] svg { transform: rotate(180deg); }
+
 /* Horizontal sub-pages (SlidePages): phones only, inside the paged deck. */
 .pages { display: flex; flex-direction: column; min-height: 0; }
 .pages-viewport { overflow: hidden; width: 100%; }
@@ -190,7 +200,7 @@ html:has(.deck), body:has(.deck) { background: #16130F; }
 /* Paged: the card fills the frame inside the stage inset; the previous card peeks behind. */
 .deck[data-deck="paged"] > .slide { padding: 56px 32px 32px; justify-content: stretch; }
 .deck[data-deck="paged"] > .slide[data-active] { z-index: 1; }
-.deck[data-deck="paged"] > .slide > .slide-inner { flex: 1; width: 100%; height: 100%; max-width: none; overflow: hidden; }
+.deck[data-deck="paged"] > .slide > .slide-inner { flex: 1; width: 100%; height: 100%; max-width: none; overflow: hidden; padding-bottom: 4.75rem; }
 .deck[data-deck="paged"] > .slide[data-behind] { visibility: visible; z-index: 0; }
 .deck[data-deck="paged"] > .slide[data-behind] > .slide-inner { transform: translateY(-16px) scale(.94); transform-origin: 50% 0; filter: brightness(.55); }
 /* Masthead stays on the stage above every card. */
@@ -201,11 +211,13 @@ body:has(.deck[data-deck="paged"]) .deck-dots { position: fixed; right: 12px; to
   .slide-visual { order: -1; max-height: 38%; overflow: hidden; }
   .deck[data-deck="paged"] > .slide { padding: 10px; }
   .deck[data-deck="paged"] > .slide { padding-top: 52px; }
-  .deck[data-deck="paged"] > .slide > .slide-inner { padding-bottom: 2.75rem; align-content: center; }
+  .deck[data-deck="paged"] > .slide > .slide-inner { padding-bottom: 3.5rem; align-content: center; }
   .deck[data-deck="paged"] > .slide[data-behind] > .slide-inner { transform: translateY(-8px) scale(.94); }
   body:has(.deck[data-deck="paged"]) .deck-masthead { left: 16px; right: 16px; top: 6px; }
+  body:has(.deck[data-deck="paged"]) .deck-nav { right: 30px; bottom: 26px; }
+  .deck-nav button { width: 34px; height: 34px; }
   /* Dots: horizontal, bottom-center of the card, in the active card's ink. */
-  body:has(.deck[data-deck="paged"]) .deck-dots { top: auto; right: auto; bottom: 22px; left: 50%; transform: translateX(-50%); grid-auto-flow: column; align-items: center; gap: 8px; }
+  body:has(.deck[data-deck="paged"]) .deck-dots { top: auto; right: auto; bottom: 39px; left: 50%; transform: translateX(-50%); grid-auto-flow: column; align-items: center; gap: 8px; }
   body:has(.deck[data-deck="paged"]) .deck-dots i.on { height: 8px; width: 22px; }
   body:has(.deck [data-active]:is([data-card="intro"], [data-card="writing"])) .deck-dots { color: #231F20; }
 }
@@ -320,3 +332,18 @@ html[data-opening="reveal"] .intro-slide .slide-text > :nth-child(5) { animation
   .opener-card { inset: 52px 10px 10px; border-radius: 22px; scale: .36; }
 }
 @media (prefers-reduced-motion: reduce) { html[data-opening] .opener { display: none; } }
+/* Short phones (Safari with toolbars): the intro gives up spacing so its link clears the section buttons. */
+@media (max-width: 700px) and (max-height: 700px) {
+  .deck[data-deck="paged"] > .intro-slide > .slide-inner { padding-top: .75rem; gap: .6rem; }
+  .deck[data-deck="paged"] .intro-slide .slide-kicker { margin-bottom: .3rem; }
+  .deck[data-deck="paged"] .intro-slide .slide-title { margin-bottom: .3rem; }
+  .deck[data-deck="paged"] .intro-slide .slide-oneliner { font-size: .95rem; margin-bottom: .6rem; }
+  .deck[data-deck="paged"] .intro-slide .slide-body { font-size: .9rem; margin-bottom: .6rem; }
+  .deck[data-deck="paged"] .intro-slide .slide-links { margin-top: .5rem; }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+  .deck[data-deck="paged"] .intro-slide .intro-portrait { width: 12svh; }
+}
+@media (min-width: 701px) and (max-height: 800px) {
+  .deck[data-deck="paged"] > .intro-slide > .slide-inner { padding-top: 1.75rem; }
+}

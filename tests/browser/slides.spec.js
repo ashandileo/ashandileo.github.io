@@ -82,6 +82,35 @@ test('keyboard moves through slides', async ({ page }, testInfo) => {
   expect(await activeId(page)).toBe('contact');
 });
 
+test('prev and next buttons move one section', async ({ page }, testInfo) => {
+  skipReduced(testInfo);
+  await page.goto('/');
+  await expect(active(page)).toHaveAttribute('id', 'intro');
+  const ids = await sectionIds(page);
+  const prev = page.locator('[data-deck-prev]');
+  const next = page.locator('[data-deck-next]');
+  await expect(prev).toBeDisabled();
+  await next.click();
+  await expect(active(page)).toHaveAttribute('id', ids[1]);
+  await settled(page);
+  await next.click();
+  await expect(active(page)).toHaveAttribute('id', ids[2]);
+  await settled(page);
+  await prev.click();
+  await expect(active(page)).toHaveAttribute('id', ids[1]);
+  await page.goto('/#contact');
+  await page.reload();
+  await expect(active(page)).toHaveAttribute('id', 'contact');
+  await expect(next).toBeDisabled();
+  await expect(prev).toBeEnabled();
+});
+
+test('prev and next buttons are hidden without paging', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.deck-nav')).toBeHidden();
+});
+
 test('inactive sections are inert', async ({ page }, testInfo) => {
   skipReduced(testInfo);
   await page.goto('/');
@@ -466,20 +495,19 @@ test('missing mockup renders single column', async ({ page }) => {
   for (const slug of ['teazzi', 'maptrack']) await expect(page.locator(`#work-${slug} .slide-inner--single`)).toHaveCount(0);
 });
 
-test('deck dots do not overlap card text on phone', async ({ page }, testInfo) => {
+test('deck controls do not overlap card text', async ({ page }, testInfo) => {
   skipReduced(testInfo);
-  test.skip(testInfo.project.name !== 'mobile', 'Phone only');
   await page.goto('/');
   for (const id of await sectionIds(page)) {
     await page.goto('/#' + id);
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(1300); // past the staggered content entrance
     const hit = await page.evaluate(sel => {
-      const d = document.querySelector('.deck-dots').getBoundingClientRect();
+      const controls = [...document.querySelectorAll('.deck-dots, .deck-nav')].map(e => e.getBoundingClientRect());
       return [...document.querySelectorAll(sel)].some(e => {
         const r = e.getBoundingClientRect();
-        return r.bottom > d.top && r.top < d.bottom && r.right > d.left && r.left < d.right;
+        return controls.some(d => r.bottom > d.top && r.top < d.bottom && r.right > d.left && r.left < d.right);
       });
-    }, `#${id} .slide-text`);
+    }, `#${id} .slide-text, #${id} .colophon, #${id} .exp-explorer, #${id} .pages-controls, #${id} .side-grid`);
     expect(hit, id).toBe(false);
   }
 });
