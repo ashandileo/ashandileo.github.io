@@ -572,6 +572,45 @@ test('MapTrack menu switches the phone screen without leaving the slide', async 
   await slide.locator('.mt-cta').click();
   await expect(slide.locator('.mt-fields li')).toHaveCount(5, { timeout: 4000 });
   await expect(page).toHaveURL(/#work-maptrack$/);
-  await slide.locator('.slide-oneliner').click({ force: true });
+  await slide.locator('.slide-more').click();
   await expect(page).toHaveURL(/\/work\/maptrack\/$/);
+});
+
+test('stories expand on the work slides', async ({ page }, testInfo) => {
+  await page.goto('/#work-teazzi');
+  const sec = page.locator('#work-teazzi');
+  await expect(sec.locator('.slide-title')).toHaveText('Zero One Group');
+  const stories = sec.locator('.story-chain .story');
+  await expect(stories).toHaveCount(5);
+  for (let i = 0; i < 5; i++) await expect(stories.nth(i).locator('button')).toHaveAttribute('aria-expanded', 'false');
+  const first = stories.nth(0).locator('button');
+  const second = stories.nth(1).locator('button');
+  await first.click();
+  await expect(first).toHaveAttribute('aria-expanded', 'true');
+  await expect(stories.nth(0).locator('p')).toBeVisible();
+  await second.click();
+  await expect(second).toHaveAttribute('aria-expanded', 'true');
+  await expect(first).toHaveAttribute('aria-expanded', 'true');
+  if (testInfo.project.name === 'mobile') {
+    const fits = await page.evaluate(() => {
+      const s = document.querySelector('[data-slide][data-active]');
+      return s.scrollHeight <= s.clientHeight + 1;
+    });
+    expect(fits).toBe(true);
+  }
+  const third = stories.nth(2).locator('button');
+  await third.focus();
+  await page.keyboard.press('Enter');
+  await expect(third).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Enter');
+  await expect(third).toHaveAttribute('aria-expanded', 'false');
+
+  await page.goto('/#work-maptrack');
+  const url = page.url();
+  const mt = page.locator('#work-maptrack .story-chain .story button').first();
+  await mt.click();
+  await expect(mt).toHaveAttribute('aria-expanded', 'true');
+  await page.waitForTimeout(500);
+  expect(page.url()).toBe(url);
+  await expect(page.locator('#side-projects .story-chain')).toHaveCount(0);
 });

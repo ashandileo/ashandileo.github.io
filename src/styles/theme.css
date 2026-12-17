@@ -43,6 +43,15 @@ html:has(.deck:not([data-deck="paged"])) { scroll-snap-type: y proximity; scroll
 .slide-title { font-size: clamp(2.5rem, 8vw, 6rem); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 1.25rem; font-weight: 700; }
 .slide-oneliner { font-size: clamp(1.1rem, 2.2vw, 1.6rem); line-height: 1.4; color: var(--ink-muted); max-width: 40rem; margin: 0 0 2rem; }
 .slide-body { max-width: 40rem; color: var(--ink-muted); margin: 0 0 2rem; }
+/* Sits above the .slide-more--cover overlay so the buttons stay clickable. */
+.story-chain { position: relative; z-index: 1; list-style: none; padding: 0; margin: 0 0 2rem; max-width: 40rem; display: grid; gap: .5rem; }
+.story { border-left: 3px solid var(--accent-2); padding-left: .85rem; }
+.story-toggle { display: flex; align-items: baseline; gap: .5rem; width: 100%; padding: .15rem 0; border: 0; background: none; color: inherit; font: inherit; font-size: clamp(1rem, 1.6vw, 1.2rem); font-weight: 600; line-height: 1.35; text-align: left; cursor: pointer; transition: opacity .2s ease; }
+.story-toggle:hover { opacity: .8; }
+.story-toggle::after { content: '+'; margin-left: auto; padding-left: .75rem; }
+.story-toggle[aria-expanded="true"]::after { content: '\2212'; }
+.story-detail { font-size: clamp(.95rem, 1.4vw, 1.1rem); line-height: 1.4; color: var(--ink-muted); margin: .25rem 0 .35rem; }
+@media (prefers-reduced-motion: reduce) { .story-toggle { transition: none; } }
 .slide-more { color: var(--accent); font-weight: 600; display: inline-block; margin-top: 1.5rem; }
 .slide-links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; }
 .deck-masthead { position: absolute; top: clamp(1rem, 3vw, 2rem); left: clamp(1.5rem, 5vw, 5rem); right: clamp(1.5rem, 5vw, 5rem); z-index: 5; }
@@ -123,6 +132,9 @@ body:has(.deck [data-active]:is([data-card="intro"], [data-card="writing"])) .de
 @media (max-width: 700px) {
   .deck[data-deck="paged"] .slide-title { font-size: clamp(1.9rem, 9vw, 2.6rem); margin-bottom: .6rem; }
   .deck[data-deck="paged"] .slide-oneliner { font-size: 1rem; line-height: 1.35; margin-bottom: 1rem; }
+  .deck[data-deck="paged"] .story-chain { margin-bottom: 1rem; gap: .3rem; }
+  .deck[data-deck="paged"] .story-toggle { font-size: .95rem; }
+  .deck[data-deck="paged"] .story-detail { font-size: .9rem; line-height: 1.35; }
   .deck[data-deck="paged"] .slide-body { margin-bottom: 1rem; font-size: .95rem; }
   .deck[data-deck="paged"] .slide-kicker { margin-bottom: .6rem; }
   .deck[data-deck="paged"] .slide-links { margin-top: 1rem; gap: 1rem; }
@@ -289,6 +301,7 @@ body { background: var(--bg); color: var(--ink); }
 @media (max-height: 760px) and (min-width: 701px) {
   .deck .slide[data-card] .slide-title { font-size: clamp(2.2rem, 5vw, 4rem); margin-bottom: .75rem; }
   .deck[data-deck="paged"] .slide-oneliner { margin-bottom: 1rem; }
+  .deck[data-deck="paged"] .story-chain { margin-bottom: 1rem; }
   .deck[data-deck="paged"] .slide-links { margin-top: 1rem; }
   .slide[data-card] .exp-role { padding: .5rem 1rem; }
   .slide[data-card] .exp-detail { padding: 1.25rem 1.5rem; }
