@@ -1,0 +1,267 @@
+/* Interactive Teazzi demo on the Zero One slide (TeazziDemo.tsx): a feature menu beside one
+   frame that is a phone for the customer app and a browser window for the back office.
+   .tz-demo is a size container, so the frame always fits the tile it sits in. */
+.project-visual:has(.tz-demo) { --mock-scale: 1; }
+.tz-demo { container-type: size; width: 100%; height: 100%; font-family: Inter, "Inter Variable", system-ui, sans-serif; line-height: 1.3; }
+.tz-demo :where(button, input, select) { font: inherit; color: inherit; }
+.tz-demo :where(button) { margin: 0; padding: 0; border: 0; background: none; text-align: inherit; cursor: pointer; }
+.tz-demo :where(button:disabled) { cursor: default; }
+.tz-demo :where(i, em) { font-style: normal; }
+.tz-layout {
+  --gap: clamp(.75rem, 3cqw, 1.5rem); --menu: clamp(7.25rem, 23cqw, 10rem);
+  --w: calc(100cqw - var(--menu) - 3 * var(--gap)); --h: calc(100cqh - 2 * var(--gap));
+  box-sizing: border-box; height: 100%; padding: var(--gap); display: grid; grid-template-columns: var(--menu) minmax(0, 1fr); gap: var(--gap); align-items: center;
+}
+.tz-stage { display: grid; place-items: center; min-width: 0; }
+
+/* Feature menu: MapTrack's pills, tighter, in two groups. */
+.tz-features { display: grid; gap: clamp(.5rem, 2.5cqh, 1.25rem); }
+.tz-features > div { display: grid; gap: clamp(0px, .4cqh, .2rem); }
+.tz-group { padding: 0 .75rem .2rem; font-size: clamp(.6rem, 1.8cqw, .68rem); font-weight: 600; letter-spacing: .04em; white-space: nowrap; text-transform: uppercase; color: var(--card-ink); opacity: .85; }
+.tz-features button { padding: clamp(.2rem, 1cqh, .45rem) .75rem; border: 1px solid transparent; border-radius: 10px; font-size: clamp(.75rem, 2.3cqw, .9rem); font-weight: 600; color: var(--card-ink); transition: background-color .2s, border-color .2s; }
+.tz-features button:hover { border-color: color-mix(in srgb, var(--card-ink) 45%, transparent); }
+.tz-features button[aria-pressed="true"] { background: var(--card-ink); color: var(--card); }
+.tz-features button:focus-visible { outline: 2px solid var(--card-ink); outline-offset: 2px; }
+
+/* The frame. Only its box changes between the two devices, so it can animate. */
+.tz-frame { box-sizing: border-box; background: #141112; box-shadow: 0 30px 60px -24px rgb(0 0 0 / .55), 0 12px 24px -12px rgb(0 0 0 / .4); transition: width .5s cubic-bezier(.3, 1.1, .4, 1), height .5s cubic-bezier(.3, 1.1, .4, 1), border-radius .5s, padding .5s; }
+.tz-frame[data-device="phone"] { --ph: min(var(--h), 35rem, var(--w) * 2.05); width: calc(var(--ph) / 2.05); height: var(--ph); padding: 6px; border-radius: 30px; }
+.tz-frame[data-device="browser"] { --bw: min(var(--w), 44rem); width: var(--bw); height: min(var(--h), max(var(--bw) * .86, 21rem)); padding: 1px; border-radius: 12px; }
+.tz-viewport { container-type: inline-size; position: relative; height: 100%; overflow: hidden; display: flex; flex-direction: column; border-radius: 24px; background: #FBFBFB; color: #222; transition: border-radius .5s; }
+.tz-frame[data-device="browser"] .tz-viewport { border-radius: 11px; }
+.tz-screen { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+@media (prefers-reduced-motion: no-preference) {
+  .tz-screen { animation: tz-in .35s .08s ease-out backwards; }
+  .tz-sheet { animation: tz-up .3s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) { .tz-frame, .tz-viewport, .tz-features button { transition: none; } }
+@keyframes tz-in { from { opacity: 0; } }
+@keyframes tz-up { from { transform: translateY(40%); opacity: 0; } }
+.tz-viewport button:focus-visible, .tz-viewport input:focus-visible, .tz-viewport select:focus-visible { outline: 2px solid #C78E39; outline-offset: 1px; }
+.tz-glyph { flex: none; width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Customer app ---------- */
+.tz-frame[data-device="phone"] :is(.tz-status, .tz-screen) { font-size: 5cqw; }
+.tz-status { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: .5em 1.4em 0; font-weight: 600; color: #fff; pointer-events: none; }
+.tz-status span { font-size: .8em; }
+.tz-status i { width: 30%; height: 1.35em; border-radius: 1em; background: #141112; }
+.tz-status em { width: 1.5em; height: .7em; border-radius: .2em; background: linear-gradient(90deg, #fff 70%, transparent 70%); box-shadow: 0 0 0 1px #fff; }
+/* Stands in for the app's dark stone header photo. */
+.tz-head, .tz-dome { background: radial-gradient(120% 140% at 15% 0, #6B655F, transparent 60%), radial-gradient(100% 160% at 90% 100%, #57524D, transparent 55%), #403C39; color: #fff; }
+.tz-head { flex: none; padding: 2.4em 1em .8em; }
+.tz-head-row { display: flex; align-items: center; gap: .5em; }
+.tz-head b { font-weight: 400; font-size: 1.02em; letter-spacing: .09em; }
+.tz-head--center .tz-head-row { position: relative; justify-content: center; }
+.tz-head--center button { position: absolute; left: 0; }
+.tz-outlet-pill { display: flex; align-items: center; gap: .5em; width: 100%; margin-top: .7em; padding: .45em .8em; border-radius: 2em; background: rgb(255 255 255 / .16); font-size: .88em; }
+.tz-demo .tz-outlet-pill { padding: .45em .8em; margin-top: .7em; background: rgb(255 255 255 / .16); }
+.tz-outlet-pill span { flex: 1; }
+.tz-body { flex: 1; min-height: 0; overflow: hidden; padding: .9em; display: flex; flex-direction: column; gap: .65em; }
+.tz-viewport small { font-size: .8em; color: #494F5A; }
+.tz-demo .tz-primary { display: block; width: 100%; padding: .8em; border-radius: .9em; background: #42403F; color: #fff; font-size: .92em; text-align: center; }
+.tz-primary:hover { background: #2F2D2C; }
+.tz-search { display: flex; align-items: center; gap: .5em; padding: .55em .7em; border-radius: .8em; background: #F1F2F4; color: #6B727D; font-size: .82em; }
+.tz-notice { padding: .55em .7em; border-radius: .8em; background: #F3ECE3; font-size: .76em; }
+.tz-demo .tz-x { flex: none; align-self: flex-start; width: 1.4em; height: 1.4em; font-size: 1.2em; line-height: 1; text-align: center; color: #6B727D; }
+
+/* Login: amber tea in a dark cup. */
+.tz-login { flex: 1; display: flex; flex-direction: column; align-items: center; color: #fff; background: radial-gradient(90% 45% at 60% 38%, #D67A28, transparent 70%), radial-gradient(70% 30% at 25% 55%, #A34C14, transparent 70%), linear-gradient(#1A0B05, #6B2C0D 45%, #0D0705); }
+.tz-logo { margin-top: 4.4em; font-size: 2em; font-weight: 600; letter-spacing: -.03em; }
+.tz-login-form { width: 100%; box-sizing: border-box; margin-top: auto; padding: 1.2em 1.2em 2.6em; display: grid; gap: .8em; text-align: center; }
+.tz-login-form b, .tz-otp b { font-weight: 400; letter-spacing: .09em; }
+.tz-phone-field { display: flex; align-items: center; gap: .7em; padding: .4em; border-radius: .8em; background: rgb(255 255 255 / .55); color: #222; }
+.tz-phone-field i { padding: .4em .6em; border-radius: .55em; background: #fff; }
+.tz-otp { width: 100%; box-sizing: border-box; margin-top: auto; height: 58%; padding: 1.8em 1em; display: flex; flex-direction: column; align-items: center; gap: .9em; border-radius: 1.8em 1.8em 0 0; background: #FBFBFB; color: #222; text-align: center; }
+.tz-otp em, .tz-pay em { color: #C9152F; }
+.tz-digits { display: flex; gap: .35em; }
+.tz-digits i { display: grid; place-items: center; width: 1.25em; height: 2em; border-radius: .35em; background: #F1F2F4; color: #7A6350; font-size: 1.75em; font-weight: 300; }
+
+/* Outlets */
+.tz-demo .tz-outlet { display: grid; gap: .35em; padding: .8em; border: 2px solid transparent; border-radius: 1em; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / .08); }
+.tz-demo .tz-outlet[aria-pressed="true"] { border-color: #42403F; }
+.tz-demo .tz-outlet:disabled { background: #F1F2F4; box-shadow: none; opacity: 1; color: #5F6673; }
+.tz-outlet-name { display: flex; justify-content: space-between; }
+.tz-tick { display: grid; place-items: center; width: 1.3em; height: 1.3em; border-radius: 50%; background: linear-gradient(#D3AF77, #B5905E); color: #fff; }
+.tz-tick .tz-glyph { width: .8em; height: .8em; stroke-width: 3; }
+.tz-outlet-foot { display: flex; justify-content: space-between; align-items: center; padding-top: .5em; border-top: 1px solid #E0E2E6; font-size: .72em; }
+.tz-outlet-foot > span { display: flex; align-items: center; gap: .35em; }
+.tz-outlet-foot i { padding: .15em .6em; border-radius: 1em; color: #fff; }
+.tz-outlet-foot .tz-glyph { color: #967C65; }
+.tz-bronze { background: #86694F; }
+.tz-grey { background: #6B727D; }
+
+/* Menu */
+.tz-menu-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 24% minmax(0, 1fr); }
+.tz-rail { background: #F1F2F4; }
+.tz-demo .tz-rail button { display: block; width: 100%; padding: 1.1em .4em; font-size: .8em; text-align: center; color: #5F6673; border-bottom: 1px dashed #fff; }
+.tz-demo .tz-rail button[aria-pressed="true"] { background: #FBFBFB; color: #7A6350; font-weight: 600; }
+.tz-items { padding: .8em .7em; display: flex; flex-direction: column; gap: .9em; }
+.tz-items > b { font-weight: 400; letter-spacing: .06em; }
+.tz-item { display: flex; align-items: center; gap: .6em; }
+.tz-item > span { font-size: .86em; }
+.tz-item > span:nth-child(2) { flex: 1; min-width: 0; display: grid; gap: .15em; }
+.tz-item small { font-size: .84em; }
+.tz-cup { flex: none; width: 3.2em; height: 3.2em; }
+.tz-demo .tz-plus { flex: none; width: 1.6em; height: 1.6em; border-radius: 50%; background: #86694F; color: #fff; line-height: 1; text-align: center; }
+.tz-demo .tz-qty { flex: none; padding: .25em .6em; border: 1px solid #C78E39; border-radius: 1em; font-size: .68em; color: #7A5312; }
+.tz-cartbar { position: absolute; left: .7em; right: .7em; bottom: 4.5em; display: flex; align-items: center; height: 2.8em; padding-left: 1em; border-radius: 2em; background: #403C39; color: #fff; font-size: .9em; }
+.tz-cartbar span { flex: 1; font-size: .84em; }
+.tz-demo .tz-cartbar button { position: relative; display: grid; place-items: center; width: 3.5em; height: 3.5em; border-radius: 50%; background: #42403F; border: 2px solid #FBFBFB; color: #fff; }
+.tz-cartbar i { position: absolute; top: -.2em; right: -.2em; min-width: 1.5em; border-radius: 1em; background: #C78E39; color: #231F20; font-size: .75em; font-weight: 700; text-align: center; }
+.tz-nav { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); padding: .6em .4em .8em; border-radius: 1.2em 1.2em 0 0; background: #FBFBFB; box-shadow: 0 -2px 5px rgb(167 169 171 / .4); }
+.tz-nav > * { display: grid; justify-items: center; gap: .15em; font-size: .74em; }
+.tz-nav .tz-glyph { width: 1.8em; height: 1.8em; color: #A7ACB6; }
+.tz-nav [aria-current] .tz-glyph { color: #B5905E; }
+.tz-sheet-wrap { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; background: rgb(35 31 32 / .4); }
+.tz-sheet-wrap--blur { backdrop-filter: blur(3px); }
+.tz-sheet-wrap--center { justify-content: center; padding: 1em; }
+.tz-sheet { display: grid; gap: .8em; padding: 1.1em 1em 1.5em; border-radius: 1.6em 1.6em 0 0; background: #FBFBFB; }
+.tz-viewport .tz-label { letter-spacing: .06em; }
+.tz-options { display: flex; gap: .4em; }
+.tz-demo .tz-options button { flex: 1; padding: .5em .2em; border: 1px solid #C1C5CD; border-radius: .7em; font-size: .82em; text-align: center; }
+.tz-demo .tz-options button[aria-pressed="true"] { border-color: #42403F; background: #F3ECE3; }
+
+/* QR payment */
+.tz-pay { align-items: center; text-align: center; gap: 1.1em; padding-top: 1.4em; }
+.tz-qr { width: 68%; fill: #231F20; }
+.tz-total { display: grid; gap: .1em; font-size: .85em; }
+.tz-total b { font-size: 1.5em; font-weight: 500; }
+.tz-demo .tz-pay > .tz-primary { margin-top: auto; }
+.tz-success { justify-items: center; text-align: center; padding-top: 1.6em; }
+.tz-success > i { display: grid; place-items: center; width: 3em; height: 3em; border-radius: 50%; background: linear-gradient(#D3AF77, #B5905E); color: #fff; }
+.tz-success b { font-weight: 500; }
+
+/* Order tracking: the cream dome on dark stone. */
+.tz-dome { flex: none; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 1.6em .5em .7em; color: #222; isolation: isolate; }
+.tz-dome::before { content: ""; position: absolute; z-index: -1; left: -6%; right: -6%; top: .4em; height: 26em; border-radius: 50%; background: #F3EBE1; }
+.tz-dome b { font-weight: 500; font-size: .95em; }
+.tz-steps { list-style: none; width: 100%; margin: .9em 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.tz-steps li { position: relative; display: grid; justify-items: center; align-content: start; gap: .3em; min-height: 6.2em; text-align: center; font-size: .74em; color: #5F6673; }
+.tz-steps li + li::before { content: ""; position: absolute; top: 1.4em; right: 50%; width: 100%; height: 2px; z-index: -1; background: #D9CEC1; transition: background-color .4s; }
+.tz-steps i { display: grid; place-items: center; width: 2.8em; height: 2.8em; border-radius: 50%; background: #FBFBFB; color: #A08F7B; transition: background-color .4s, color .4s; }
+.tz-steps [data-done] { color: #222; }
+.tz-steps [data-done]::before { background: #42403F !important; }
+.tz-steps [data-done] i { background: #42403F; color: #D3AF77; }
+.tz-steps em { color: #7A6350; }
+.tz-message { flex: none; display: grid; place-items: center; min-height: 3.2em; box-sizing: border-box; padding: .4em 1em; background: #D9CEC1; font-size: .8em; text-align: center; }
+.tz-row { display: flex; justify-content: space-between; align-items: center; padding-bottom: .5em; border-bottom: 1px solid #E0E2E6; font-size: .84em; }
+.tz-row--total { border: 0; border-top: 1px solid #E0E2E6; padding: .5em 0 0; }
+.tz-detail .tz-cup { width: 2.6em; height: 2.6em; }
+.tz-demo .tz-detail > .tz-primary { margin-top: auto; }
+
+/* Profile */
+.tz-tier { position: relative; overflow: hidden; display: grid; align-content: space-between; justify-items: start; height: 7.6em; box-sizing: border-box; flex: none; padding: .9em; border-radius: .8em; background: #203D96; color: #FBFBFB; }
+.tz-tier svg { position: absolute; right: 0; top: 0; height: 100%; fill: #1A3178; stroke: #1A3178; stroke-width: 2; }
+.tz-tier path { fill: none; }
+.tz-tier > :not(svg) { position: relative; }
+.tz-tier span { font-size: 1.15em; margin-bottom: auto; }
+.tz-tier b { font-weight: 500; margin-top: 1.4em; }
+.tz-tier small { color: inherit; }
+.tz-progress { width: 45%; height: .3em; border-radius: 1em; background: linear-gradient(90deg, #D3AF77 40%, rgb(255 255 255 / .3) 40%); }
+.tz-stats { display: grid; grid-template-columns: repeat(3, 1fr); padding: .6em 0; border-radius: .8em; background: linear-gradient(90deg, #F4EDE4, #D9CEC1); }
+.tz-stats > * { display: grid; justify-items: center; font-size: .72em; text-align: center; }
+.tz-stats > * + * { border-left: 1px dashed #A08F7B; }
+.tz-stats b { font-size: 1.9em; font-weight: 300; color: #7A5312; }
+.tz-stats button { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: #A08F7B; }
+.tz-demo .tz-stats button { text-align: center; border-left: 1px dashed #A08F7B; }
+.tz-links { list-style: none; margin: 0; padding: 0; }
+.tz-links li { display: flex; align-items: center; gap: .7em; padding: .8em .2em; border-bottom: 1px solid #E0E2E6; font-size: .9em; }
+.tz-links .tz-glyph:last-child { margin-left: auto; color: #7E8695; }
+.tz-stamps { position: relative; display: grid; justify-items: center; gap: .2em; padding: 1em; border: .6em solid #F1EAE2; border-radius: 1.2em; background: #403C39; color: #fff; text-align: center; }
+.tz-demo .tz-stamps .tz-x { position: absolute; top: .4em; right: .4em; color: #fff; }
+.tz-stamps > b { font-size: 3.2em; font-weight: 200; line-height: 1; }
+.tz-viewport .tz-stamps small { color: #F1EAE2; letter-spacing: .05em; }
+.tz-stamps div { display: grid; gap: .3em; margin-top: .6em; }
+.tz-stamps div span { display: flex; justify-content: center; gap: .7em; }
+.tz-stamps i { display: grid; place-items: center; width: 2.7em; height: 2.7em; border-radius: 50%; background: #FBFBFB; color: #E0E2E6; }
+.tz-stamps [data-done] { color: #C9152F; box-shadow: inset 0 0 0 .22em #C78E39; transform: rotate(-12deg); }
+
+/* ---------- Back office ---------- */
+.tz-frame[data-device="browser"] :is(.tz-chrome, .tz-screen) { font-size: clamp(8.5px, 2.15cqw, 13px); }
+.tz-chrome { flex: none; display: flex; align-items: center; gap: .45em; padding: .55em .9em; background: #E4E2DE; }
+.tz-chrome i { width: .75em; height: .75em; border-radius: 50%; background: #E2766A; }
+.tz-chrome i + i { background: #E3B75A; }
+.tz-chrome i + i + i { background: #79B64C; }
+.tz-chrome span { flex: 1; margin: 0 3em 0 1.5em; padding: .25em; border-radius: .6em; background: #fff; font-size: .9em; text-align: center; color: #55504C; }
+.ta-app { flex: 1; min-height: 0; display: grid; grid-template-columns: 9.2em minmax(0, 1fr); color: #1F2225; }
+.ta-side { padding: .9em .5em; display: flex; flex-direction: column; gap: .2em; background: #213E95; color: #F7F9FA; }
+.ta-side b { padding: 0 .5em .9em; line-height: 1.25; }
+.tz-demo .ta-side button { display: flex; align-items: center; gap: .6em; padding: .55em .6em; border-radius: .6em; }
+.ta-side button:nth-of-type(4) { position: relative; margin-top: .9em; }
+.ta-side button:nth-of-type(4)::before { content: ""; position: absolute; left: 0; right: 0; top: -.5em; height: 1px; background: #47609F; }
+.tz-demo .ta-side button:is(:hover, [aria-current]) { background: #3655A6; }
+.ta-side [aria-current] { font-weight: 600; }
+.ta-main { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #F7F8F9; }
+.ta-top { flex: none; display: flex; align-items: center; justify-content: space-between; padding: .75em 1em; background: #fff; border-bottom: 1px solid #E0E2E6; }
+.ta-top b { font-size: 1.35em; font-weight: 600; }
+.ta-top span { display: flex; align-items: center; gap: .3em; }
+.ta-page { flex: 1; min-height: 0; padding: .9em; overflow: hidden; display: flex; flex-direction: column; gap: .7em; }
+.ta-hint { display: flex; align-items: flex-start; gap: .4em; margin: 0; color: #4F565E; font-size: .95em; line-height: 1.35; }
+.ta-hint .tz-glyph { color: #203D96; }
+.ta-card { min-height: 0; overflow: auto; scrollbar-width: thin; border: 1px solid #E0E2E6; border-radius: .9em; background: #fff; }
+.ta-card table { width: 100%; border-collapse: collapse; }
+.ta-card :is(th, td) { padding: .65em .6em; text-align: left; font-size: .88em; line-height: 1.3; vertical-align: middle; }
+.ta-card thead :is(th, td) { background: #F8F9FB; }
+.ta-card th { font-size: .72em; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #5C636B; }
+.ta-filters td { padding-top: 0; }
+.ta-card tbody tr { border-top: 1px solid #E0E2E6; }
+.ta-filters :is(input, select), .ta-still { box-sizing: border-box; display: block; width: 100%; height: 2.4em; padding: 0 .5em; border: 1px solid #E0E2E6; border-radius: .5em; background: #fff; color: #1F2225; font-size: .95em; white-space: nowrap; overflow: hidden; }
+.ta-still, .ta-filters input::placeholder { line-height: 2.3em; color: #5C636B; opacity: 1; }
+.ta-filters input::-webkit-search-cancel-button { display: none; }
+.ta-link { color: #203D96; font-weight: 500; text-decoration: underline; text-underline-offset: .15em; }
+.ta-empty { text-align: center !important; color: #5C636B; padding: 2em !important; }
+.ta-badge { display: inline-block; padding: .15em .7em; border-radius: 1em; font-size: .92em; font-weight: 500; }
+/* The apps' soft badge colors; text is a shade darker than theirs so it reads at this size. */
+.ta-info { background: #E8ECF4; color: #203D96; } .ta-success { background: #F2F8ED; color: #45762A; } .ta-warning { background: #F9F4EB; color: #87591A; }
+.ta-error { background: #FBE8EB; color: #C01230; } .ta-slate { background: #D1D4DA; color: #2F333B; }
+.tz-demo .ta-switch { position: relative; display: block; width: 2.5em; height: 1.4em; border-radius: 1em; background: #C5C9D0; transition: background-color .2s; }
+.ta-switch::after { content: ""; position: absolute; top: .15em; left: .15em; width: 1.1em; height: 1.1em; border-radius: 50%; background: #fff; transition: translate .2s; }
+.tz-demo .ta-switch[aria-checked="true"] { background: #213E95; }
+.ta-switch[aria-checked="true"]::after { translate: 1.1em 0; }
+.ta-switch:disabled { opacity: .45; }
+.ta-off td { color: #6B727A; }
+.ta-off .ta-link { color: #55609A; }
+.ta-thumb { display: block; width: 1.9em; height: 2.9em; border-radius: .3em; }
+.ta-card td > .tz-glyph { vertical-align: middle; margin-right: .2em; color: #6B727A; stroke-width: 2.4; }
+.ta-confirm { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: rgb(31 34 37 / .35); }
+.ta-confirm > div { display: grid; gap: 1.1em; padding: 1.3em; border-radius: .9em; background: #fff; box-shadow: 0 12px 30px rgb(0 0 0 / .25); }
+.ta-confirm > div > b { font-size: 1.1em; font-weight: 600; }
+.ta-confirm > div > span:last-child { display: flex; justify-content: flex-end; gap: .6em; }
+.tz-demo .ta-confirm > div > span:last-child button { padding: .55em 1em; border: 1px solid #E0E2E6; border-radius: .6em; font-weight: 500; }
+.tz-demo .ta-confirm .ta-primary { background: #213E95; border-color: #213E95 !important; color: #fff; }
+.tz-demo .ta-tier-open { display: block; border-radius: .6em; }
+.ta-tier { position: relative; display: block; overflow: hidden; width: 8.6em; aspect-ratio: 16 / 9; box-sizing: border-box; padding: .6em; border-radius: .6em; box-shadow: 0 2px 8px rgb(0 0 0 / .14); text-align: left; }
+.ta-tier svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ta-tier path { fill: none; stroke-width: 1.4; }
+.ta-tier :is(b, small) { position: relative; display: block; }
+.ta-tier b { font-weight: 600; }
+.ta-viewport .ta-tier small, .tz-viewport .ta-tier small { max-width: 70%; font-size: .55em; color: inherit; }
+.ta-preview .ta-tier { width: 22em; padding: 1.2em; }
+.ta-preview .ta-tier b { font-size: 1.6em; }
+.tz-viewport .ta-preview .ta-tier small { font-size: .85em; }
+
+/* Narrow window: the sidebar folds to icons, as in the real back office. */
+@container (max-width: 400px) {
+  .ta-app { grid-template-columns: 3.4em minmax(0, 1fr); }
+  .ta-side b { overflow: hidden; width: 1ch; height: 1.25em; padding: 0 0 .9em; margin: 0 auto; }
+  .tz-demo .ta-side button { justify-content: center; font-size: 0; padding: .55rem 0; }
+  .ta-side .tz-glyph { width: .9rem; height: .9rem; }
+}
+/* Narrower still: each list drops its least telling column, so the switches stay in view. */
+@container (max-width: 330px) {
+  [data-screen="orders"] .ta-card :is(th, td):nth-child(1),
+  [data-screen="customers"] .ta-card :is(th, td):nth-child(3),
+  [data-screen="outlets"] .ta-card :is(th, td):nth-child(3),
+  [data-screen="banners"] .ta-card :is(th, td):nth-child(4),
+  [data-screen="vouchers"] .ta-card :is(th, td):is(:nth-child(3), :nth-child(4)) { display: none; }
+  .ta-card tbody td.ta-empty { display: table-cell !important; }
+}
+/* Tablets stack the tiles, so the demo sets its own height and puts its two menu groups side by side. */
+@media (min-width: 701px) and (max-width: 900px) {
+  .project-visual:has(.tz-demo) { min-height: 15rem; }
+  .tz-layout { --menu: 15.5rem; }
+  .tz-features { grid-template-columns: 1fr 1fr; gap: .25rem; }
+  .tz-features button { padding: .35rem .6rem; font-size: .8rem; }
+  .tz-group { padding: 0 .6rem .2rem; }
+}
+@media (min-width: 701px) and (max-width: 900px) and (max-height: 859px) { .project-visual:has(.tz-demo) { display: none; } }

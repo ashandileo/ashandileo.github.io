@@ -501,10 +501,96 @@ test('previous card peeks', async ({ page }, testInfo) => {
   await expect(page.locator('#intro > .slide-inner')).toBeVisible();
 });
 
-test('every project slide has a decorative mockup', async ({ page }) => {
+test('featured project slides show a demo', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#work-teazzi .slide-visual .mockup[aria-hidden="true"]')).toHaveCount(1);
+  await expect(page.locator('#work-teazzi .slide-visual .tz-demo')).toHaveCount(1);
   await expect(page.locator('#work-maptrack .slide-visual .mockup')).toHaveCount(1);
+});
+
+const noPhone = testInfo => test.skip(testInfo.project.name === 'mobile', 'Project mockups are hidden on phones (bento layout)');
+
+test('Teazzi menu switches screens and the frame follows the app', async ({ page }, testInfo) => {
+  noPhone(testInfo);
+  await page.goto('/#work-teazzi');
+  await page.waitForTimeout(900);
+  const slide = page.locator('#work-teazzi');
+  const frame = slide.locator('.tz-frame');
+  await expect(slide.locator('.tz-features [role="group"]')).toHaveCount(2);
+  for (const [device, ids] of [
+    ['phone', ['login', 'outlet', 'menu', 'payment', 'tracking', 'profile']],
+    ['browser', ['orders', 'customers', 'outlets', 'banners', 'vouchers', 'loyalty']],
+  ]) {
+    for (const id of ids) {
+      await slide.locator(`[data-feature="${id}"]`).click();
+      await expect(slide.locator('.tz-features [aria-pressed="true"]')).toHaveAttribute('data-feature', id);
+      await expect(slide.locator('[data-screen]')).toHaveAttribute('data-screen', id);
+      await expect(frame).toHaveAttribute('data-device', device);
+    }
+    const tall = async () => { const b = await frame.boundingBox(); return b.height > b.width; };
+    await expect.poll(tall).toBe(device === 'phone');
+  }
+  await expect(page).toHaveURL(/#work-teazzi$/);
+  await slide.locator('.slide-more').click();
+  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
+});
+
+test('Teazzi demo: log in, order, pay and track', async ({ page }, testInfo) => {
+  noPhone(testInfo);
+  await page.goto('/#work-teazzi');
+  await page.waitForTimeout(900);
+  const slide = page.locator('#work-teazzi');
+  const screen = slide.locator('[data-screen]');
+  await slide.locator('[data-feature="login"]').click();
+  await screen.getByRole('button', { name: 'Continue' }).click();
+  await expect(screen).toHaveAttribute('data-screen', 'outlet', { timeout: 6000 });
+  await screen.getByRole('button', { name: /Harbour Walk/ }).click();
+  await expect(screen).toContainText('BROWSE MENU');
+  await screen.getByRole('button', { name: 'Add Oolong Milk Tea' }).click();
+  await screen.getByRole('button', { name: 'Add to order' }).click();
+  await expect(screen).toContainText('+1 stamps');
+  await screen.getByRole('button', { name: 'Open order, 1 items' }).click();
+  await expect(screen).toContainText('Rp28.000');
+  await expect(screen).toContainText('Payment successful!', { timeout: 6000 });
+  await screen.locator('.tz-success button').click();
+  await expect(screen).toContainText('Teazzi Harbour Walk');
+  await expect(screen).toContainText('Your order is ready for pick up!', { timeout: 8000 });
+});
+
+test('Teazzi back office: filters narrow the list and switches ask first', async ({ page }, testInfo) => {
+  noPhone(testInfo);
+  await page.goto('/#work-teazzi');
+  await page.waitForTimeout(900);
+  const slide = page.locator('#work-teazzi');
+  await slide.locator('[data-feature="orders"]').click();
+  await slide.getByLabel('Search customer').fill('clara');
+  await expect(slide.locator('tbody tr')).toHaveCount(1);
+  await slide.locator('[data-feature="outlets"]').click();
+  const busy = slide.getByRole('switch', { name: 'Teazzi Garden Mall busy' });
+  await busy.click();
+  await expect(busy).toHaveAttribute('aria-checked', 'false');
+  await slide.getByRole('button', { name: 'Yes, set to busy' }).click();
+  await expect(busy).toHaveAttribute('aria-checked', 'true');
+});
+
+for (const size of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 1000, height: 800 }, { width: 800, height: 900 }])
+test(`Teazzi demo stays inside its tile at ${size.width}x${size.height}`, async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Paged desktop layout');
+  await page.setViewportSize(size);
+  await page.goto('/#work-teazzi');
+  for (const id of ['menu', 'orders']) {
+    await page.locator(`#work-teazzi [data-feature="${id}"]`).click();
+    await page.waitForTimeout(900);
+    const out = await page.evaluate(() => {
+      const tile = document.querySelector('#work-teazzi .project-visual').getBoundingClientRect();
+      const card = document.querySelector('#work-teazzi > .slide-inner');
+      const bad = [...document.querySelectorAll('#work-teazzi :is(.tz-frame, .tz-features button)')].filter(e => {
+        const r = e.getBoundingClientRect();
+        return r.top < tile.top || r.bottom > tile.bottom || r.left < tile.left || r.right > tile.right;
+      }).length;
+      return { bad, over: card.scrollHeight - card.clientHeight > 1 };
+    });
+    expect(out, id).toEqual({ bad: 0, over: false });
+  }
 });
 
 test('mockups are still under reduced motion', async ({ page }, testInfo) => {

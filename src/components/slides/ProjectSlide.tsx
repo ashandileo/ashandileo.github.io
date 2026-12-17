@@ -2,7 +2,7 @@ import type { CSSProperties, MouseEvent } from 'react';
 import { localized, site, type Project } from '../../lib/site';
 import { usePortfolio } from '../home/PortfolioContext';
 import { useZoomNavigate } from './useZoomNavigate';
-import { isInteractiveMockup, mockupFor } from './mockups';
+import { isInteractiveMockup, slideMockupFor } from './mockups';
 import { StoryChain } from './StoryChain';
 import { StatTile, Tile } from './Tile';
 
@@ -20,7 +20,7 @@ export function ProjectSlide({ project }: { project: Project }) {
   const { lang, ui } = usePortfolio();
   const zoom = useZoomNavigate();
   const titleId = `work-${project.slug}-title`;
-  const Mockup = mockupFor(project.slug);
+  const Mockup = slideMockupFor(project.slug);
   const role = (project.experienceIndex !== undefined ? site.experience[project.experienceIndex]?.role : undefined) ?? project.role;
   const kicker = [role, project.period ?? project.year].join(' · ');
   const stories = project.stories?.length ? project.stories : undefined;
