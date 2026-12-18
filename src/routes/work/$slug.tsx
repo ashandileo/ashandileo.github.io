@@ -35,6 +35,7 @@ function CaseStudy({ project }: { project: (typeof site.projects)[number] }) {
   const p = project.palette;
   const style = paletteStyle(project);
   const kicker = [site.companies[project.companyId].name, project.period ?? project.year].join(' · ');
+  const rec = site.experience.find(e => e.companyId === project.companyId && e.recommendation)?.recommendation;
   return (
     <ArticleShell heading={project.title} description={en(project.oneLiner ?? project.description)} heroSlug={project.slug} articleStyle={style} kicker={kicker}>
       {project.clientRenamed && <p className="project-disclosure">{site.copy.en.clientRenamed}</p>}
@@ -50,6 +51,15 @@ function CaseStudy({ project }: { project: (typeof site.projects)[number] }) {
         </>
       )}
       {project.diagram && p && <section><FlowDiagram diagram={project.diagram} palette={p} focusable /></section>}
+      {rec && (
+        <section>
+          <h2>Letter of recommendation</h2>
+          <figure className="work-recommendation">
+            <blockquote><p>“{en(rec.quote)}”</p></blockquote>
+            <figcaption>— {rec.author}, {rec.title} · <a href={rec.letter} target="_blank" rel="noopener">{en(rec.letterLabel)}</a></figcaption>
+          </figure>
+        </section>
+      )}
       {project.stack && <ul className="work-stack" aria-label="Stack">{project.stack.map(t => <li key={t}>{t}</li>)}</ul>}
     </ArticleShell>
   );

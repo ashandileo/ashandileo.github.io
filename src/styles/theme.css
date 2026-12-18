@@ -679,3 +679,8 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
 .story-like.is-liked svg { fill: #FF3040; stroke: #FF3040; animation: story-heart .45s cubic-bezier(.22,1.6,.36,1); }
 @keyframes story-heart { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .story-like.is-liked svg { animation: none; } }
+.work-recommendation { margin: 0; padding-left: 1rem; border-left: 2px solid var(--line); }
+.work-recommendation blockquote { margin: 0; }
+.work-recommendation blockquote p { font-style: italic; text-wrap: pretty; }
+.work-recommendation figcaption { color: var(--muted); font-size: .9rem; }
+.work-recommendation a { color: inherit; text-underline-offset: 3px; }
