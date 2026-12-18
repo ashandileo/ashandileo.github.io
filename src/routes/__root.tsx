@@ -5,7 +5,7 @@ import { NotFound } from '../components/NotFound';
 
 import themeCss from '../styles/theme.css?url';
 import mockupsCss from '../styles/mockups.css?url';
-import teazziCss from '../styles/teazzi.css?url';
+import flowCss from '../styles/flow.css?url';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -22,7 +22,7 @@ export const Route = createRootRoute({
       { rel: 'stylesheet', href: '/assets/folio/home.css' },
       { rel: 'stylesheet', href: themeCss },
       { rel: 'stylesheet', href: mockupsCss },
-      { rel: 'stylesheet', href: teazziCss },
+      { rel: 'stylesheet', href: flowCss },
     ],
   }),
   shellComponent: RootDocument,

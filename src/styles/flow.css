@@ -1,0 +1,127 @@
+/* Flow previews (FlowPreview.tsx): a work project's system as skeleton boxes, left to right.
+   Screens are grey blocks only, so no real client screen, name or brand colour shows.
+   The preview is a size container and every size is in em of a size-relative font, so it fits
+   the slide tile, the story dialog and the detail page alike. It paints its own panel in the
+   card colour (the detail page has no --card, so it falls back to the project accent). */
+
+.flow-preview {
+  --sk: #E4E7EE; --sk-2: #CBD1DD; --sk-hi: #F3F5F9; --sk-paper: #FBFBFB; --sk-device: #141112;
+  container-type: size; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9;
+  border-radius: .75rem; background: var(--card, var(--accent)); color: var(--card-ink, #F4EDE1);
+  font-family: Inter, "Inter Variable", system-ui, sans-serif; line-height: 1.25;
+}
+.flow-stage {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; height: 100%;
+  padding: 1em; font-size: min(2.3cqw, 3.3cqh);
+}
+.flow-step { display: flex; align-items: stretch; }
+/* Boxes and their links share equal grid rows, so every link meets the middle of its box. */
+.flow-col, .flow-links { display: grid; grid-auto-rows: 1fr; gap: 1em; align-items: center; }
+.flow-node {
+  position: relative; box-sizing: border-box; width: 10.5em; display: flex; flex-direction: column; align-items: center; gap: .4em;
+  padding: .75em .7em; border: 1.5px dashed color-mix(in srgb, currentColor 55%, transparent); border-radius: .9em; text-align: center;
+  transition: opacity .3s;
+}
+.flow-node[data-highlight] { border-style: solid; border-color: currentColor; box-shadow: 0 0 0 .3em color-mix(in srgb, currentColor 16%, transparent); }
+.flow-preview:has([data-highlight]) .flow-node:not([data-highlight]) { opacity: .55; }
+.flow-label { font-size: 1.05em; font-weight: 700; }
+.flow-caption { font-size: .82em; opacity: .8; }
+.flow-stack { display: flex; flex-wrap: wrap; justify-content: center; gap: .3em; margin: .1em 0 0; padding: 0; list-style: none; }
+.flow-stack li {
+  padding: .2em .55em; border-radius: 1em; font-size: .76em; font-weight: 700; white-space: nowrap;
+  background: color-mix(in srgb, currentColor 14%, transparent); border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+.flow-badge {
+  position: absolute; top: .5em; right: .5em; padding: .2em .5em; border-radius: 1em;
+  background: var(--sk); color: #111827; font-size: .62em; font-weight: 800; letter-spacing: .04em;
+}
+
+/* Links between columns; a dot travels along them on the active card. */
+.flow-links { position: relative; flex: none; width: 3.2em; }
+/* With several targets a spine joins the links, at the height of the box they come from. */
+.flow-links::before {
+  content: ""; position: absolute; left: 0; width: 2px; top: calc((100% - (var(--n) - 1) * 1em) / var(--n) / 2); bottom: calc((100% - (var(--n) - 1) * 1em) / var(--n) / 2);
+  background: color-mix(in srgb, currentColor 40%, transparent);
+}
+.flow-link[data-none] { visibility: hidden; }
+.flow-link { position: relative; display: block; height: 2px; background: color-mix(in srgb, currentColor 40%, transparent); }
+.flow-link::before {
+  content: ""; position: absolute; right: -1px; top: 50%; translate: 0 -50%;
+  border: .32em solid transparent; border-left-color: color-mix(in srgb, currentColor 60%, transparent); border-right-width: 0;
+}
+.flow-link::after {
+  content: ""; position: absolute; left: 0; top: 50%; width: .7em; height: .7em; translate: 0 -50%; border-radius: 50%;
+  background: var(--accent-2, #E3B75A); opacity: 0;
+}
+
+/* ---------- Skeleton screens ---------- */
+.flow-screen { position: relative; display: block; box-sizing: border-box; }
+.flow-screen i { display: block; font-style: normal; }
+.sk { border-radius: .25em; background: var(--sk); }
+.flow-screen[data-screen="phone"] {
+  display: flex; flex-direction: column; gap: .4em; width: 5.2em; height: 10em; padding: .75em .5em;
+  border: .3em solid var(--sk-device); border-radius: 1em; background: var(--sk-paper);
+}
+.sk-title { height: .55em; width: 55%; }
+.sk-hero { height: 2.6em; }
+.flow-screen[data-screen="phone"] .sk-row { height: 1em; }
+.sk-cta { margin-top: auto; height: 1em; border-radius: 1em; background: var(--accent-2, #E3B75A); }
+.flow-screen[data-screen="browser"] {
+  display: grid; grid-template-columns: 1.3em 1fr; grid-template-rows: .9em 1fr; gap: .3em; width: 8em; height: 5em; padding: 0 .35em .35em;
+  border: 1px solid var(--sk-device); border-radius: .45em; background: var(--sk-paper);
+}
+.sk-chrome { grid-column: 1 / -1; margin: 0 -.35em; background: var(--sk-device); border-radius: .35em .35em 0 0; }
+.sk-side { background: var(--sk-2); }
+.sk-rows { display: grid; gap: .3em; align-content: start; }
+.flow-screen[data-screen="browser"] .sk-row { height: .55em; }
+.flow-screen[data-screen="map"] {
+  width: 8em; height: 5em; overflow: hidden; border-radius: .45em;
+  background:
+    linear-gradient(100deg, transparent 46%, var(--sk-hi) 46% 50%, transparent 50%),
+    linear-gradient(10deg, transparent 58%, var(--sk-hi) 58% 61%, transparent 61%),
+    var(--sk);
+}
+.sk-pin { position: absolute; left: var(--x); top: var(--y); width: .75em; height: .75em; translate: -50% -50%; border: .15em solid #fff; border-radius: 50%; background: #9AA3B2; }
+.sk-pin:first-child { background: var(--accent-3, #3B82F6); }
+.flow-screen[data-screen="pdf"] {
+  display: flex; flex-direction: column; gap: .3em; width: 4.2em; height: 5.4em; padding: .55em .45em;
+  border-radius: .2em; background: var(--sk-paper); box-shadow: .25em .25em 0 color-mix(in srgb, currentColor 25%, transparent);
+}
+.flow-screen[data-screen="pdf"] .sk-title { height: .4em; width: 70%; background: var(--sk-2); }
+.sk-line { height: .25em; }
+.sk-block { height: 1.1em; }
+.flow-screen[data-screen="pos"] {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .35em; width: 7.5em; height: 3.4em; padding: .4em;
+  border-radius: .45em; background: var(--sk-device);
+}
+.sk-display { background: var(--sk); }
+.sk-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: .2em; }
+.sk-key { background: var(--sk-2); }
+.flow-screen[data-screen="icon"] {
+  display: flex; flex-direction: column; justify-content: center; gap: .35em; width: 4.6em; height: 4.6em; padding: .6em;
+  border-radius: .9em; background: color-mix(in srgb, currentColor 13%, transparent);
+}
+.sk-rack { height: .75em; border-radius: .2em; background: color-mix(in srgb, currentColor 55%, transparent); }
+
+/* ---------- Where it sits ---------- */
+/* The slide tile: fill it instead of floating centred and scaled like the phone mockups. */
+.project-bento .project-visual > .flow-preview { inset: 0; top: 0; left: 0; translate: none; scale: none; height: 100%; aspect-ratio: auto; border-radius: 0; background: none; }
+.project-slide .slide-visual .flow-preview { max-height: none; }
+/* Tablets stack the tiles, so the tile needs its own height. */
+@media (min-width: 701px) and (max-width: 900px) { .project-visual:has(.flow-preview) { min-height: 20rem; } }
+.story-dialog-visual .flow-preview { max-height: 18rem; }
+.story-section-visual .flow-preview { max-height: 22rem; }
+
+/* ---------- Motion: active paged card only (see mockups.css) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .deck[data-deck="paged"] [data-active] .flow-preview .sk {
+    background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / .55) 50%, transparent 100%);
+    background-size: 200% 100%; background-repeat: no-repeat;
+    animation: flow-shimmer 1.8s linear infinite;
+  }
+  .deck[data-deck="paged"] [data-active] .flow-preview .flow-link::after {
+    animation: flow-dot 2.4s cubic-bezier(.4, 0, .2, 1) infinite; animation-delay: calc(var(--i) * .45s);
+  }
+}
+@keyframes flow-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@keyframes flow-dot { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - .7em); opacity: 0; } }

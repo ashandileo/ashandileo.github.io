@@ -114,7 +114,7 @@ test('Teazzi detail is prerendered with sections and diagram',{skip:!built&&'run
   assert.match(html,/data-work-hero="teazzi"/);
   assert.match(html,/href="\/#work-teazzi"/);
   const map=fs.readFileSync(path.join(dist,'work/maptrack/index.html'),'utf8');
-  assert.doesNotMatch(map,/role="img"/);
+  assert.match(map,/class="flow-diagram"/);
 });
 
 test('every project accent meets WCAG AA contrast on the page background',()=>{
@@ -160,7 +160,7 @@ test('mockup registry covers known slugs only, so unknown slugs fall back to sin
   const src=fs.readFileSync(path.join(root,'src/components/slides/mockups/index.ts'),'utf8');
   const body=src.match(/const registry[^{]*\{([^}]*)\}/)[1];
   const keys=[...body.matchAll(/^\s*'?([\w-]+)'?\s*:/gm)].map(m=>m[1]);
-  assert.deepEqual(keys.sort(),['expense-tracker','maptrack','shopbot-assistant','stoqu-inamawangi','teazzi']);
+  assert.deepEqual(keys.sort(),['expense-tracker','shopbot-assistant','stoqu-inamawangi']);
   assert.match(src,/mockupFor = \(slug: string\): ComponentType \| undefined => registry\[slug\]/,'lookup returns undefined for unregistered slugs');
   const registry=Object.fromEntries(keys.map(k=>[k,true]));
   assert.equal(registry['unknown-slug'],undefined);

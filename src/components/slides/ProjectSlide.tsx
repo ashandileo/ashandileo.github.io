@@ -2,7 +2,7 @@ import type { CSSProperties, MouseEvent } from 'react';
 import { localized, site, type Project } from '../../lib/site';
 import { usePortfolio } from '../home/PortfolioContext';
 import { useZoomNavigate } from './useZoomNavigate';
-import { isInteractiveMockup, slideMockupFor } from './mockups';
+import { FlowPreview, mockupFor } from './mockups';
 import { FeatureArt } from './FeatureArt';
 import { StoryChain } from './StoryChain';
 import { StatTile, Tile } from './Tile';
@@ -16,21 +16,20 @@ export const paletteStyle = (project: Project) => {
 const cardStyle = (project: Project) =>
   ({ ...paletteStyle(project), ...(project.palette && { '--card': project.palette.accent }) }) as CSSProperties;
 
-/** Featured project as bento tiles: title, mockup, two stats, two features, story popup and detail link. */
+/** Featured project as bento tiles: title, flow preview, two stats, two features, story popup and detail link. */
 export function ProjectSlide({ project }: { project: Project }) {
   const { lang, ui } = usePortfolio();
   const zoom = useZoomNavigate();
   const titleId = `work-${project.slug}-title`;
-  const Mockup = slideMockupFor(project.slug);
+  const Mockup = project.diagram ? undefined : mockupFor(project.slug);
   const role = (project.experienceIndex !== undefined ? site.experience[project.experienceIndex]?.role : undefined) ?? project.role;
   const kicker = [role, project.period ?? project.year].join(' · ');
   const stories = project.stories?.length ? project.stories : undefined;
-  // With a non-interactive mockup a cover link spans the whole card, so clicking anywhere opens the detail page.
-  const cover = !isInteractiveMockup(project.slug);
   const link = { href: `/work/${project.slug}/`, 'data-zoom-source': project.slug, onClick: (e: MouseEvent<HTMLAnchorElement>) => zoom(e, project.slug) };
   return (
     <section className="slide project-slide" id={`work-${project.slug}`} data-slide data-card="project" aria-labelledby={titleId} style={cardStyle(project)}>
-      <div className={`project-card slide-inner slide-inner--bento${cover ? ' project-card--cover' : ''}`}>
+      {/* A cover link spans the whole card, so clicking anywhere opens the detail page. */}
+      <div className="project-card slide-inner slide-inner--bento project-card--cover">
         <div className="bento project-bento">
           <Tile span={2} className="slide-text project-head">
             <p className="slide-kicker">{kicker}</p>
@@ -38,10 +37,14 @@ export function ProjectSlide({ project }: { project: Project }) {
             <p className="slide-oneliner">{localized(project.description, lang)}</p>
             <div className="project-actions">
               {stories && <StoryChain stories={stories} slug={project.slug} variant="button" />}
-              <a className={`slide-more${cover ? ' slide-more--cover' : ''}`} aria-describedby={titleId} {...link}>{ui.viewDetail}</a>
+              <a className="slide-more slide-more--cover" aria-describedby={titleId} {...link}>{ui.viewDetail}</a>
             </div>
           </Tile>
-          {Mockup && <Tile span={2} rows={3} tone="plain" className="slide-visual project-visual"><Mockup /></Tile>}
+          {(project.diagram || Mockup) && (
+            <Tile span={2} rows={3} tone="plain" className="slide-visual project-visual">
+              {project.diagram ? <FlowPreview diagram={project.diagram} /> : Mockup && <Mockup />}
+            </Tile>
+          )}
           {project.stats?.map((stat, i) => <StatTile key={i} stat={stat} />)}
           {project.features?.map((f, i) => (
             <Tile key={i} className="project-feature">

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, ty
 import { localized, site, type Story } from '../../lib/site';
 import { usePortfolio } from '../home/PortfolioContext';
 import { FeatureArt } from './FeatureArt';
-import { mockupFor } from './mockups';
+import { FlowPreview } from './mockups';
 import { StoryActions } from './StoryActions';
 
 /** Reading time for one story: about 5 words a second plus a beat, never under 6s. */
@@ -65,7 +65,6 @@ export function StoryDialog({ story, slug, onClose, position, onPrev, onNext }: 
     else if (e.key === ' ' && !(e.target as HTMLElement).closest('a, button')) { e.preventDefault(); setPaused(p => !p); }
   };
   const project = site.projects.find(p => p.slug === slug);
-  const Visual = story?.visual ? mockupFor(story.visual) : undefined;
   const onClick = (e: MouseEvent<HTMLDialogElement>) => {
     // Never let a click reach the card link or the deck's zoom handler.
     e.stopPropagation();
@@ -113,7 +112,7 @@ export function StoryDialog({ story, slug, onClose, position, onPrev, onNext }: 
           <div className="story-dialog-content" key={story.id}>
             {story.icon && <FeatureArt id={story.icon} />}
             <h3 id={titleId} className="story-dialog-title">{localized(story.title, lang)}</h3>
-            {Visual && <div className="story-dialog-visual" aria-hidden="true" inert><Visual /></div>}
+            {story.visual && project?.diagram && <div className="story-dialog-visual" aria-hidden="true" inert><FlowPreview diagram={project.diagram} highlight={story.visual} /></div>}
             <p className="story-dialog-body">{body}</p>
             <div className="story-dialog-footer">
               <a className="story-dialog-more" href={`/work/${slug}/#${story.id}`}>{ui.readMore}</a>

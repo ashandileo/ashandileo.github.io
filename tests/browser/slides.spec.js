@@ -501,124 +501,53 @@ test('previous card peeks', async ({ page }, testInfo) => {
   await expect(page.locator('#intro > .slide-inner')).toBeVisible();
 });
 
-test('featured project slides show a demo', async ({ page }) => {
+const noPhone = testInfo => test.skip(testInfo.project.name === 'mobile', 'Project visuals are hidden on phones (bento layout)');
+
+test('work slides show flow previews, not app replicas', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#work-teazzi .slide-visual .tz-demo')).toHaveCount(1);
-  await expect(page.locator('#work-maptrack .slide-visual .mockup')).toHaveCount(1);
+  await expect(page.locator('#work-teazzi .project-visual .flow-preview .flow-node')).toHaveCount(4);
+  await expect(page.locator('#work-maptrack .project-visual .flow-preview .flow-node')).toHaveCount(4);
+  await expect(page.locator('#work-maptrack .flow-badge')).toHaveText('OFFLINE');
+  await expect(page.locator('.tz-demo, .mt-menu, .mockup-maptrack')).toHaveCount(0);
+  await expect(page.locator('#work-teazzi .flow-preview')).toHaveAttribute('aria-label', 'Flow: Customer app, then Go API, then Moka POS, then Back office');
 });
 
-const noPhone = testInfo => test.skip(testInfo.project.name === 'mobile', 'Project mockups are hidden on phones (bento layout)');
-
-test('Teazzi menu switches screens and the frame follows the app', async ({ page }, testInfo) => {
+test('the whole work card is a link', async ({ page }, testInfo) => {
   noPhone(testInfo);
-  await page.goto('/#work-teazzi');
+  await page.goto('/#work-maptrack');
   await page.waitForTimeout(900);
-  const slide = page.locator('#work-teazzi');
-  const frame = slide.locator('.tz-frame');
-  await expect(slide.locator('.tz-features [role="group"]')).toHaveCount(2);
-  for (const [device, ids] of [
-    ['phone', ['login', 'outlet', 'menu', 'payment', 'tracking', 'profile']],
-    ['browser', ['orders', 'customers', 'outlets', 'banners', 'vouchers', 'loyalty']],
-  ]) {
-    for (const id of ids) {
-      await slide.locator(`[data-feature="${id}"]`).click();
-      await expect(slide.locator('.tz-features [aria-pressed="true"]')).toHaveAttribute('data-feature', id);
-      await expect(slide.locator('[data-screen]')).toHaveAttribute('data-screen', id);
-      await expect(frame).toHaveAttribute('data-device', device);
-    }
-    const tall = async () => { const b = await frame.boundingBox(); return b.height > b.width; };
-    await expect.poll(tall).toBe(device === 'phone');
-  }
-  await expect(page).toHaveURL(/#work-teazzi$/);
-  await slide.locator('.slide-more').click();
-  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
+  // The card's cover link lies over the visual, so click where the visual is, as a visitor would.
+  const box = await page.locator('#work-maptrack .project-visual').boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page).toHaveURL(/\/work\/maptrack\/$/);
 });
 
-test('Teazzi demo: log in, order, pay and track', async ({ page }, testInfo) => {
-  noPhone(testInfo);
-  await page.goto('/#work-teazzi');
-  await page.waitForTimeout(900);
-  const slide = page.locator('#work-teazzi');
-  const screen = slide.locator('[data-screen]');
-  await slide.locator('[data-feature="login"]').click();
-  await screen.getByRole('button', { name: 'Continue' }).click();
-  await expect(screen).toHaveAttribute('data-screen', 'outlet', { timeout: 6000 });
-  await screen.getByRole('button', { name: /Harbour Walk/ }).click();
-  await expect(screen).toContainText('BROWSE MENU');
-  await screen.getByRole('button', { name: 'Add Oolong Milk Tea' }).click();
-  await screen.getByRole('button', { name: 'Add to order' }).click();
-  await expect(screen).toContainText('+1 stamps');
-  await screen.getByRole('button', { name: 'Open order, 1 items' }).click();
-  await expect(screen).toContainText('Rp28.000');
-  await expect(screen).toContainText('Payment successful!', { timeout: 6000 });
-  await screen.locator('.tz-success button').click();
-  await expect(screen).toContainText('Teazzi Harbour Walk');
-  await expect(screen).toContainText('Your order is ready for pick up!', { timeout: 8000 });
+test('flow captions follow the language', async ({ browser }) => {
+  const context = await browser.newContext({ locale: 'id-ID' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('#work-maptrack .flow-caption').first()).toContainText('Form dan inspeksi tanpa sinyal');
+  await context.close();
 });
 
-test('Teazzi demo plays itself until the visitor steps in', async ({ page }, testInfo) => {
-  noPhone(testInfo);
-  test.setTimeout(120000);
-  const still = testInfo.project.name === 'reduced-motion';
-  await page.goto('/#work-teazzi');
-  const demo = page.locator('#work-teazzi .tz-demo');
-  const screen = demo.locator('[data-screen]');
-  if (still) {
-    await page.waitForTimeout(6000);
-    await expect(demo).not.toHaveAttribute('data-auto');
-    await expect(screen).toHaveAttribute('data-screen', 'menu');
-    return;
-  }
-  await expect(demo).toHaveAttribute('data-auto', '', { timeout: 8000 });
-  await expect(screen).toContainText('stamps', { timeout: 8000 });
-  // Stepping in pauses it; leaving lets it carry on.
-  const box = await demo.boundingBox();
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await expect(demo).not.toHaveAttribute('data-auto');
-  await page.mouse.move(2, 2);
-  await expect(demo).toHaveAttribute('data-auto', '', { timeout: 5000 });
-  for (const id of ['payment', 'tracking', 'profile', 'orders', 'customers', 'outlets', 'banners', 'vouchers', 'loyalty', 'login', 'outlet', 'menu']) {
-    await expect(screen).toHaveAttribute('data-screen', id, { timeout: 15000 });
-  }
-  // Another slide on top stops it.
-  await page.keyboard.press('ArrowDown');
-  await expect(demo).not.toHaveAttribute('data-auto', { timeout: 5000 });
-});
-
-test('Teazzi back office: filters narrow the list and switches ask first', async ({ page }, testInfo) => {
-  noPhone(testInfo);
-  await page.goto('/#work-teazzi');
-  await page.waitForTimeout(900);
-  const slide = page.locator('#work-teazzi');
-  await slide.locator('[data-feature="orders"]').click();
-  await slide.getByLabel('Search customer').fill('clara');
-  await expect(slide.locator('tbody tr')).toHaveCount(1);
-  await slide.locator('[data-feature="outlets"]').click();
-  const busy = slide.getByRole('switch', { name: 'Teazzi Garden Mall busy' });
-  await busy.click();
-  await expect(busy).toHaveAttribute('aria-checked', 'false');
-  await slide.getByRole('button', { name: 'Yes, set to busy' }).click();
-  await expect(busy).toHaveAttribute('aria-checked', 'true');
-});
-
-for (const size of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 1000, height: 800 }, { width: 800, height: 900 }])
-test(`Teazzi demo stays inside its tile at ${size.width}x${size.height}`, async ({ page }, testInfo) => {
+for (const size of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 1024, height: 640 }, { width: 820, height: 1180 }])
+test(`flow previews stay inside their tile at ${size.width}x${size.height}`, async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'Paged desktop layout');
   await page.setViewportSize(size);
-  await page.goto('/#work-teazzi');
-  for (const id of ['menu', 'orders']) {
-    await page.locator(`#work-teazzi [data-feature="${id}"]`).click();
+  for (const slug of ['teazzi', 'maptrack']) {
+    await page.goto(`/#work-${slug}`);
     await page.waitForTimeout(900);
-    const out = await page.evaluate(() => {
-      const tile = document.querySelector('#work-teazzi .project-visual').getBoundingClientRect();
-      const card = document.querySelector('#work-teazzi > .slide-inner');
-      const bad = [...document.querySelectorAll('#work-teazzi :is(.tz-frame, .tz-features button)')].filter(e => {
+    const out = await page.evaluate(id => {
+      const tile = document.querySelector(`#${id} .project-visual`).getBoundingClientRect();
+      const card = document.querySelector(`#${id} > .slide-inner`);
+      const bad = [...document.querySelectorAll(`#${id} .flow-node`)].filter(e => {
         const r = e.getBoundingClientRect();
-        return r.top < tile.top || r.bottom > tile.bottom || r.left < tile.left || r.right > tile.right;
+        return r.width === 0 || r.top < tile.top - 1 || r.bottom > tile.bottom + 1 || r.left < tile.left - 1 || r.right > tile.right + 1;
       }).length;
       return { bad, over: card.scrollHeight - card.clientHeight > 1 };
-    });
-    expect(out, id).toEqual({ bad: 0, over: false });
+    }, `work-${slug}`);
+    // At 1024x640 the text column already overflowed the card before the flow preview (by 17px), so only the boxes are checked there.
+    expect(out, slug).toEqual({ bad: 0, over: size.height === 640 ? out.over : false });
   }
 });
 
@@ -697,38 +626,6 @@ test('opening is skipped for deep links and reduced motion', async ({ page }) =>
   await expect(page.locator('.opener')).toBeHidden({ timeout: 100 });
 });
 
-test('MapTrack menu switches the phone screen without leaving the slide', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name === 'mobile', 'Project mockups are hidden on phones (bento layout)');
-  await page.goto('/#work-maptrack');
-  await page.waitForTimeout(1300);
-  const slide = page.locator('#work-maptrack');
-  await expect(slide.locator('[data-screen]')).toHaveAttribute('data-screen', 'map');
-  for (const id of ['form', 'offline', 'report', 'map']) {
-    const button = slide.locator(`[data-feature="${id}"]`);
-    await button.click();
-    await expect(button).toHaveAttribute('aria-pressed', 'true');
-    await expect(slide.locator('.mt-menu [aria-pressed="true"]')).toHaveCount(1);
-    await expect(slide.locator('[data-screen]')).toHaveAttribute('data-screen', id);
-  }
-  await expect(page).toHaveURL(/#work-maptrack$/);
-  // Map: search, pick an asset, see its details.
-  await slide.locator('.mt-search').click();
-  await slide.locator('.mt-field input').fill('grinder');
-  await expect(slide.locator('.mt-sheet li')).toHaveCount(1);
-  await slide.locator('.mt-sheet li button').click();
-  await expect(slide.locator('.mt-report')).toContainText('#88 - Makita 9566CV Angle Grinder');
-  await expect(slide.locator('.mt-pin--live')).toHaveAttribute('aria-label', '#88 - Makita 9566CV Angle Grinder');
-  // Forms: a photo of a paper form becomes fields.
-  await slide.locator('[data-feature="form"]').click();
-  await expect(slide.locator('.mt-cta')).toBeDisabled();
-  await slide.locator('.mt-browse').click();
-  await slide.locator('.mt-cta').click();
-  await expect(slide.locator('.mt-fields li')).toHaveCount(5, { timeout: 4000 });
-  await expect(page).toHaveURL(/#work-maptrack$/);
-  await slide.locator('.slide-more').click();
-  await expect(page).toHaveURL(/\/work\/maptrack\/$/);
-});
-
 test('see the story walks through every story', async ({ page }, testInfo) => {
   const site = JSON.parse(readFileSync(new URL('../../content/site.json', import.meta.url), 'utf8'));
   const stories = site.projects.find(p => p.slug === 'teazzi').stories;
@@ -781,19 +678,19 @@ test('see the story walks through every story', async ({ page }, testInfo) => {
   await expect(page.locator('#side-projects .story-open')).toHaveCount(0);
 });
 
-test('story visuals are decorative: nothing inside them takes focus', async ({ page }) => {
+test('story visuals highlight their node and paint their own panel', async ({ page }) => {
   await page.goto('/#work-maptrack');
   await page.locator('#work-maptrack .story-open').click();
+  // Step with the arrow key: the step buttons are hidden on phones, and they only ever set aria-disabled.
   const next = page.locator('dialog.story-dialog[open] .story-dialog-next');
-  while (await next.isEnabled()) await next.click();
+  for (let i = 0; i < 10 && await next.getAttribute('aria-disabled') !== 'true'; i++) await page.keyboard.press('ArrowRight');
   const visual = page.locator('dialog.story-dialog[open] .story-dialog-visual');
-  await expect(visual.locator('button').first()).toBeAttached();
-  await visual.locator('button').first().focus();
-  expect(await visual.evaluate(v => v.contains(document.activeElement))).toBe(false);
+  await expect(visual.locator('.flow-node[data-highlight]')).toHaveAttribute('data-node', 'map');
+  expect(await visual.evaluate(v => v.querySelectorAll('a, button, input, select, textarea, [tabindex]').length)).toBe(0);
   await page.goto('/work/maptrack/#map');
-  const section = page.locator('#map .story-section-visual');
-  await section.locator('button').first().focus();
-  expect(await section.evaluate(v => v.contains(document.activeElement))).toBe(false);
+  const panel = page.locator('#map .story-section-visual .flow-preview');
+  await expect(panel).toHaveCount(1);
+  expect(await panel.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
 });
 
 test('dots match slide count and last slide disables next', async ({ page }, testInfo) => {

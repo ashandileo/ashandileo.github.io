@@ -1,0 +1,62 @@
+import { Fragment, type CSSProperties, type ReactElement } from 'react';
+import { previewColumns } from '../../../lib/flow';
+import { localized, type Diagram, type FlowScreen } from '../../../lib/site';
+import { usePortfolioLang } from '../../home/PortfolioContext';
+
+const bars = (n: number, cls = 'sk') => Array.from({ length: n }, (_, i) => <i key={i} className={cls} />);
+
+/** Skeleton screens: grey blocks only, so nothing of a real client screen shows. */
+const screens: Record<FlowScreen, () => ReactElement> = {
+  phone: () => <><i className="sk sk-title" /><i className="sk sk-hero" />{bars(3, 'sk sk-row')}<i className="sk sk-cta" /></>,
+  browser: () => <><i className="sk-chrome" /><i className="sk sk-side" /><span className="sk-rows">{bars(4, 'sk sk-row')}</span></>,
+  map: () => <>{[[22, 30], [58, 58], [78, 22], [36, 72]].map(([x, y], i) => <i key={i} className="sk-pin" style={{ '--x': `${x}%`, '--y': `${y}%` } as CSSProperties} />)}</>,
+  pdf: () => <><i className="sk sk-title" />{bars(2, 'sk sk-line')}<i className="sk sk-block" />{bars(2, 'sk sk-line')}</>,
+  pos: () => <><i className="sk sk-display" /><span className="sk-keys">{bars(6, 'sk sk-key')}</span></>,
+  icon: () => <>{bars(3, 'sk sk-rack')}</>,
+};
+
+/**
+ * A project's system flow as skeleton boxes: what was built, left to right, with a caption and
+ * tech chips per box. `highlight` names the node a story is about.
+ */
+export function FlowPreview({ diagram, highlight }: { diagram: Diagram; highlight?: string }) {
+  const lang = usePortfolioLang();
+  const columns = previewColumns(diagram);
+  const label = `Flow: ${columns.flatMap(c => c.nodes.map(n => n.label)).join(', then ')}`;
+  return (
+    <div className="mockup flow-preview" role="img" aria-label={label}>
+      <div className="flow-stage">
+        {columns.map((column, c) => {
+          const nodes = (
+            <div className="flow-col">
+              {column.nodes.map(node => {
+                const Screen = node.screen ? screens[node.screen] : undefined;
+                return (
+                  <div key={node.id} className="flow-node" data-node={node.id} data-highlight={node.id === highlight ? '' : undefined}>
+                    {Screen && <span className="flow-screen" data-screen={node.screen}><Screen /></span>}
+                    {node.badge && <span className="flow-badge">{node.badge}</span>}
+                    <b className="flow-label">{node.label}</b>
+                    {node.caption && <span className="flow-caption">{localized(node.caption, lang)}</span>}
+                    {node.stack?.length ? <ul className="flow-stack">{node.stack.map(tool => <li key={tool}>{tool}</li>)}</ul> : null}
+                  </div>
+                );
+              })}
+            </div>
+          );
+          if (c === 0) return <Fragment key={c}>{nodes}</Fragment>;
+          // One link per box, on the same grid rows as the boxes, so each line meets its box's middle.
+          return (
+            <div key={c} className="flow-step">
+              <div className="flow-links" style={{ '--n': column.nodes.length } as CSSProperties}>
+                {column.nodes.map((node, i) => (
+                  <i key={node.id} className="flow-link" data-none={column.links.some(([, b]) => b === node.id) ? undefined : ''} style={{ '--i': c + i } as CSSProperties} />
+                ))}
+              </div>
+              {nodes}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

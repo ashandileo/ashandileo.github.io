@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 /* One drawing per business need. Colors come from the .skill-art classes in theme.css:
-   a-line (cream stroke), a-fill (cream), a-soft (faint cream), a-gold and a-blue (Teazzi accents). */
+   a-line (cream stroke), a-fill (cream), a-soft (faint cream), a-gold and a-blue. */
 
 /** An order leaves the app, waits in a queue, and is matched with the stored record. */
 const Orders = () => (

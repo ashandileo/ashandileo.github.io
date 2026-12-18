@@ -54,125 +54,14 @@
 .m-appbar b { font-size: 1.25em; letter-spacing: -.01em; }
 .m-pill { padding: .25em .65em; border-radius: 1em; font-size: .78em; font-weight: 700; background: var(--m-soft); }
 
-/* ---------- Teazzi: QR menu → order → Moka POS ---------- */
-.m-tabs { display: flex; gap: .4em; padding: 0 1em .7em; font-size: 4.4cqw; }
-.m-tabs span { padding: .35em .8em; border-radius: 1em; border: 1px solid var(--m-line); }
-.m-tabs .is-on { background: var(--m-accent); border-color: var(--m-accent); color: #F4EDE1; }
-.tz-menu { list-style: none; margin: 0; padding: 0 .8em; display: grid; gap: .55em; }
-.tz-menu li { display: flex; align-items: center; gap: .65em; padding: .55em; border-radius: .9em; background: #fff; box-shadow: 0 1px 2px rgb(35 31 32 / .08); }
-.tz-cup { flex: none; width: 2.3em; height: 2.3em; border-radius: .7em; box-shadow: inset 0 -.5em 0 rgb(0 0 0 / .12); }
-.tz-name { flex: 1; min-width: 0; font-size: .82em; font-weight: 700; }
-.tz-name small { display: block; margin-top: .2em; font-weight: 500; opacity: .65; }
-.tz-add { display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--m-soft); font-weight: 800; }
-.tz-pick .tz-add { background: var(--m-accent); color: #F4EDE1; }
-.tz-cart { margin: auto .8em 1em; display: flex; justify-content: space-between; align-items: center; gap: .6em; padding: .75em .9em; border-radius: 1em; background: var(--m-ink); color: #F4EDE1; font-size: .78em; white-space: nowrap; }
-.tz-cart b { color: var(--m-gold); }
-/* The order chip and POS tag hang off the phone's right edge (they live inside .phone). */
-.tz-pos { position: absolute; z-index: 1; right: -2.75rem; top: 56%; display: grid; justify-items: end; gap: .4rem; font-size: .78rem; font-weight: 700; }
-.tz-order, .tz-tag { padding: .4rem .7rem; border-radius: 999px; white-space: nowrap; box-shadow: 0 10px 20px -10px rgb(0 0 0 / .5); }
-.tz-order { background: var(--m-gold); color: var(--m-ink); }
-.tz-tag { background: var(--m-paper); color: var(--m-ink); }
-.tz-tag::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-right: .4rem; border-radius: 50%; background: #79B64C; }
-
-/* ---------- MapTrack: map, route, pins, report card ---------- */
-.mt-map {
-  position: relative; flex: 1; margin: .2em .6em .6em; border-radius: 1.2em; overflow: hidden;
-  background:
-    linear-gradient(90deg, transparent 47%, #fff 47% 53%, transparent 53%) 0 0 / 34% 30%,
-    linear-gradient(0deg, transparent 47%, #fff 47% 53%, transparent 53%) 0 0 / 34% 30%,
-    #E8EEDF;
-}
-.mt-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.mt-river { fill: none; stroke: #BFD6E6; stroke-width: 7; }
-.mt-route { fill: none; stroke: var(--m-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 300; stroke-dashoffset: 0; }
-.mt-pin { position: absolute; width: 1.1em; height: 1.1em; margin: -.55em 0 0 -.55em; border-radius: 50%; background: var(--m-accent); border: .22em solid #fff; box-shadow: 0 2px 4px rgb(0 0 0 / .25); }
-.mt-pin--live { background: #E2552F; }
-.mt-pin--live::after { content: ""; position: absolute; inset: -.5em; border-radius: 50%; border: .15em solid #E2552F; opacity: 0; }
-.mt-search { position: absolute; top: .6em; left: .6em; right: .6em; padding: .55em .8em; border-radius: .8em; background: #fff; font-size: .78em; opacity: .9; box-shadow: 0 2px 6px rgb(0 0 0 / .1); }
-.mt-report { position: absolute; left: .7em; right: .7em; bottom: 1em; display: flex; align-items: center; gap: .7em; padding: .8em; border-radius: 1em; background: #fff; box-shadow: 0 10px 22px -8px rgb(0 0 0 / .3); }
-.mt-report b { display: block; font-size: .9em; }
-.mt-report small { font-size: .75em; opacity: .7; }
-.mt-dot { flex: none; width: 2em; height: 2em; border-radius: .6em; background: color-mix(in srgb, #E2552F 18%, #fff); box-shadow: inset 0 0 0 .55em #fff, inset 0 0 0 2em #E2552F; }
-
-/* Feature menu (left) and the screens it switches between. */
-.mt-demo { display: flex; align-items: center; justify-content: center; gap: clamp(1.5rem, 3vw, 3rem); width: 100%; }
-.mt-demo .mockup { width: auto; }
-.mt-menu { display: grid; gap: .5rem; flex: 0 1 14rem; min-width: 0; }
-.mt-menu button {
-  padding: .8rem 1.1rem; border: 1px solid transparent; border-radius: 16px; text-align: left; cursor: pointer;
-  font: inherit; line-height: 1.3; color: var(--card-ink); background: transparent; transition: background-color .2s, border-color .2s;
-}
-.mt-menu b, .mt-menu small { display: block; }
-.mt-scope { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
-.mockup-maptrack .mt-next { margin: .6em 0 0; }
-.mt-menu small { margin-top: .15rem; font-size: .85rem; }
-.mt-menu button:hover { border-color: color-mix(in srgb, var(--card-ink) 45%, transparent); }
-.mt-menu button[aria-pressed="true"] { background: var(--card-ink); color: var(--card); }
-.mt-menu button:focus-visible { outline: 2px solid var(--card-ink); outline-offset: 3px; }
-/* The detail link covers the text column, so the copy stays clickable beside the menu. */
+/* ---------- Work cards: the detail link's overlay spans the whole card, so the visual links too ---------- */
 .project-slide .slide-text:has(.slide-more--cover) { position: relative; }
-/* Without an interactive mockup the overlay spans the whole card, so the mockup links too. */
 .project-card--cover { position: relative; }
 .project-card--cover .slide-more--cover::after { z-index: 1; } /* above the (masked, so stacking) mockup; stories sit at z-index 2 */
 .project-slide .project-card--cover .slide-text:has(.slide-more--cover) { position: static; }
 .slide-more--cover { text-decoration: none; }
 .slide-more--cover::after { content: ""; position: absolute; inset: 0; }
 .slide-more--cover:hover { text-decoration: underline; }
-
-.mockup-maptrack { pointer-events: auto; }
-:where(.mockup-maptrack) button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: inherit; }
-.mt-layer { position: absolute; inset: 0; transition: transform .6s cubic-bezier(.4, 0, .2, 1); }
-.mt-layer::before { content: ""; position: absolute; inset: -100%; background:
-    linear-gradient(90deg, transparent 47%, #fff 47% 53%, transparent 53%) 0 0 / 17% 15%,
-    linear-gradient(0deg, transparent 47%, #fff 47% 53%, transparent 53%) 0 0 / 17% 15%, #E8EEDF; }
-.mockup-maptrack .mt-pin { padding: 0; border: .22em solid #fff; background: var(--m-accent); transition: transform .3s; }
-.mockup-maptrack .mt-pin--live { background: #E2552F; transform: scale(1.35); }
-.mockup-maptrack .mt-pin--live::after { animation: mt-ping 1.6s ease-out infinite; }
-.mockup-maptrack .mt-search { text-align: left; color: rgb(35 31 32 / .6); }
-.mt-report > span:nth-child(2) { flex: 1; min-width: 0; }
-.mt-report small { display: block; }
-.mockup-maptrack .mt-report { animation: mt-enter .35s ease-out both; }
-.mockup-maptrack .mt-close { align-self: flex-start; font-size: 1.2em; line-height: 1; opacity: .5; }
-.mt-sheet { position: absolute; inset: 2.4em 0 0; z-index: 2; display: flex; flex-direction: column; background: var(--m-paper); animation: mt-enter .25s ease-out both; }
-.mt-field { display: flex; gap: .5em; align-items: center; margin: .3em .8em .5em; }
-.mt-field input { flex: 1; min-width: 0; padding: .55em .8em; border: 1px solid var(--m-line); border-radius: .8em; background: #fff; font: inherit; font-size: .82em; color: var(--m-ink); outline-color: var(--m-accent); }
-.mt-field button { font-size: .75em; font-weight: 700; color: var(--m-accent); }
-.mt-count { margin: 0 1.1em .4em; font-size: .68em; opacity: .6; }
-.mt-sheet .mt-list { overflow: auto; }
-.mt-sheet .mt-list li { padding: 0; }
-.mt-sheet .mt-list li button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: .5em; padding: .9em .8em; }
-.mt-fields li { animation: mt-enter .35s ease-out both; animation-delay: calc(var(--i) * .12s); }
-.mt-ai { background: #E7E2FB; color: #4B36A8; }
-.mt-photo { position: relative; overflow: hidden; margin: .2em 1em; padding: 1em .9em 2.2em; display: grid; gap: .55em; border-radius: .3em; background: #F7F3E8; transform: rotate(-2deg); box-shadow: 0 8px 18px -8px rgb(0 0 0 / .35); font-family: "Courier New", monospace; font-size: .72em; }
-.mt-photo-title { font-weight: 700; border-bottom: 1px solid var(--m-ink); padding-bottom: .4em; }
-.mt-photo-row { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--m-line); padding-bottom: .3em; }
-.mt-photo-row i { font-style: normal; }
-.mt-photo small { position: absolute; left: 0; right: 0; bottom: .6em; text-align: center; font-family: system-ui, sans-serif; opacity: .65; }
-.mt-scanline { position: absolute; left: 0; right: 0; height: 2.5em; top: 0; background: linear-gradient(transparent, color-mix(in srgb, #7C5CF0 35%, transparent)); border-bottom: 2px solid #7C5CF0; animation: mt-scan .9s ease-in-out infinite alternate; }
-.mockup-maptrack .mt-cta { display: block; width: auto; text-align: center; }
-.mockup-maptrack .mt-cta:disabled { opacity: .7; cursor: progress; }
-.mt-screen { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.mt-list { list-style: none; margin: 0; padding: 0 .8em; display: grid; gap: .65em; }
-.mt-list li { display: flex; align-items: center; justify-content: space-between; gap: .5em; padding: 1.05em .8em; border-radius: .85em; background: #fff; box-shadow: 0 1px 2px rgb(35 31 32 / .08); font-size: .92em; font-weight: 600; }
-.mt-list small { display: block; margin-top: .15em; font-weight: 500; opacity: .65; }
-.mt-list i { flex: none; padding: .25em .65em; border-radius: 1em; font-style: normal; font-size: .85em; font-weight: 700; }
-.mt-ok { background: #DDF1DF; color: #1E6B3A; }
-.mt-bad { background: #FBDDD3; color: #A5341A; }
-.mt-note { margin: .7em .8em 0; padding: .7em .8em; border-radius: .85em; background: #FFF3D6; font-size: .92em; }
-.mt-note small { display: block; margin-bottom: .2em; font-weight: 700; }
-.mt-cta { margin: auto .8em 1.2em; padding: .8em; border-radius: 1em; text-align: center; font-size: .85em; font-weight: 700; background: var(--m-accent); color: #F4EDE1; }
-.mt-net { display: grid; margin: 0 .8em .7em; font-size: .75em; font-weight: 700; text-align: center; }
-.mt-net span { grid-area: 1 / 1; padding: .65em; border-radius: .9em; }
-.mt-net-on { background: #DDF1DF; color: #1E6B3A; }
-.mt-net-off { background: var(--m-ink); color: #F4EDE1; opacity: 0; }
-.mt-paper { flex: 1; margin: .2em 1.2em 1.2em; padding: 1.3em 1.1em; display: flex; flex-direction: column; gap: .75em; border-radius: .4em; background: #fff; box-shadow: 0 8px 20px -8px rgb(0 0 0 / .3); }
-.mt-paper b { font-size: .9em; }
-.mt-paper small { font-size: .7em; opacity: .7; }
-.mt-rule { height: .15em; background: var(--m-accent); }
-.mt-line { height: .4em; border-radius: .2em; background: var(--m-line); transform-origin: 0 50%; }
-.mt-table { display: grid; grid-template-columns: 1fr 1fr; gap: .15em; flex: 1; margin-top: .4em; }
-.mt-table i { min-height: 1.3em; background: var(--m-soft); }
-.mt-sign { align-self: flex-end; margin-top: .3em; font-size: .75em; font-weight: 700; color: var(--m-accent); }
 
 /* ---------- Shopbot: chat bubbles ---------- */
 .sb-head { display: flex; align-items: center; gap: .6em; padding: .5em 1em .7em; border-bottom: 1px solid var(--m-line); }
@@ -242,7 +131,6 @@
   /* The mobile card is shorter than its content, so the phone hangs above it; stretch the overlay up to meet it. */
   .project-card--cover .slide-more--cover::after { inset: -4rem 0 0; }
   .project-slide .slide-visual .phone { --pw: 10.5rem; }
-  .tz-pos { right: -2.4rem; top: 22%; font-size: .68rem; }
   .side-mock { height: 6rem; }
   .side-mock .phone { --pw: 7.5rem; }
 }
@@ -253,38 +141,9 @@
   .side-mock { height: 4.5rem; }
 }
 
-/* No room beside the phone: the menu becomes one row above it. */
-@media (max-width: 1100px) {
-  .mt-demo { flex-direction: column; gap: 1rem; }
-  .mt-menu { flex: none; display: flex; justify-content: center; gap: .35rem; max-width: 100%; }
-  .mt-menu button { min-height: 40px; padding: .4rem .8rem; border-radius: 999px; border-color: color-mix(in srgb, var(--card-ink) 45%, transparent); font-size: .85rem; }
-  .mt-menu small, .mt-scope { display: none; }
-  .project-slide .mt-demo .phone { --pw: min(15.5rem, 30vh); }
-}
-@media (max-width: 700px) {
-  .mt-demo { gap: .75rem; padding-top: 3px; }
-  .project-slide .mt-demo .phone { --pw: 10.5rem; }
-}
-
 /* ---------- Motion: active paged card only ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .deck[data-deck="paged"] [data-active] .mockup * { animation-duration: 5s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.4, 0, .2, 1); animation-fill-mode: both; }
-
-  /* Teazzi: + pulses, cart rises, order chip travels to the POS tag. */
-  .deck[data-deck="paged"] [data-active] .mockup-teazzi .tz-pick .tz-add { animation-name: tz-press; }
-  .deck[data-deck="paged"] [data-active] .mockup-teazzi .tz-cart { animation-name: tz-cart; }
-  .deck[data-deck="paged"] [data-active] .mockup-teazzi .tz-order { animation-name: tz-order; }
-  .deck[data-deck="paged"] [data-active] .mockup-teazzi .tz-tag { animation-name: tz-tag; }
-
-  /* MapTrack: route draws, live pin pulses, report card slides up. */
-  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-pin--live::after { animation: mt-ping 1.6s ease-out infinite; }
-  /* Entrances play once; the shared mockup rule above would loop them. */
-  .deck[data-deck="paged"] [data-active] .mockup-maptrack :is(.mt-sheet, .mt-report, .mt-fields li) { animation-name: mt-enter; animation-iteration-count: 1; animation-duration: .35s; }
-
-  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-screen { animation: mt-enter .35s ease-out 1 both; }
-  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-net-off { animation-name: mt-net; }
-  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-sync { animation-name: mt-sync; animation-delay: calc(var(--i) * .2s); }
-  .deck[data-deck="paged"] [data-active] .mockup-maptrack .mt-line { animation-name: mt-line; animation-delay: calc(var(--i) * .15s); }
 
   /* Shopbot: bubbles arrive one by one. */
   .deck[data-deck="paged"] [data-active] .mockup-shopbot .sb-msg { animation-name: sb-msg; animation-duration: 6s; animation-delay: calc(var(--i) * .9s); }
@@ -297,23 +156,6 @@
   .deck[data-deck="paged"] [data-active] .mockup-stoqu .sq-live { animation-name: sq-glow; }
 }
 
-@keyframes tz-press { 0%, 12% { transform: scale(1); } 16% { transform: scale(.8); } 22%, 100% { transform: scale(1); } }
-@keyframes tz-cart { 0%, 18% { transform: translateY(150%); opacity: 0; } 28%, 88% { transform: none; opacity: 1; } 100% { transform: translateY(150%); opacity: 0; } }
-@keyframes tz-order { 0%, 36% { transform: translate(-6rem, 3rem) scale(.7); opacity: 0; } 50% { opacity: 1; } 60%, 88% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
-@keyframes tz-tag { 0%, 58% { transform: scale(1); } 64% { transform: scale(1.08); } 72%, 100% { transform: scale(1); } }
-
-@keyframes mt-route { 0% { stroke-dashoffset: 300; } 45%, 100% { stroke-dashoffset: 0; } }
-/* Two soft pings per 5 s loop, timed after the route finishes drawing. */
-@keyframes mt-ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2); opacity: 0; } }
-@keyframes mt-ping-old { 0%, 45% { transform: scale(.6); opacity: 0; } 46% { transform: scale(.6); opacity: .9; } 62% { transform: scale(1.8); opacity: 0; } 70% { transform: scale(.6); opacity: .9; } 86%, 100% { transform: scale(1.8); opacity: 0; } }
-@keyframes mt-report { 0%, 40% { transform: translateY(140%); opacity: 0; } 52%, 90% { transform: none; opacity: 1; } 100% { transform: translateY(140%); opacity: 0; } }
-
-@keyframes mt-scan { to { top: calc(100% - 2.5em); } }
-@keyframes mt-enter { from { transform: translateY(.8em); opacity: 0; } }
-@keyframes mt-net { 0%, 40% { opacity: 1; } 48%, 94% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes mt-sync { 0%, 44% { opacity: 0; } 52%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
-@keyframes mt-line { 0% { transform: scaleX(0); } 20%, 92% { transform: none; } 100% { transform: scaleX(0); } }
-
 @keyframes sb-msg { 0% { transform: translateY(.6em) scale(.96); opacity: 0; } 8%, 88% { transform: none; opacity: 1; } 96%, 100% { opacity: 0; } }
 
 @keyframes ex-bar { 0% { transform: scaleY(.05); } 35%, 85% { transform: scaleY(1); } 100% { transform: scaleY(.05); } }
@@ -324,113 +166,3 @@
 @media (max-width: 700px) and (max-height: 700px) {
   .intro-portrait { width: min(7.5rem, 42vw, 15svh); }
 }
-
-/* ---------- MapTrack: dark navy theme matching the real app ---------- */
-.mockup-maptrack {
-  --m-accent: #3B82F6; --m-paper: #111827; --m-ink: #E5E7EB; --m-soft: #1F2937; --m-line: #334155;
-  --mt-card: #1A2333; --mt-muted: #94A3B8;
-}
-.mockup-maptrack .phone-notch { background: #000; }
-.mockup-maptrack .m-pill { color: var(--mt-muted); }
-.mockup-maptrack .mt-list li { background: var(--mt-card); box-shadow: inset 0 0 0 1px var(--m-line); }
-.mockup-maptrack .mt-cta { background: var(--m-accent); color: #fff; }
-.mockup-maptrack .mt-cta:disabled { opacity: .45; cursor: not-allowed; }
-.mockup-maptrack .mt-ok { background: #123524; color: #6EE7A0; }
-.mockup-maptrack .mt-net-off { background: #E5E7EB; color: #111827; }
-.mockup-maptrack .mt-paper { color: #231F20; }
-.mt-status { display: inline-block; padding: .15em .5em; border-radius: .4em; font-style: normal; font-size: .72em; font-weight: 600; vertical-align: .1em; background: #1E3A8A; color: #93C5FD; }
-
-/* Map: satellite-ish dark tiles, orange roads, glowing blue marker */
-.mockup-maptrack .mt-layer::before { background:
-    radial-gradient(circle at 20% 30%, #3B4434 0 12%, transparent 13%) 0 0 / 40% 35%,
-    radial-gradient(circle at 70% 60%, #2A3025 0 10%, transparent 11%) 0 0 / 30% 28%,
-    repeating-linear-gradient(45deg, #3A3B36 0 2px, #33342F 2px 5px); }
-.mockup-maptrack .mt-bay { fill: #0B1220; }
-.mt-road { fill: none; stroke: #C0643A; stroke-width: 1.4; opacity: .85; vector-effect: non-scaling-stroke; }
-.mt-road--thin { stroke-width: .7; opacity: .5; }
-.mockup-maptrack .mt-pin { width: 1.3em; height: 1.3em; margin: -.65em 0 0 -.65em; background: #3B82F6; border: .25em solid #fff; box-shadow: 0 0 0 .35em rgb(59 130 246 / .35); }
-.mockup-maptrack .mt-pin--live { background: #2563EB; transform: scale(1.3); }
-.mockup-maptrack .mt-pin--live::after { border-color: #60A5FA; }
-.mockup-maptrack .mt-search { display: flex; align-items: center; justify-content: space-between; gap: .5em; padding: .45em .5em .45em .8em; background: #0F172A; color: var(--mt-muted); opacity: 1; border: 1px solid var(--m-line); box-shadow: 0 4px 12px rgb(0 0 0 / .4); }
-.mt-search span::before { content: "⌕ "; }
-.mt-search i { font-style: normal; font-size: .9em; padding: .3em .6em; border-radius: .5em; border: 1px dashed var(--m-line); color: var(--m-ink); }
-.mockup-maptrack .mt-report { display: block; padding: .8em; background: #0F172A; color: var(--m-ink); border: 1px solid var(--m-line); }
-.mt-report-head { display: flex; gap: .6em; align-items: flex-start; }
-.mt-report-head > span:nth-child(2) { flex: 1; min-width: 0; }
-.mt-qr { flex: none; width: 2.4em; height: 2.4em; border-radius: .5em; background:
-  conic-gradient(#94A3B8 25%, transparent 0 50%, #94A3B8 0 75%, transparent 0) 0 0 / .8em .8em, #CBD5E1; opacity: .8; }
-.mt-chips { display: flex; flex-wrap: wrap; gap: .3em; margin-top: .35em; }
-.mt-chips i { font-style: normal; font-size: .68em; padding: .2em .55em; border-radius: .5em; background: var(--m-soft); }
-.mt-chips .mt-status { font-size: .68em; vertical-align: 0; }
-.mt-details { display: grid; grid-template-columns: 1fr 1fr; gap: .55em .8em; margin: .8em 0 0; padding: .7em; border-radius: .7em; border: 1px solid var(--m-line); }
-.mt-details dt { font-size: .66em; color: var(--mt-muted); }
-.mt-details dd { margin: .15em 0 0; font-size: .74em; font-weight: 700; }
-.mockup-maptrack .mt-sheet { background: #0F172A; }
-.mockup-maptrack .mt-field input { background: #111827; color: var(--m-ink); border-color: var(--m-line); }
-.mockup-maptrack .mt-field button { color: #60A5FA; }
-.mt-count { color: var(--mt-muted); }
-.mockup-maptrack .mt-assets { gap: 0; padding: 0; }
-.mockup-maptrack .mt-assets li { border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--m-line); }
-.mockup-maptrack .mt-sheet .mt-assets li button { justify-content: flex-start; gap: .65em; padding: .75em .8em; }
-.mt-thumb { flex: none; width: 2.3em; height: 2.3em; border-radius: .5em; background: var(--m-soft); box-shadow: inset 0 0 0 1px var(--m-line); }
-.mt-thumb::after { content: "🔧"; display: grid; place-items: center; height: 100%; font-size: .9em; filter: grayscale(1); opacity: .6; }
-.mt-assets b { font-size: .9em; }
-.mt-assets .mt-status { font-size: .66em; padding: .15em .45em; }
-.mt-assets .mt-meta { font-size: .78em; color: var(--mt-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-/* Forms: "Prefill with AI" modal, then the generated question table */
-.mt-modal { margin: .3em .7em; padding: .9em .8em; display: flex; flex-direction: column; gap: .55em; border-radius: .9em; background: #0F172A; border: 1px solid var(--m-line); box-shadow: 0 10px 30px rgb(0 0 0 / .5); }
-.mt-modal-title { font-size: .95em; }
-.mt-modal > small { font-size: .68em; color: var(--mt-muted); }
-.mt-scopes { display: flex; flex-wrap: wrap; gap: .3em; }
-.mockup-maptrack .mt-scopes button { font-size: .68em; padding: .35em .7em; border-radius: 1em; border: 1px solid var(--m-line); color: var(--mt-muted); }
-.mockup-maptrack .mt-scopes button[aria-pressed="true"] { border-color: #3B82F6; background: #1E3A8A; color: #BFDBFE; }
-.mt-drop { position: relative; overflow: hidden; display: grid; justify-items: center; gap: .4em; padding: 1em .6em; border: 1.5px dashed #475569; border-radius: .7em; text-align: center; }
-.mt-drop b { font-size: .85em; }
-.mt-drop small { font-size: .66em; color: var(--mt-muted); }
-.mockup-maptrack .mt-browse { font-size: .72em; font-weight: 700; padding: .45em .8em; border-radius: .5em; border: 1px solid #3B82F6; color: #60A5FA; }
-.mt-file { font-size: .72em; padding: .5em .7em; border-radius: .5em; background: var(--m-soft); }
-.mt-file::before { content: "📄 "; }
-.mt-drop .mt-scanline { background: linear-gradient(transparent, rgb(59 130 246 / .35)); border-bottom-color: #3B82F6; }
-.mt-modal-foot { display: flex; justify-content: flex-end; align-items: center; gap: .8em; }
-.mt-modal-foot > button:first-child { font-size: .78em; font-weight: 700; }
-.mockup-maptrack .mt-modal-foot .mt-cta { margin: 0; padding: .6em .9em; border-radius: .6em; font-size: .78em; }
-.mt-form-chips { padding: 0 1em .6em; margin: 0; }
-.mt-form-chips i { font-size: .72em; }
-.mt-qhead { display: flex; justify-content: space-between; margin: 0 .8em .4em; padding: .5em .7em; border-radius: .5em; background: var(--m-soft); font-size: .68em; font-weight: 700; }
-.mockup-maptrack .mt-fields { gap: .4em; }
-.mockup-maptrack .mt-fields li { padding: .7em; font-size: .78em; }
-.mockup-maptrack .mt-fields i { background: #1E293B; color: #93C5FD; font-weight: 600; }
-.mockup-maptrack .phone { box-shadow: 0 0 0 1px rgb(148 163 184 / .25), 0 30px 60px -24px rgb(0 0 0 / .7), 0 0 80px -20px rgb(59 130 246 / .25); }
-
-/* Forms: the AI steps between upload and the finished form */
-.mt-scan { position: relative; overflow: hidden; display: grid; gap: .35em; width: 100%; padding: .7em .7em .8em; border-radius: .4em; background: #F4EDE1; color: #3B3B3B; transform: rotate(-1deg); font-family: "Courier New", monospace; text-align: left; }
-.mt-scan b { font-size: .62em; letter-spacing: .04em; }
-.mt-scan span:not(.mt-scanline) { display: flex; align-items: flex-end; gap: .4em; }
-.mt-scan small { flex: none; font-size: .56em; color: inherit; }
-.mt-scan i { flex: 1; border-bottom: 1px dashed #8A8A8A; }
-.mt-scan .mt-scanline { background: linear-gradient(transparent, rgb(16 163 127 / .35)); border-bottom-color: #10A37F; }
-.mt-ai { display: flex; flex-direction: column; gap: .6em; margin: .3em .7em; }
-.mt-stages { display: grid; gap: .3em; margin: 0; padding: 0; list-style: none; font-size: .68em; }
-.mt-stages li { display: flex; align-items: center; gap: .5em; color: var(--mt-muted); }
-.mt-stages li::before { content: none; }
-.mt-stages li { font-weight: 700; }
-.mt-stages li[data-state="now"] { color: #F4EDE1; }
-.mt-stages li[data-state="done"] { color: #4ADE80; }
-.mt-stages li[data-state="now"] span::after { content: "…"; }
-.mt-ai-note { font-size: .68em; color: var(--mt-muted); }
-.mt-found, .mt-map-rows { display: grid; gap: .35em; margin: 0; padding: 0; list-style: none; }
-.mt-found li, .mt-map-rows li { padding: .45em .6em; border-radius: .5em; background: var(--m-soft); font-size: .68em; animation: mt-enter .35s ease-out both; animation-delay: calc(var(--i) * .25s); }
-.mt-found li { font-family: "Courier New", monospace; border-left: 2px solid #10A37F; }
-.mt-map-rows li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .4em; }
-.mt-map-rows span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--mt-muted); }
-.mt-map-rows b { color: #10A37F; }
-.mt-map-rows code { padding: .15em .4em; border-radius: .3em; background: #1E3A8A; color: #BFDBFE; font-size: .95em; }
-.mt-drop .mt-scan { max-width: 11em; }
-@media (prefers-reduced-motion: reduce) { .mt-found li, .mt-map-rows li { animation: none; } }
-
-/* Autoplay tap dot (shares .tz-tap from teazzi.css); the demo is its positioning box */
-.mt-demo { position: relative; }
-.mt-tap { translate: 0 0; } /* useTap moves it from the demo's corner; hidden until its first move */
-.mt-demo[data-auto] .mt-tap:not([style]) { opacity: 0; }
-.mt-demo[data-auto] .mt-tap { opacity: 1; }
