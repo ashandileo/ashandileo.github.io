@@ -94,7 +94,7 @@ function LanguagePicker() {
         onClick={() => (open ? close() : openMenu())}
         onKeyDown={event => { if (event.key === 'ArrowDown') { event.preventDefault(); openMenu(); } }}
       >
-        <Icon name="language" /><span id="current-language">{lang.toUpperCase()}</span><Icon name="chevron-down" />
+        <Icon name="globe-alt" /><span id="current-language">{lang.toUpperCase()}</span><Icon name="chevron-down" />
       </button>
       <div className="language-menu" id="language-menu" role="menu" aria-label={ui.language} hidden={!open} onKeyDown={onMenuKey}>
         <span className="menu-heading" id="language-heading">{ui.language}</span>
