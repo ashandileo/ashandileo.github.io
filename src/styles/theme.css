@@ -684,3 +684,9 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
 .work-recommendation blockquote p { font-style: italic; text-wrap: pretty; }
 .work-recommendation figcaption { color: var(--muted); font-size: .9rem; }
 .work-recommendation a { color: inherit; text-underline-offset: 3px; }
+.article-shell .article-topbar { position: sticky; top: 0; z-index: 20; margin-inline: -1rem; padding: .85rem 1rem; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.scroll-top { position: fixed; right: clamp(1rem, 4vw, 2rem); bottom: clamp(1rem, 4vw, 2rem); z-index: 30; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font-size: 1.1rem; cursor: pointer; box-shadow: 0 4px 14px rgb(0 0 0 / .08); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+.scroll-top[data-visible="true"] { opacity: 1; transform: none; pointer-events: auto; }
+.scroll-top:hover { border-color: var(--ink-muted); }
+.scroll-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .scroll-top { transition: none; } }

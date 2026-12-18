@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { site } from '../lib/site';
+import { ScrollTopButton } from './ScrollTopButton';
 
 /** Layout shared by the project, writing, credits, and 404 pages. */
 export function ArticleShell({ heading, description, children, footer, heroSlug, workSlug, articleStyle, kicker, backTo }: { heading: string; description: string; children?: ReactNode; footer?: ReactNode; heroSlug?: string; workSlug?: string; articleStyle?: CSSProperties; kicker?: string;
@@ -15,7 +16,7 @@ export function ArticleShell({ heading, description, children, footer, heroSlug,
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <main className="article-shell" id="main">
-        <header>
+        <header className="article-topbar">
           <nav><a href={backHref}>← {site.profile.name}</a><a href="/#contact">Contact ↗</a></nav>
         </header>
         {heroSlug ? (
@@ -34,6 +35,7 @@ export function ArticleShell({ heading, description, children, footer, heroSlug,
         )}
         <footer>{note}{note ? <br /> : null}<a href={backHref}>← Back to portfolio</a></footer>
       </main>
+      <ScrollTopButton />
     </>
   );
 }
