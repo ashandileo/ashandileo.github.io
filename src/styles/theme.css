@@ -236,7 +236,48 @@ html:has(.deck), body:has(.deck) { background: #16130F; }
 .deck[data-deck="paged"] > .slide[data-behind] > .slide-inner { transform: translateY(-16px) scale(.94); transform-origin: 50% 0; filter: brightness(.55); }
 /* Masthead stays on the stage above every card. */
 body:has(.deck[data-deck="paged"]) .deck-masthead { position: fixed; top: 10px; left: 32px; right: 32px; z-index: 5; }
-body:has(.deck[data-deck="paged"]) .deck-dots { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; z-index: 9; }
+body:has(.deck[data-deck="paged"]) .deck-dots { position: fixed; right: 0; top: 50%; transform: translateY(-50%); display: block; z-index: 9; padding: 16px 12px 16px 32px; }
+.deck-dots ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; justify-items: end; }
+.deck-dots a { display: flex; align-items: center; justify-content: flex-end; gap: 12px; color: inherit; text-decoration: none; min-height: 8px; }
+.deck-dots a:focus-visible { outline: none; }
+.deck-dots a:focus-visible i { outline: 2px solid currentColor; outline-offset: 3px; }
+.deck-index-label { display: flex; align-items: center; gap: 8px; max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transform: translateX(8px); padding: 0; border-radius: 999px; font-size: .8rem; font-weight: 600; color: #F4EDE1; background: rgb(35 31 32 / .82); backdrop-filter: blur(8px); transition: max-width .35s ease, opacity .2s, transform .3s, padding .3s, background-color .2s; }
+.deck-index-num { opacity: .55; font-variant-numeric: tabular-nums; font-size: .7rem; }
+.deck-index-swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; box-shadow: inset 0 0 0 1px rgb(244 237 225 / .35); }
+.deck-dots:is(:hover, :focus-within) .deck-index-label { max-width: 260px; opacity: 1; transform: none; padding: 6px 12px; }
+.deck-dots a:hover .deck-index-label, .deck-dots a:focus-visible .deck-index-label { background: #231F20; transform: translateX(-4px); }
+.deck-dots a:has(i.on) .deck-index-label, .deck-dots a:hover .deck-index-label { box-shadow: inset 0 0 0 1.5px #F4EDE1; }
+.deck-dots a:hover i { background: currentColor; }
+/* Hover preview: a scaled-down copy of the section, left of the rail. */
+.deck-preview { display: none; }
+body:has(.deck[data-deck="paged"]) .deck-preview { display: block; position: fixed; z-index: 9; translate: 28px -50%; border-radius: 12px; overflow: hidden; pointer-events: none; background: #231F20; box-shadow: 0 18px 40px rgb(0 0 0 / .45), 0 0 0 1.5px rgb(244 237 225 / .35); opacity: 0; scale: .9; transform-origin: 100% 50%; transition: opacity .2s, scale .3s cubic-bezier(.2,.8,.2,1), translate .3s cubic-bezier(.2,.8,.2,1); }
+body:has(.deck[data-deck="paged"]) .deck-preview[data-open] { opacity: 1; scale: 1; translate: 0 -50%; }
+body:has(.deck[data-deck="paged"]) .deck-preview[data-open][data-glide] { transition: opacity .2s, scale .3s cubic-bezier(.2,.8,.2,1), translate .3s cubic-bezier(.2,.8,.2,1), top .25s ease; }
+.deck-preview .deck.deck-preview-stage { position: absolute; inset: auto; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 0 0; perspective: none; }
+.deck-preview .deck.deck-preview-stage > .slide { visibility: visible; }
+@media (max-width: 700px), (hover: none) { body:has(.deck[data-deck="paged"]) .deck-preview { display: none; } }
+.deck-preview-stage.deck { position: absolute; inset: auto; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 0 0; perspective: none; overflow: hidden; pointer-events: none; }
+.deck-preview-stage.deck > .slide { visibility: visible; }
+/* Phone: the dots open a bottom sheet of section thumbnails. */
+.deck-index-open { display: none; }
+.deck-sheet { position: fixed; inset: auto 0 0; margin: 0; width: 100%; max-width: none; max-height: 85dvh; padding: 0 0 max(16px, env(safe-area-inset-bottom)); border: 0; border-radius: 22px 22px 0 0; background: #231F20; color: #F4EDE1; overflow: hidden; display: none; flex-direction: column; transition: translate .35s cubic-bezier(.2,.8,.2,1), overlay .35s allow-discrete, display .35s allow-discrete; translate: 0 100%; }
+.deck-sheet[open] { display: flex; translate: 0 0; }
+@starting-style { .deck-sheet[open] { translate: 0 100%; } }
+.deck-sheet::backdrop { background: rgb(0 0 0 / 0); transition: background .35s, overlay .35s allow-discrete, display .35s allow-discrete; }
+.deck-sheet[open]::backdrop { background: rgb(0 0 0 / .5); }
+@starting-style { .deck-sheet[open]::backdrop { background: rgb(0 0 0 / 0); } }
+.deck-sheet-head { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 22px 16px 12px; touch-action: none; }
+.deck-sheet-handle { position: absolute; top: 8px; left: 50%; translate: -50% 0; width: 40px; height: 4px; border-radius: 4px; background: rgb(244 237 225 / .3); }
+.deck-sheet-head h2 { margin: 0; font-size: 1rem; font-weight: 700; }
+.deck-sheet-close { width: 44px; height: 44px; margin: -10px -10px -10px 0; border: 0; background: transparent; color: inherit; font-size: 1rem; cursor: pointer; }
+.deck-sheet-grid { list-style: none; margin: 0; padding: 4px 16px 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; overflow-y: auto; overscroll-behavior: contain; }
+.deck-sheet-grid a { display: grid; gap: 6px; color: inherit; text-decoration: none; }
+.deck-sheet-thumb { position: relative; display: block; width: calc(100vw * .42); max-width: 100%; border-radius: 10px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgb(244 237 225 / .15); }
+.deck-sheet-grid a[aria-current] .deck-sheet-thumb { box-shadow: 0 0 0 2px #F4EDE1; }
+.deck-sheet-grid a:focus-visible { outline: none; }
+.deck-sheet-grid a:focus-visible .deck-sheet-thumb { box-shadow: 0 0 0 2px #F4EDE1, 0 0 0 5px rgb(244 237 225 / .35); }
+.deck-sheet-label { display: flex; gap: 6px; align-items: baseline; font-size: .8rem; font-weight: 600; line-height: 1.3; }
+@media (prefers-reduced-motion: reduce) { .deck-sheet, .deck-sheet::backdrop { transition: none; } }
 @media (max-width: 700px) {
   .slide[data-card] > .slide-inner { border-radius: 22px; padding: 1.25rem; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 1rem; }
   .slide-visual { order: -1; max-height: 38%; overflow: hidden; }
@@ -248,7 +289,13 @@ body:has(.deck[data-deck="paged"]) .deck-dots { position: fixed; right: 12px; to
   body:has(.deck[data-deck="paged"]) .deck-nav { right: 30px; bottom: 26px; }
   .deck-nav button { width: 34px; height: 34px; }
   /* Dots: horizontal, bottom-center of the card, in the active card's ink. */
-  body:has(.deck[data-deck="paged"]) .deck-dots { top: auto; right: auto; bottom: 39px; left: 50%; transform: translateX(-50%); grid-auto-flow: column; align-items: center; gap: 8px; }
+  body:has(.deck[data-deck="paged"]) .deck-dots { top: auto; right: auto; bottom: 39px; left: 50%; transform: translateX(-50%); padding: 0; }
+  .deck-dots ol { grid-auto-flow: column; align-items: center; gap: 8px; }
+  .deck-index-label { display: none; }
+  /* One big tap target over the dots opens the sheet. */
+  .deck-dots a { pointer-events: none; }
+  body:has(.deck[data-deck="paged"]) .deck-index-open { display: block; position: absolute; inset: -18px -16px; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 999px; }
+  .deck-index-open:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
   body:has(.deck[data-deck="paged"]) .deck-dots i.on { height: 8px; width: 22px; }
   body:has(.deck [data-active]:is([data-card="intro"], [data-card="writing"])) .deck-dots { color: #231F20; }
 }

@@ -4,6 +4,7 @@ import { featuredProjects } from '../../lib/site';
 import { Icon } from '../Icon';
 import { Masthead } from '../home/Masthead';
 import { BookDialog, ShelfProvider } from '../home/Writing';
+import { DeckIndex } from './DeckIndex';
 import { ContactSlide } from './ContactSlide';
 import { ExperienceSlide } from './ExperienceSlide';
 import { IntroSlide } from './IntroSlide';
@@ -37,9 +38,7 @@ export function SlideDeck() {
         <button type="button" data-deck-prev aria-label={ui.previousSection}><Icon name="chevron-down" size={18} /></button>
         <button type="button" data-deck-next aria-label={ui.nextSection}><Icon name="chevron-down" size={18} /></button>
       </nav>
-      <nav className="deck-dots" aria-hidden="true">
-        {Array.from({ length: featuredProjects.length + 6 }, (_, i) => <i key={i} />)}
-      </nav>
+      <DeckIndex count={featuredProjects.length + 6} />
       <p className="visually-hidden" aria-live="polite" data-deck-announce />
       <BookDialog />
     </ShelfProvider>
