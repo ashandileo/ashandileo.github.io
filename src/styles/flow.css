@@ -98,6 +98,15 @@
 .sk-display { background: var(--sk); }
 .sk-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: .2em; }
 .sk-key { background: var(--sk-2); }
+.flow-screen[data-screen="qr"] {
+  width: 4.6em; height: 4.6em; border: .35em solid var(--sk-paper); border-radius: .45em; background: var(--sk-paper);
+}
+.sk-finder { position: absolute; width: 30%; height: 30%; box-sizing: border-box; border: .3em solid var(--sk-device); border-radius: .2em; }
+.sk-finder::after { content: ""; position: absolute; inset: .2em; border-radius: .1em; background: var(--sk-device); }
+.sk-finder-tl { left: 0; top: 0; }
+.sk-finder-tr { right: 0; top: 0; }
+.sk-finder-bl { left: 0; bottom: 0; }
+.sk-dot { position: absolute; left: var(--x); top: var(--y); width: 14%; height: 14%; border-radius: .1em; background: var(--sk-2); }
 .flow-screen[data-screen="icon"] {
   display: flex; flex-direction: column; justify-content: center; gap: .35em; width: 4.6em; height: 4.6em; padding: .6em;
   border-radius: .9em; background: color-mix(in srgb, currentColor 13%, transparent);

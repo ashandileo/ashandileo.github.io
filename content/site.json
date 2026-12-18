@@ -41,7 +41,7 @@
       "openNotes": "Behind the design",
       "letsTalk": "Let’s talk",
       "introThree": "I'm also open to new opportunities, especially fullstack, product engineering, or forward deployed engineer (FDE) roles on a small team that ships real products, remote or in Jakarta.",
-      "introTwo": "Right now I'm a Product Engineer at {company:zeroone}, working on client products like Brewly, where I built the back office in TanStack Start and later moved onto the Go backend too. Before that, I helped field teams go paperless at {company:maptrack}.",
+      "introTwo": "Right now I'm a Product Engineer at {company:zeroone}, working on client products like Brewly (an anonymized client), where I built the back office in TanStack Start and later moved onto the Go backend too. Before that, I freelanced for {company:maptrack}, an Australian field-service platform, building offline-first sync, AI-generated reports and the asset map.",
       "introOne": "Hi, I'm Ashandi 👋 A software product engineer from Jakarta who has spent the last six years shipping web and mobile products for clients in Indonesia and Australia: HR platforms, fleet tracking, field operations, education, e-commerce, and F&B ordering.",
       "noteType": "02 / Room to read\nA quiet column. Space for the work to speak.",
       "role": "Product Engineer · Jakarta",
@@ -60,7 +60,7 @@
       "introOpenTo": "Terbuka untuk peran Fullstack / Product Engineer / FDE, remote atau Jakarta",
       "role": "Product Engineer · Jakarta",
       "introOne": "Halo, saya Ashandi 👋 Software product engineer dari Jakarta yang sudah enam tahun membangun produk web dan mobile untuk klien di Indonesia dan Australia: platform HR, pelacakan armada, operasional lapangan, edukasi, e-commerce, dan pemesanan F&B.",
-      "introTwo": "Saat ini saya bekerja sebagai Product Engineer di {company:zeroone}, mengerjakan produk klien seperti Brewly, tempat saya membangun back office dengan TanStack Start lalu ikut mengerjakan backend Go. Sebelumnya, saya membantu tim lapangan meninggalkan kertas di {company:maptrack}.",
+      "introTwo": "Saat ini saya bekerja sebagai Product Engineer di {company:zeroone}, mengerjakan produk klien seperti Brewly (nama klien disamarkan), tempat saya membangun back office dengan TanStack Start lalu ikut mengerjakan backend Go. Sebelumnya, saya freelance untuk {company:maptrack}, platform field-service asal Australia, membangun sinkronisasi offline-first, laporan berbasis AI, dan peta aset.",
       "introThree": "Saya juga sedang terbuka untuk peluang baru, terutama peran fullstack, product engineer, atau forward deployed engineer (FDE) di tim kecil yang benar-benar merilis produk, remote atau di Jakarta.",
       "letsTalk": "Mari ngobrol ↗",
       "openNotes": "Di balik desain",
@@ -233,6 +233,19 @@
             ]
           },
           {
+            "id": "qris",
+            "label": "BCA QRIS",
+            "tone": "accent2",
+            "screen": "qr",
+            "caption": [
+              "Customer pays by QR, awaiting BCA go-live",
+              "Pelanggan bayar lewat QR, menunggu go-live BCA"
+            ],
+            "stack": [
+              "QRIS"
+            ]
+          },
+          {
             "id": "wa",
             "label": "WhatsApp",
             "tone": "accent3",
@@ -243,6 +256,10 @@
           [
             "customer",
             "api"
+          ],
+          [
+            "customer",
+            "qris"
           ],
           [
             "api",

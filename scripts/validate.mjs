@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 export const locales = ['en','id'];
 
 // Skeleton screens a flow preview box can draw (FlowScreen in src/lib/site.ts).
-const screens = ['phone','browser','map','pdf','pos','icon'];
+const screens = ['phone','browser','map','pdf','pos','qr','icon'];
 
 // Drawings in src/components/slides/FeatureArt.tsx.
 const icons = ['pos','qris','report','offline','badge','tea','shield','growth','laptop','map'];

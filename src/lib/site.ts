@@ -8,7 +8,7 @@ export type Localized = string[];
 type Company = { name: string; logo: string; url?: string };
 export type Palette = { accent: string; accent2: string; accent3: string; ink?: string };
 /** Which skeleton screen a flow preview box draws. */
-export type FlowScreen = 'phone' | 'browser' | 'map' | 'pdf' | 'pos' | 'icon';
+export type FlowScreen = 'phone' | 'browser' | 'map' | 'pdf' | 'pos' | 'qr' | 'icon';
 /** A box in a project's flow. `preview: false` keeps it on the detail-page diagram but out of the flow preview. */
 export type FlowNode = {
   id: string; label: string; tone: 'accent' | 'accent2' | 'accent3' | 'ink';

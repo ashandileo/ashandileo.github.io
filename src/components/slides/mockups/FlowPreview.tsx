@@ -12,6 +12,7 @@ const screens: Record<FlowScreen, () => ReactElement> = {
   map: () => <>{[[22, 30], [58, 58], [78, 22], [36, 72]].map(([x, y], i) => <i key={i} className="sk-pin" style={{ '--x': `${x}%`, '--y': `${y}%` } as CSSProperties} />)}</>,
   pdf: () => <><i className="sk sk-title" />{bars(2, 'sk sk-line')}<i className="sk sk-block" />{bars(2, 'sk sk-line')}</>,
   pos: () => <><i className="sk sk-display" /><span className="sk-keys">{bars(6, 'sk sk-key')}</span></>,
+  qr: () => <>{['tl', 'tr', 'bl'].map(c => <i key={c} className={`sk-finder sk-finder-${c}`} />)}{[[55, 55], [80, 55], [55, 80], [80, 80], [45, 15], [15, 45]].map(([x, y], i) => <i key={i} className="sk-dot" style={{ '--x': `${x}%`, '--y': `${y}%` } as CSSProperties} />)}</>,
   icon: () => <>{bars(3, 'sk sk-rack')}</>,
 };
 
