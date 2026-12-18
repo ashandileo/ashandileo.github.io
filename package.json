@@ -35,6 +35,9 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@neon/config": "^1.16.0",
+    "@neon/env": "^2.1.27",
+    "@neondatabase/serverless": "^1.2.2",
     "@tanstack/react-router": "^1.171.0",
     "@tanstack/react-start": "^1.170.1",
     "gsap": "^3.15.1",

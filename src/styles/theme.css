@@ -596,3 +596,38 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
 @keyframes fa-bar { 0%, 40% { transform: scaleY(.2); } 60%, 100% { transform: scaleY(1); } }
 @keyframes fa-check { 0% { stroke-dashoffset: 12; } 20%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 12; } }
 @keyframes fa-upload { 0%, 45% { transform: translateY(2px); opacity: .4; } 65% { transform: translateY(-3px); opacity: 1; } 85%, 100% { transform: translateY(2px); opacity: .4; } }
+/* Story viewer (Instagram-style) */
+.story-dialog-inner.is-stories { padding-top: 1rem; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.story-dialog-inner.is-stories .story-dialog-body { user-select: text; -webkit-user-select: text; }
+.story-progress { display: flex; gap: .3rem; }
+.story-seg { position: relative; flex: 1; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .25); overflow: hidden; }
+.story-seg.is-done { background: currentColor; }
+.story-seg-fill { position: absolute; inset: 0; background: currentColor; transform-origin: left; animation: story-fill var(--story-dur, 8s) linear forwards; }
+.story-seg-fill.is-static { animation: none; transform: scaleX(1); opacity: .6; }
+@keyframes story-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.story-dialog-bar { display: flex; justify-content: flex-end; gap: .4rem; margin-bottom: -2.75rem; position: relative; z-index: 1; }
+.is-stories .story-dialog-bar .story-dialog-close, .story-dialog-pause { position: static; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / .15); color: inherit; font: inherit; font-size: .75rem; cursor: pointer; }
+.story-dialog-bar .story-dialog-close { position: static; }
+.story-dialog-content { display: grid; gap: 1rem; animation: story-swap .35s cubic-bezier(.22,1,.36,1); }
+@keyframes story-swap { from { opacity: 0; transform: translateX(1rem); } }
+.is-stories .story-dialog-steps { position: absolute; inset: 50% .4rem auto; display: flex; justify-content: space-between; transform: translateY(-50%); border: 0; padding: 0; pointer-events: none; }
+.is-stories .story-dialog-steps button { pointer-events: auto; width: 2rem; height: 2rem; opacity: 0; transition: opacity .2s; background: var(--card, var(--accent)); box-shadow: 0 .4rem 1rem rgb(0 0 0 / .25); }
+.story-dialog-steps button[aria-disabled="true"] { opacity: 0; pointer-events: none; }
+@media (max-width: 700px) { .is-stories .story-dialog-steps { display: none; } }
+@media (prefers-reduced-motion: reduce) { .story-dialog-content { animation: none; } }
+.is-stories:hover .story-dialog-steps button:not([aria-disabled="true"]), .is-stories .story-dialog-steps button:focus-visible { opacity: 1; }
+.is-stories .story-dialog-content { padding-inline: 1rem; }
+/* Story header and likes */
+.story-dialog-bar { margin-bottom: 0; align-items: center; }
+.story-dialog-author { display: flex; align-items: center; gap: .6rem; margin-right: auto; min-width: 0; font-size: .85rem; line-height: 1.2; }
+.story-dialog-author img { width: 2rem; height: 2rem; flex: none; border-radius: 50%; padding: 2px; background: linear-gradient(45deg, #F9CE34, #EE2A7B, #6228D7); object-fit: cover; }
+.story-dialog-author strong { display: block; }
+.story-dialog-author span span { opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.story-dialog-inner.is-stories .story-dialog-title { padding-right: 0; }
+.story-dialog-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.story-social { display: flex; margin-left: auto; }
+.story-like { display: flex; align-items: center; gap: .25rem; border: 0; background: none; color: inherit; font: inherit; font-size: .85rem; cursor: pointer; padding: .25rem; }
+.story-like svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.8; overflow: visible; }
+.story-like.is-liked svg { fill: #FF3040; stroke: #FF3040; animation: story-heart .45s cubic-bezier(.22,1.6,.36,1); }
+@keyframes story-heart { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .story-like.is-liked svg { animation: none; } }

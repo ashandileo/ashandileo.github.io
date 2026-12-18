@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import { validate } from './scripts/validate.mjs';
@@ -11,11 +11,40 @@ validate(site);
 // Project pages are not linked from the homepage, so the crawler needs them listed.
 const workPages = site.projects.map((p: { slug: string }) => ({ path: `/work/${p.slug}/` }));
 
+/** Serves the Vercel functions in api/ during `vite dev`, with env from .env.local. */
+const devApi = (): Plugin => ({
+  name: 'dev-api',
+  apply: 'serve',
+  configureServer(server) {
+    Object.assign(process.env, loadEnv('development', process.cwd(), ''));
+    server.middlewares.use('/api/story', async (req, res) => {
+      try {
+        const mod = await server.ssrLoadModule('/api/story.ts');
+        const handler = mod[req.method ?? 'GET'];
+        if (!handler) { res.statusCode = 405; res.end(); return; }
+        const chunks: Buffer[] = [];
+        for await (const c of req) chunks.push(c as Buffer);
+        const headers = new Headers();
+        for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers.set(k, v);
+        const body = req.method === 'GET' || req.method === 'HEAD' ? undefined : Buffer.concat(chunks);
+        const out: Response = await handler(new Request(`http://localhost${req.originalUrl}`, { method: req.method, headers, body }));
+        res.statusCode = out.status;
+        out.headers.forEach((v, k) => res.setHeader(k, v));
+        res.end(Buffer.from(await out.arrayBuffer()));
+      } catch (e) {
+        server.config.logger.error(String(e));
+        res.statusCode = 500; res.end();
+      }
+    });
+  },
+});
+
 export default defineConfig({
   server: { port: 3000 },
   // Keep bundled chunks apart from the hand-authored files in public/assets.
   build: { assetsDir: '_build' },
   plugins: [
+    devApi(),
     tanstackStart({
       prerender: {
         enabled: true,
