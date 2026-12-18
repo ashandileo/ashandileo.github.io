@@ -175,23 +175,65 @@
         "nodes": [
           {
             "id": "customer",
-            "label": "Customer · QR",
-            "tone": "accent"
+            "label": "Customer app",
+            "tone": "accent",
+            "screen": "phone",
+            "caption": [
+              "WhatsApp OTP login, menu, QRIS payment, live order tracking",
+              "Login OTP WhatsApp, menu, bayar QRIS, lacak pesanan langsung"
+            ],
+            "stack": [
+              "React 19",
+              "TanStack"
+            ]
           },
           {
             "id": "api",
             "label": "Go API",
-            "tone": "ink"
+            "tone": "ink",
+            "screen": "icon",
+            "caption": [
+              "Queues with retry and order-status callbacks",
+              "Antrean dengan retry dan callback status pesanan"
+            ],
+            "stack": [
+              "Go · Echo",
+              "Postgres",
+              "RabbitMQ",
+              "Redis"
+            ]
           },
           {
             "id": "moka",
             "label": "Moka POS",
-            "tone": "accent2"
+            "tone": "accent2",
+            "screen": "pos",
+            "caption": [
+              "Every paid order lands at the outlet cashier",
+              "Setiap pesanan yang dibayar masuk ke kasir outlet"
+            ],
+            "stack": [
+              "Moka POS"
+            ]
+          },
+          {
+            "id": "backoffice",
+            "label": "Back office",
+            "tone": "accent3",
+            "screen": "browser",
+            "caption": [
+              "Orders, vouchers and loyalty tiers",
+              "Pesanan, voucher, dan tier loyalty"
+            ],
+            "stack": [
+              "TanStack"
+            ]
           },
           {
             "id": "wa",
             "label": "WhatsApp",
-            "tone": "accent3"
+            "tone": "accent3",
+            "preview": false
           }
         ],
         "edges": [
@@ -202,6 +244,10 @@
           [
             "api",
             "moka"
+          ],
+          [
+            "api",
+            "backoffice"
           ],
           [
             "api",
@@ -278,7 +324,7 @@
               "Saya memegang back office dari ujung ke ujung untuk tim operasional: pesanan dengan filter outlet, detail, dan refund manual; pelanggan, voucher, dan tier loyalitas dengan hadiah voucher; banner promo, kategori menu, dan outlet."
             ]
           ],
-          "visual": "teazzi"
+          "visual": "customer"
         },
         {
           "id": "moka",
@@ -301,7 +347,7 @@
               "Callback Moka (accept, complete, reject) memperbarui status pesanan yang dilihat pelanggan. Notifikasi WhatsApp dan sinkronisasi outlet serta menu Moka terjadwal melengkapinya."
             ]
           ],
-          "visual": "teazzi"
+          "visual": "moka"
         },
         {
           "id": "sampoerna",
@@ -422,6 +468,76 @@
           ]
         }
       ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "field",
+            "label": "Field app",
+            "tone": "accent3",
+            "screen": "phone",
+            "badge": "OFFLINE",
+            "caption": [
+              "Forms and inspections without signal",
+              "Form dan inspeksi tanpa sinyal"
+            ],
+            "stack": [
+              "Next.js",
+              "TanStack DB"
+            ]
+          },
+          {
+            "id": "sync",
+            "label": "Offline sync",
+            "tone": "accent",
+            "screen": "icon",
+            "caption": [
+              "Syncs on its own once signal returns",
+              "Sinkron otomatis saat sinyal kembali"
+            ],
+            "stack": [
+              "Supabase",
+              "TypeScript"
+            ]
+          },
+          {
+            "id": "map",
+            "label": "Asset map",
+            "tone": "accent3",
+            "screen": "map",
+            "caption": [
+              "Marker collision handling, layered filters, detail drawer",
+              "Penanganan marker bertumpuk, filter berlapis, detail drawer"
+            ]
+          },
+          {
+            "id": "report",
+            "label": "PDF reports",
+            "tone": "accent2",
+            "screen": "pdf",
+            "caption": [
+              "Custom forms into print-ready reports",
+              "Form kustom jadi laporan siap cetak"
+            ],
+            "stack": [
+              "OpenAI"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "field",
+            "sync"
+          ],
+          [
+            "sync",
+            "map"
+          ],
+          [
+            "sync",
+            "report"
+          ]
+        ]
+      },
       "stack": [
         "Next.js",
         "TypeScript",
@@ -513,7 +629,7 @@
               "Membangun peta aset interaktif dengan penanganan marker bertumpuk, filter berlapis, dan detail drawer, sehingga dispatcher bisa memeriksa kendaraan langsung dari peta tanpa mencocokkan tabel."
             ]
           ],
-          "visual": "maptrack"
+          "visual": "map"
         }
       ],
       "stats": [

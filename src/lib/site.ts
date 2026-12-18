@@ -7,10 +7,16 @@ export const locales = ['en', 'id'] as const;
 export type Localized = string[];
 type Company = { name: string; logo: string; url?: string };
 export type Palette = { accent: string; accent2: string; accent3: string; ink?: string };
-export type FlowNode = { id: string; label: string; tone: 'accent' | 'accent2' | 'accent3' | 'ink' };
+/** Which skeleton screen a flow preview box draws. */
+export type FlowScreen = 'phone' | 'browser' | 'map' | 'pdf' | 'pos' | 'icon';
+/** A box in a project's flow. `preview: false` keeps it on the detail-page diagram but out of the flow preview. */
+export type FlowNode = {
+  id: string; label: string; tone: 'accent' | 'accent2' | 'accent3' | 'ink';
+  screen?: FlowScreen; caption?: Localized; stack?: string[]; badge?: string; preview?: false;
+};
 export type Diagram = { nodes: FlowNode[]; edges: [string, string][] };
 export type BuiltGroup = { title: Localized; items: Localized[] };
-/** A step in a project's story: `icon` is the id of a drawing in FeatureArt, `title` on the slide, `body` in the popup, `long` paragraphs on the detail page. `visual` is a mockup key. */
+/** A step in a project's story: `icon` is the id of a drawing in FeatureArt, `title` on the slide, `body` in the popup, `long` paragraphs on the detail page. `visual` is the id of a node in the project's diagram, highlighted in the story's flow preview. */
 export type Story = { id: string; icon?: string; title: Localized; body: Localized; long: Localized[]; visual?: string };
 export type Stat = { value: string; label: Localized };
 /** `icon` is the id of a drawing in FeatureArt. */

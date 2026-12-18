@@ -1,3 +1,4 @@
+import { flowDepths } from '../../lib/flow';
 import type { Diagram, Palette } from '../../lib/site';
 
 const W = 140, H = 44, GX = 48, GY = 20, PAD = 12;
@@ -5,9 +6,7 @@ const W = 140, H = 44, GX = 48, GY = 20, PAD = 12;
 /** Inline SVG flow: columns by longest-path depth (left to right), same-depth nodes stacked. */
 export function FlowDiagram({ diagram, palette, focusable = false }: { diagram: Diagram; palette: Palette; focusable?: boolean }) {
   const { nodes, edges } = diagram;
-  const depth = new Map<string, number>(nodes.map(n => [n.id, 0]));
-  for (let pass = 0; pass < nodes.length; pass++)
-    for (const [a, b] of edges) depth.set(b, Math.max(depth.get(b)!, depth.get(a)! + 1));
+  const depth = flowDepths(diagram);
   const rows = new Map<number, number>();
   const pos = new Map<string, { x: number; y: number }>();
   for (const n of nodes) {

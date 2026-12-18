@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 // Order matters: translated arrays in content/site.json follow this order.
 export const locales = ['en','id'];
 
+// Skeleton screens a flow preview box can draw (FlowScreen in src/lib/site.ts).
+const screens = ['phone','browser','map','pdf','pos','icon'];
+
 // Drawings in src/components/slides/FeatureArt.tsx.
 const icons = ['pos','qris','report','offline','badge','tea','shield','growth','laptop','map'];
 
@@ -97,7 +100,7 @@ export function validate(site) {
         if (item.stories !== undefined) {
           if (!Array.isArray(item.stories) || !item.stories.length) fail(`${key}.stories`,'must be a non-empty list of stories');
           const storyIds = new Set();
-          const visuals = ['teazzi','maptrack','shopbot-assistant','expense-tracker','stoqu-inamawangi'];
+          const visuals = (item.diagram?.nodes ?? []).filter(node=>node?.preview !== false).map(node=>node.id);
           item.stories.forEach((story,n)=>{
             const sk = `${key}.stories[${n}]`;
             if (!story || typeof story !== 'object') fail(sk,'must be an object with id, title, body and long');
@@ -108,7 +111,7 @@ export function validate(site) {
             loc(story.body,`${sk}.body`);
             if (!Array.isArray(story.long) || !story.long.length) fail(`${sk}.long`,'must be a non-empty list of paragraphs');
             story.long.forEach((para,m)=>loc(para,`${sk}.long[${m}]`));
-            if (story.visual !== undefined && !visuals.includes(story.visual)) fail(`${sk}.visual`,`must be one of ${visuals.join(', ')}`);
+            if (story.visual !== undefined && !visuals.includes(story.visual)) fail(`${sk}.visual`,"must be the id of a previewed node in this project's diagram");
             if (story.icon !== undefined) icon(story.icon,`${sk}.icon`);
           });
         }
@@ -122,6 +125,18 @@ export function validate(site) {
             ids.add(node.id);
             text(node.label,`${key}.diagram.nodes[${n}].label`);
             if (!['accent','accent2','accent3','ink'].includes(node.tone)) fail(`${key}.diagram.nodes[${n}].tone`,'must be accent, accent2, accent3 or ink');
+            const nk = `${key}.diagram.nodes[${n}]`;
+            if (node.preview !== undefined && node.preview !== false) fail(`${nk}.preview`,'must be false when present');
+            if (node.screen !== undefined && !screens.includes(node.screen)) fail(`${nk}.screen`,`must be one of ${screens.join(', ')}`);
+            if (node.preview !== false) {
+              if (node.screen === undefined) fail(`${nk}.screen`,`is required on a previewed node: one of ${screens.join(', ')}`);
+              loc(node.caption,`${nk}.caption`);
+            }
+            if (node.stack !== undefined) {
+              if (!Array.isArray(node.stack)) fail(`${nk}.stack`,'must be a list of tool names');
+              node.stack.forEach((value,j)=>text(value,`${nk}.stack[${j}]`));
+            }
+            if (node.badge !== undefined) text(node.badge,`${nk}.badge`);
           });
           if (!Array.isArray(diagram.edges)) fail(`${key}.diagram.edges`,'must be a list of [from, to] pairs');
           diagram.edges.forEach((edge,n)=>{
