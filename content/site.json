@@ -629,10 +629,19 @@
           ],
           "long": [
             [
-              "Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams.",
-              "Membangun sistem pembuatan PDF berbasis OpenAI yang mengubah definisi form kustom menjadi laporan siap cetak, menggantikan langkah persiapan manual bagi tim lapangan."
+              "Before, field teams prepared each report by hand, copying answers from a form into a document they could print and hand over.",
+              "Dulu tim lapangan menyiapkan setiap laporan secara manual, menyalin jawaban dari form ke dokumen yang bisa dicetak dan diserahkan."
+            ],
+            [
+              "I built a system that takes a custom form definition and turns it into a print-ready PDF report. Under the hood it uses OpenAI to lay the report out from the form's structure, so each kind of form gets its own report without someone designing it by hand.",
+              "Saya membangun sistem yang mengambil definisi form kustom lalu mengubahnya menjadi laporan PDF siap cetak. Di balik layar, sistem ini memakai OpenAI untuk menyusun tata letak laporan dari struktur form, jadi setiap jenis form punya laporannya sendiri tanpa perlu didesain manual."
+            ],
+            [
+              "The manual preparation step is gone, so field teams go from filling in a form to holding a finished report.",
+              "Langkah persiapan manual itu hilang, jadi tim lapangan langsung dari mengisi form ke laporan yang sudah jadi."
             ]
-          ]
+          ],
+          "illustration": "reports"
         },
         {
           "id": "offline",
@@ -647,10 +656,19 @@
           ],
           "long": [
             [
-              "Rebuilt the data layer on TanStack DB for offline-first use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.",
-              "Membangun ulang data layer dengan TanStack DB untuk penggunaan offline-first, sehingga kru lapangan tetap bisa mencatat di area bersinyal lemah dan sinkron otomatis saat koneksi kembali."
+              "Before, field crews often worked where there was little or no signal, and an app that needs a connection stops being useful right when they need it.",
+              "Dulu kru lapangan sering bekerja di tempat dengan sinyal lemah atau tanpa sinyal, dan aplikasi yang butuh koneksi jadi tidak berguna tepat saat mereka memerlukannya."
+            ],
+            [
+              "I rebuilt the data layer so the app works without a connection. Records are saved on the device first, then sent to the server in the background. I did this on TanStack DB, which keeps a local copy of the data and handles syncing it back.",
+              "Saya membangun ulang data layer supaya aplikasi tetap jalan tanpa koneksi. Data disimpan di perangkat lebih dulu, lalu dikirim ke server di latar belakang. Saya mengerjakannya dengan TanStack DB, yang menyimpan salinan data secara lokal dan mengurus sinkronisasinya."
+            ],
+            [
+              "Crews keep recording with no signal, and the data syncs automatically when signal returns, with nothing to redo by hand.",
+              "Kru tetap bisa mencatat tanpa sinyal, dan datanya sinkron otomatis saat sinyal kembali, tanpa ada yang perlu diulang manual."
             ]
-          ]
+          ],
+          "illustration": "offline"
         },
         {
           "id": "map",
@@ -665,11 +683,20 @@
           ],
           "long": [
             [
-              "Built an interactive asset map with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables.",
-              "Membangun peta aset interaktif dengan penanganan marker bertumpuk, filter berlapis, dan detail drawer, sehingga dispatcher bisa memeriksa kendaraan langsung dari peta tanpa mencocokkan tabel."
+              "Before, a dispatcher who wanted to know about a vehicle had to cross-reference several tables to find it and its details.",
+              "Dulu dispatcher yang ingin tahu tentang sebuah kendaraan harus mencocokkan beberapa tabel untuk menemukannya beserta detailnya."
+            ],
+            [
+              "I built an interactive asset map. Markers that sit on top of each other are handled so they stay readable, layered filters narrow down what is shown, and a detail drawer opens the vehicle's information right on the map.",
+              "Saya membangun peta aset interaktif. Marker yang bertumpuk ditangani supaya tetap terbaca, filter berlapis mempersempit apa yang tampil, dan detail drawer membuka informasi kendaraan langsung di peta."
+            ],
+            [
+              "Dispatchers inspect a vehicle from the map instead of cross-referencing tables.",
+              "Dispatcher bisa memeriksa kendaraan langsung dari peta, bukan mencocokkan tabel."
             ]
           ],
-          "visual": "map"
+          "visual": "map",
+          "illustration": "map"
         },
         {
           "id": "audit",
@@ -684,10 +711,19 @@
           ],
           "long": [
             [
-              "Built an asset audit feature where on-site auditors scan each asset's tag to confirm its location, holder and condition, giving companies a tracked condition history per asset and tidier, consistent audit reports instead of manual checklists.",
-              "Membangun fitur audit aset, tempat petugas di lokasi memindai tag aset untuk memastikan lokasi, pemegang, dan kondisinya, sehingga kondisi setiap aset ter-tracking dari waktu ke waktu dan laporan audit lebih rapi dan konsisten tanpa checklist manual."
+              "Before, companies checked their assets with manual checklists, which made it hard to keep a record of an asset's condition over time.",
+              "Dulu perusahaan memeriksa asetnya dengan checklist manual, sehingga sulit menyimpan catatan kondisi aset dari waktu ke waktu."
+            ],
+            [
+              "I built an asset audit feature. An auditor on site scans an asset's tag and confirms where it is, who holds it and what condition it is in. Each scan is saved against that asset, which builds its condition history.",
+              "Saya membangun fitur audit aset. Petugas di lokasi memindai tag aset lalu memastikan di mana aset berada, siapa pemegangnya, dan bagaimana kondisinya. Setiap hasil pindai disimpan pada aset tersebut, sehingga terbentuk riwayat kondisinya."
+            ],
+            [
+              "Each asset now has a tracked condition history, and audit reports come out consistent instead of depending on manual checklists.",
+              "Kini setiap aset punya riwayat kondisi yang ter-tracking, dan laporan audit konsisten, tidak lagi bergantung pada checklist manual."
             ]
-          ]
+          ],
+          "illustration": "audit"
         },
         {
           "id": "collab",
@@ -702,14 +738,19 @@
           ],
           "long": [
             [
-              "Added bulk actions to the asset list, such as multi-select delete and edit, so teams update many assets in one pass instead of one by one.",
-              "Menambahkan bulk action di daftar aset, seperti hapus dan edit banyak aset sekaligus, sehingga tim bisa memperbarui banyak aset dalam satu langkah, tidak satu per satu."
+              "Before, changing or removing many assets meant doing it one by one, and conversations about an asset happened outside the app.",
+              "Dulu mengubah atau menghapus banyak aset berarti melakukannya satu per satu, dan diskusi tentang aset terjadi di luar aplikasi."
             ],
             [
-              "Helped build the asset detail sidebar with a rich text comment thread, where users write formatted comments, attach images and mention teammates, keeping discussion about each asset in one place.",
-              "Ikut membangun sidebar detail aset dengan kolom komentar rich text, tempat pengguna menulis komentar berformat, melampirkan gambar, dan men-tag rekan tim, sehingga diskusi tentang setiap aset terkumpul di satu tempat."
+              "I added multi-select to the asset list, so users pick dozens of assets and edit or delete them in one step. I also helped build the asset detail sidebar with a rich text comment thread, where users write formatted comments, attach images and mention teammates.",
+              "Saya menambahkan multi-select di daftar aset, jadi pengguna bisa memilih puluhan aset lalu mengubah atau menghapusnya dalam satu langkah. Saya juga ikut membangun sidebar detail aset dengan kolom komentar rich text, tempat pengguna menulis komentar berformat, melampirkan gambar, dan men-tag rekan tim."
+            ],
+            [
+              "Bulk actions save time compared with editing one by one, which makes routine clean-up, like tidying data after an audit, much faster. Comments keep the discussion about each asset in one place.",
+              "Bulk action menghemat waktu dibanding mengedit satu per satu, sehingga pekerjaan rutin seperti merapikan data setelah audit jadi jauh lebih cepat. Komentar menjaga diskusi tentang setiap aset tetap di satu tempat."
             ]
-          ]
+          ],
+          "illustration": "collab"
         },
         {
           "id": "sso",
@@ -724,10 +765,19 @@
           ],
           "long": [
             [
-              "Implemented single sign-on with Microsoft Azure (Entra ID), so client organisations sign in with their existing Microsoft work accounts instead of a separate password.",
-              "Mengimplementasikan single sign-on dengan Microsoft Azure (Entra ID), sehingga organisasi klien bisa masuk memakai akun kerja Microsoft yang sudah mereka punya tanpa password terpisah."
+              "Before, each client's staff needed a separate password for MapTrack, and someone had to manage those accounts on top of the ones the client already runs.",
+              "Dulu staf setiap klien butuh password terpisah untuk MapTrack, dan harus ada yang mengelola akun-akun itu di luar akun yang sudah dikelola klien."
+            ],
+            [
+              "I implemented single sign-on with Microsoft Azure (Entra ID). Staff sign in with their existing Microsoft work accounts, and the sign-in itself is handled by the client's own Entra ID.",
+              "Saya mengimplementasikan single sign-on dengan Microsoft Azure (Entra ID). Staf masuk memakai akun kerja Microsoft yang sudah ada, dan proses masuknya ditangani oleh Entra ID milik klien sendiri."
+            ],
+            [
+              "Clients manage their staff in their own Entra ID. Staff don't need a separate password, leavers lose access once IT disables them, and the client's own sign-in rules, such as MFA, apply.",
+              "Klien mengelola stafnya di Entra ID mereka sendiri. Staf tidak perlu password terpisah, orang yang keluar kehilangan akses begitu IT menonaktifkan akunnya, dan aturan masuk milik klien, seperti MFA, ikut berlaku."
             ]
-          ]
+          ],
+          "illustration": "sso"
         }
       ],
       "stats": [

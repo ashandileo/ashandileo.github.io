@@ -16,8 +16,8 @@ export type FlowNode = {
 };
 export type Diagram = { nodes: FlowNode[]; edges: [string, string][] };
 export type BuiltGroup = { title: Localized; items: Localized[] };
-/** A step in a project's story: `icon` is the id of a drawing in FeatureArt, `title` on the slide, `body` in the popup, `long` paragraphs on the detail page. `visual` is the id of a node in the project's diagram, highlighted in the story's flow preview. */
-export type Story = { id: string; icon?: string; title: Localized; body: Localized; long: Localized[]; visual?: string };
+/** A step in a project's story: `icon` is the id of a drawing in FeatureArt, `title` on the slide, `body` in the popup, `long` paragraphs on the detail page. `visual` is the id of a node in the project's diagram, highlighted in the story's flow preview. `illustration` is the id of a before/after drawing on the detail page. */
+export type Story = { id: string; icon?: string; title: Localized; body: Localized; long: Localized[]; visual?: string; illustration?: string };
 export type Stat = { value: string; label: Localized };
 /** `icon` is the id of a drawing in FeatureArt. */
 export type Feature = { icon: string; label: Localized };

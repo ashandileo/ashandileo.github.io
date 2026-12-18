@@ -219,3 +219,13 @@ test('prerendered homepage lists every article',{skip:!built&&'run npm run build
 test('every English copy key is translated in id',()=>{
   for (const l of ['id']) for (const k of Object.keys(original.copy.en)) assert.ok(original.copy[l][k],`copy.${l}.${k}`);
 });
+test('MapTrack feature stories have impact copy and illustrations',()=>{
+  const mt=original.projects.find(p=>p.slug==='maptrack');
+  for (const s of mt.stories) {
+    if (s.id==='joining') { assert.equal(s.illustration,undefined); continue; }
+    assert.equal(s.illustration,s.id,s.id);
+    assert.ok(s.long.length>=3,`${s.id} long`);
+    for (const p of s.long) assert.ok(isLoc(p),`${s.id} paragraph`);
+  }
+  assert.doesNotMatch(JSON.stringify(mt.stories),/\d+\s*(%|x\b| hours)/);
+});
