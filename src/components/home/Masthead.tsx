@@ -46,7 +46,6 @@ function ConnectionStatus() {
 const localeOptions: { value: LangPreference; label: string; lang?: string }[] = [
   { value: 'en', label: 'English', lang: 'en' },
   { value: 'id', label: 'Bahasa Indonesia', lang: 'id' },
-  { value: 'zh', label: '简体中文', lang: 'zh-Hans' },
 ];
 
 function LanguagePicker() {
@@ -55,7 +54,7 @@ function LanguagePicker() {
   const picker = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const items = useRef<(HTMLButtonElement | null)[]>([]);
-  const order: LangPreference[] = ['auto', 'en', 'id', 'zh'];
+  const order: LangPreference[] = ['auto', 'en', 'id'];
 
   const close = (restore = false) => {
     setOpen(false);

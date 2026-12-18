@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Order matters: translated arrays in content/site.json follow this order.
-export const locales = ['en','id','zh'];
+export const locales = ['en','id'];
 
 // Drawings in src/components/slides/FeatureArt.tsx.
 const icons = ['pos','qris','report','offline','badge','tea','shield','growth','laptop','map'];
@@ -74,7 +74,7 @@ export function validate(site) {
         item.contributions.forEach((value,j)=>text(value,`${key}.contributions[${j}]`));
         const hex = (value,k) => { if (typeof value !== 'string' || !/^#[0-9a-f]{6}$/i.test(value)) fail(k,'use a six-digit hex color'); };
         const loc = (value,k) => {
-          if (!Array.isArray(value) || value.length < 1 || value.length > 3) fail(k,`must be 1–3 strings in ${locales.join(', ')} order (English only is fine)`);
+          if (!Array.isArray(value) || value.length < 1 || value.length > 2) fail(k,`must be 1–2 strings in ${locales.join(', ')} order (English only is fine)`);
           value.forEach((v,n)=>text(v,`${k}[${n}]`));
         };
         if (item.featured !== undefined && typeof item.featured !== 'boolean') fail(`${key}.featured`,'must be true or false');

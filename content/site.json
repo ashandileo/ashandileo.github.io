@@ -89,42 +89,6 @@
       "downloadCv": "Unduh CV ↓",
       "loadingRole": "Desain & pengembangan",
       "loadingDetail": "Tempat bereksperimen dengan loading state dan umpan balik antarmuka."
-    },
-    "zh": {
-      "role": "产品工程师 · 雅加达",
-      "introOpenTo": "寻找全栈 / 产品工程师职位，远程或雅加达",
-      "introOne": "你好，我是 Ashandi 👋 一名来自雅加达的软件产品工程师，六年来为印度尼西亚和澳大利亚的客户开发 Web 与移动产品，涵盖 HR 平台、车队追踪、现场作业、教育、电商和餐饮点单。",
-      "introTwo": "目前我在 {company:zeroone} 为客户产品做全栈开发，例如 Teazzi：用 Go 构建后端，用 TanStack Start 构建前端。在此之前，我在 {company:maptrack} 帮助外勤团队实现无纸化。",
-      "introThree": "我也在寻找新的机会，尤其是小团队中真正交付产品的全栈或产品工程师职位，远程或在雅加达均可。",
-      "letsTalk": "聊一聊 ↗",
-      "openNotes": "设计背后",
-      "workHeading": "为使用而打造",
-      "workAside": "独立作品",
-      "writingHeading": "文章",
-      "writingIntro": "发布在 Medium 上的精选文章。",
-      "allWriting": "全部文章 ↗",
-      "shelfHint": "选一本封面，凑近看看。",
-      "linkedinHistory": "在 LinkedIn 查看更多 ↗",
-      "viewCv": "查看简历 ↗",
-      "contactHeading": "有想法要实现吗？",
-      "contactCopy": "如果你正在打造一款产品，并且在意它在真实使用中是否经得起考验，我很乐意听听。",
-      "rotateHint": "拖动旋转",
-      "readArticle": "在 Medium 上阅读 ↗",
-      "notePortrait": "01 / 你好\n我是 Ashandi，常驻雅加达。",
-      "noteType": "02 / 阅读的空间\n安静的单栏排版，让作品自己说话。",
-      "noteWork": "03 / 业余项目\n从想法到上线的独立产品。",
-      "noteShelf": "04 / 凑近看看\n拿起封面，转一转，或者读读文章。",
-      "noteContact": "05 / 从这里开始\n好的产品始于一次对话。",
-      "loadingRole": "设计与开发",
-      "loadingDetail": "用来试验加载状态和界面反馈的地方。",
-      "experienceHeading": "我的历程",
-      "experienceAside": "2020 — 至今",
-      "experienceIntro": "六年来为印度尼西亚和澳大利亚的客户开发生产环境的 Web 和移动产品，覆盖 HR、车队追踪、教育和电商领域，从实习生成长为全栈产品工程师。",
-      "demoNotice": "Ashandi Leonadi 的独立项目。",
-      "skillsHeading": "把业务需求变成应用",
-      "seeStory": "查看故事 →",
-      "downloadCv": "下载简历 ↓",
-      "introNowBadge": "现就职于 Zero One Group"
     }
   },
   "projects": [
@@ -385,16 +349,14 @@
           "value": "500+",
           "label": [
             "orders a day",
-            "pesanan per hari",
-            "每日订单"
+            "pesanan per hari"
           ]
         },
         {
           "value": "8",
           "label": [
             "outlets live",
-            "outlet live",
-            "家门店上线"
+            "outlet live"
           ]
         }
       ],
@@ -403,16 +365,14 @@
           "icon": "pos",
           "label": [
             "Orders go straight into Moka POS",
-            "Pesanan langsung masuk ke Moka POS",
-            "订单直接进入 Moka POS"
+            "Pesanan langsung masuk ke Moka POS"
           ]
         },
         {
           "icon": "qris",
           "label": [
             "QRIS checkout and live order tracking",
-            "QRIS checkout dan lacak pesanan langsung",
-            "QRIS 结账与实时订单跟踪"
+            "QRIS checkout dan lacak pesanan langsung"
           ]
         }
       ]
@@ -435,8 +395,7 @@
       },
       "description": [
         "Helping field teams track assets and file reports without paperwork or reliable signal.",
-        "Membantu tim lapangan melacak aset dan membuat laporan tanpa kertas dan tanpa bergantung pada sinyal.",
-        "帮助外勤团队在没有纸质文件、也不依赖稳定信号的情况下追踪资产、提交报告。"
+        "Membantu tim lapangan melacak aset dan membuat laporan tanpa kertas dan tanpa bergantung pada sinyal."
       ],
       "oneLiner": [
         "From 2024 to 2026 I freelanced for MapTrack, an Australian field-service software company, as a Software Product Engineer working with the founder and a small remote team. Field teams there tracked assets and filed reports without paperwork or reliable signal, so I built AI-generated PDF reports with OpenAI, an offline-first data layer, and an interactive asset map.",
@@ -450,18 +409,15 @@
           "items": [
             [
               "Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams.",
-              "Membangun sistem pembuatan PDF berbasis OpenAI yang mengubah definisi form kustom menjadi laporan siap cetak, menggantikan langkah persiapan manual bagi tim lapangan.",
-              "构建了基于 OpenAI 的 PDF 生成系统，把自定义表单定义转换成可直接打印的报告，取代了外勤团队的手动准备步骤。"
+              "Membangun sistem pembuatan PDF berbasis OpenAI yang mengubah definisi form kustom menjadi laporan siap cetak, menggantikan langkah persiapan manual bagi tim lapangan."
             ],
             [
               "Rebuilt the data layer on TanStack DB for offline-first use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.",
-              "Membangun ulang data layer dengan TanStack DB untuk penggunaan offline-first, sehingga kru lapangan tetap bisa mencatat di area bersinyal lemah dan sinkron otomatis saat koneksi kembali.",
-              "基于 TanStack DB 重建数据层以支持离线优先，让外勤人员在信号弱的地区也能继续记录，并在恢复连接后自动同步。"
+              "Membangun ulang data layer dengan TanStack DB untuk penggunaan offline-first, sehingga kru lapangan tetap bisa mencatat di area bersinyal lemah dan sinkron otomatis saat koneksi kembali."
             ],
             [
               "Built an interactive asset map with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables.",
-              "Membangun peta aset interaktif dengan penanganan marker bertumpuk, filter berlapis, dan detail drawer, sehingga dispatcher bisa memeriksa kendaraan langsung dari peta tanpa mencocokkan tabel.",
-              "构建了交互式资产地图，支持标记碰撞处理、多层筛选和详情抽屉，让调度员直接在地图上查看车辆，而不必对照表格。"
+              "Membangun peta aset interaktif dengan penanganan marker bertumpuk, filter berlapis, dan detail drawer, sehingga dispatcher bisa memeriksa kendaraan langsung dari peta tanpa mencocokkan tabel."
             ]
           ]
         }
@@ -565,16 +521,14 @@
           "value": "300+",
           "label": [
             "field workers",
-            "pekerja lapangan",
-            "名外勤人员"
+            "pekerja lapangan"
           ]
         },
         {
           "value": "70%",
           "label": [
             "less time on reports",
-            "lebih cepat bikin laporan",
-            "报告时间减少"
+            "lebih cepat bikin laporan"
           ]
         }
       ],
@@ -583,16 +537,14 @@
           "icon": "report",
           "label": [
             "AI-generated PDF reports",
-            "Laporan PDF otomatis dengan AI",
-            "AI 生成 PDF 报告"
+            "Laporan PDF otomatis dengan AI"
           ]
         },
         {
           "icon": "offline",
           "label": [
             "Works offline, syncs when back online",
-            "Jalan offline, sinkron saat online",
-            "离线可用，联网后同步"
+            "Jalan offline, sinkron saat online"
           ]
         }
       ]
@@ -697,8 +649,7 @@
       "url": "https://medium.com/@ashandileonadi/i-was-vibe-coding-an-auth-feature-and-ended-up-learning-usesyncexternalstore-c04346929568",
       "description": [
         "A React hook I’d never used, a small re-render experiment, and the question of whether we still need Zustand or Redux.",
-        "Hook React yang belum pernah saya pakai, eksperimen kecil soal re-render, dan pertanyaan apakah kita masih butuh Zustand atau Redux.",
-        "一个我从没用过的 React Hook、一个关于重新渲染的小实验，以及我们是否还需要 Zustand 或 Redux 的问题。"
+        "Hook React yang belum pernah saya pakai, eksperimen kecil soal re-render, dan pertanyaan apakah kita masih butuh Zustand atau Redux."
       ]
     },
     {
@@ -718,8 +669,7 @@
       "url": "https://medium.com/@ashandileonadi",
       "description": [
         "How a paid order travels from a phone to an outlet cashier, and what happens when the POS is down.",
-        "Bagaimana pesanan yang sudah dibayar berjalan dari HP ke kasir outlet, dan apa yang terjadi saat POS sedang mati.",
-        "一笔已付款订单如何从手机到达门店收银台，以及 POS 宕机时会发生什么。"
+        "Bagaimana pesanan yang sudah dibayar berjalan dari HP ke kasir outlet, dan apa yang terjadi saat POS sedang mati."
       ]
     },
     {
@@ -739,8 +689,7 @@
       "url": "https://medium.com/@ashandileonadi",
       "description": [
         "Lessons from an offline-first data layer for field teams in remote Australia.",
-        "Pelajaran dari data layer offline-first untuk tim lapangan di pelosok Australia.",
-        "为澳大利亚偏远地区外勤团队打造离线优先数据层的经验。"
+        "Pelajaran dari data layer offline-first untuk tim lapangan di pelosok Australia."
       ]
     }
   ],
@@ -766,38 +715,31 @@
       "highlights": [
         [
           "Work fullstack on Teazzi alongside the product manager and designer, building the backend in Go and the frontend in TanStack Start.",
-          "Bekerja fullstack di Teazzi bersama product manager dan designer, membangun backend dengan Go dan frontend dengan TanStack Start.",
-          "与产品经理和设计师一起在 Teazzi 上做全栈开发，用 Go 构建后端，用 TanStack Start 构建前端。"
+          "Bekerja fullstack di Teazzi bersama product manager dan designer, membangun backend dengan Go dan frontend dengan TanStack Start."
         ],
         [
           "Built the Moka POS integration in Go, syncing orders, payments and refunds between Teazzi and the point-of-sale system.",
-          "Membangun integrasi Moka POS dengan Go, menyinkronkan pesanan, pembayaran, dan refund antara Teazzi dan sistem point-of-sale.",
-          "用 Go 构建 Moka POS 集成，在 Teazzi 与收银系统之间同步订单、支付和退款。"
+          "Membangun integrasi Moka POS dengan Go, menyinkronkan pesanan, pembayaran, dan refund antara Teazzi dan sistem point-of-sale."
         ],
         [
           "Own the Teazzi back office end to end, covering order management, customer records, voucher creation and refund handling for the operations team.",
-          "Memegang back office Teazzi dari ujung ke ujung, mencakup manajemen pesanan, data pelanggan, pembuatan voucher, dan penanganan refund untuk tim operasional.",
-          "端到端负责 Teazzi 后台管理系统，涵盖订单管理、客户档案、优惠券创建和退款处理，供运营团队使用。"
+          "Memegang back office Teazzi dari ujung ke ujung, mencakup manajemen pesanan, data pelanggan, pembuatan voucher, dan penanganan refund untuk tim operasional."
         ],
         [
           "Build customer-facing flows in the Teazzi user app, from placing an order through QRIS checkout to live order status tracking.",
-          "Membangun alur pelanggan di aplikasi pengguna Teazzi, dari membuat pesanan, membayar lewat QRIS checkout, sampai melacak status pesanan secara langsung.",
-          "在 Teazzi 用户端应用中构建面向顾客的流程，从下单、通过 QRIS checkout 支付，到实时追踪订单状态。"
+          "Membangun alur pelanggan di aplikasi pengguna Teazzi, dari membuat pesanan, membayar lewat QRIS checkout, sampai melacak status pesanan secara langsung."
         ],
         [
           "Fixed security findings across several Sampoerna applications built on Angular, React.js and React Native, adapting each fix to its codebase instead of forcing one shared pattern.",
-          "Memperbaiki temuan keamanan di beberapa aplikasi Sampoerna yang dibangun dengan Angular, React.js, dan React Native, menyesuaikan setiap perbaikan dengan codebase-nya alih-alih memaksakan satu pola bersama.",
-          "修复了多个基于 Angular、React.js 和 React Native 的 Sampoerna 应用中的安全问题，让每个修复适配各自的代码库，而不是强行套用同一种模式。"
+          "Memperbaiki temuan keamanan di beberapa aplikasi Sampoerna yang dibangun dengan Angular, React.js, dan React Native, menyesuaikan setiap perbaikan dengan codebase-nya alih-alih memaksakan satu pola bersama."
         ],
         [
           "Wrote Gherkin scenarios and collected test evidence with QA on the Sampoerna engagement, so every fix was verified and auditable instead of merged on trust.",
-          "Menulis skenario Gherkin dan mengumpulkan bukti pengujian bersama QA di proyek Sampoerna, sehingga setiap perbaikan terverifikasi dan bisa diaudit, bukan di-merge hanya atas dasar kepercayaan.",
-          "在 Sampoerna 项目中与 QA 一起编写 Gherkin 场景并收集测试证据，确保每个修复都经过验证、可审计，而不是凭信任合并。"
+          "Menulis skenario Gherkin dan mengumpulkan bukti pengujian bersama QA di proyek Sampoerna, sehingga setiap perbaikan terverifikasi dan bisa diaudit, bukan di-merge hanya atas dasar kepercayaan."
         ],
         [
           "Review teammates' pull requests against each ticket's requirements and the codebase's existing conventions, and run product reviews on finished features before release.",
-          "Me-review pull request rekan tim berdasarkan requirement setiap tiket dan konvensi codebase yang sudah ada, serta menjalankan product review untuk fitur yang selesai sebelum rilis.",
-          "根据每个工单的需求和代码库现有规范评审同事的 Pull Request，并在发布前对完成的功能进行产品评审。"
+          "Me-review pull request rekan tim berdasarkan requirement setiap tiket dan konvensi codebase yang sudah ada, serta menjalankan product review untuk fitur yang selesai sebelum rilis."
         ]
       ],
       "stack": [
@@ -821,18 +763,15 @@
       "highlights": [
         [
           "Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams.",
-          "Membangun sistem pembuatan PDF berbasis OpenAI yang mengubah definisi form kustom menjadi laporan siap cetak, menggantikan langkah persiapan manual bagi tim lapangan.",
-          "构建了基于 OpenAI 的 PDF 生成系统，把自定义表单定义转换成可直接打印的报告，取代了外勤团队的手动准备步骤。"
+          "Membangun sistem pembuatan PDF berbasis OpenAI yang mengubah definisi form kustom menjadi laporan siap cetak, menggantikan langkah persiapan manual bagi tim lapangan."
         ],
         [
           "Rebuilt the data layer on TanStack DB for offline-first use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.",
-          "Membangun ulang data layer dengan TanStack DB untuk penggunaan offline-first, sehingga kru lapangan tetap bisa mencatat di area bersinyal lemah dan sinkron otomatis saat koneksi kembali.",
-          "基于 TanStack DB 重建数据层以支持离线优先，让外勤人员在信号弱的地区也能继续记录，并在恢复连接后自动同步。"
+          "Membangun ulang data layer dengan TanStack DB untuk penggunaan offline-first, sehingga kru lapangan tetap bisa mencatat di area bersinyal lemah dan sinkron otomatis saat koneksi kembali."
         ],
         [
           "Built an interactive asset map with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables.",
-          "Membangun peta aset interaktif dengan penanganan marker bertumpuk, filter berlapis, dan detail drawer, sehingga dispatcher bisa memeriksa kendaraan langsung dari peta tanpa mencocokkan tabel.",
-          "构建了交互式资产地图，支持标记碰撞处理、多层筛选和详情抽屉，让调度员直接在地图上查看车辆，而不必对照表格。"
+          "Membangun peta aset interaktif dengan penanganan marker bertumpuk, filter berlapis, dan detail drawer, sehingga dispatcher bisa memeriksa kendaraan langsung dari peta tanpa mencocokkan tabel."
         ]
       ],
       "stack": [
@@ -844,16 +783,14 @@
       "recommendation": {
         "quote": [
           "Ashandi Leonadi is one of the best feature engineers I've worked with, and I'd take him back on my team in a heartbeat. He's the engineer I hand the things I can't afford to get wrong.",
-          "Ashandi Leonadi adalah salah satu feature engineer terbaik yang pernah bekerja dengan saya, dan saya akan langsung menerimanya kembali di tim saya. Dialah engineer yang saya percayai untuk hal-hal yang tidak boleh salah.",
-          "Ashandi Leonadi 是我共事过的最优秀的功能工程师之一，我会毫不犹豫地让他重回我的团队。凡是绝不能出错的事，我都交给他。"
+          "Ashandi Leonadi adalah salah satu feature engineer terbaik yang pernah bekerja dengan saya, dan saya akan langsung menerimanya kembali di tim saya. Dialah engineer yang saya percayai untuk hal-hal yang tidak boleh salah."
         ],
         "author": "Alex",
         "title": "Head of Product & Technology, MapTrack",
         "letter": "/assets/documents/maptrack-recommendation.png",
         "letterLabel": [
           "Read the letter of recommendation ↗",
-          "Baca surat rekomendasi ↗",
-          "阅读推荐信 ↗"
+          "Baca surat rekomendasi ↗"
         ]
       },
       "companyId": "maptrack"
@@ -869,38 +806,31 @@
       "highlights": [
         [
           "Built web and mobile interfaces for both Happy5 products, Happy5 Performance and Happy5 Culture, translating Figma designs into pixel-accurate, responsive React.js and Tailwind CSS screens.",
-          "Membangun antarmuka web dan mobile untuk kedua produk Happy5, Happy5 Performance dan Happy5 Culture, menerjemahkan desain Figma menjadi layar React.js dan Tailwind CSS yang responsif dan presisi.",
-          "为 Happy5 的两款产品 Happy5 Performance 和 Happy5 Culture 构建 Web 与移动端界面，把 Figma 设计还原为像素级精确、响应式的 React.js 和 Tailwind CSS 页面。"
+          "Membangun antarmuka web dan mobile untuk kedua produk Happy5, Happy5 Performance dan Happy5 Culture, menerjemahkan desain Figma menjadi layar React.js dan Tailwind CSS yang responsif dan presisi."
         ],
         [
           "Led frontend code reviews and mentored intern engineers, setting the review conventions and onboarding path for people new to the codebase.",
-          "Memimpin code review frontend dan membimbing intern engineer, menetapkan konvensi review dan jalur onboarding bagi orang yang baru mengenal codebase.",
-          "主导前端代码评审并指导实习工程师，为刚接触代码库的人制定评审规范和入职路径。"
+          "Memimpin code review frontend dan membimbing intern engineer, menetapkan konvensi review dan jalur onboarding bagi orang yang baru mengenal codebase."
         ],
         [
           "Migrated legacy JavaScript modules to TypeScript incrementally, so type safety landed across the product without pausing feature delivery.",
-          "Memigrasikan modul JavaScript lama ke TypeScript secara bertahap, sehingga type safety hadir di seluruh produk tanpa menghentikan pengembangan fitur.",
-          "逐步把旧的 JavaScript 模块迁移到 TypeScript，在不暂停功能交付的情况下让整个产品具备类型安全。"
+          "Memigrasikan modul JavaScript lama ke TypeScript secara bertahap, sehingga type safety hadir di seluruh produk tanpa menghentikan pengembangan fitur."
         ],
         [
           "Built and documented a reusable component library in Storybook, giving design and engineering one source of truth for shared UI.",
-          "Membangun dan mendokumentasikan component library yang reusable di Storybook, memberi tim desain dan engineering satu sumber kebenaran untuk UI bersama.",
-          "在 Storybook 中构建可复用组件库并编写文档，为设计和工程团队提供共享 UI 的单一事实来源。"
+          "Membangun dan mendokumentasikan component library yang reusable di Storybook, memberi tim desain dan engineering satu sumber kebenaran untuk UI bersama."
         ],
         [
           "Introduced end-to-end testing with Cypress across the critical HR flows, moving regression detection from production reports into CI.",
-          "Memperkenalkan end-to-end testing dengan Cypress di alur HR yang krusial, memindahkan deteksi regresi dari laporan production ke CI.",
-          "在关键 HR 流程中引入 Cypress 端到端测试，把回归问题的发现从线上反馈前移到 CI。"
+          "Memperkenalkan end-to-end testing dengan Cypress di alur HR yang krusial, memindahkan deteksi regresi dari laporan production ke CI."
         ],
         [
           "Shipped the Culture mobile app in React Native with Tailwind CSS, keeping one design system across iOS and Android from a single codebase.",
-          "Merilis aplikasi mobile Culture dengan React Native dan Tailwind CSS, menjaga satu design system di iOS dan Android dari satu codebase.",
-          "用 React Native 和 Tailwind CSS 上线 Culture 移动应用，以单一代码库在 iOS 和 Android 上保持同一套设计系统。"
+          "Merilis aplikasi mobile Culture dengan React Native dan Tailwind CSS, menjaga satu design system di iOS dan Android dari satu codebase."
         ],
         [
           "Owned the Amplitude analytics integration, instrumenting feature events so product decisions rested on usage data rather than assumption.",
-          "Memegang integrasi analytics Amplitude, memasang event fitur agar keputusan produk berdasar data pemakaian, bukan asumsi.",
-          "负责 Amplitude 数据分析集成，为功能埋点，让产品决策基于使用数据而非猜测。"
+          "Memegang integrasi analytics Amplitude, memasang event fitur agar keputusan produk berdasar data pemakaian, bukan asumsi."
         ]
       ],
       "stack": [
@@ -922,13 +852,11 @@
       "highlights": [
         [
           "Built PDF export of formal performance review results in Happy5 Performance with @react-pdf/renderer, removing a manual copy-and-format step from every review cycle.",
-          "Membangun ekspor PDF hasil review kinerja formal di Happy5 Performance dengan @react-pdf/renderer, menghapus langkah salin-dan-format manual di setiap siklus review.",
-          "使用 @react-pdf/renderer 在 Happy5 Performance 中实现正式绩效评估结果的 PDF 导出，省去了每个评估周期中手动复制和排版的步骤。"
+          "Membangun ekspor PDF hasil review kinerja formal di Happy5 Performance dengan @react-pdf/renderer, menghapus langkah salin-dan-format manual di setiap siklus review."
         ],
         [
           "Wrote Cypress end-to-end tests and fixed bugs ahead of release; converted to a full-time frontend role at the end of the internship.",
-          "Menulis end-to-end test Cypress dan memperbaiki bug sebelum rilis; diangkat menjadi frontend engineer full-time di akhir masa magang.",
-          "编写 Cypress 端到端测试并在发布前修复缺陷；实习结束时转为全职前端岗位。"
+          "Menulis end-to-end test Cypress dan memperbaiki bug sebelum rilis; diangkat menjadi frontend engineer full-time di akhir masa magang."
         ]
       ],
       "stack": [
@@ -949,18 +877,15 @@
       "highlights": [
         [
           "ITHO Indostock: rebuilt legacy pages in Next.js.",
-          "ITHO Indostock: membangun ulang halaman lama dengan Next.js.",
-          "ITHO Indostock：用 Next.js 重建旧页面。"
+          "ITHO Indostock: membangun ulang halaman lama dengan Next.js."
         ],
         [
           "Rakamin Academy: built React components with React Query.",
-          "Rakamin Academy: membangun komponen React dengan React Query.",
-          "Rakamin Academy：使用 React Query 构建 React 组件。"
+          "Rakamin Academy: membangun komponen React dengan React Query."
         ],
         [
           "Kodegiri: revamped the VRMS web app with a TypeScript migration.",
-          "Kodegiri: merombak aplikasi web VRMS sekaligus migrasi ke TypeScript.",
-          "Kodegiri：改版 VRMS Web 应用，并迁移到 TypeScript。"
+          "Kodegiri: merombak aplikasi web VRMS sekaligus migrasi ke TypeScript."
         ]
       ],
       "stack": [
@@ -1003,8 +928,7 @@
       "value": "🇮🇩 🇦🇺",
       "label": [
         "clients in 2 countries",
-        "klien di 2 negara",
-        "两个国家的客户"
+        "klien di 2 negara"
       ]
     }
   ],
@@ -1013,72 +937,60 @@
       "id": "orders",
       "title": [
         "Orders and the till don't match",
-        "Pesanan dan kasir tidak sinkron",
-        "订单和收银对不上"
+        "Pesanan dan kasir tidak sinkron"
       ],
       "line": [
         "I connected the app to Moka POS, so orders, payments and refunds stay in sync.",
-        "Saya hubungkan aplikasi ke Moka POS, jadi pesanan, pembayaran, dan refund tetap sinkron.",
-        "我把应用接入 Moka POS，让订单、支付和退款保持同步。"
+        "Saya hubungkan aplikasi ke Moka POS, jadi pesanan, pembayaran, dan refund tetap sinkron."
       ],
       "context": [
         "Teazzi · F&B ordering",
-        "Teazzi · Pemesanan F&B",
-        "Teazzi · 餐饮点单"
+        "Teazzi · Pemesanan F&B"
       ]
     },
     {
       "id": "operations",
       "title": [
         "Operations needs one place to work",
-        "Operasional butuh satu tempat",
-        "运营团队需要统一的工作台"
+        "Operasional butuh satu tempat"
       ],
       "line": [
         "I built a back office for orders, customers, vouchers and refunds.",
-        "Saya bangun back office untuk pesanan, pelanggan, voucher, dan refund.",
-        "我搭建了管理订单、客户、优惠券和退款的后台。"
+        "Saya bangun back office untuk pesanan, pelanggan, voucher, dan refund."
       ],
       "context": [
         "Teazzi · Back office",
-        "Teazzi · Back office",
-        "Teazzi · 管理后台"
+        "Teazzi · Back office"
       ]
     },
     {
       "id": "field",
       "title": [
         "Field crews lose signal",
-        "Kru lapangan kehilangan sinyal",
-        "外勤人员经常没有信号"
+        "Kru lapangan kehilangan sinyal"
       ],
       "line": [
         "I made the app work offline, then sync by itself once they reconnect.",
-        "Saya buat aplikasinya jalan offline, lalu sinkron sendiri saat online lagi.",
-        "我让应用可以离线使用，恢复连接后自动同步。"
+        "Saya buat aplikasinya jalan offline, lalu sinkron sendiri saat online lagi."
       ],
       "context": [
         "MapTrack · Asset tracking",
-        "MapTrack · Pelacakan aset",
-        "MapTrack · 资产追踪"
+        "MapTrack · Pelacakan aset"
       ]
     },
     {
       "id": "reports",
       "title": [
         "Reports are prepared by hand",
-        "Laporan masih disiapkan manual",
-        "报告还靠手工准备"
+        "Laporan masih disiapkan manual"
       ],
       "line": [
         "I used AI to turn custom forms into print-ready PDF reports.",
-        "Saya pakai AI untuk mengubah form kustom jadi laporan PDF siap cetak.",
-        "我用 AI 把自定义表单变成可直接打印的 PDF 报告。"
+        "Saya pakai AI untuk mengubah form kustom jadi laporan PDF siap cetak."
       ],
       "context": [
         "MapTrack · AI reports",
-        "MapTrack · Laporan AI",
-        "MapTrack · AI 报告"
+        "MapTrack · Laporan AI"
       ]
     }
   ]

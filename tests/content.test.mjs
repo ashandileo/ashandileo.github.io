@@ -162,7 +162,7 @@ test('mockup registry covers known slugs only, so unknown slugs fall back to sin
   for (const key of keys) assert.ok(original.projects.some(p=>p.slug===key),`${key} is a project slug`);
 });
 
-const isLoc = v => Array.isArray(v) && v.length === 3 && v.every(s => typeof s === 'string' && s.trim());
+const isLoc = v => Array.isArray(v) && v.length === 2 && v.every(s => typeof s === 'string' && s.trim());
 test('no placeholder dots remain',()=>{
   assert.doesNotMatch(fs.readFileSync(path.join(root,'content/site.json'),'utf8'),/\.{3,}/);
 });
@@ -176,10 +176,10 @@ test('stats, skills and project tiles are complete',()=>{
     for (const s of p.stats) assert.ok(isLoc(s.label));
     for (const f of p.features) { assert.match(f.icon,/^(pos|qris|report|offline)$/); assert.ok(isLoc(f.label)); }
   }
-  for (const k of ['skillsHeading','seeStory','downloadCv']) for (const l of ['en','id','zh']) assert.ok(original.copy[l][k],`copy.${l}.${k}`);
+  for (const k of ['skillsHeading','seeStory','downloadCv']) for (const l of ['en','id']) assert.ok(original.copy[l][k],`copy.${l}.${k}`);
 });
-test('validator rejects a missing zh skill line',()=>{
-  const clone=structuredClone(original); clone.skills[0].line=['a','b'];
+test('validator rejects a missing id skill line',()=>{
+  const clone=structuredClone(original); clone.skills[0].line=['a'];
   assert.throws(()=>validate(clone),/skills\[0\]\.line/);
 });
 test('articles: at least three',()=>{ assert.ok(original.articles.length>=3); });
@@ -187,6 +187,6 @@ test('prerendered homepage lists every article',{skip:!built&&'run npm run build
   const text=fs.readFileSync(path.join(dist,'index.html'),'utf8').replace(/&#(39|x27);/g,"'").replace(/&amp;/g,'&');
   for (const a of original.articles) assert.ok(text.includes(a.title),a.title);
 });
-test('every English copy key is translated in id and zh',()=>{
-  for (const l of ['id','zh']) for (const k of Object.keys(original.copy.en)) assert.ok(original.copy[l][k],`copy.${l}.${k}`);
+test('every English copy key is translated in id',()=>{
+  for (const l of ['id']) for (const k of Object.keys(original.copy.en)) assert.ok(original.copy[l][k],`copy.${l}.${k}`);
 });

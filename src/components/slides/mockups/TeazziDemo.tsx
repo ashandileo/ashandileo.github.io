@@ -9,21 +9,21 @@ type Text = Record<Lang, string>;
 type Screen = CustomerScreen | AdminScreen;
 
 const groups: { id: 'customer' | 'admin'; label: Text; items: { id: Screen; label: Text; hidden?: true }[] }[] = [
-  { id: 'customer', label: { en: 'Customer app', id: 'Aplikasi pelanggan', zh: '顾客应用' }, items: [
-    { id: 'login', label: { en: 'WhatsApp login', id: 'Login WhatsApp', zh: 'WhatsApp 登录' }, hidden: true },
-    { id: 'outlet', label: { en: 'Pick an outlet', id: 'Pilih outlet', zh: '选择门店' }, hidden: true },
-    { id: 'menu', label: { en: 'Menu', id: 'Menu', zh: '菜单' } },
-    { id: 'payment', label: { en: 'QR payment', id: 'Bayar QR', zh: '扫码支付' } },
-    { id: 'tracking', label: { en: 'Order tracking', id: 'Lacak pesanan', zh: '订单跟踪' } },
-    { id: 'profile', label: { en: 'Profile & stamps', id: 'Profil & stempel', zh: '个人与集章' } },
+  { id: 'customer', label: { en: 'Customer app', id: 'Aplikasi pelanggan' }, items: [
+    { id: 'login', label: { en: 'WhatsApp login', id: 'Login WhatsApp' }, hidden: true },
+    { id: 'outlet', label: { en: 'Pick an outlet', id: 'Pilih outlet' }, hidden: true },
+    { id: 'menu', label: { en: 'Menu', id: 'Menu' } },
+    { id: 'payment', label: { en: 'QR payment', id: 'Bayar QR' } },
+    { id: 'tracking', label: { en: 'Order tracking', id: 'Lacak pesanan' } },
+    { id: 'profile', label: { en: 'Profile & stamps', id: 'Profil & stempel' } },
   ] },
-  { id: 'admin', label: { en: 'Back office', id: 'Back office', zh: '后台' }, items: [
-    { id: 'orders', label: { en: 'Orders', id: 'Pesanan', zh: '订单' } },
-    { id: 'customers', label: { en: 'Customers', id: 'Pelanggan', zh: '顾客' }, hidden: true },
-    { id: 'outlets', label: { en: 'Outlets', id: 'Outlet', zh: '门店' }, hidden: true },
-    { id: 'banners', label: { en: 'Banners', id: 'Banner', zh: '横幅' }, hidden: true },
-    { id: 'vouchers', label: { en: 'Vouchers', id: 'Voucher', zh: '优惠券' } },
-    { id: 'loyalty', label: { en: 'Loyalty tiers', id: 'Tier loyalty', zh: '会员等级' } },
+  { id: 'admin', label: { en: 'Back office', id: 'Back office' }, items: [
+    { id: 'orders', label: { en: 'Orders', id: 'Pesanan' } },
+    { id: 'customers', label: { en: 'Customers', id: 'Pelanggan' }, hidden: true },
+    { id: 'outlets', label: { en: 'Outlets', id: 'Outlet' }, hidden: true },
+    { id: 'banners', label: { en: 'Banners', id: 'Banner' }, hidden: true },
+    { id: 'vouchers', label: { en: 'Vouchers', id: 'Voucher' } },
+    { id: 'loyalty', label: { en: 'Loyalty tiers', id: 'Tier loyalty' } },
   ] },
 ];
 const isCustomer = (screen: Screen): screen is CustomerScreen => screen in customerScreens;

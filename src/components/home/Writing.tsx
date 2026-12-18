@@ -364,7 +364,7 @@ export function BookDialog() {
             <h2 id="dialog-title" lang="en">{book?.title}</h2>
             <p id="dialog-description">{book && description(book)}</p>
             <span className="byline" id="dialog-byline">
-              {book && `${site.profile.name} · ${date(book)} · ${book.readTime}${lang === 'zh' ? '' : ' '}${ui.minutesRead}`}
+              {book && `${site.profile.name} · ${date(book)} · ${book.readTime} ${ui.minutesRead}`}
             </span>
             <a className="read-article selection-control" id="dialog-read" href={book ? articleURL(book) : site.profile.writingUrl} target="_blank" rel="noreferrer">
               <ActionContent html={t('readArticle')} />

@@ -6,7 +6,7 @@ import { useIdle, useTap, type Tap } from './teazzi/useAutoplay';
 
 type Text = Record<Lang, string>;
 
-const menuLabel: Text = { en: 'The parts I built', id: 'Bagian yang saya bangun', zh: '我负责开发的部分' };
+const menuLabel: Text = { en: 'The parts I built', id: 'Bagian yang saya bangun' };
 
 type Asset = { no: number; name: string; category: string; tag: string; person: string; site: string; status: string; x: number; y: number };
 const assets: Asset[] = [
@@ -221,10 +221,10 @@ const PdfScreen = () => {
 };
 
 const features: { id: string; label: Text; hint: Text; Screen: ComponentType }[] = [
-  { id: 'map', Screen: MapScreen, label: { en: '1. Find the asset', id: '1. Cari aset', zh: '1. 找到资产' }, hint: { en: 'Search the map', id: 'Cari di peta', zh: '在地图上搜索' } },
-  { id: 'form', Screen: FormScreen, label: { en: '2. Inspect it', id: '2. Inspeksi', zh: '2. 检查' }, hint: { en: 'Paper form to fields with AI', id: 'Form kertas jadi field lewat AI', zh: 'AI 将纸质表单转为字段' } },
-  { id: 'offline', Screen: OfflineScreen, label: { en: '3. Save offline', id: '3. Simpan offline', zh: '3. 离线保存' }, hint: { en: 'No signal, syncs later', id: 'Tanpa sinyal, sinkron nanti', zh: '无信号，稍后同步' } },
-  { id: 'report', Screen: PdfScreen, label: { en: '4. Get the report', id: '4. Dapat laporan', zh: '4. 生成报告' }, hint: { en: 'The record becomes a PDF', id: 'Catatan jadi PDF', zh: '记录生成 PDF' } },
+  { id: 'map', Screen: MapScreen, label: { en: '1. Find the asset', id: '1. Cari aset' }, hint: { en: 'Search the map', id: 'Cari di peta' } },
+  { id: 'form', Screen: FormScreen, label: { en: '2. Inspect it', id: '2. Inspeksi' }, hint: { en: 'Paper form to fields with AI', id: 'Form kertas jadi field lewat AI' } },
+  { id: 'offline', Screen: OfflineScreen, label: { en: '3. Save offline', id: '3. Simpan offline' }, hint: { en: 'No signal, syncs later', id: 'Tanpa sinyal, sinkron nanti' } },
+  { id: 'report', Screen: PdfScreen, label: { en: '4. Get the report', id: '4. Dapat laporan' }, hint: { en: 'The record becomes a PDF', id: 'Catatan jadi PDF' } },
 ];
 
 /** What autoplay taps on each screen; the last tap on each is the button that leads to the next step.

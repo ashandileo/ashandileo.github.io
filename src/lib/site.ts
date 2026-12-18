@@ -2,7 +2,7 @@ import raw from '../../content/site.json';
 import type { Lang } from './i18n';
 
 // Same order as `locales` in scripts/validate.mjs; translated arrays follow it.
-export const locales = ['en', 'id', 'zh'] as const;
+export const locales = ['en', 'id'] as const;
 
 export type Localized = string[];
 type Company = { name: string; logo: string; url?: string };
