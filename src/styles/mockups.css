@@ -217,7 +217,6 @@
 .ba-pin.is-on { width: .95rem; height: .95rem; background: var(--accent-2, #E07A3F); box-shadow: 0 0 0 .25rem color-mix(in srgb, var(--accent-2, #E07A3F) 25%, transparent); }
 .ba-drawer { width: 4rem; align-self: stretch; }
 .ba-tag-scan { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; }
-.ba-code { width: 2rem; height: 2rem; background: repeating-linear-gradient(90deg, var(--accent, #111827) 0 2px, transparent 2px 4px); }
 .ba-timeline { flex-direction: row; align-items: center; gap: .6rem; padding: .8rem; background-image: linear-gradient(#D1D5DB, #D1D5DB); background-size: calc(100% - 1.6rem) 2px; background-position: center; background-repeat: no-repeat; }
 .ba-timeline .ba-dot { background: var(--accent-3, #3B82F6); }
 .ba-timeline .ba-dot.is-on { background: var(--accent-2, #E07A3F); }
@@ -225,3 +224,19 @@
 .ba-form .ba-field { width: 100%; }
 .ba-shield { align-self: center; font-size: 1.6rem; color: var(--accent-2, #E07A3F); }
 @media (max-width: 600px) { .ba { grid-template-columns: 1fr; } }
+.ba-stage { position: relative; }
+.ba-cursor { position: absolute; left: 0; top: 0; z-index: 2; opacity: 0; pointer-events: none; fill: #6B7280; stroke: #fff; stroke-width: 1; overflow: visible; }
+.ba-after .ba-cursor { fill: var(--accent-2, #E07A3F); }
+.ba-pin, .ba-bar { transform-origin: left center; }
+.ba-before .ba-form .ba-field { background: radial-gradient(circle, #6B7280 .12rem, transparent .13rem) 0 50% / .45rem .9rem repeat-x; background-size: 0% 100%; }
+.ba-check, .ba-dot, .ba-pencil, .ba-icon { display: inline-block; }
+.ba-qr { width: 2.2rem; height: 2.2rem; fill: var(--accent, #111827); }
+.ba-tag-scan { position: relative; overflow: hidden; }
+.ba-scanline { position: absolute; left: 8%; right: 8%; top: 50%; height: 2px; border-radius: 1px; background: var(--accent-2, #E07A3F); box-shadow: 0 0 .4rem var(--accent-2, #E07A3F); opacity: 0; }
+.ba-builder { width: 6.5rem; gap: .45rem; }
+.ba-fieldrow { display: flex; flex-direction: column; gap: .2rem; }
+.ba-fieldrow .ba-field { width: 100%; height: .75rem; }
+.ba-add { align-self: flex-start; padding: .1em .5em; border-radius: .3rem; font-size: .55rem; font-weight: 700; color: #6B7280; box-shadow: inset 0 0 0 1px #D1D5DB; }
+.ba-photo { position: relative; overflow: visible; width: 4.2rem; padding: .5rem; background: #FBF7EE; }
+.ba-photo .ba-line { width: 100%; gap: .2rem; }
+.ba-spark { position: absolute; top: -.55rem; right: -.45rem; font-size: .95rem; color: var(--accent-2, #E07A3F); }

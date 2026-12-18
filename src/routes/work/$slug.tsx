@@ -50,7 +50,8 @@ function CaseStudy({ project }: { project: (typeof site.projects)[number] }) {
           ))}
         </>
       )}
-      {project.diagram && p && <section><FlowDiagram diagram={project.diagram} palette={p} focusable /></section>}
+      {/* Illustrated stories already explain each feature, so the big diagram would only repeat them. */}
+      {project.diagram && p && !project.stories?.some(s => s.illustration) && <section><FlowDiagram diagram={project.diagram} palette={p} focusable /></section>}
       {rec && (
         <section>
           <h2>Letter of recommendation</h2>
