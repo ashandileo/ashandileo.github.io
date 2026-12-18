@@ -1,10 +1,10 @@
 # Anonymized flow previews for the Zero One and MapTrack slides
 
 ## Intent
-The two work slides currently show working replicas of the real client apps: the Teazzi customer app and back office (`BrewlyDemo.tsx` and `brewly/*`), and a MapTrack replica styled "matching the real app" with realistic asset, person and site data (`MapTrackMockup.tsx`). Ashandi worries this could leak client data or breach a contract and hurt him later. Visitors should still understand **what he built and with what**, without seeing what the real apps look like and without the client names.
+The two work slides currently show working replicas of the real client apps: the Teazzi customer app and back office (`BrewlyDemo.tsx` and `brewly/*`), and a MapTrack replica styled "matching the real app" with realistic asset, person and site data (`MapTrackMockup.tsx`). Ashandi worries this could leak client data or breach a contract and hurt them later. Visitors should still understand **what they built and with what**, without seeing what the real apps look like and without the client names.
 
 ## Goals
-- Replace both slide previews with a **system-flow diagram** (style C): skeleton screens in boxes, connected left to right, each box with a one-line caption of what he built and tech chips. A coloured dot travels along the links.
+- Replace both slide previews with a **system-flow diagram** (style C): skeleton screens in boxes, connected left to right, each box with a one-line caption of what they built and tech chips. A coloured dot travels along the links.
 - Use the same diagram in the story dialogs and detail-page story sections that show a visual today. The story's own box is highlighted.
 - Anonymize the client app name: **Teazzi → Brewly** everywhere, including copy, slug, URL, code identifiers, CSS, tests, scripts and the tracked CV files in `output/`. The file renames are already staged.
 - Anonymize the client company: **Sampoerna → "an enterprise client" / "klien enterprise"** everywhere (en/id, adjusted for grammar: "an enterprise client's apps", "aplikasi milik klien enterprise").
@@ -13,16 +13,16 @@ The two work slides currently show working replicas of the real client apps: the
 - Regenerate the downloadable CV PDF (`public/assets/documents/Ashandi_Leonadi_CV_2026.pdf`) so it carries the new names too.
 
 ## Non-goals
-- **Kept as they are:** Zero One Group (employer), MapTrack (named as the company he freelanced for, with logo and link), Moka POS (a public product, not the client), and the impact numbers ("8 outlets, 500+ orders a day", team of four).
+- **Kept as they are:** Zero One Group (employer), MapTrack (named as the company they freelanced for, with logo and link), Moka POS (a public product, not the client), and the impact numbers ("8 outlets, 500+ orders a day", team of four).
 - The side-project mockups (Shopbot, Expense, Stoqu) are unchanged.
 - No new interactivity. The diagram has no controls.
-- The public GitHub repo, its git history, the old `docs/superpowers/` files and old Vercel deployments. Ashandi will make the repo private himself; nothing here touches GitHub or Vercel.
+- The public GitHub repo, its git history, the old `docs/superpowers/` files and old Vercel deployments. Ashandi will make the repo private themselves; nothing here touches GitHub or Vercel.
 - The site-wide accents in `theme.css` stay; only the Brewly project palette changes.
 
 ## Anti-goals
 - **Anything that resembles a real client screen.** This includes real layouts, brand colours from the client app, real menu items, real names, places or IDs.
 - **Leaving the old names in the built site or in shipped assets.** That includes code identifiers that end up in the HTML or CSS, such as `mockup-teazzi`.
-- **Inventing facts.** Captions only restate what `site.json` already says he built.
+- **Inventing facts.** Captions only restate what `site.json` already says they built.
 
 ## Approaches
 1. **One preview component driven by data in `site.json`** (picked). The existing `diagram` data gains per-node skeleton kind, caption and stack chips. Its benefits: captions stay localized like all other copy, stories reference a node to highlight, and other projects can adopt the diagram later. The trade-off is a generic layout rule instead of hand-placed boxes.
