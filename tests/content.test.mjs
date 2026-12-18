@@ -229,3 +229,12 @@ test('MapTrack feature stories have impact copy and illustrations',()=>{
   }
   assert.doesNotMatch(JSON.stringify(mt.stories),/\d+\s*(%|x\b| hours)/);
 });
+test('every MapTrack illustration id is in the registry',()=>{
+  const registry=fs.readFileSync(path.join(root,'src/components/slides/illustrations/index.ts'),'utf8');
+  const mt=original.projects.find(p=>p.slug==='maptrack');
+  for (const s of mt.stories.filter(s=>s.illustration)) assert.match(registry,new RegExp(`^\\s*${s.illustration}\\s*:`,'m'),s.illustration);
+});
+test('MapTrack detail page prerenders six before/after illustrations',{skip:!built&&'run npm run build first'},()=>{
+  const html=fs.readFileSync(path.join(dist,'work/maptrack/index.html'),'utf8');
+  assert.equal(html.match(/class="ba"/g)?.length,6);
+});

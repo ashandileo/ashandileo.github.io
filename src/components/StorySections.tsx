@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { localized, type Project } from '../lib/site';
 import { FeatureArt } from './slides/FeatureArt';
 import { FlowPreview } from './slides/mockups';
+import { illustrationFor } from './slides/illustrations';
 
 /** The project's stories as ordered sections; each section id is the story id, so `#<id>` links land on it. */
 export function StorySections({ project }: { project: Project }) {
@@ -16,12 +17,14 @@ export function StorySections({ project }: { project: Project }) {
   return (
     <>
       {project.stories?.map(story => {
+        const Illustration = story.illustration ? illustrationFor(story.illustration) : undefined;
         return (
           <section key={story.id} id={story.id} className="story-section">
             {story.icon && <FeatureArt id={story.icon} />}
             <h2>{en(story.title)}</h2>
-            {story.visual && project.diagram && <div className="story-section-visual" aria-hidden="true" inert><FlowPreview diagram={project.diagram} highlight={story.visual} /></div>}
+            {story.visual && !story.illustration && project.diagram && <div className="story-section-visual" aria-hidden="true" inert><FlowPreview diagram={project.diagram} highlight={story.visual} /></div>}
             {story.long.map(paragraph => <p key={en(paragraph)}>{en(paragraph)}</p>)}
+            {Illustration && <Illustration />}
           </section>
         );
       })}

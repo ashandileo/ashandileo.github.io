@@ -50,6 +50,18 @@ test('portfolio renders slides, changes language, opens a cover and follows proj
   expect(errors).toEqual([]);
 });
 
+test('maptrack detail shows before/after under each feature story',async({page})=>{
+  await page.goto('/work/maptrack/');
+  await expect(page.locator('#sso .ba')).toBeVisible();
+  await expect(page.locator('#joining .ba')).toHaveCount(0);
+  await expect(page.locator('.ba').first()).toHaveAttribute('aria-hidden','true');
+  await expect(page.locator('#map .story-section-visual')).toHaveCount(0);
+  await page.setViewportSize({width:390,height:844});
+  const before=await page.locator('#sso .ba-before').boundingBox();
+  const after=await page.locator('#sso .ba-after').boundingBox();
+  expect(after.y).toBeGreaterThan(before.y+before.height);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
 test('a side project hash lands on its card',async({page})=>{
   await page.goto('/#work-shopbot-assistant');
   await expect(page.locator('#work-shopbot-assistant')).toBeInViewport();
