@@ -21,9 +21,9 @@ Remote (Jakarta), Full-time | Jun 2026 – Present | Go, TanStack Start, TypeScr
 - Review teammates' pull requests against each ticket's requirements and the codebase's existing conventions, and run product reviews on finished features before release.
 
 ### MapTrack | Software Product Engineer
-Remote (Australia), Freelance | Oct 2024 – May 2026 | Next.js, TypeScript, Supabase, OpenAI
+Remote (Australia), Freelance | Oct 2024 – May 2026 | Next.js, TypeScript, Supabase, TanStack DB, OpenAI, Tailwind CSS
 
-- Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams.
+- Built an OpenAI-powered form builder that turns a photo or PDF of a paper form into a ready-to-use custom form in the app, replacing the manual form setup admins did by hand.
 - Rebuilt the data layer on TanStack DB for offline-first use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.
 - Built an interactive asset map with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables.
 - Built an asset audit feature where on-site auditors scan each asset's tag to confirm its location, holder and condition, giving companies a tracked condition history per asset and tidier, consistent audit reports instead of manual checklists.

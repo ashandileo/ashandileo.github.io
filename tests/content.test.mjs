@@ -115,7 +115,7 @@ test('Brewly detail is prerendered with sections and diagram',{skip:!built&&'run
   assert.match(html,/data-work-hero="brewly"/);
   assert.match(html,/href="\/#work-brewly"/);
   const map=fs.readFileSync(path.join(dist,'work/maptrack/index.html'),'utf8');
-  assert.match(map,/class="flow-diagram"/);
+  assert.doesNotMatch(map,/class="flow-diagram"/); // illustrated stories replace it
 });
 
 const oldNames=/teazzi|sampoerna/i;
@@ -198,12 +198,12 @@ test('no placeholder dots remain',()=>{
 test('stats, skills and project tiles are complete',()=>{
   assert.equal(original.stats?.length,1);
   for (const s of original.stats) { assert.ok(s.value); assert.ok(isLoc(s.label)); }
-  assert.deepEqual(original.skills?.map(s=>s.id),['orders','operations','field','reports']);
+  assert.deepEqual(original.skills?.map(s=>s.id),['orders','operations','field','form-builder']);
   for (const s of original.skills) { assert.ok(isLoc(s.title)); assert.ok(isLoc(s.line)); assert.ok(isLoc(s.context)); }
   for (const p of original.projects.filter(p=>p.featured)) {
     assert.equal(p.stats?.length,2,p.slug); assert.equal(p.features?.length,2,p.slug);
     for (const s of p.stats) assert.ok(isLoc(s.label));
-    for (const f of p.features) { assert.match(f.icon,/^(pos|qris|report|offline)$/); assert.ok(isLoc(f.label)); }
+    for (const f of p.features) { assert.match(f.icon,/^(pos|qris|form|offline)$/); assert.ok(isLoc(f.label)); }
   }
   for (const k of ['skillsHeading','seeStory','downloadCv']) for (const l of ['en','id']) assert.ok(original.copy[l][k],`copy.${l}.${k}`);
 });
@@ -232,7 +232,7 @@ test('MapTrack feature stories have impact copy and illustrations',()=>{
 test('every MapTrack illustration id is in the registry',()=>{
   const registry=fs.readFileSync(path.join(root,'src/components/slides/illustrations/index.ts'),'utf8');
   const mt=original.projects.find(p=>p.slug==='maptrack');
-  for (const s of mt.stories.filter(s=>s.illustration)) assert.match(registry,new RegExp(`^\\s*${s.illustration}\\s*:`,'m'),s.illustration);
+  for (const s of mt.stories.filter(s=>s.illustration)) assert.match(registry,new RegExp(`^\\s*['"]?${s.illustration}['"]?\\s*:`,'m'),s.illustration);
 });
 test('MapTrack detail page prerenders six before/after illustrations',{skip:!built&&'run npm run build first'},()=>{
   const html=fs.readFileSync(path.join(dist,'work/maptrack/index.html'),'utf8');

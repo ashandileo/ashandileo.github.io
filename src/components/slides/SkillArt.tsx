@@ -58,7 +58,7 @@ const Field = () => (
   </>
 );
 
-/** A form filled in by hand, along the path, to a finished report. */
+/** A paper form, along the path, becomes a ready-to-use digital form. */
 const Reports = () => (
   <>
     <g transform="rotate(-6 52 70)">
@@ -76,7 +76,7 @@ const Reports = () => (
   </>
 );
 
-const art: Record<string, () => ReactNode> = { orders: Orders, operations: Operations, field: Field, reports: Reports };
+const art: Record<string, () => ReactNode> = { orders: Orders, operations: Operations, field: Field, 'form-builder': Reports };
 
 export function SkillArt({ id }: { id: string }) {
   const Drawing = art[id];

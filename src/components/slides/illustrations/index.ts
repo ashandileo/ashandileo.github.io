@@ -3,11 +3,11 @@ import { AuditIllustration } from './AuditIllustration';
 import { CollabIllustration } from './CollabIllustration';
 import { MapIllustration } from './MapIllustration';
 import { OfflineIllustration } from './OfflineIllustration';
-import { ReportsIllustration } from './ReportsIllustration';
+import { FormBuilderIllustration } from './FormBuilderIllustration';
 import { SsoIllustration } from './SsoIllustration';
 
 const registry: Record<string, ComponentType> = {
-  reports: ReportsIllustration,
+  'form-builder': FormBuilderIllustration,
   offline: OfflineIllustration,
   map: MapIllustration,
   audit: AuditIllustration,

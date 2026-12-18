@@ -9,7 +9,7 @@ export const locales = ['en','id'];
 const screens = ['phone','browser','map','pdf','pos','qr','icon'];
 
 // Drawings in src/components/slides/FeatureArt.tsx.
-const icons = ['pos','qris','report','offline','badge','tea','shield','growth','laptop','map'];
+const icons = ['pos','qris','form','offline','badge','tea','shield','growth','laptop','map'];
 
 export function validate(site) {
   const fail = (key, message) => { throw new Error(`content/site.json → ${key}: ${message}`); };
@@ -180,7 +180,7 @@ export function validate(site) {
   const stat = (s,k) => { if (!s || typeof s !== 'object') fail(k,'must be an object with value and label'); text(s.value,`${k}.value`); loc3(s.label,`${k}.label`); };
   if (!Array.isArray(site.stats) || site.stats.length !== 1) fail('stats','must hold exactly one stat, the client countries badge');
   site.stats.forEach((s,i)=>stat(s,`stats[${i}]`));
-  const skillIds = ['orders','operations','field','reports'];
+  const skillIds = ['orders','operations','field','form-builder'];
   if (!Array.isArray(site.skills) || site.skills.map(s=>s?.id).join() !== skillIds.join()) fail('skills',`must list skills ${skillIds.join(', ')} in that order`);
   site.skills.forEach((s,i)=>{
     loc3(s.title,`skills[${i}].title`); loc3(s.line,`skills[${i}].line`); loc3(s.context,`skills[${i}].context`);

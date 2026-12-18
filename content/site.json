@@ -464,8 +464,8 @@
         "Membantu tim lapangan melacak aset dan membuat laporan tanpa kertas dan tanpa bergantung pada sinyal."
       ],
       "oneLiner": [
-        "From 2024 to 2026 I freelanced for MapTrack, an Australian field-service software company, as a Software Product Engineer working with the founder and a small remote team. Field teams there tracked assets and filed reports without paperwork or reliable signal, so I built AI-generated PDF reports with OpenAI, an offline-first data layer, and an interactive asset map.",
-        "Dari 2024 sampai 2026 saya freelance untuk MapTrack, perusahaan software field-service asal Australia, sebagai Software Product Engineer bersama founder dan tim remote kecil. Tim lapangan mereka melacak aset dan membuat laporan tanpa kertas dan tanpa sinyal yang stabil, jadi saya membangun laporan PDF otomatis dengan OpenAI, data layer offline-first, dan peta aset interaktif."
+        "From 2024 to 2026 I freelanced for MapTrack, an Australian field-service software company, as a Software Product Engineer working with the founder and a small remote team. Field teams there tracked assets and filed reports without paperwork or reliable signal, so I built an AI form builder with OpenAI, an offline-first data layer, and an interactive asset map.",
+        "Dari 2024 sampai 2026 saya freelance untuk MapTrack, perusahaan software field-service asal Australia, sebagai Software Product Engineer bersama founder dan tim remote kecil. Tim lapangan mereka melacak aset dan membuat laporan tanpa kertas dan tanpa sinyal yang stabil, jadi saya membangun form builder berbasis AI dengan OpenAI, data layer offline-first, dan peta aset interaktif."
       ],
       "built": [
         {
@@ -474,8 +474,8 @@
           ],
           "items": [
             [
-              "Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams.",
-              "Membangun sistem pembuatan PDF berbasis OpenAI yang mengubah definisi form kustom menjadi laporan siap cetak, menggantikan langkah persiapan manual bagi tim lapangan."
+              "Built an OpenAI-powered form builder that turns a photo or PDF of a paper form into a ready-to-use custom form in the app, replacing the manual form setup admins did by hand.",
+              "Membangun form builder berbasis OpenAI yang mengubah foto atau PDF form kertas menjadi custom form siap pakai di aplikasi, menggantikan setup form manual oleh admin."
             ],
             [
               "Rebuilt the data layer on TanStack DB for offline-first use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.",
@@ -546,13 +546,13 @@
             ]
           },
           {
-            "id": "report",
-            "label": "PDF reports",
+            "id": "form-builder",
+            "label": "AI form builder",
             "tone": "accent2",
-            "screen": "pdf",
+            "screen": "browser",
             "caption": [
-              "Custom forms into print-ready reports",
-              "Form kustom jadi laporan siap cetak"
+              "Photo or PDF of a form into a ready custom form",
+              "Foto atau PDF form jadi custom form siap pakai"
             ],
             "stack": [
               "OpenAI"
@@ -570,7 +570,7 @@
           ],
           [
             "sync",
-            "report"
+            "form-builder"
           ]
         ]
       },
@@ -578,14 +578,20 @@
         "Next.js",
         "TypeScript",
         "Supabase",
-        "OpenAI"
+        "TanStack DB",
+        "TanStack Query",
+        "Zod",
+        "React Hook Form",
+        "Tailwind CSS",
+        "OpenAI",
+        "Microsoft Entra ID"
       ],
       "body": [
         "Helping field teams track assets and file reports without paperwork or reliable signal.",
-        "Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams."
+        "Built an OpenAI-powered form builder that turns a photo or PDF of a paper form into a ready-to-use custom form in the app, replacing the manual form setup admins did by hand."
       ],
       "contributions": [
-        "Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams.",
+        "Built an OpenAI-powered form builder that turns a photo or PDF of a paper form into a ready-to-use custom form in the app, replacing the manual form setup admins did by hand.",
         "Rebuilt the data layer on TanStack DB for offline-first use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.",
         "Built an interactive asset map with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables.",
         "Implemented single sign-on with Microsoft Azure (Entra ID), so client organisations sign in with their existing Microsoft work accounts instead of a separate password.",
@@ -611,37 +617,37 @@
               "Dari Oktober 2024 sampai Mei 2026 saya freelance secara remote untuk MapTrack, perusahaan software field-service asal Australia, sebagai Software Product Engineer bersama founder dan tim remote kecil."
             ],
             [
-              "Field teams there tracked assets and filed reports without paperwork or reliable signal. I was the engineer trusted with the hard parts: AI-generated reports, offline-first sync, and the asset map dispatchers use every day.",
-              "Tim lapangan di sana melacak aset dan membuat laporan tanpa kertas dan tanpa sinyal yang stabil. Saya dipercaya memegang bagian tersulit: laporan otomatis berbasis AI, sinkronisasi offline-first, dan peta aset yang dipakai dispatcher setiap hari."
+              "Field teams there tracked assets and filed reports without paperwork or reliable signal. I was the engineer trusted with the hard parts: an AI form builder, offline-first sync, and the asset map dispatchers use every day.",
+              "Tim lapangan di sana melacak aset dan membuat laporan tanpa kertas dan tanpa sinyal yang stabil. Saya dipercaya memegang bagian tersulit: form builder berbasis AI, sinkronisasi offline-first, dan peta aset yang dipakai dispatcher setiap hari."
             ]
           ]
         },
         {
-          "id": "reports",
-          "icon": "report",
+          "id": "form-builder",
+          "icon": "form",
           "title": [
-            "I built AI-generated PDF reports with OpenAI.",
-            "Saya membangun laporan PDF otomatis dengan OpenAI."
+            "I built an AI form builder with OpenAI.",
+            "Saya membangun form builder berbasis AI dengan OpenAI."
           ],
           "body": [
-            "Field teams used to prepare reports by hand. I built an OpenAI-powered system that turns custom form definitions into print-ready PDF reports, replacing that manual step.",
-            "Dulu tim lapangan menyiapkan laporan secara manual. Saya membangun sistem berbasis OpenAI yang mengubah definisi form kustom menjadi laporan PDF siap cetak, menggantikan langkah manual itu."
+            "Admins used to set up every custom form by hand. I built an OpenAI-powered form builder: upload a photo or PDF of an existing form, and it becomes a custom form in the app, ready to use.",
+            "Dulu admin harus menyiapkan setiap custom form secara manual. Saya membangun form builder berbasis OpenAI: upload foto atau PDF dari form yang sudah ada, dan form itu langsung jadi custom form di aplikasi, siap dipakai."
           ],
           "long": [
             [
-              "Before, field teams prepared each report by hand, copying answers from a form into a document they could print and hand over.",
-              "Dulu tim lapangan menyiapkan setiap laporan secara manual, menyalin jawaban dari form ke dokumen yang bisa dicetak dan diserahkan."
+              "Before, admins rebuilt each paper form in the app by hand, adding its fields one by one before field teams could use it.",
+              "Dulu admin membangun ulang setiap form kertas di aplikasi secara manual, menambahkan field satu per satu sebelum tim lapangan bisa memakainya."
             ],
             [
-              "I built a system that takes a custom form definition and turns it into a print-ready PDF report. Under the hood it uses OpenAI to lay the report out from the form's structure, so each kind of form gets its own report without someone designing it by hand.",
-              "Saya membangun sistem yang mengambil definisi form kustom lalu mengubahnya menjadi laporan PDF siap cetak. Di balik layar, sistem ini memakai OpenAI untuk menyusun tata letak laporan dari struktur form, jadi setiap jenis form punya laporannya sendiri tanpa perlu didesain manual."
+              "I built a form builder that takes a photo or PDF of a form and turns it into a custom form in the app. Under the hood it uses OpenAI to read the form's structure, its fields and sections, so each form is set up without someone building it by hand.",
+              "Saya membangun form builder yang mengambil foto atau PDF sebuah form lalu mengubahnya menjadi custom form di aplikasi. Di balik layar, sistem ini memakai OpenAI untuk membaca struktur form, field dan bagiannya, jadi setiap form siap tanpa perlu dibangun manual."
             ],
             [
-              "The manual preparation step is gone, so field teams go from filling in a form to holding a finished report.",
-              "Langkah persiapan manual itu hilang, jadi tim lapangan langsung dari mengisi form ke laporan yang sudah jadi."
+              "The manual setup step is gone, so a new form goes from paper to ready-to-use in the app in one upload.",
+              "Langkah setup manual itu hilang, jadi form baru langsung dari kertas ke siap pakai di aplikasi dengan sekali upload."
             ]
           ],
-          "illustration": "reports"
+          "illustration": "form-builder"
         },
         {
           "id": "offline",
@@ -798,10 +804,10 @@
       ],
       "features": [
         {
-          "icon": "report",
+          "icon": "form",
           "label": [
-            "AI-generated PDF reports",
-            "Laporan PDF otomatis dengan AI"
+            "AI form builder",
+            "Form builder berbasis AI"
           ]
         },
         {
@@ -1021,13 +1027,13 @@
       "period": "Oct 2024 — May 2026",
       "location": "Remote (Australia) · Freelance",
       "summary": [
-        "As a freelancer for MapTrack, I was the engineer they trusted with the hard parts: AI-generated reports, offline-first sync for field crews, and the asset map dispatchers use every day.",
-        "Sebagai freelancer untuk MapTrack, saya dipercaya memegang bagian tersulit: laporan otomatis berbasis AI, sinkronisasi offline-first untuk kru lapangan, dan peta aset yang dipakai dispatcher setiap hari."
+        "As a freelancer for MapTrack, I was the engineer they trusted with the hard parts: an AI form builder, offline-first sync for field crews, and the asset map dispatchers use every day.",
+        "Sebagai freelancer untuk MapTrack, saya dipercaya memegang bagian tersulit: form builder berbasis AI, sinkronisasi offline-first untuk kru lapangan, dan peta aset yang dipakai dispatcher setiap hari."
       ],
       "highlights": [
         [
-          "Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams.",
-          "Membangun sistem pembuatan PDF berbasis OpenAI yang mengubah definisi form kustom menjadi laporan siap cetak, menggantikan langkah persiapan manual bagi tim lapangan."
+          "Built an OpenAI-powered form builder that turns a photo or PDF of a paper form into a ready-to-use custom form in the app, replacing the manual form setup admins did by hand.",
+          "Membangun form builder berbasis OpenAI yang mengubah foto atau PDF form kertas menjadi custom form siap pakai di aplikasi, menggantikan setup form manual oleh admin."
         ],
         [
           "Rebuilt the data layer on TanStack DB for offline-first use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.",
@@ -1042,7 +1048,13 @@
         "Next.js",
         "TypeScript",
         "Supabase",
-        "OpenAI"
+        "TanStack DB",
+        "TanStack Query",
+        "Zod",
+        "React Hook Form",
+        "Tailwind CSS",
+        "OpenAI",
+        "Microsoft Entra ID"
       ],
       "recommendation": {
         "quote": [
@@ -1243,14 +1255,14 @@
       ]
     },
     {
-      "id": "reports",
+      "id": "form-builder",
       "title": [
-        "Reports are prepared by hand",
-        "Laporan masih disiapkan manual"
+        "Custom forms are set up by hand",
+        "Custom form masih disiapkan manual"
       ],
       "line": [
-        "I used AI to turn custom forms into print-ready PDF reports.",
-        "Saya pakai AI untuk mengubah form kustom jadi laporan PDF siap cetak."
+        "I used AI to turn a photo or PDF of a form into a ready-to-use custom form.",
+        "Saya pakai AI untuk mengubah foto atau PDF form jadi custom form siap pakai."
       ],
       "context": [
         "MapTrack · AI reports",

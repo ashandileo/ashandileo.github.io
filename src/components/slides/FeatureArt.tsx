@@ -32,7 +32,7 @@ const Qris = () => (
   </>
 );
 
-/** Loose field notes become a finished report, with a spark for the AI in between. */
+/** A paper form becomes a digital form, with a spark for the AI in between. */
 const Report = () => (
   <>
     <path className="a-line fa-notes" d="M4 14h15M4 24h10M4 34h15" opacity=".6" />
@@ -114,7 +114,7 @@ const AssetMap = () => (
 );
 
 const art: Record<string, () => ReactNode> = {
-  pos: Pos, qris: Qris, report: Report, offline: Offline,
+  pos: Pos, qris: Qris, form: Report, offline: Offline,
   badge: Badge, tea: Tea, shield: Shield, growth: Growth, laptop: Laptop, map: AssetMap,
 };
 
