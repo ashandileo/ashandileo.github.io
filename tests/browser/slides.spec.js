@@ -716,6 +716,48 @@ test('story visuals highlight their node and paint their own panel', async ({ pa
   expect(await panel.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
 });
 
+// Every flow box sits inside its frame, and every flow text a visitor can see is at least 9px.
+const flowFit = frame => frame.evaluate(v => {
+  const box = v.getBoundingClientRect();
+  const nodes = [...v.querySelectorAll('.flow-node')];
+  const clipped = nodes.filter(n => { const r = n.getBoundingClientRect(); return r.top < box.top - 1 || r.bottom > box.bottom + 1 || r.left < box.left - 1 || r.right > box.right + 1; }).length;
+  const sizes = [...v.querySelectorAll('.flow-label, .flow-caption, .flow-stack li')].filter(el => el.getClientRects().length).map(el => parseFloat(getComputedStyle(el).fontSize));
+  return { nodes: nodes.length > 0, clipped, readable: Math.min(...sizes) >= 9 };
+});
+
+test('flow chips use the panel ink on detail pages', async ({ page }) => {
+  for (const slug of ['brewly', 'maptrack']) {
+    await page.goto(`/work/${slug}/`);
+    const ink = await page.locator('.story-section-visual .flow-preview').first().evaluate(p => ({ panel: getComputedStyle(p).color, chips: [...new Set([...p.querySelectorAll('.flow-stack li')].map(li => getComputedStyle(li).color))] }));
+    expect(ink.chips, slug).toEqual([ink.panel]);
+  }
+});
+
+test('story flow previews are readable and whole in the dialog and on detail pages', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'reduced-motion', 'Same layout as desktop');
+  await page.goto('/#work-brewly');
+  await page.locator('#work-brewly .story-open').click();
+  await page.keyboard.press('ArrowRight');
+  const visual = page.locator('dialog.story-dialog[open] .story-dialog-visual');
+  await expect(visual).toHaveCount(1);
+  expect(await flowFit(visual), 'dialog').toEqual({ nodes: true, clipped: 0, readable: true });
+  for (const [slug, id] of [['brewly', 'brewly'], ['maptrack', 'map']]) {
+    await page.goto(`/work/${slug}/`);
+    expect(await flowFit(page.locator(`#${id} .story-section-visual`)), slug).toEqual({ nodes: true, clipped: 0, readable: true });
+  }
+});
+
+for (const size of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 820, height: 1180 }])
+test(`flow text on the slide is readable at ${size.width}x${size.height}`, async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Paged desktop layout');
+  await page.setViewportSize(size);
+  for (const slug of ['brewly', 'maptrack']) {
+    await page.goto(`/#work-${slug}`);
+    await page.waitForTimeout(900);
+    expect(await flowFit(page.locator(`#work-${slug} .project-visual`)), slug).toEqual({ nodes: true, clipped: 0, readable: true });
+  }
+});
+
 test('dots match slide count and last slide disables next', async ({ page }, testInfo) => {
   skipReduced(testInfo);
   await page.goto('/#contact');
