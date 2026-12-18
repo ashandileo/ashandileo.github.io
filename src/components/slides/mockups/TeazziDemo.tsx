@@ -8,10 +8,10 @@ import { useIdle, useTap, type Tap } from './teazzi/useAutoplay';
 type Text = Record<Lang, string>;
 type Screen = CustomerScreen | AdminScreen;
 
-const groups: { id: 'customer' | 'admin'; label: Text; items: { id: Screen; label: Text }[] }[] = [
+const groups: { id: 'customer' | 'admin'; label: Text; items: { id: Screen; label: Text; hidden?: true }[] }[] = [
   { id: 'customer', label: { en: 'Customer app', id: 'Aplikasi pelanggan', zh: '顾客应用' }, items: [
-    { id: 'login', label: { en: 'WhatsApp login', id: 'Login WhatsApp', zh: 'WhatsApp 登录' } },
-    { id: 'outlet', label: { en: 'Pick an outlet', id: 'Pilih outlet', zh: '选择门店' } },
+    { id: 'login', label: { en: 'WhatsApp login', id: 'Login WhatsApp', zh: 'WhatsApp 登录' }, hidden: true },
+    { id: 'outlet', label: { en: 'Pick an outlet', id: 'Pilih outlet', zh: '选择门店' }, hidden: true },
     { id: 'menu', label: { en: 'Menu', id: 'Menu', zh: '菜单' } },
     { id: 'payment', label: { en: 'QR payment', id: 'Bayar QR', zh: '扫码支付' } },
     { id: 'tracking', label: { en: 'Order tracking', id: 'Lacak pesanan', zh: '订单跟踪' } },
@@ -19,16 +19,19 @@ const groups: { id: 'customer' | 'admin'; label: Text; items: { id: Screen; labe
   ] },
   { id: 'admin', label: { en: 'Back office', id: 'Back office', zh: '后台' }, items: [
     { id: 'orders', label: { en: 'Orders', id: 'Pesanan', zh: '订单' } },
-    { id: 'customers', label: { en: 'Customers', id: 'Pelanggan', zh: '顾客' } },
-    { id: 'outlets', label: { en: 'Outlets', id: 'Outlet', zh: '门店' } },
-    { id: 'banners', label: { en: 'Banners', id: 'Banner', zh: '横幅' } },
+    { id: 'customers', label: { en: 'Customers', id: 'Pelanggan', zh: '顾客' }, hidden: true },
+    { id: 'outlets', label: { en: 'Outlets', id: 'Outlet', zh: '门店' }, hidden: true },
+    { id: 'banners', label: { en: 'Banners', id: 'Banner', zh: '横幅' }, hidden: true },
     { id: 'vouchers', label: { en: 'Vouchers', id: 'Voucher', zh: '优惠券' } },
     { id: 'loyalty', label: { en: 'Loyalty tiers', id: 'Tier loyalty', zh: '会员等级' } },
   ] },
 ];
 const isCustomer = (screen: Screen): screen is CustomerScreen => screen in customerScreens;
 
-const features = groups.flatMap(g => g.items);
+/** Every screen, for its label; the menu and the autoplay tour only use the ones not hidden.
+    Hidden screens stay reachable from inside the apps (login and outlet lead into the menu). */
+const screens = groups.flatMap(g => g.items);
+const features = screens.filter(i => !i.hidden);
 
 /** What autoplay taps on each screen. A screen that does not lead on by itself is followed by the next menu item. */
 const tours: Record<Screen, Tap[]> = {
@@ -69,13 +72,13 @@ export function TeazziDemo() {
   const root = useRef<HTMLDivElement>(null);
   const go = useCallback((next: Screen) => { setScreen(next); setStep(0); }, []);
   const auto = useIdle(root);
-  const next = features[(features.findIndex(i => i.id === screen) + 1) % features.length].id;
+  const next = features[(features.findIndex(i => i.id === screen) + 1) % features.length].id; // a hidden screen gives -1, so the tour returns to the first item
   const tap = tours[screen][step] ?? { target: `[data-feature="${next}"]`, after: linger[screen] ?? 1200 };
   const dot = useTap(root, auto ? tap : null, `${screen}:${step}`, () => {
     if (step < tours[screen].length) setStep(step + 1);
-    else if (next === 'login') setOrder({ outlet: firstOutlet, cart: {} }); // a new round starts clean
+    else if (next === features[0].id) setOrder({ outlet: firstOutlet, cart: {} }); // a new round starts clean
   });
-  const label = features.find(i => i.id === screen)!.label[lang];
+  const label = screens.find(i => i.id === screen)!.label[lang];
   const Customer = isCustomer(screen) ? customerScreens[screen] : null;
   return (
     <div className="tz-demo" ref={root} data-auto={auto ? '' : undefined}>
@@ -84,7 +87,7 @@ export function TeazziDemo() {
           {groups.map(g => (
             <div key={g.id} role="group" aria-label={g.label[lang]}>
               <span className="tz-group" aria-hidden="true">{g.label[lang]}</span>
-              {g.items.map(i => <button key={i.id} type="button" data-feature={i.id} aria-pressed={i.id === screen} onClick={() => go(i.id)}>{i.label[lang]}</button>)}
+              {g.items.filter(i => !i.hidden).map(i => <button key={i.id} type="button" data-feature={i.id} aria-pressed={i.id === screen} onClick={() => go(i.id)}>{i.label[lang]}</button>)}
             </div>
           ))}
         </div>
