@@ -1,6 +1,6 @@
 import type { CSSProperties, MouseEvent } from 'react';
 import { localized, site, type Project } from '../../lib/site';
-import { usePortfolio } from '../home/PortfolioContext';
+import { Html, usePortfolio } from '../home/PortfolioContext';
 import { useZoomNavigate } from './useZoomNavigate';
 import { FlowPreview, mockupFor } from './mockups';
 import { FeatureArt } from './FeatureArt';
@@ -18,7 +18,7 @@ const cardStyle = (project: Project) =>
 
 /** Featured project as bento tiles: title, flow preview, two stats, two features, story popup and detail link. */
 export function ProjectSlide({ project }: { project: Project }) {
-  const { lang, ui } = usePortfolio();
+  const { lang, t, ui } = usePortfolio();
   const zoom = useZoomNavigate();
   const titleId = `work-${project.slug}-title`;
   const Mockup = project.diagram ? undefined : mockupFor(project.slug);
@@ -35,6 +35,7 @@ export function ProjectSlide({ project }: { project: Project }) {
             <p className="slide-kicker">{kicker}</p>
             <h2 id={titleId} className="slide-title">{project.slideTitle ?? project.title}</h2>
             <p className="slide-oneliner">{localized(project.description, lang)}</p>
+            {project.clientRenamed && <Html as="p" className="project-disclosure" html={t('clientRenamed')} />}
             <div className="project-actions">
               {stories && <StoryChain stories={stories} slug={project.slug} variant="button" />}
               <a className="slide-more slide-more--cover" aria-describedby={titleId} {...link}>{ui.viewDetail}</a>

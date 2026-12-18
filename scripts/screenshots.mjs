@@ -25,7 +25,7 @@ for (let i = 0; ; i++) {
 
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
 try {
-  const pages = [['home', '/'], ['work-teazzi', '/work/teazzi/'], ['work-side', '/work/shopbot-assistant/'], ['writing', '/writing/'], ['credits', '/credits/'], ['not-found', '/does-not-exist']];
+  const pages = [['home', '/'], ['work-brewly', '/work/brewly/'], ['work-side', '/work/shopbot-assistant/'], ['writing', '/writing/'], ['credits', '/credits/'], ['not-found', '/does-not-exist']];
   for (const [device, viewport] of [['desktop', { width: 1440, height: 900 }], ['mobile', { width: 390, height: 844 }]]) {
     const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
     for (const [name, url] of pages) {

@@ -23,7 +23,9 @@ export type Stat = { value: string; label: Localized };
 export type Feature = { icon: string; label: Localized };
 export type Skill = { id: string; title: Localized; line: Localized; context: Localized };
 export type Project = {
-  slug: string; title: string; description: Localized; label: string; companyId: string;
+  slug: string; title: string; description: Localized;
+  /** The title is a stand-in for the real client's name; a note says so. */
+  clientRenamed?: true; label: string; companyId: string;
   sector: string; role: string; year: string; image?: string; body: string[]; contributions: string[];
   featured?: boolean; palette?: Palette; oneLiner?: Localized; problem?: Localized; built?: BuiltGroup[];
   diagram?: Diagram; stack?: string[]; period?: string; experienceIndex?: number;

@@ -130,8 +130,8 @@ test('inactive sections are inert', async ({ page }, testInfo) => {
 
 test('hash opens containing section', async ({ page }, testInfo) => {
   skipReduced(testInfo);
-  await page.goto('/#work-teazzi');
-  await expect(active(page)).toHaveAttribute('id', 'work-teazzi');
+  await page.goto('/#work-brewly');
+  await expect(active(page)).toHaveAttribute('id', 'work-brewly');
   const sideId = await (async () => {
     await page.goto('/');
     return page.locator('#side-projects a.side-card').first().getAttribute('id');
@@ -156,12 +156,12 @@ test('open dialog blocks paging', async ({ page }, testInfo) => {
 
 test('back from detail returns to section', async ({ page }, testInfo) => {
   skipReduced(testInfo);
-  await page.goto('/#work-teazzi');
-  await expect(active(page)).toHaveAttribute('id', 'work-teazzi');
-  await page.locator('[data-zoom-source="teazzi"]').click();
-  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
+  await page.goto('/#work-brewly');
+  await expect(active(page)).toHaveAttribute('id', 'work-brewly');
+  await page.locator('[data-zoom-source="brewly"]').click();
+  await expect(page).toHaveURL(/\/work\/brewly\/$/);
   await page.goBack();
-  await expect(active(page)).toHaveAttribute('id', 'work-teazzi');
+  await expect(active(page)).toHaveAttribute('id', 'work-brewly');
 });
 
 test('every way back from a detail page returns to its slide', async ({ page }, testInfo) => {
@@ -172,7 +172,7 @@ test('every way back from a detail page returns to its slide', async ({ page }, 
     footer: () => page.locator('main footer a', { hasText: 'Back to portfolio' }).click(),
     browser: () => page.goBack(),
   };
-  for (const [slide, slug] of [['work-teazzi', 'teazzi'], ['work-maptrack', 'maptrack'], ['side-projects', 'shopbot-assistant']]) {
+  for (const [slide, slug] of [['work-brewly', 'brewly'], ['work-maptrack', 'maptrack'], ['side-projects', 'shopbot-assistant']]) {
     for (const [name, back] of Object.entries(ways)) {
       // Page into the slide from the one before it, as a visitor does, instead of opening its URL.
       await page.goto('/#intro');
@@ -216,9 +216,9 @@ test('reduced motion disables deck motion', async ({ page }) => {
 
 test('with paging on, a mid-deck slide title is fully visible once opened', async ({ page }, testInfo) => {
   skipReduced(testInfo);
-  await page.goto('/#work-teazzi');
-  await expect(active(page)).toHaveAttribute('id', 'work-teazzi');
-  const title = page.locator('#work-teazzi h2');
+  await page.goto('/#work-brewly');
+  await expect(active(page)).toHaveAttribute('id', 'work-brewly');
+  const title = page.locator('#work-brewly h2');
   await expect(title).toBeVisible();
   await expect.poll(() => title.evaluate(el => getComputedStyle(el.closest('.slide-inner, .project-card')).opacity)).toBe('1');
 });
@@ -229,40 +229,40 @@ const inViewport = (page, id) => page.evaluate(i => {
 }, id);
 
 test('clicking a project slide zooms into its detail', async ({ page }) => {
-  await page.goto('/#work-teazzi');
-  await page.locator('[data-zoom-source="teazzi"]').click();
-  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
+  await page.goto('/#work-brewly');
+  await page.locator('[data-zoom-source="brewly"]').click();
+  await expect(page).toHaveURL(/\/work\/brewly\/$/);
   await expect(page.locator('#work-title')).toBeFocused();
   await expect(page.locator('.zoom-overlay')).toHaveCount(0);
 });
 
 test('back returns to the same slide', async ({ page }) => {
-  await page.goto('/#work-teazzi');
-  await page.locator('[data-zoom-source="teazzi"]').click();
-  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
+  await page.goto('/#work-brewly');
+  await page.locator('[data-zoom-source="brewly"]').click();
+  await expect(page).toHaveURL(/\/work\/brewly\/$/);
   await page.goBack();
-  await expect(page).toHaveURL(/#work-teazzi$/);
-  await expect.poll(() => inViewport(page, 'work-teazzi')).toBeTruthy();
+  await expect(page).toHaveURL(/#work-brewly$/);
+  await expect.poll(() => inViewport(page, 'work-brewly')).toBeTruthy();
 });
 
 test('reduced motion navigates without overlay', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/#work-teazzi');
+  await page.goto('/#work-brewly');
   await page.evaluate(() => {
     window.__overlaySeen = false;
     new MutationObserver(() => { if (document.querySelector('.zoom-overlay')) window.__overlaySeen = true; })
       .observe(document.body, { childList: true, subtree: true });
   });
-  await page.locator('[data-zoom-source="teazzi"]').click();
-  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
+  await page.locator('[data-zoom-source="brewly"]').click();
+  await expect(page).toHaveURL(/\/work\/brewly\/$/);
   await expect(page.locator('.zoom-overlay')).toHaveCount(0);
   expect(await page.evaluate(() => window.__overlaySeen)).toBe(false);
 });
 
 test('cmd-click keeps native behaviour', async ({ page }) => {
-  await page.goto('/#work-teazzi');
+  await page.goto('/#work-brewly');
   const url = page.url();
-  await page.locator('[data-zoom-source="teazzi"]').click({ modifiers: ['ControlOrMeta'] });
+  await page.locator('[data-zoom-source="brewly"]').click({ modifiers: ['ControlOrMeta'] });
   await page.waitForTimeout(700);
   expect(page.url()).toBe(url);
   await expect(page.locator('.zoom-overlay')).toHaveCount(0);
@@ -277,39 +277,39 @@ test('side project detail has a focus target and one back link to its card', asy
 });
 
 test('case study has a single back link to its slide', async ({ page }) => {
-  await page.goto('/work/teazzi/');
+  await page.goto('/work/brewly/');
   const back = page.locator('main a', { hasText: 'Back to portfolio' });
   await expect(back).toHaveCount(1);
-  await expect(back).toHaveAttribute('href', '/#work-teazzi');
+  await expect(back).toHaveAttribute('href', '/#work-brewly');
 });
 
 test('keyboard-only visitor opens a detail and lands on its title', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Tab navigation is a keyboard scenario');
-  await page.goto('/#work-teazzi');
+  await page.goto('/#work-brewly');
   const focused = () => page.evaluate(() => document.activeElement?.getAttribute('data-zoom-source'));
   let found = false;
   for (let i = 0; i < 60 && !found; i++) {
     await page.keyboard.press('Tab');
-    found = (await focused()) === 'teazzi';
+    found = (await focused()) === 'brewly';
   }
   expect(found).toBeTruthy();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
+  await expect(page).toHaveURL(/\/work\/brewly\/$/);
   await expect(page.locator('#work-title')).toBeFocused();
 });
 
 test('double click opens one overlay and one navigation', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'reduced-motion', 'No overlay under reduced motion');
-  await page.goto('/#work-teazzi');
+  await page.goto('/#work-brewly');
   await page.evaluate(() => {
     window.__overlays = new Set();
     new MutationObserver(records => {
       for (const r of records) r.addedNodes.forEach(n => { if (n.classList?.contains('zoom-overlay')) window.__overlays.add(n); });
     }).observe(document.body, { childList: true, subtree: true });
   });
-  const card = page.locator('[data-zoom-source="teazzi"]');
+  const card = page.locator('[data-zoom-source="brewly"]');
   await card.dblclick();
-  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
+  await expect(page).toHaveURL(/\/work\/brewly\/$/);
   await page.waitForTimeout(600);
   expect(await page.evaluate(() => window.__overlays.size)).toBe(1);
 });
@@ -327,7 +327,7 @@ test.describe('phone layout', () => {
       expect(box.x + box.width).toBeLessThanOrEqual(390);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-    await page.goto('/work/teazzi/');
+    await page.goto('/work/brewly/');
     await expect(page.locator('#work-title')).toBeFocused();
     await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
     await expect(page.locator('.work-stack li').last()).toBeInViewport();
@@ -335,7 +335,7 @@ test.describe('phone layout', () => {
   });
 
   test('flow diagram stays readable on a phone', async ({ page }) => {
-    await page.goto('/work/teazzi/');
+    await page.goto('/work/brewly/');
     const svg = page.locator('.flow-diagram');
     await svg.scrollIntoViewIfNeeded();
     const fontPx = await svg.evaluate(el => el.querySelector('text').getBoundingClientRect().height);
@@ -355,7 +355,7 @@ test('slide chrome is translated', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'id-ID' });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.locator('#work-teazzi .slide-more')).toHaveText(/Lihat detail/);
+  await expect(page.locator('#work-brewly .slide-more')).toHaveText(/Lihat detail/);
   await expect(page.locator('#side-projects-title')).toHaveText('Proyek sampingan');
   await context.close();
 });
@@ -368,13 +368,13 @@ test('intro section is labelled by its heading', async ({ page }) => {
 
 test('reduced motion double click navigates once', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/#work-teazzi');
-  const card = page.locator('[data-zoom-source="teazzi"]');
+  await page.goto('/#work-brewly');
+  const card = page.locator('[data-zoom-source="brewly"]');
   await card.dblclick();
-  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
+  await expect(page).toHaveURL(/\/work\/brewly\/$/);
   await expect(page.locator('#work-title')).toBeFocused();
   await page.goBack();
-  await expect(page).toHaveURL(/#work-teazzi$/);
+  await expect(page).toHaveURL(/#work-brewly$/);
 });
 
 test.describe('horizontal sub-pages', () => {
@@ -505,11 +505,11 @@ const noPhone = testInfo => test.skip(testInfo.project.name === 'mobile', 'Proje
 
 test('work slides show flow previews, not app replicas', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#work-teazzi .project-visual .flow-preview .flow-node')).toHaveCount(4);
+  await expect(page.locator('#work-brewly .project-visual .flow-preview .flow-node')).toHaveCount(4);
   await expect(page.locator('#work-maptrack .project-visual .flow-preview .flow-node')).toHaveCount(4);
   await expect(page.locator('#work-maptrack .flow-badge')).toHaveText('OFFLINE');
   await expect(page.locator('.tz-demo, .mt-menu, .mockup-maptrack')).toHaveCount(0);
-  await expect(page.locator('#work-teazzi .flow-preview')).toHaveAttribute('aria-label', 'Flow: Customer app, then Go API, then Moka POS, then Back office');
+  await expect(page.locator('#work-brewly .flow-preview')).toHaveAttribute('aria-label', 'Flow: Customer app, then Go API, then Moka POS, then Back office');
 });
 
 test('the whole work card is a link', async ({ page }, testInfo) => {
@@ -534,7 +534,7 @@ for (const size of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, 
 test(`flow previews stay inside their tile at ${size.width}x${size.height}`, async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'Paged desktop layout');
   await page.setViewportSize(size);
-  for (const slug of ['teazzi', 'maptrack']) {
+  for (const slug of ['brewly', 'maptrack']) {
     await page.goto(`/#work-${slug}`);
     await page.waitForTimeout(900);
     const out = await page.evaluate(id => {
@@ -554,10 +554,33 @@ test(`flow previews stay inside their tile at ${size.width}x${size.height}`, asy
 test('mockups are still under reduced motion', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'reduced-motion', 'Reduced-motion-only check');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/#work-teazzi');
+  await page.goto('/#work-brewly');
   const names = await page.evaluate(() => [...document.querySelectorAll('.mockup *')].map(el => getComputedStyle(el).animationName));
   expect(names.length).toBeGreaterThan(0);
   expect(names.every(name => name === 'none')).toBe(true);
+});
+
+test('Brewly says its client name is a stand-in', async ({ browser, page }) => {
+  await page.goto('/');
+  await expect(page.locator('#work-brewly .project-disclosure')).toHaveText('Client name changed for confidentiality.');
+  const context = await browser.newContext({ locale: 'id-ID' });
+  const id = await context.newPage();
+  await id.goto('/');
+  await expect(id.locator('#work-brewly .project-disclosure')).toHaveText('Nama klien disamarkan.');
+  await context.close();
+});
+
+test('renamed stories ask for likes under their new keys', async ({ page }) => {
+  const keys = new Set();
+  await page.route('**/api/story**', route => {
+    const url = new URL(route.request().url());
+    keys.add(url.searchParams.get('key') ?? JSON.parse(route.request().postData() ?? '{}').key);
+    return route.fulfill({ json: { likes: 0, liked: false } });
+  });
+  await page.goto('/#work-brewly');
+  await page.locator('#work-brewly .story-open').click();
+  for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+  await expect.poll(() => [...keys]).toEqual(expect.arrayContaining(['brewly:brewly', 'brewly:security']));
 });
 
 test('intro badge is translated', async ({ page }) => {
@@ -582,7 +605,7 @@ test('intro says I am open to opportunities and links to contact', async ({ page
 test('missing mockup renders single column', async ({ page }) => {
   await page.goto('/');
   expect(await page.locator('.slide-inner--single .slide-visual').count()).toBe(0);
-  for (const slug of ['teazzi', 'maptrack']) await expect(page.locator(`#work-${slug} .slide-inner--single`)).toHaveCount(0);
+  for (const slug of ['brewly', 'maptrack']) await expect(page.locator(`#work-${slug} .slide-inner--single`)).toHaveCount(0);
 });
 
 test('deck controls do not overlap card text', async ({ page }, testInfo) => {
@@ -628,9 +651,9 @@ test('opening is skipped for deep links and reduced motion', async ({ page }) =>
 
 test('see the story walks through every story', async ({ page }, testInfo) => {
   const site = JSON.parse(readFileSync(new URL('../../content/site.json', import.meta.url), 'utf8'));
-  const stories = site.projects.find(p => p.slug === 'teazzi').stories;
-  await page.goto('/#work-teazzi');
-  const sec = page.locator('#work-teazzi');
+  const stories = site.projects.find(p => p.slug === 'brewly').stories;
+  await page.goto('/#work-brewly');
+  const sec = page.locator('#work-brewly');
   await expect(sec.locator('.slide-title')).toHaveText('Zero One Group');
   await expect(sec.locator('.story-chain')).toHaveCount(0);
   await expect(sec.locator('.chips')).toHaveCount(0);
@@ -646,7 +669,7 @@ test('see the story walks through every story', async ({ page }, testInfo) => {
     await expect(dialog.locator('.story-dialog-count')).toHaveText(`${i + 1} / ${stories.length}`);
   }
   await expect(dialog.locator('.story-dialog-next')).toBeDisabled();
-  await expect(dialog.locator('.story-dialog-more')).toHaveAttribute('href', `/work/teazzi/#${stories.at(-1).id}`);
+  await expect(dialog.locator('.story-dialog-more')).toHaveAttribute('href', `/work/brewly/#${stories.at(-1).id}`);
   if (testInfo.project.name === 'mobile') {
     const box = await dialog.evaluate(d => {
       const r = d.getBoundingClientRect();
@@ -660,7 +683,7 @@ test('see the story walks through every story', async ({ page }, testInfo) => {
   await opener.click();
   await page.mouse.click(3, 3);
   await expect(dialog).toHaveCount(0);
-  await expect(page).toHaveURL(/#work-teazzi$/);
+  await expect(page).toHaveURL(/#work-brewly$/);
 
   await page.locator('#language-toggle').click();
   await page.locator('[data-locale="id"]').click();
@@ -707,7 +730,7 @@ test('intro shows the full introduction, portrait and client countries', async (
   const intro = page.locator('#intro');
   for (const key of ['introOne', 'introTwo', 'introThree']) await expect(intro).toContainText(site.copy.en[key].split('{')[0].slice(0, 30));
   await expect(intro.locator('.intro-portrait img')).toBeVisible();
-  await expect(intro.locator('.intro-ctas .slide-more')).toHaveAttribute('href', '#work-teazzi');
+  await expect(intro.locator('.intro-ctas .slide-more')).toHaveAttribute('href', '#work-brewly');
   await expect(intro.locator('.intro-clients')).toHaveCount(1);
   await expect(intro.locator('.intro-clients')).toContainText(site.stats[0].value);
   await expect(intro.locator('.intro-clients')).toContainText('clients in 2 countries');

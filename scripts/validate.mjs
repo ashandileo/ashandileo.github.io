@@ -97,6 +97,7 @@ export function validate(site) {
           });
         }
         if (item.slideTitle !== undefined) text(item.slideTitle,`${key}.slideTitle`);
+        if (item.clientRenamed !== undefined && item.clientRenamed !== true) fail(`${key}.clientRenamed`,'must be true when present');
         if (item.stories !== undefined) {
           if (!Array.isArray(item.stories) || !item.stories.length) fail(`${key}.stories`,'must be a non-empty list of stories');
           const storyIds = new Set();

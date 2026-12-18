@@ -41,7 +41,7 @@
       "openNotes": "Behind the design",
       "letsTalk": "Let’s talk",
       "introThree": "I'm also open to new opportunities, especially fullstack, product engineering, or forward deployed engineer (FDE) roles on a small team that ships real products, remote or in Jakarta.",
-      "introTwo": "Right now I'm a Product Engineer at {company:zeroone}, working on client products like Teazzi, building the Go backend and the TanStack Start frontend. Before that, I helped field teams go paperless at {company:maptrack}.",
+      "introTwo": "Right now I'm a Product Engineer at {company:zeroone}, working on client products like Brewly, building the Go backend and the TanStack Start frontend. Before that, I helped field teams go paperless at {company:maptrack}.",
       "introOne": "Hi, I'm Ashandi 👋 A software product engineer from Jakarta who has spent the last six years shipping web and mobile products for clients in Indonesia and Australia: HR platforms, fleet tracking, field operations, education, e-commerce, and F&B ordering.",
       "noteType": "02 / Room to read\nA quiet column. Space for the work to speak.",
       "role": "Product Engineer · Jakarta",
@@ -50,6 +50,7 @@
       "experienceAside": "2020 — Present",
       "experienceIntro": "Six years shipping production web and mobile products for clients in Indonesia and Australia, across HR, fleet tracking, education, and commerce, growing from intern to fullstack product engineer.",
       "demoNotice": "Independent project by Ashandi Leonadi.",
+      "clientRenamed": "Client name changed for confidentiality.",
       "skillsHeading": "From business need to app",
       "seeStory": "See the story →",
       "downloadCv": "Download CV ↓"
@@ -59,7 +60,7 @@
       "introOpenTo": "Terbuka untuk peran Fullstack / Product Engineer / FDE, remote atau Jakarta",
       "role": "Product Engineer · Jakarta",
       "introOne": "Halo, saya Ashandi 👋 Software product engineer dari Jakarta yang sudah enam tahun membangun produk web dan mobile untuk klien di Indonesia dan Australia: platform HR, pelacakan armada, operasional lapangan, edukasi, e-commerce, dan pemesanan F&B.",
-      "introTwo": "Saat ini saya bekerja sebagai Product Engineer di {company:zeroone}, mengerjakan produk klien seperti Teazzi, membangun backend dengan Go dan frontend dengan TanStack Start. Sebelumnya, saya membantu tim lapangan meninggalkan kertas di {company:maptrack}.",
+      "introTwo": "Saat ini saya bekerja sebagai Product Engineer di {company:zeroone}, mengerjakan produk klien seperti Brewly, membangun backend dengan Go dan frontend dengan TanStack Start. Sebelumnya, saya membantu tim lapangan meninggalkan kertas di {company:maptrack}.",
       "introThree": "Saya juga sedang terbuka untuk peluang baru, terutama peran fullstack, product engineer, atau forward deployed engineer (FDE) di tim kecil yang benar-benar merilis produk, remote atau di Jakarta.",
       "letsTalk": "Mari ngobrol ↗",
       "openNotes": "Di balik desain",
@@ -84,6 +85,7 @@
       "experienceAside": "2020 — Sekarang",
       "experienceIntro": "Enam tahun membangun produk web dan mobile production untuk klien di Indonesia dan Australia, di bidang HR, pelacakan armada, edukasi, dan commerce, dari intern hingga fullstack product engineer.",
       "demoNotice": "Proyek independen oleh Ashandi Leonadi.",
+      "clientRenamed": "Nama klien disamarkan.",
       "skillsHeading": "Kebutuhan bisnis jadi aplikasi",
       "seeStory": "Lihat cerita →",
       "downloadCv": "Unduh CV ↓",
@@ -93,8 +95,9 @@
   },
   "projects": [
     {
-      "slug": "teazzi",
-      "title": "Teazzi",
+      "slug": "brewly",
+      "title": "Brewly",
+      "clientRenamed": true,
       "featured": true,
       "companyId": "zeroone",
       "sector": "F&B · Mobile ordering",
@@ -104,16 +107,16 @@
       "experienceIndex": 0,
       "role": "Fullstack engineer",
       "palette": {
-        "accent": "#203D96",
-        "accent2": "#C78E39",
-        "accent3": "#79B64C"
+        "accent": "#1E5A52",
+        "accent2": "#E9A15B",
+        "accent3": "#B4532F"
       },
       "description": [
-        "QR / mobile ordering for Teazzi outlets; orders go straight into the outlet's existing Moka POS."
+        "QR / mobile ordering for Brewly outlets; orders go straight into the outlet's existing Moka POS."
       ],
       "oneLiner": [
-        "At Zero One Group I work as a fullstack engineer on Teazzi, a QR ordering app for Teazzi outlets. Alongside the product manager and designer, I build the Go API, the customer app and the back office, and I own the Moka POS integration that sends every paid order straight to the outlet's cashier. Today the app runs in 8 outlets and handles 500+ orders a day, built by a team of four.",
-        "Di Zero One Group saya bekerja sebagai fullstack engineer di Teazzi, aplikasi pemesanan lewat QR untuk outlet Teazzi. Bersama product manager dan designer, saya membangun Go API, aplikasi pelanggan, dan back office, serta memegang integrasi Moka POS yang mengirim setiap pesanan yang sudah dibayar langsung ke kasir outlet. Kini aplikasinya berjalan di 8 outlet dan memproses 500+ pesanan per hari, dibangun oleh tim berempat."
+        "At Zero One Group I work as a fullstack engineer on Brewly, a QR ordering app for Brewly outlets. Alongside the product manager and designer, I build the Go API, the customer app and the back office, and I own the Moka POS integration that sends every paid order straight to the outlet's cashier. Today the app runs in 8 outlets and handles 500+ orders a day, built by a team of four.",
+        "Di Zero One Group saya bekerja sebagai fullstack engineer di Brewly, aplikasi pemesanan lewat QR untuk outlet Brewly. Bersama product manager dan designer, saya membangun Go API, aplikasi pelanggan, dan back office, serta memegang integrasi Moka POS yang mengirim setiap pesanan yang sudah dibayar langsung ke kasir outlet. Kini aplikasinya berjalan di 8 outlet dan memproses 500+ pesanan per hari, dibangun oleh tim berempat."
       ],
       "problem": [
         "Customers order and pay from their phone without the outlet changing its cashier system."
@@ -267,7 +270,7 @@
         "AWS"
       ],
       "body": [
-        "Teazzi lets customers order and pay from their phone by scanning a QR code at the outlet, while orders land directly in the outlet's existing Moka POS.",
+        "Brewly lets customers order and pay from their phone by scanning a QR code at the outlet, while orders land directly in the outlet's existing Moka POS.",
         "The outlet keeps its cashier system; customers get QRIS checkout and live order tracking."
       ],
       "contributions": [
@@ -285,8 +288,8 @@
             "Saya bergabung dengan Zero One sebagai Software Product Engineer."
           ],
           "body": [
-            "In June 2026 I joined Zero One Group as a Software Product Engineer, working remotely from Jakarta, full-time. I work fullstack on client products, alongside the product manager and designer. Two engagements so far: building Teazzi, and fixing security findings for Sampoerna.",
-            "Pada Juni 2026 saya bergabung dengan Zero One Group sebagai Software Product Engineer, bekerja remote dari Jakarta secara full-time. Saya mengerjakan produk klien secara fullstack, bersama product manager dan designer. Sejauh ini ada dua proyek: membangun Teazzi, dan memperbaiki temuan keamanan untuk Sampoerna."
+            "In June 2026 I joined Zero One Group as a Software Product Engineer, working remotely from Jakarta, full-time. I work fullstack on client products, alongside the product manager and designer. Two engagements so far: building Brewly, and fixing security findings for an enterprise client.",
+            "Pada Juni 2026 saya bergabung dengan Zero One Group sebagai Software Product Engineer, bekerja remote dari Jakarta secara full-time. Saya mengerjakan produk klien secara fullstack, bersama product manager dan designer. Sejauh ini ada dua proyek: membangun Brewly, dan memperbaiki temuan keamanan untuk klien enterprise."
           ],
           "long": [
             [
@@ -300,15 +303,15 @@
           ]
         },
         {
-          "id": "teazzi",
+          "id": "brewly",
           "icon": "tea",
           "title": [
-            "Then I built Teazzi, a QR ordering app for Teazzi outlets.",
-            "Lalu saya membangun Teazzi, aplikasi pemesanan lewat QR untuk outlet Teazzi."
+            "Then I built Brewly, a QR ordering app for Brewly outlets.",
+            "Lalu saya membangun Brewly, aplikasi pemesanan lewat QR untuk outlet Brewly."
           ],
           "body": [
-            "Teazzi lets customers order and pay from their phone without the outlet changing its cashier system. I build the Go API, the customer PWA and the back office. Customers log in with WhatsApp OTP, pick an outlet, customise their menu, pay with QRIS and track the order live.",
-            "Teazzi memungkinkan pelanggan memesan dan membayar dari HP tanpa outlet mengganti sistem kasirnya. Saya membangun Go API, PWA pelanggan, dan back office. Pelanggan login dengan OTP WhatsApp, memilih outlet, mengatur menu, membayar dengan QRIS, dan melacak pesanan secara langsung."
+            "Brewly lets customers order and pay from their phone without the outlet changing its cashier system. I build the Go API, the customer PWA and the back office. Customers log in with WhatsApp OTP, pick an outlet, customise their menu, pay with QRIS and track the order live.",
+            "Brewly memungkinkan pelanggan memesan dan membayar dari HP tanpa outlet mengganti sistem kasirnya. Saya membangun Go API, PWA pelanggan, dan back office. Pelanggan login dengan OTP WhatsApp, memilih outlet, mengatur menu, membayar dengan QRIS, dan melacak pesanan secara langsung."
           ],
           "long": [
             [
@@ -350,15 +353,15 @@
           "visual": "moka"
         },
         {
-          "id": "sampoerna",
+          "id": "security",
           "icon": "shield",
           "title": [
-            "Along the way I fixed security findings for Sampoerna.",
-            "Di sela itu saya memperbaiki temuan keamanan untuk Sampoerna."
+            "Along the way I fixed security findings for an enterprise client.",
+            "Di sela itu saya memperbaiki temuan keamanan untuk klien enterprise."
           ],
           "body": [
-            "I fixed security findings across several Sampoerna apps built on Angular, React.js and React Native, adapting each fix to its codebase. With QA I wrote Gherkin scenarios and collected test evidence, so every fix was verified. The findings covered three customer-facing apps: insecure token storage, missing input validation and outdated dependencies.",
-            "Saya memperbaiki temuan keamanan di beberapa aplikasi Sampoerna yang dibangun dengan Angular, React.js, dan React Native, menyesuaikan setiap perbaikan dengan codebase-nya. Bersama QA saya menulis skenario Gherkin dan mengumpulkan bukti pengujian, sehingga setiap perbaikan terverifikasi. Temuannya ada di tiga aplikasi untuk pelanggan: penyimpanan token yang tidak aman, validasi input yang kurang, dan dependency yang usang."
+            "I fixed security findings across several apps for an enterprise client, built on Angular, React.js and React Native, adapting each fix to its codebase. With QA I wrote Gherkin scenarios and collected test evidence, so every fix was verified. The findings covered three customer-facing apps: insecure token storage, missing input validation and outdated dependencies.",
+            "Saya memperbaiki temuan keamanan di beberapa aplikasi milik klien enterprise yang dibangun dengan Angular, React.js, dan React Native, menyesuaikan setiap perbaikan dengan codebase-nya. Bersama QA saya menulis skenario Gherkin dan mengumpulkan bukti pengujian, sehingga setiap perbaikan terverifikasi. Temuannya ada di tiga aplikasi untuk pelanggan: penyimpanan token yang tidak aman, validasi input yang kurang, dan dependency yang usang."
           ],
           "long": [
             [
@@ -379,13 +382,13 @@
             "Sejauh ini: 8 outlet live dan 500+ pesanan per hari."
           ],
           "body": [
-            "Teazzi now runs in 8 outlets, handles 500+ orders a day, and was built by a team of four.",
-            "Teazzi kini berjalan di 8 outlet, memproses 500+ pesanan per hari, dan dibangun oleh tim berempat."
+            "Brewly now runs in 8 outlets, handles 500+ orders a day, and was built by a team of four.",
+            "Brewly kini berjalan di 8 outlet, memproses 500+ pesanan per hari, dan dibangun oleh tim berempat."
           ],
           "long": [
             [
-              "Teazzi is live in 8 outlets and processes 500+ orders a day, built by a team of four: a product manager, a designer, another engineer and me. Queues at the counter got shorter, and cashiers no longer retype orders, because every paid order lands in Moka POS on its own.",
-              "Teazzi sudah live di 8 outlet dan memproses 500+ pesanan per hari, dibangun oleh tim berempat: product manager, designer, satu engineer lain, dan saya. Antrean di kasir jadi lebih pendek, dan kasir tidak perlu mengetik ulang pesanan, karena setiap pesanan yang sudah dibayar langsung masuk ke Moka POS."
+              "Brewly is live in 8 outlets and processes 500+ orders a day, built by a team of four: a product manager, a designer, another engineer and me. Queues at the counter got shorter, and cashiers no longer retype orders, because every paid order lands in Moka POS on its own.",
+              "Brewly sudah live di 8 outlet dan memproses 500+ pesanan per hari, dibangun oleh tim berempat: product manager, designer, satu engineer lain, dan saya. Antrean di kasir jadi lebih pendek, dan kasir tidak perlu mengetik ulang pesanan, karena setiap pesanan yang sudah dibayar langsung masuk ke Moka POS."
             ]
           ]
         }
@@ -825,33 +828,33 @@
       "period": "Jun 2026 — Present",
       "location": "Remote (Jakarta) · Full-time",
       "summary": [
-        "I joined Zero One Group as a Software Product Engineer, working fullstack on client products: building Teazzi from Go backend to back office, and fixing security findings across Sampoerna's apps. I own features end to end, from data model and API to the screens people use.",
-        "Saya bergabung dengan Zero One Group sebagai Software Product Engineer, mengerjakan produk klien secara fullstack: membangun Teazzi dari backend Go sampai back office, dan memperbaiki temuan keamanan di aplikasi-aplikasi Sampoerna. Saya memegang fitur dari ujung ke ujung, dari model data dan API sampai layar yang dipakai pengguna."
+        "I joined Zero One Group as a Software Product Engineer, working fullstack on client products: building Brewly from Go backend to back office, and fixing security findings across an enterprise client's apps. I own features end to end, from data model and API to the screens people use.",
+        "Saya bergabung dengan Zero One Group sebagai Software Product Engineer, mengerjakan produk klien secara fullstack: membangun Brewly dari backend Go sampai back office, dan memperbaiki temuan keamanan di aplikasi-aplikasi milik klien enterprise. Saya memegang fitur dari ujung ke ujung, dari model data dan API sampai layar yang dipakai pengguna."
       ],
       "highlights": [
         [
-          "Work fullstack on Teazzi alongside the product manager and designer, building the backend in Go and the frontend in TanStack Start.",
-          "Bekerja fullstack di Teazzi bersama product manager dan designer, membangun backend dengan Go dan frontend dengan TanStack Start."
+          "Work fullstack on Brewly alongside the product manager and designer, building the backend in Go and the frontend in TanStack Start.",
+          "Bekerja fullstack di Brewly bersama product manager dan designer, membangun backend dengan Go dan frontend dengan TanStack Start."
         ],
         [
-          "Built the Moka POS integration in Go, syncing orders, payments and refunds between Teazzi and the point-of-sale system.",
-          "Membangun integrasi Moka POS dengan Go, menyinkronkan pesanan, pembayaran, dan refund antara Teazzi dan sistem point-of-sale."
+          "Built the Moka POS integration in Go, syncing orders, payments and refunds between Brewly and the point-of-sale system.",
+          "Membangun integrasi Moka POS dengan Go, menyinkronkan pesanan, pembayaran, dan refund antara Brewly dan sistem point-of-sale."
         ],
         [
-          "Own the Teazzi back office end to end, covering order management, customer records, voucher creation and refund handling for the operations team.",
-          "Memegang back office Teazzi dari ujung ke ujung, mencakup manajemen pesanan, data pelanggan, pembuatan voucher, dan penanganan refund untuk tim operasional."
+          "Own the Brewly back office end to end, covering order management, customer records, voucher creation and refund handling for the operations team.",
+          "Memegang back office Brewly dari ujung ke ujung, mencakup manajemen pesanan, data pelanggan, pembuatan voucher, dan penanganan refund untuk tim operasional."
         ],
         [
-          "Build customer-facing flows in the Teazzi user app, from placing an order through QRIS checkout to live order status tracking.",
-          "Membangun alur pelanggan di aplikasi pengguna Teazzi, dari membuat pesanan, membayar lewat QRIS checkout, sampai melacak status pesanan secara langsung."
+          "Build customer-facing flows in the Brewly user app, from placing an order through QRIS checkout to live order status tracking.",
+          "Membangun alur pelanggan di aplikasi pengguna Brewly, dari membuat pesanan, membayar lewat QRIS checkout, sampai melacak status pesanan secara langsung."
         ],
         [
-          "Fixed security findings across several Sampoerna applications built on Angular, React.js and React Native, adapting each fix to its codebase instead of forcing one shared pattern.",
-          "Memperbaiki temuan keamanan di beberapa aplikasi Sampoerna yang dibangun dengan Angular, React.js, dan React Native, menyesuaikan setiap perbaikan dengan codebase-nya alih-alih memaksakan satu pola bersama."
+          "Fixed security findings across several applications for an enterprise client, built on Angular, React.js and React Native, adapting each fix to its codebase instead of forcing one shared pattern.",
+          "Memperbaiki temuan keamanan di beberapa aplikasi milik klien enterprise yang dibangun dengan Angular, React.js, dan React Native, menyesuaikan setiap perbaikan dengan codebase-nya alih-alih memaksakan satu pola bersama."
         ],
         [
-          "Wrote Gherkin scenarios and collected test evidence with QA on the Sampoerna engagement, so every fix was verified and auditable instead of merged on trust.",
-          "Menulis skenario Gherkin dan mengumpulkan bukti pengujian bersama QA di proyek Sampoerna, sehingga setiap perbaikan terverifikasi dan bisa diaudit, bukan di-merge hanya atas dasar kepercayaan."
+          "Wrote Gherkin scenarios and collected test evidence with QA on the enterprise client engagement, so every fix was verified and auditable instead of merged on trust.",
+          "Menulis skenario Gherkin dan mengumpulkan bukti pengujian bersama QA di proyek klien enterprise, sehingga setiap perbaikan terverifikasi dan bisa diaudit, bukan di-merge hanya atas dasar kepercayaan."
         ],
         [
           "Review teammates' pull requests against each ticket's requirements and the codebase's existing conventions, and run product reviews on finished features before release.",
@@ -1060,8 +1063,8 @@
         "Saya hubungkan aplikasi ke Moka POS, jadi pesanan, pembayaran, dan refund tetap sinkron."
       ],
       "context": [
-        "Teazzi · F&B ordering",
-        "Teazzi · Pemesanan F&B"
+        "Brewly · F&B ordering",
+        "Brewly · Pemesanan F&B"
       ]
     },
     {
@@ -1075,8 +1078,8 @@
         "Saya bangun back office untuk pesanan, pelanggan, voucher, dan refund."
       ],
       "context": [
-        "Teazzi · Back office",
-        "Teazzi · Back office"
+        "Brewly · Back office",
+        "Brewly · Back office"
       ]
     },
     {

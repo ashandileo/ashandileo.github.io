@@ -27,14 +27,14 @@ test('prerendered homepage carries content/site.json into HTML, and metadata',{s
 test('homepage prerenders slides in order',{skip:!built&&'run npm run build first'},()=>{
   const html=fs.readFileSync(path.join(dist,'index.html'),'utf8');
   const ids=[...html.matchAll(/<section[^>]*>/g)].map(m=>m[0]).filter(tag=>/\bdata-slide\b/.test(tag)).map(tag=>tag.match(/\bid="([^"]+)"/)[1]);
-  assert.deepEqual(ids,['intro','skills','work-teazzi','work-maptrack','experience','side-projects','writing','contact']);
+  assert.deepEqual(ids,['intro','skills','work-brewly','work-maptrack','experience','side-projects','writing','contact']);
   const text=html.replace(/&#(39|x27);/g,"'").replace(/&amp;/g,'&');
   for (const item of original.experience) { assert.ok(text.includes(item.role),`role ${item.role}`); assert.ok(text.includes(item.period),`period ${item.period}`); }
-  assert.ok(html.includes('href="/work/teazzi/"'));
+  assert.ok(html.includes('href="/work/brewly/"'));
   for (const project of original.projects.filter(p=>!p.featured)) assert.ok(html.includes(`id="work-${project.slug}"`),`side card anchor for ${project.slug}`);
 });
 test('prerender is light-only',{skip:!built&&'run npm run build first'},()=>{
-  for (const file of ['index.html','work/teazzi/index.html','404.html']) {
+  for (const file of ['index.html','work/brewly/index.html','404.html']) {
     const html=fs.readFileSync(path.join(dist,file),'utf8');
     assert.doesNotMatch(html,/data-theme="dark"/,file);
     assert.doesNotMatch(html,/ds\.theme/,file);
@@ -80,20 +80,20 @@ test('unsafe URLs, duplicate slugs, missing translations, and invalid dates have
 });
 
 test('featured projects tell their story',()=>{
-  for (const slug of ['teazzi','maptrack']) {
+  for (const slug of ['brewly','maptrack']) {
     const stories=original.projects.find(p=>p.slug===slug).stories;
     assert.ok(stories?.length>=4,`${slug} stories`);
     for (const st of stories) assert.ok(st.id&&st.body&&st.long?.length,`${slug} story ${st.id} has id, body, long`);
   }
-  assert.equal(original.projects.find(p=>p.slug==='teazzi').slideTitle,'Zero One Group');
+  assert.equal(original.projects.find(p=>p.slug==='brewly').slideTitle,'Zero One Group');
 });
-test('featured projects are Teazzi then MapTrack',()=>{
-  assert.deepEqual(original.projects.filter(p=>p.featured).map(p=>p.slug),['teazzi','maptrack']);
+test('featured projects are Brewly then MapTrack',()=>{
+  assert.deepEqual(original.projects.filter(p=>p.featured).map(p=>p.slug),['brewly','maptrack']);
 });
-test('Teazzi copy never claims BCA and says QRIS checkout',()=>{
-  const teazzi=original.projects.find(p=>p.slug==='teazzi');
-  assert.doesNotMatch(JSON.stringify(teazzi),/BCA/i);
-  assert.match(JSON.stringify(teazzi),/QRIS checkout/);
+test('Brewly copy never claims BCA and says QRIS checkout',()=>{
+  const brewly=original.projects.find(p=>p.slug==='brewly');
+  assert.doesNotMatch(JSON.stringify(brewly),/BCA/i);
+  assert.match(JSON.stringify(brewly),/QRIS checkout/);
   assert.doesNotMatch(JSON.stringify(original.experience[0]),/BCA/i);
   for (const locale of Object.keys(original.copy)) assert.doesNotMatch(original.copy[locale].introTwo,/BCA/i);
 });
@@ -103,18 +103,34 @@ test('validate accepts English-only localized arrays',()=>{
   assert.doesNotThrow(()=>validate(site));
 });
 
-test('Teazzi detail is prerendered with sections and diagram',{skip:!built&&'run npm run build first'},()=>{
-  const teazzi=original.projects.find(p=>p.slug==='teazzi');
-  const html=fs.readFileSync(path.join(dist,'work/teazzi/index.html'),'utf8');
-  assert.match(html,/Teazzi/);
+test('Brewly detail is prerendered with sections and diagram',{skip:!built&&'run npm run build first'},()=>{
+  const brewly=original.projects.find(p=>p.slug==='brewly');
+  const html=fs.readFileSync(path.join(dist,'work/brewly/index.html'),'utf8');
+  assert.match(html,/Brewly/);
   assert.match(html,/QRIS checkout/);
-  for (const st of teazzi.stories) assert.ok(html.includes(`id="${st.id}"`),st.id);
+  for (const st of brewly.stories) assert.ok(html.includes(`id="${st.id}"`),st.id);
   assert.match(html,/role="img"/);
-  assert.match(html,/style="[^"]*#203D96/);
-  assert.match(html,/data-work-hero="teazzi"/);
-  assert.match(html,/href="\/#work-teazzi"/);
+  assert.match(html,/style="[^"]*#1E5A52/);
+  assert.match(html,/data-work-hero="brewly"/);
+  assert.match(html,/href="\/#work-brewly"/);
   const map=fs.readFileSync(path.join(dist,'work/maptrack/index.html'),'utf8');
   assert.match(map,/class="flow-diagram"/);
+});
+
+const oldNames=/teazzi|sampoerna/i;
+const binary=/\.(pdf|png|jpe?g|webp|gif|avif|woff2?|ico)$/i;
+/** Every text file under the given directories, skipping binaries. */
+const textFiles=dirs=>dirs.flatMap(dir=>fs.existsSync(dir)?fs.readdirSync(dir,{recursive:true,withFileTypes:true}).filter(e=>e.isFile()&&!binary.test(e.name)).map(e=>path.join(e.parentPath,e.name)):[]);
+const withOldNames=files=>files.filter(file=>oldNames.test(fs.readFileSync(file,'utf8'))).map(file=>path.relative(root,file));
+
+test('no old client names in source',()=>{
+  assert.deepEqual(withOldNames(textFiles(['content','src','scripts','public'].map(d=>path.join(root,d)))),[]);
+});
+test('no old client names in the built site',{skip:!built&&'run npm run build first'},()=>{
+  assert.deepEqual(withOldNames(textFiles([dist])),[]);
+});
+test('Brewly says its name is a stand-in',{skip:!built&&'run npm run build first'},()=>{
+  assert.match(fs.readFileSync(path.join(dist,'work/brewly/index.html'),'utf8'),/Client name changed for confidentiality\./);
 });
 
 test('every project accent meets WCAG AA contrast on the page background',()=>{

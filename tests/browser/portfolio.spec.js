@@ -10,7 +10,7 @@ const openSection=async(page,id)=>{
   await expect.poll(()=>page.evaluate(i=>!document.querySelector('[data-deck="paged"]')||document.activeElement?.id===document.getElementById(i).getAttribute('aria-labelledby'),id)).toBe(true);
 };
 
-const slideIds=['intro','skills','work-teazzi','work-maptrack','experience','side-projects','writing','contact'];
+const slideIds=['intro','skills','work-brewly','work-maptrack','experience','side-projects','writing','contact'];
 
 test('portfolio renders slides, changes language, opens a cover and follows project links',async({page})=>{
   const errors=[];
@@ -23,7 +23,7 @@ test('portfolio renders slides, changes language, opens a cover and follows proj
   await expect(page.locator('#side-projects .side-card')).toHaveCount(3);
   await expect(page.locator('#book-lineup article')).toHaveCount(3);
   // The flow diagram lives on the detail page only (colorful-card spec).
-  await expect(page.locator('#work-teazzi svg.flow-diagram')).toHaveCount(0);
+  await expect(page.locator('#work-brewly svg.flow-diagram')).toHaveCount(0);
   await expect(page.locator('#work-maptrack svg.flow-diagram')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
   await page.locator('#language-toggle').click();
@@ -43,10 +43,10 @@ test('portfolio renders slides, changes language, opens a cover and follows proj
   await expect(page.locator('#book-dialog')).not.toBeVisible();
   await expect(book).toBeFocused();
   await openSection(page,'contact');
-  await openSection(page,'work-teazzi');
-  await page.locator('#work-teazzi a[data-zoom-source="teazzi"]').click();
-  await expect(page).toHaveURL(/\/work\/teazzi\/$/);
-  await expect(page.locator('h1')).toHaveText('Teazzi');
+  await openSection(page,'work-brewly');
+  await page.locator('#work-brewly a[data-zoom-source="brewly"]').click();
+  await expect(page).toHaveURL(/\/work\/brewly\/$/);
+  await expect(page.locator('h1')).toHaveText('Brewly');
   expect(errors).toEqual([]);
 });
 
@@ -62,24 +62,24 @@ test('readable HTML and local navigation survive disabled JavaScript',async({bro
   await page.goto(baseURL+'/');
   await expect(page.locator('h1')).toBeVisible();
   for (const id of slideIds) await expect(page.locator(`#${id}`)).toHaveCount(1);
-  await expect(page.locator('#work-teazzi')).toContainText('View detail');
+  await expect(page.locator('#work-brewly')).toContainText('View detail');
   await expect(page.locator('#shelf-fallback a').first()).toBeVisible();
-  await page.locator('#work-teazzi a[data-zoom-source="teazzi"]').click();
-  await expect(page.locator('h1')).toHaveText('Teazzi');
+  await page.locator('#work-brewly a[data-zoom-source="brewly"]').click();
+  await expect(page.locator('h1')).toHaveText('Brewly');
   await context.close();
 });
 
 test('detail page tells the story in sections', async ({ page }) => {
   const site = JSON.parse(readFileSync(new URL('../../content/site.json', import.meta.url), 'utf8'));
   const stories = slug => site.projects.find(p => p.slug === slug).stories;
-  const teazzi = stories('teazzi');
-  await page.goto('/work/teazzi/');
+  const brewly = stories('brewly');
+  await page.goto('/work/brewly/');
   const sections = page.locator('.story-section');
-  await expect(sections).toHaveCount(teazzi.length);
-  for (let i = 0; i < teazzi.length; i++) {
-    await expect(sections.nth(i)).toHaveAttribute('id', teazzi[i].id);
-    await expect(sections.nth(i).locator('h2')).toHaveText(teazzi[i].title[0]);
-    await expect(sections.nth(i).locator('.story-section-visual')).toHaveCount(teazzi[i].visual ? 1 : 0);
+  await expect(sections).toHaveCount(brewly.length);
+  for (let i = 0; i < brewly.length; i++) {
+    await expect(sections.nth(i)).toHaveAttribute('id', brewly[i].id);
+    await expect(sections.nth(i).locator('h2')).toHaveText(brewly[i].title[0]);
+    await expect(sections.nth(i).locator('.story-section-visual')).toHaveCount(brewly[i].visual ? 1 : 0);
   }
   await expect(page.locator('h2', { hasText: /^Problem$/ })).toHaveCount(0);
   const after = await page.evaluate(() => {
@@ -89,12 +89,12 @@ test('detail page tells the story in sections', async ({ page }) => {
   });
   expect(after).toEqual({ diagram: true, stack: true });
 
-  await page.goto('/#work-teazzi');
-  await page.locator('#work-teazzi .story-open').click();
+  await page.goto('/#work-brewly');
+  await page.locator('#work-brewly .story-open').click();
   for (let i = 0; i < 2; i++) await page.locator('dialog.story-dialog[open] .story-dialog-next').click();
   await page.locator('dialog.story-dialog[open] .story-dialog-more').click();
-  await expect(page).toHaveURL(new RegExp(`/work/teazzi/#${teazzi[2].id}$`));
-  await expect(page.locator(`#${teazzi[2].id}`)).toBeInViewport();
+  await expect(page).toHaveURL(new RegExp(`/work/brewly/#${brewly[2].id}$`));
+  await expect(page.locator(`#${brewly[2].id}`)).toBeInViewport();
 
   const maptrack = stories('maptrack');
   const lastId = maptrack.at(-1).id;

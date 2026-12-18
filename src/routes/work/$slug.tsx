@@ -37,6 +37,7 @@ function CaseStudy({ project }: { project: (typeof site.projects)[number] }) {
   const kicker = [site.companies[project.companyId].name, project.period ?? project.year].join(' · ');
   return (
     <ArticleShell heading={project.title} description={en(project.oneLiner ?? project.description)} heroSlug={project.slug} articleStyle={style} kicker={kicker}>
+      {project.clientRenamed && <p className="project-disclosure">{site.copy.en.clientRenamed}</p>}
       {project.stories?.length ? <StorySections project={project} /> : (
         <>
           {project.problem && <section><h2>Problem</h2><p>{en(project.problem)}</p></section>}

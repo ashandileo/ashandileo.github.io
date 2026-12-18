@@ -540,6 +540,7 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
 .deck .slide[data-card] .project-head .slide-title { font-size: clamp(2rem, min(4.4vw, 8svh), 6rem); line-height: 1.05; margin: 0 0 .75rem; }
 .project-head .slide-oneliner { font-size: clamp(1rem, 1.6vw, 1.25rem); margin: 0 0 1rem; color: var(--card-ink); }
 .project-head .slide-kicker { margin-bottom: .6rem; }
+.project-head .project-disclosure { margin: -.6rem 0 .9rem; }
 .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; margin-top: auto; }
 .deck .slide .project-actions .slide-more { margin: 0; }
 .story-open { position: relative; z-index: 2; border: 0; border-radius: 999px; padding: .55rem 1.1rem; background: var(--card-ink); color: var(--card); font: inherit; font-weight: 700; cursor: pointer; }
