@@ -111,7 +111,7 @@ test('Brewly detail is prerendered with sections and diagram',{skip:!built&&'run
   assert.match(html,/QRIS checkout/);
   for (const st of brewly.stories) assert.ok(html.includes(`id="${st.id}"`),st.id);
   assert.match(html,/role="img"/);
-  assert.match(html,/style="[^"]*#1E5A52/);
+  assert.match(html,/style="[^"]*#203D96/);
   assert.match(html,/data-work-hero="brewly"/);
   assert.match(html,/href="\/#work-brewly"/);
   const map=fs.readFileSync(path.join(dist,'work/maptrack/index.html'),'utf8');
