@@ -41,7 +41,7 @@
       "openNotes": "Behind the design",
       "letsTalk": "Let’s talk",
       "introThree": "I'm also open to new opportunities, especially fullstack, product engineering, or forward deployed engineer (FDE) roles on a small team that ships real products, remote or in Jakarta.",
-      "introTwo": "Right now I'm a Product Engineer at {company:zeroone}, working on client products like Brewly, building the Go backend and the TanStack Start frontend. Before that, I helped field teams go paperless at {company:maptrack}.",
+      "introTwo": "Right now I'm a Product Engineer at {company:zeroone}, working on client products like Brewly, where I built the back office in TanStack Start and later moved onto the Go backend too. Before that, I helped field teams go paperless at {company:maptrack}.",
       "introOne": "Hi, I'm Ashandi 👋 A software product engineer from Jakarta who has spent the last six years shipping web and mobile products for clients in Indonesia and Australia: HR platforms, fleet tracking, field operations, education, e-commerce, and F&B ordering.",
       "noteType": "02 / Room to read\nA quiet column. Space for the work to speak.",
       "role": "Product Engineer · Jakarta",
@@ -60,7 +60,7 @@
       "introOpenTo": "Terbuka untuk peran Fullstack / Product Engineer / FDE, remote atau Jakarta",
       "role": "Product Engineer · Jakarta",
       "introOne": "Halo, saya Ashandi 👋 Software product engineer dari Jakarta yang sudah enam tahun membangun produk web dan mobile untuk klien di Indonesia dan Australia: platform HR, pelacakan armada, operasional lapangan, edukasi, e-commerce, dan pemesanan F&B.",
-      "introTwo": "Saat ini saya bekerja sebagai Product Engineer di {company:zeroone}, mengerjakan produk klien seperti Brewly, membangun backend dengan Go dan frontend dengan TanStack Start. Sebelumnya, saya membantu tim lapangan meninggalkan kertas di {company:maptrack}.",
+      "introTwo": "Saat ini saya bekerja sebagai Product Engineer di {company:zeroone}, mengerjakan produk klien seperti Brewly, tempat saya membangun back office dengan TanStack Start lalu ikut mengerjakan backend Go. Sebelumnya, saya membantu tim lapangan meninggalkan kertas di {company:maptrack}.",
       "introThree": "Saya juga sedang terbuka untuk peluang baru, terutama peran fullstack, product engineer, atau forward deployed engineer (FDE) di tim kecil yang benar-benar merilis produk, remote atau di Jakarta.",
       "letsTalk": "Mari ngobrol ↗",
       "openNotes": "Di balik desain",
@@ -115,8 +115,8 @@
         "QR / mobile ordering for Brewly outlets; orders go straight into the outlet's existing Moka POS."
       ],
       "oneLiner": [
-        "At Zero One Group I work as a fullstack engineer on Brewly, a QR ordering app for Brewly outlets. Alongside the product manager and designer, I build the Go API, the customer app and the back office, and I own the Moka POS integration that sends every paid order straight to the outlet's cashier. Today the app runs in 8 outlets and handles 500+ orders a day, built by a team of four.",
-        "Di Zero One Group saya bekerja sebagai fullstack engineer di Brewly, aplikasi pemesanan lewat QR untuk outlet Brewly. Bersama product manager dan designer, saya membangun Go API, aplikasi pelanggan, dan back office, serta memegang integrasi Moka POS yang mengirim setiap pesanan yang sudah dibayar langsung ke kasir outlet. Kini aplikasinya berjalan di 8 outlet dan memproses 500+ pesanan per hari, dibangun oleh tim berempat."
+        "At Zero One Group I work as a fullstack engineer on Brewly, a QR ordering app for Brewly outlets. I started on the frontend, building the back office from the login screen up, and partway through moved onto the Go backend as well, shipping features end to end. Our backend lead built the core Moka POS and QRIS integration; I extended it, syncing refunds made at the Moka till back into Brewly. The app is in development ahead of launch, built by a team of four.",
+        "Di Zero One Group saya bekerja sebagai fullstack engineer di Brewly, aplikasi pemesanan lewat QR untuk outlet Brewly. Saya mulai di frontend, membangun back office dari halaman login, lalu di tengah proyek ikut mengerjakan backend Go dan merilis fitur dari ujung ke ujung. Integrasi inti Moka POS dan QRIS dibangun oleh backend lead kami; saya memperluasnya, menyinkronkan refund yang dibuat di kasir Moka kembali ke Brewly. Aplikasinya masih dalam pengembangan menjelang rilis, dibangun oleh tim berempat."
       ],
       "problem": [
         "Customers order and pay from their phone without the outlet changing its cashier system."
@@ -163,13 +163,13 @@
           ],
           "items": [
             [
-              "Paid orders pushed to Moka via queues with retry."
+              "Back-office APIs I built: vouchers end to end, refund proof upload, outlet busy toggle."
             ],
             [
-              "Moka callbacks (accept / complete / reject) update order status."
+              "Moka till refunds and sales types synced back into the order list."
             ],
             [
-              "WhatsApp notifications and scheduled Moka outlet/menu sync."
+              "Live order updates for staff over a server-sent events stream."
             ]
           ]
         }
@@ -274,9 +274,9 @@
         "The outlet keeps its cashier system; customers get QRIS checkout and live order tracking."
       ],
       "contributions": [
-        "Customer app in React 19 with WhatsApp OTP login and QRIS checkout",
+        "Order history, payment and refund screens in the customer app",
         "Backoffice for orders, customers, vouchers and loyalty tiers",
-        "Go API pushing paid orders to Moka POS with queues and retry"
+        "Go APIs for vouchers, refunds and Moka till refund sync"
       ],
       "slideTitle": "Zero One Group",
       "stories": [
@@ -288,8 +288,8 @@
             "Saya bergabung dengan Zero One sebagai Software Product Engineer."
           ],
           "body": [
-            "In June 2026 I joined Zero One Group as a Software Product Engineer, working remotely from Jakarta, full-time. I work fullstack on client products, alongside the product manager and designer. Two engagements so far: building Brewly, and fixing security findings for an enterprise client.",
-            "Pada Juni 2026 saya bergabung dengan Zero One Group sebagai Software Product Engineer, bekerja remote dari Jakarta secara full-time. Saya mengerjakan produk klien secara fullstack, bersama product manager dan designer. Sejauh ini ada dua proyek: membangun Brewly, dan memperbaiki temuan keamanan untuk klien enterprise."
+            "In June 2026 I joined Zero One Group as a Software Product Engineer, working remotely from Jakarta, full-time. I started on the frontend and now work fullstack on client products, alongside the product manager and designer. Two engagements so far: building Brewly, and fixing security findings for an enterprise client.",
+            "Pada Juni 2026 saya bergabung dengan Zero One Group sebagai Software Product Engineer, bekerja remote dari Jakarta secara full-time. Saya mulai di frontend dan kini mengerjakan produk klien secara fullstack, bersama product manager dan designer. Sejauh ini ada dua proyek: membangun Brewly, dan memperbaiki temuan keamanan untuk klien enterprise."
           ],
           "long": [
             [
@@ -306,25 +306,25 @@
           "id": "brewly",
           "icon": "tea",
           "title": [
-            "Then I built Brewly, a QR ordering app for Brewly outlets.",
-            "Lalu saya membangun Brewly, aplikasi pemesanan lewat QR untuk outlet Brewly."
+            "Then I built the Brewly back office, and later its backend features.",
+            "Lalu saya membangun back office Brewly, dan kemudian fitur backend-nya."
           ],
           "body": [
-            "Brewly lets customers order and pay from their phone without the outlet changing its cashier system. I build the Go API, the customer PWA and the back office. Customers log in with WhatsApp OTP, pick an outlet, customise their menu, pay with QRIS and track the order live.",
-            "Brewly memungkinkan pelanggan memesan dan membayar dari HP tanpa outlet mengganti sistem kasirnya. Saya membangun Go API, PWA pelanggan, dan back office. Pelanggan login dengan OTP WhatsApp, memilih outlet, mengatur menu, membayar dengan QRIS, dan melacak pesanan secara langsung."
+            "Brewly lets customers order and pay from their phone without the outlet changing its cashier system. I joined on the frontend and built the back office the operations team runs on, plus some customer app screens. Partway through I moved onto the Go backend too, shipping features end to end: API, database and UI.",
+            "Brewly memungkinkan pelanggan memesan dan membayar dari HP tanpa outlet mengganti sistem kasirnya. Saya masuk di frontend dan membangun back office yang dipakai tim operasional, plus beberapa layar aplikasi pelanggan. Di tengah proyek saya ikut mengerjakan backend Go, merilis fitur dari ujung ke ujung: API, database, dan UI."
           ],
           "long": [
             [
-              "The problem: customers should order and pay from their phone without the outlet changing its cashier system.",
-              "Masalahnya: pelanggan harus bisa memesan dan membayar dari HP tanpa outlet mengganti sistem kasirnya."
+              "The problem: customers should order and pay from their phone without the outlet changing its cashier system. The customer app covers WhatsApp OTP login, a menu with vouchers, QRIS checkout and live order tracking.",
+              "Masalahnya: pelanggan harus bisa memesan dan membayar dari HP tanpa outlet mengganti sistem kasirnya. Aplikasi pelanggan mencakup login OTP WhatsApp, menu dengan voucher, QRIS checkout, dan pelacakan pesanan langsung."
             ],
             [
-              "The customer app is a PWA on React 19 and TanStack Router: WhatsApp OTP login and outlet selection, a menu with customisation, vouchers and QRIS checkout, then live order tracking, history and refund detail.",
-              "Aplikasi pelanggan berupa PWA dengan React 19 dan TanStack Router: login OTP WhatsApp dan pemilihan outlet, menu dengan kustomisasi, voucher dan QRIS checkout, lalu pelacakan pesanan langsung, riwayat, dan detail refund."
+              "On the backend I built the voucher module end to end (list, filters, create and edit, soft delete that refuses tier-linked vouchers, T&C templates), refund proof upload, the outlet busy toggle, and a server-sent events stream so the order list updates live.",
+              "Di backend saya membangun modul voucher dari ujung ke ujung (list, filter, create dan edit, soft delete yang menolak voucher terhubung ke tier, template T&C), upload bukti refund, toggle outlet sibuk, dan stream server-sent events agar daftar pesanan ter-update langsung."
             ],
             [
-              "I own the back office end to end for the operations team: orders with outlet filter, detail and manual refund; customers, vouchers and loyalty tiers with voucher rewards; promo banners, menu categories and outlets.",
-              "Saya memegang back office dari ujung ke ujung untuk tim operasional: pesanan dengan filter outlet, detail, dan refund manual; pelanggan, voucher, dan tier loyalitas dengan hadiah voucher; banner promo, kategori menu, dan outlet."
+              "I built the back office for the operations team from the login screen up: orders with outlet filter, detail and manual refund; customers, vouchers and loyalty tiers with voucher rewards; promo banners, menu categories and outlets.",
+              "Saya membangun back office untuk tim operasional dari halaman login: pesanan dengan filter outlet, detail, dan refund manual; pelanggan, voucher, dan tier loyalitas dengan hadiah voucher; banner promo, kategori menu, dan outlet."
             ]
           ],
           "visual": "customer"
@@ -333,21 +333,21 @@
           "id": "moka",
           "icon": "pos",
           "title": [
-            "I connected it to the outlet's cashier through Moka POS.",
-            "Saya menghubungkannya ke kasir outlet lewat Moka POS."
+            "I extended the Moka POS integration.",
+            "Saya memperluas integrasi Moka POS."
           ],
           "body": [
-            "I built the Moka POS integration in Go. Paid orders are pushed to Moka through queues with retry, and Moka's callbacks update the order status. Orders, payments and refunds stay in sync, so every paid order lands straight at the cashier.",
-            "Saya membangun integrasi Moka POS dengan Go. Pesanan yang sudah dibayar dikirim ke Moka lewat antrean dengan retry, dan callback dari Moka memperbarui status pesanan. Pesanan, pembayaran, dan refund tetap sinkron, sehingga setiap pesanan yang dibayar langsung masuk ke kasir."
+            "Our backend lead built the core Moka POS integration: paid orders pushed through queues with retry, and callbacks that update the order status. I extended it in Go, so refunds and sales types recorded at the Moka till flow back into Brewly.",
+            "Integrasi inti Moka POS dibangun oleh backend lead kami: pesanan yang dibayar dikirim lewat antrean dengan retry, dan callback memperbarui status pesanan. Saya memperluasnya dengan Go, sehingga refund dan sales type yang dicatat di kasir Moka mengalir kembali ke Brewly."
           ],
           "long": [
             [
-              "Paid orders are pushed to Moka via queues with retry, so a slow or failing POS call never loses an order.",
-              "Pesanan yang sudah dibayar dikirim ke Moka lewat antrean dengan retry, sehingga panggilan POS yang lambat atau gagal tidak membuat pesanan hilang."
+              "Every refund made at the till becomes an external refund on the order, marked full or partial against the order total, with a backfill job for older sales.",
+              "Setiap refund di kasir menjadi refund eksternal pada pesanan, ditandai penuh atau sebagian terhadap total pesanan, dengan backfill job untuk penjualan lama."
             ],
             [
-              "Moka callbacks (accept, complete, reject) update the order status the customer sees. WhatsApp notifications and a scheduled Moka outlet and menu sync round it out.",
-              "Callback Moka (accept, complete, reject) memperbarui status pesanan yang dilihat pelanggan. Notifikasi WhatsApp dan sinkronisasi outlet serta menu Moka terjadwal melengkapinya."
+              "The till's sales type is stored on an indexed column, so the order list filters and sorts over 2M+ synced till sales from about 200 outlets without scanning JSON.",
+              "Sales type dari kasir disimpan di kolom ber-index, sehingga daftar pesanan bisa difilter dan diurutkan di atas 2 juta+ penjualan kasir dari sekitar 200 outlet tanpa memindai JSON."
             ]
           ],
           "visual": "moka"
@@ -378,34 +378,34 @@
           "id": "impact",
           "icon": "growth",
           "title": [
-            "So far: 8 outlets live and 500+ orders a day.",
-            "Sejauh ini: 8 outlet live dan 500+ pesanan per hari."
+            "So far: 100+ merge requests, launch coming up.",
+            "Sejauh ini: 100+ merge request, menjelang rilis."
           ],
           "body": [
-            "Brewly now runs in 8 outlets, handles 500+ orders a day, and was built by a team of four.",
-            "Brewly kini berjalan di 8 outlet, memproses 500+ pesanan per hari, dan dibangun oleh tim berempat."
+            "I've merged 100+ merge requests on Brewly, built by a team of four. It is in development, waiting on the WhatsApp and QRIS approvals before launch.",
+            "Saya sudah merge 100+ merge request di Brewly, dibangun oleh tim berempat. Aplikasinya masih dalam pengembangan, menunggu persetujuan WhatsApp dan QRIS sebelum rilis."
           ],
           "long": [
             [
-              "Brewly is live in 8 outlets and processes 500+ orders a day, built by a team of four: a product manager, a designer, another engineer and me. Queues at the counter got shorter, and cashiers no longer retype orders, because every paid order lands in Moka POS on its own.",
-              "Brewly sudah live di 8 outlet dan memproses 500+ pesanan per hari, dibangun oleh tim berempat: product manager, designer, satu engineer lain, dan saya. Antrean di kasir jadi lebih pendek, dan kasir tidak perlu mengetik ulang pesanan, karena setiap pesanan yang sudah dibayar langsung masuk ke Moka POS."
+              "Brewly is built by a team of four: a product manager, a designer, our backend lead and me. The back office already works over 2M+ till sales synced from about 200 outlets. Launch waits on the WhatsApp Business and QRIS approvals from the providers.",
+              "Brewly dibangun oleh tim berempat: product manager, designer, backend lead kami, dan saya. Back office-nya sudah bekerja di atas 2 juta+ penjualan kasir yang tersinkron dari sekitar 200 outlet. Rilis menunggu persetujuan WhatsApp Business dan QRIS dari penyedianya."
             ]
           ]
         }
       ],
       "stats": [
         {
-          "value": "500+",
+          "value": "100+",
           "label": [
-            "orders a day",
-            "pesanan per hari"
+            "merge requests merged",
+            "merge request di-merge"
           ]
         },
         {
-          "value": "8",
+          "value": "2M+",
           "label": [
-            "outlets live",
-            "outlet live"
+            "till sales in the order list",
+            "penjualan kasir di daftar pesanan"
           ]
         }
       ],

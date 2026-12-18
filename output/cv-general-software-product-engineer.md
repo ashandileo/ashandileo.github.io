@@ -5,17 +5,17 @@ ashandileonadi.vercel.app | linkedin.com/in/ashandi-leonadi | github.com/ashandi
 
 ## Summary
 
-Software product engineer with 6 years of experience shipping production web and mobile products for clients in Indonesia and Australia. At Zero One Group I work fullstack on client products, building Brewly's backend in Go, its frontend in TanStack Start, and its Moka POS integration for orders, payments and refunds, with checkout running on BCA QRIS. Previously built AI-assisted document generation and offline-first field applications for MapTrack with Next.js, Supabase and OpenAI.
+Software product engineer with 6 years of experience shipping production web and mobile products for clients in Indonesia and Australia. At Zero One Group I work fullstack on client products, starting on Brewly's back office in TanStack Start and moving onto its Go backend mid-project, where I extended the Moka POS integration and shipped features end to end. Previously built AI-assisted document generation and offline-first field applications for MapTrack with Next.js, Supabase and OpenAI.
 
 ## Experience
 
 ### Zero One Group | Software Product Engineer
 Remote (Jakarta), Full-time | Jun 2026 – Present | Go, TanStack Start, TypeScript, Angular, React.js, React Native
 
-- Work fullstack on Brewly alongside the product manager and designer, building the backend in Go and the frontend in TanStack Start.
-- Built the Moka POS integration in Go, syncing orders, payments and refunds between Brewly and the point-of-sale system.
-- Own the Brewly back office end to end, covering order management, customer records, voucher creation and refund handling for the operations team.
-- Build customer-facing flows in the Brewly user app, from placing an order through BCA QRIS payment to live order status tracking.
+- Built the Brewly back office frontend from the login screen up in TanStack Start, covering orders, customers, outlets, banners, loyalty tiers and vouchers, across 100+ merged merge requests.
+- Moved onto the Go backend mid-project and shipped features end to end, including the voucher module (list, filters, create and edit, soft delete, T&C templates), refund proof upload and an outlet busy toggle.
+- Extended the existing Moka POS integration so refunds and sales types recorded at the till sync back into Brewly, indexed so the order list filters over 2M+ till sales from about 200 outlets.
+- Added live order updates for the operations team through a server-sent events stream, so the order list and detail refresh without reloading.
 - Fixed security findings across several applications for an enterprise client, built on Angular, React.js and React Native, adapting each fix to its codebase instead of forcing one shared pattern.
 - Wrote Gherkin scenarios and collected test evidence with QA on the enterprise client engagement, so every fix was verified and auditable instead of merged on trust.
 - Review teammates' pull requests against each ticket's requirements and the codebase's existing conventions, and run product reviews on finished features before release.
