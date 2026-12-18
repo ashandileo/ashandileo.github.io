@@ -484,6 +484,22 @@
             [
               "Built an interactive asset map with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables.",
               "Membangun peta aset interaktif dengan penanganan marker bertumpuk, filter berlapis, dan detail drawer, sehingga dispatcher bisa memeriksa kendaraan langsung dari peta tanpa mencocokkan tabel."
+            ],
+            [
+              "Implemented single sign-on with Microsoft Azure (Entra ID), so client organisations sign in with their existing Microsoft work accounts instead of a separate password.",
+              "Mengimplementasikan single sign-on dengan Microsoft Azure (Entra ID), sehingga organisasi klien bisa masuk memakai akun kerja Microsoft yang sudah mereka punya tanpa password terpisah."
+            ],
+            [
+              "Built an asset audit feature where on-site auditors scan each asset's tag to confirm its location, holder and condition, giving companies a tracked condition history per asset and tidier, consistent audit reports instead of manual checklists.",
+              "Membangun fitur audit aset, tempat petugas di lokasi memindai tag aset untuk memastikan lokasi, pemegang, dan kondisinya, sehingga kondisi setiap aset ter-tracking dari waktu ke waktu dan laporan audit lebih rapi dan konsisten tanpa checklist manual."
+            ],
+            [
+              "Added bulk actions to the asset list, such as multi-select delete and edit, so teams update many assets in one pass instead of one by one.",
+              "Menambahkan bulk action di daftar aset, seperti hapus dan edit banyak aset sekaligus, sehingga tim bisa memperbarui banyak aset dalam satu langkah, tidak satu per satu."
+            ],
+            [
+              "Helped build the asset detail sidebar with a rich text comment thread, where users write formatted comments, attach images and mention teammates, keeping discussion about each asset in one place.",
+              "Ikut membangun sidebar detail aset dengan kolom komentar rich text, tempat pengguna menulis komentar berformat, melampirkan gambar, dan men-tag rekan tim, sehingga diskusi tentang setiap aset terkumpul di satu tempat."
             ]
           ]
         }
@@ -571,7 +587,11 @@
       "contributions": [
         "Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams.",
         "Rebuilt the data layer on TanStack DB for offline-first use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.",
-        "Built an interactive asset map with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables."
+        "Built an interactive asset map with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables.",
+        "Implemented single sign-on with Microsoft Azure (Entra ID), so client organisations sign in with their existing Microsoft work accounts instead of a separate password.",
+        "Built an asset audit feature where on-site auditors scan each asset's tag to confirm its location, holder and condition, giving companies a tracked condition history per asset and tidier, consistent audit reports instead of manual checklists.",
+        "Added bulk actions to the asset list, such as multi-select delete and edit, so teams update many assets in one pass instead of one by one.",
+        "Helped build the asset detail sidebar with a rich text comment thread, where users write formatted comments, attach images and mention teammates, keeping discussion about each asset in one place."
       ],
       "stories": [
         {
@@ -650,6 +670,64 @@
             ]
           ],
           "visual": "map"
+        },
+        {
+          "id": "audit",
+          "icon": "badge",
+          "title": [
+            "I built the asset audit feature.",
+            "Saya membangun fitur audit aset."
+          ],
+          "body": [
+            "Companies had no reliable way to know whether assets were still where the records said, or what state they were in. I built an audit flow where an auditor on site scans each asset's tag and records whether it is there, who holds it and its condition. Missing or damaged assets now surface straight away, each asset builds a condition history, and audit reports come out tidy and consistent instead of from manual checklists.",
+            "Perusahaan tidak punya cara yang andal untuk tahu apakah aset masih ada sesuai catatan, atau bagaimana kondisinya. Saya membangun alur audit di mana petugas di lokasi memindai tag setiap aset dan mencatat apakah aset masih ada, siapa yang memegangnya, dan kondisinya. Aset yang hilang atau rusak langsung ketahuan, kondisi setiap aset ter-tracking dari waktu ke waktu, dan laporan audit jadi lebih rapi dan konsisten tanpa checklist manual."
+          ],
+          "long": [
+            [
+              "Built an asset audit feature where on-site auditors scan each asset's tag to confirm its location, holder and condition, giving companies a tracked condition history per asset and tidier, consistent audit reports instead of manual checklists.",
+              "Membangun fitur audit aset, tempat petugas di lokasi memindai tag aset untuk memastikan lokasi, pemegang, dan kondisinya, sehingga kondisi setiap aset ter-tracking dari waktu ke waktu dan laporan audit lebih rapi dan konsisten tanpa checklist manual."
+            ]
+          ]
+        },
+        {
+          "id": "collab",
+          "icon": "laptop",
+          "title": [
+            "I made managing assets faster and more collaborative.",
+            "Saya membuat pengelolaan aset lebih cepat dan kolaboratif."
+          ],
+          "body": [
+            "Updating assets one at a time was slow, and conversations about an asset lived outside the app. I added bulk actions like multi-select delete and edit, and helped build the asset detail sidebar with a rich text comment thread where users format comments, attach images and mention teammates.",
+            "Memperbarui aset satu per satu itu lambat, dan diskusi tentang aset terjadi di luar aplikasi. Saya menambahkan bulk action seperti hapus dan edit banyak aset sekaligus, dan ikut membangun sidebar detail aset dengan kolom komentar rich text tempat pengguna menulis komentar berformat, melampirkan gambar, dan men-tag rekan tim."
+          ],
+          "long": [
+            [
+              "Added bulk actions to the asset list, such as multi-select delete and edit, so teams update many assets in one pass instead of one by one.",
+              "Menambahkan bulk action di daftar aset, seperti hapus dan edit banyak aset sekaligus, sehingga tim bisa memperbarui banyak aset dalam satu langkah, tidak satu per satu."
+            ],
+            [
+              "Helped build the asset detail sidebar with a rich text comment thread, where users write formatted comments, attach images and mention teammates, keeping discussion about each asset in one place.",
+              "Ikut membangun sidebar detail aset dengan kolom komentar rich text, tempat pengguna menulis komentar berformat, melampirkan gambar, dan men-tag rekan tim, sehingga diskusi tentang setiap aset terkumpul di satu tempat."
+            ]
+          ]
+        },
+        {
+          "id": "sso",
+          "icon": "shield",
+          "title": [
+            "I handled Microsoft Azure SSO login.",
+            "Saya menangani login SSO dengan Microsoft Azure."
+          ],
+          "body": [
+            "Client organisations wanted their staff to sign in with the Microsoft accounts they already use at work. I was assigned the SSO login task and implemented it with Microsoft Azure (Entra ID), so users skip a separate password.",
+            "Organisasi klien ingin staf mereka masuk memakai akun Microsoft yang sudah dipakai di kantor. Saya ditugaskan menangani login SSO dan mengimplementasikannya dengan Microsoft Azure (Entra ID), sehingga pengguna tidak perlu password terpisah."
+          ],
+          "long": [
+            [
+              "Implemented single sign-on with Microsoft Azure (Entra ID), so client organisations sign in with their existing Microsoft work accounts instead of a separate password.",
+              "Mengimplementasikan single sign-on dengan Microsoft Azure (Entra ID), sehingga organisasi klien bisa masuk memakai akun kerja Microsoft yang sudah mereka punya tanpa password terpisah."
+            ]
+          ]
         }
       ],
       "stats": [

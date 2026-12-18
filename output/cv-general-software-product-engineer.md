@@ -26,6 +26,10 @@ Remote (Australia), Freelance | Oct 2024 – May 2026 | Next.js, TypeScript, Sup
 - Built an OpenAI-powered PDF generation system that turns custom form definitions into print-ready reports, replacing a manual preparation step for field teams.
 - Rebuilt the data layer on TanStack DB for offline-first use, so field crews keep recording in low-signal areas and sync automatically once connectivity returns.
 - Built an interactive asset map with marker collision handling, layered filters and a detail drawer, so dispatchers inspect a vehicle from the map instead of cross-referencing tables.
+- Built an asset audit feature where on-site auditors scan each asset's tag to confirm its location, holder and condition, giving companies a tracked condition history per asset and tidier, consistent audit reports instead of manual checklists.
+- Added bulk actions to the asset list, such as multi-select delete and edit, so teams update many assets in one pass instead of one by one.
+- Helped build the asset detail sidebar with a rich text comment thread, where users write formatted comments, attach images and mention teammates, keeping discussion about each asset in one place.
+- Implemented single sign-on with Microsoft Azure (Entra ID), so client organisations sign in with their existing Microsoft work accounts instead of a separate password.
 - Letter of recommendation: https://ashandileonadi.vercel.app/assets/documents/maptrack-recommendation.png
 
 ### Happy5
