@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useInView } from './useInView';
 
 /* One small drawing per project feature or story, in the same hand as SkillArt: the a-* classes in theme.css
    set the colors. Line and fill follow the text color, so they work on
@@ -7,13 +8,13 @@ import type { ReactNode } from 'react';
 /** An order slip travels into the outlet's cash register. */
 const Pos = () => (
   <>
-    <path className="a-soft a-line" d="M3 8h22v31l-3.700-3-3.600 3-3.700-3-3.600 3-3.700-3L3 39z" />
-    <path className="a-line" d="M9 16h10M9 23h6" />
-    <path className="a-goldline" d="M31 24h12M38 18.500l5.500 5.500-5.500 5.500" />
+    <g className="fa-pos-slip"><path className="a-soft a-line" d="M3 8h22v31l-3.700-3-3.600 3-3.700-3-3.600 3-3.700-3L3 39z" />
+    <path className="a-line" d="M9 16h10M9 23h6" /></g>
+    <path className="a-goldline fa-pos-arrow" d="M31 24h12M38 18.500l5.500 5.500-5.500 5.500" />
     <rect className="a-soft a-line" x="54" y="5" width="26" height="17" rx="3.500" />
     <path className="a-line" d="M67 22v7" />
     <path className="a-soft a-line" d="M54 29h26l5 14H49z" />
-    <rect className="a-gold" x="59" y="10" width="16" height="7" rx="2" />
+    <rect className="a-gold fa-pos-screen" x="59" y="10" width="16" height="7" rx="2" />
     <path className="a-line" d="M60 36h14" />
   </>
 );
@@ -23,10 +24,10 @@ const Qris = () => (
   <>
     <rect className="a-soft a-line" x="4" y="2" width="28" height="44" rx="6" />
     <rect className="a-fill" x="9.500" y="10" width="7" height="7" rx="1.500" /><rect className="a-fill" x="19.500" y="10" width="7" height="7" rx="1.500" /><rect className="a-fill" x="9.500" y="20" width="7" height="7" rx="1.500" />
-    <rect className="a-gold" x="19.500" y="20" width="3" height="3" /><rect className="a-gold" x="23.500" y="24" width="3" height="3" />
+    <g className="fa-qr-blink"><rect className="a-gold" x="19.500" y="20" width="3" height="3" /><rect className="a-gold" x="23.500" y="24" width="3" height="3" /></g>
     <path className="a-line" d="M11 36h14" />
     <path className="a-line" d="M48 13v22" opacity=".5" />
-    <circle className="a-gold" cx="48" cy="9" r="5" /><circle className="a-gold" cx="48" cy="24" r="5" /><circle className="a-card a-line" cx="48" cy="39" r="4.500" />
+    <circle className="a-gold fa-step fa-step-1" cx="48" cy="9" r="5" /><circle className="a-gold fa-step fa-step-2" cx="48" cy="24" r="5" /><circle className="a-card a-line" cx="48" cy="39" r="4.500" /><circle className="a-gold fa-step fa-step-3" cx="48" cy="39" r="5" />
     <path className="a-line" d="M60 9h24M60 24h17" /><path className="a-line" d="M60 39h21" opacity=".5" />
   </>
 );
@@ -34,11 +35,11 @@ const Qris = () => (
 /** Loose field notes become a finished report, with a spark for the AI in between. */
 const Report = () => (
   <>
-    <path className="a-line" d="M4 14h15M4 24h10M4 34h15" opacity=".6" />
-    <path className="a-gold" d="M34 11c1.300 8.500 4 11.500 12 13-8 1.500-10.700 4.500-12 13-1.300-8.500-4-11.500-12-13 8-1.500 10.700-4.500 12-13z" />
+    <path className="a-line fa-notes" d="M4 14h15M4 24h10M4 34h15" opacity=".6" />
+    <path className="a-gold fa-spark" d="M34 11c1.300 8.500 4 11.500 12 13-8 1.500-10.700 4.500-12 13-1.300-8.500-4-11.500-12-13 8-1.500 10.700-4.500 12-13z" />
     <path className="a-soft a-line" d="M54 3h20l10 10v32H54z" /><path className="a-line" d="M74 3v10h10" />
     <path className="a-line" d="M61 13h6" />
-    <rect className="a-fill" x="61" y="29" width="4" height="9" rx="1" /><rect className="a-gold" x="67" y="20" width="4" height="18" rx="1" /><rect className="a-fill" x="73" y="25" width="4" height="13" rx="1" />
+    <rect className="a-fill fa-bar fa-bar-1" x="61" y="29" width="4" height="9" rx="1" /><rect className="a-gold fa-bar fa-bar-2" x="67" y="20" width="4" height="18" rx="1" /><rect className="a-fill fa-bar fa-bar-3" x="73" y="25" width="4" height="13" rx="1" />
   </>
 );
 
@@ -46,9 +47,9 @@ const Report = () => (
 const Offline = () => (
   <>
     <rect className="a-soft a-line" x="4" y="2" width="26" height="44" rx="6" />
-    <path className="a-goldline" d="M10 14l2.500 2.500 4-5M10 25l2.500 2.500 4-5" /><path className="a-line" d="M21 14h3M21 25h3M11 36h12" />
+    <path className="a-goldline fa-check fa-check-1" d="M10 14l2.500 2.500 4-5" /><path className="a-goldline fa-check fa-check-2" d="M10 25l2.500 2.500 4-5" /><path className="a-line" d="M21 14h3M21 25h3M11 36h12" />
     <path className="a-soft a-line" d="M50 40a9.500 9.500 0 0 1-.5-19A13 13 0 0 1 74.500 18 11 11 0 0 1 76 40z" />
-    <path className="a-goldline" d="M63 35V24M58 28.500l5-5 5 5" />
+    <path className="a-goldline fa-upload" d="M63 35V24M58 28.500l5-5 5 5" />
   </>
 );
 
@@ -117,7 +118,10 @@ const art: Record<string, () => ReactNode> = {
   badge: Badge, tea: Tea, shield: Shield, growth: Growth, laptop: Laptop, map: AssetMap,
 };
 
-export function FeatureArt({ id }: { id: string }) {
+/** `animate` plays the drawing's loop (pos, qris, report and offline have one); it starts once the art scrolls into view. */
+export function FeatureArt({ id, animate = false }: { id: string; animate?: boolean }) {
   const Drawing = art[id];
-  return Drawing ? <svg className="feature-art" viewBox="0 0 88 48" aria-hidden="true"><Drawing /></svg> : null;
+  const [ref, inView] = useInView<SVGSVGElement>();
+  const cls = `feature-art${animate && inView ? ' is-playing' : ''}`;
+  return Drawing ? <svg ref={ref} className={cls} viewBox="0 0 88 48" aria-hidden="true"><Drawing /></svg> : null;
 }

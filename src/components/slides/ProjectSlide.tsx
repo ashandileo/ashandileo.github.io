@@ -45,7 +45,7 @@ export function ProjectSlide({ project }: { project: Project }) {
           {project.stats?.map((stat, i) => <StatTile key={i} stat={stat} />)}
           {project.features?.map((f, i) => (
             <Tile key={i} className="project-feature">
-              <FeatureArt id={f.icon} />
+              <FeatureArt id={f.icon} animate />
               <span className="tile-title">{localized(f.label, lang)}</span>
             </Tile>
           ))}

@@ -562,3 +562,37 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
   .project-head .slide-oneliner { font-size: .95rem; }
   .project-feature .feature-art { height: 2.1rem; }
 }
+
+/* Feature drawings on the project cards loop gently once they are on screen. */
+.feature-art .fa-step-3 { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .feature-art :is(.fa-pos-slip, .fa-pos-arrow, .fa-pos-screen, .fa-step, .fa-qr-blink) { transform-box: fill-box; transform-origin: center; }
+  .feature-art.is-playing .fa-pos-slip { animation: fa-slip 2.8s ease-in-out infinite; }
+  .feature-art.is-playing .fa-pos-arrow { animation: fa-arrow 2.8s ease-in-out infinite; }
+  .feature-art.is-playing .fa-pos-screen { animation: fa-screen 2.8s ease-in-out infinite; }
+  .feature-art.is-playing .fa-qr-blink { animation: fa-blink 1.4s steps(2, jump-none) infinite; }
+  .feature-art.is-playing .fa-step { animation: fa-step 3.6s ease-out infinite; }
+  .feature-art.is-playing .fa-step-2 { animation-delay: .5s; }
+  .feature-art :is(.fa-notes, .fa-spark, .fa-bar, .fa-check, .fa-upload) { transform-box: fill-box; transform-origin: center; }
+  .feature-art .fa-bar { transform-origin: bottom; }
+  .feature-art.is-playing .fa-notes { animation: fa-notes 3s ease-in-out infinite; }
+  .feature-art.is-playing .fa-spark { animation: fa-spark 3s ease-in-out infinite; }
+  .feature-art.is-playing .fa-bar { animation: fa-bar 3s ease-out infinite; }
+  .feature-art.is-playing .fa-bar-2 { animation-delay: .15s; }
+  .feature-art.is-playing .fa-bar-3 { animation-delay: .3s; }
+  .feature-art.is-playing .fa-check { stroke-dasharray: 12; animation: fa-check 3.2s ease-out infinite; }
+  .feature-art.is-playing .fa-check-2 { animation-delay: .4s; }
+  .feature-art.is-playing .fa-upload { animation: fa-upload 3.2s ease-in-out infinite; }
+  .feature-art.is-playing .fa-step-3 { animation-name: fa-step-last; animation-delay: 1s; }
+}
+@keyframes fa-slip { 0%, 15% { transform: translateY(0); } 40% { transform: translateY(-3px) rotate(-3deg); } 60%, 100% { transform: translateY(0); } }
+@keyframes fa-arrow { 0%, 20% { transform: translateX(-4px); opacity: .3; } 45% { transform: translateX(3px); opacity: 1; } 70%, 100% { transform: translateX(-4px); opacity: .3; } }
+@keyframes fa-screen { 0%, 45% { opacity: 1; } 52% { opacity: .25; } 60%, 100% { opacity: 1; } }
+@keyframes fa-blink { 0% { opacity: 1; } 100% { opacity: .3; } }
+@keyframes fa-step { 0% { transform: scale(.4); opacity: .3; } 12% { transform: scale(1.15); opacity: 1; } 20%, 100% { transform: scale(1); opacity: 1; } }
+@keyframes fa-step-last { 0%, 100% { transform: scale(.4); opacity: 0; } 12% { transform: scale(1.15); opacity: 1; } 20%, 85% { transform: scale(1); opacity: 1; } }
+@keyframes fa-notes { 0%, 10% { transform: translateX(0); opacity: 1; } 35% { transform: translateX(6px); opacity: .2; } 50%, 100% { transform: translateX(0); opacity: 1; } }
+@keyframes fa-spark { 0%, 25% { transform: scale(1) rotate(0); } 40% { transform: scale(1.25) rotate(45deg); } 55%, 100% { transform: scale(1) rotate(90deg); } }
+@keyframes fa-bar { 0%, 40% { transform: scaleY(.2); } 60%, 100% { transform: scaleY(1); } }
+@keyframes fa-check { 0% { stroke-dashoffset: 12; } 20%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 12; } }
+@keyframes fa-upload { 0%, 45% { transform: translateY(2px); opacity: .4; } 65% { transform: translateY(-3px); opacity: 1; } 85%, 100% { transform: translateY(2px); opacity: .4; } }
