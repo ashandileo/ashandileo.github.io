@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { root } from '../scripts/paths.mjs';
 import { validate } from '../scripts/validate.mjs';
 import { contrast } from '../scripts/contrast.mjs';
@@ -124,10 +125,17 @@ const textFiles=dirs=>dirs.flatMap(dir=>fs.existsSync(dir)?fs.readdirSync(dir,{r
 const withOldNames=files=>files.filter(file=>oldNames.test(fs.readFileSync(file,'utf8'))).map(file=>path.relative(root,file));
 
 test('no old client names in source',()=>{
-  assert.deepEqual(withOldNames(textFiles(['content','src','scripts','public'].map(d=>path.join(root,d)))),[]);
+  assert.deepEqual(withOldNames(textFiles(['content','src','scripts','public','output'].map(d=>path.join(root,d)))),[]);
 });
 test('no old client names in the built site',{skip:!built&&'run npm run build first'},()=>{
   assert.deepEqual(withOldNames(textFiles([dist])),[]);
+});
+const cvPdf=path.join(root,'public/assets/documents/Ashandi_Leonadi_CV_2026.pdf');
+const hasPdftotext=(()=>{ try { execFileSync('pdftotext',['-v'],{stdio:'ignore'}); return true; } catch { return false; } })();
+test('CV PDF never names the old client',{skip:!hasPdftotext&&'pdftotext not installed'},()=>{
+  const text=execFileSync('pdftotext',[cvPdf,'-'],{encoding:'utf8'});
+  assert.doesNotMatch(text,oldNames);
+  assert.match(text,/Brewly/);
 });
 test('Brewly says its name is a stand-in',{skip:!built&&'run npm run build first'},()=>{
   assert.match(fs.readFileSync(path.join(dist,'work/brewly/index.html'),'utf8'),/Client name changed for confidentiality\./);

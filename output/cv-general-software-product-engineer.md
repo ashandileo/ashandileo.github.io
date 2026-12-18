@@ -5,19 +5,19 @@ ashandileonadi.vercel.app | linkedin.com/in/ashandi-leonadi | github.com/ashandi
 
 ## Summary
 
-Software product engineer with 6 years of experience shipping production web and mobile products for clients in Indonesia and Australia. At Zero One Group I work fullstack on client products, building Teazzi's backend in Go, its frontend in TanStack Start, and its Moka POS integration for orders, payments and refunds, with checkout running on BCA QRIS. Previously built AI-assisted document generation and offline-first field applications for MapTrack with Next.js, Supabase and OpenAI.
+Software product engineer with 6 years of experience shipping production web and mobile products for clients in Indonesia and Australia. At Zero One Group I work fullstack on client products, building Brewly's backend in Go, its frontend in TanStack Start, and its Moka POS integration for orders, payments and refunds, with checkout running on BCA QRIS. Previously built AI-assisted document generation and offline-first field applications for MapTrack with Next.js, Supabase and OpenAI.
 
 ## Experience
 
 ### Zero One Group | Software Product Engineer
 Remote (Jakarta), Full-time | Jun 2026 – Present | Go, TanStack Start, TypeScript, Angular, React.js, React Native
 
-- Work fullstack on Teazzi alongside the product manager and designer, building the backend in Go and the frontend in TanStack Start.
-- Built the Moka POS integration in Go, syncing orders, payments and refunds between Teazzi and the point-of-sale system.
-- Own the Teazzi back office end to end, covering order management, customer records, voucher creation and refund handling for the operations team.
-- Build customer-facing flows in the Teazzi user app, from placing an order through BCA QRIS payment to live order status tracking.
-- Fixed security findings across several Sampoerna applications built on Angular, React.js and React Native, adapting each fix to its codebase instead of forcing one shared pattern.
-- Wrote Gherkin scenarios and collected test evidence with QA on the Sampoerna engagement, so every fix was verified and auditable instead of merged on trust.
+- Work fullstack on Brewly alongside the product manager and designer, building the backend in Go and the frontend in TanStack Start.
+- Built the Moka POS integration in Go, syncing orders, payments and refunds between Brewly and the point-of-sale system.
+- Own the Brewly back office end to end, covering order management, customer records, voucher creation and refund handling for the operations team.
+- Build customer-facing flows in the Brewly user app, from placing an order through BCA QRIS payment to live order status tracking.
+- Fixed security findings across several applications for an enterprise client, built on Angular, React.js and React Native, adapting each fix to its codebase instead of forcing one shared pattern.
+- Wrote Gherkin scenarios and collected test evidence with QA on the enterprise client engagement, so every fix was verified and auditable instead of merged on trust.
 - Review teammates' pull requests against each ticket's requirements and the codebase's existing conventions, and run product reviews on finished features before release.
 
 ### MapTrack | Software Product Engineer
