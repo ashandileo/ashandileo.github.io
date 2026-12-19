@@ -1486,6 +1486,290 @@
         "accent2": "#3E6A9B",
         "accent3": "#C9A24B"
       }
+    },
+    {
+      "slug": "attendance-admin",
+      "title": "Attendance Management (Admin)",
+      "sector": "HR · Attendance",
+      "description": [
+        "Attendance management system in Japan for administrators to monitor workers.",
+        "Sistem manajemen absensi di Jepang untuk administrator memantau pekerja."
+      ],
+      "role": "React.js · Next.js · React Context · React Query · Zustand · Reactstrap",
+      "year": "2021–2024",
+      "label": "Freelance",
+      "body": [
+        "An admin dashboard for a Japanese organisation to monitor worker attendance.",
+        "Live at attendance-sys.ja-hakui.com."
+      ],
+      "contributions": [
+        "Attendance monitoring dashboard",
+        "Worker records",
+        "Data fetching with React Query"
+      ],
+      "companyId": "freelance",
+      "stack": [
+        "React.js",
+        "Next.js",
+        "React Context",
+        "React Query",
+        "Zustand",
+        "Reactstrap"
+      ],
+      "gallery": [
+        {
+          "src": "/assets/images/projects/attendance-admin-0.webp",
+          "alt": [
+            "Attendance Management (Admin) desktop screen",
+            "Tampilan desktop Attendance Management (Admin)"
+          ],
+          "caption": [
+            "Attendance Management (Admin) on desktop.",
+            "Attendance Management (Admin) di desktop."
+          ]
+        },
+        {
+          "src": "/assets/images/projects/attendance-admin-1.webp",
+          "alt": [
+            "Attendance Management (Admin) mobile screen",
+            "Tampilan mobile Attendance Management (Admin)"
+          ],
+          "caption": [
+            "Attendance Management (Admin) on mobile.",
+            "Attendance Management (Admin) di mobile."
+          ]
+        }
+      ],
+      "palette": {
+        "accent": "#3E6A9B",
+        "accent2": "#C9A24B",
+        "accent3": "#B5483A"
+      }
+    },
+    {
+      "slug": "attendance-stamping",
+      "title": "Attendance Stamping (Worker)",
+      "sector": "HR · Attendance",
+      "description": [
+        "Attendance system in Japan where workers clock in by scanning a QR code.",
+        "Sistem absensi di Jepang tempat pekerja absen dengan memindai kode QR."
+      ],
+      "role": "React.js · Next.js · React Context · React Query · Zustand · Reactstrap",
+      "year": "2021–2024",
+      "label": "Freelance",
+      "body": [
+        "The worker-side companion to the admin dashboard: workers stamp their attendance with a QR code.",
+        "Live at stamping-sys.ja-hakui.com."
+      ],
+      "contributions": [
+        "QR code attendance stamping",
+        "Worker-facing flow",
+        "Shared data with the admin system"
+      ],
+      "companyId": "freelance",
+      "stack": [
+        "React.js",
+        "Next.js",
+        "React Context",
+        "React Query",
+        "Zustand",
+        "Reactstrap"
+      ],
+      "gallery": [
+        {
+          "src": "/assets/images/projects/attendance-user-0.webp",
+          "alt": [
+            "Attendance Stamping (Worker) desktop screen",
+            "Tampilan desktop Attendance Stamping (Worker)"
+          ],
+          "caption": [
+            "Attendance Stamping (Worker) on desktop.",
+            "Attendance Stamping (Worker) di desktop."
+          ]
+        },
+        {
+          "src": "/assets/images/projects/attendance-user-1.webp",
+          "alt": [
+            "Attendance Stamping (Worker) mobile screen",
+            "Tampilan mobile Attendance Stamping (Worker)"
+          ],
+          "caption": [
+            "Attendance Stamping (Worker) on mobile.",
+            "Attendance Stamping (Worker) di mobile."
+          ]
+        }
+      ],
+      "palette": {
+        "accent": "#3F8F8A",
+        "accent2": "#E2874F",
+        "accent3": "#4A5D8F"
+      }
+    },
+    {
+      "slug": "teduh-landing-page",
+      "title": "Teduh Landing Page",
+      "sector": "Architecture · Landing page",
+      "description": [
+        "Landing page that showcases a studio's client projects.",
+        "Landing page untuk memamerkan project-project klien sebuah studio."
+      ],
+      "role": "React.js · Next.js · Tailwind CSS",
+      "year": "2021–2024",
+      "label": "Freelance",
+      "body": [
+        "A responsive landing page presenting Teduh's client projects.",
+        "Live at teduh-application.vercel.app."
+      ],
+      "contributions": [
+        "Responsive landing page",
+        "Project showcase"
+      ],
+      "companyId": "freelance",
+      "stack": [
+        "React.js",
+        "Next.js",
+        "Tailwind CSS"
+      ],
+      "gallery": [
+        {
+          "src": "/assets/images/projects/teduh-0.webp",
+          "alt": [
+            "Teduh Landing Page desktop screen",
+            "Tampilan desktop Teduh Landing Page"
+          ],
+          "caption": [
+            "Teduh Landing Page on desktop.",
+            "Teduh Landing Page di desktop."
+          ]
+        },
+        {
+          "src": "/assets/images/projects/teduh-1.webp",
+          "alt": [
+            "Teduh Landing Page mobile screen",
+            "Tampilan mobile Teduh Landing Page"
+          ],
+          "caption": [
+            "Teduh Landing Page on mobile.",
+            "Teduh Landing Page di mobile."
+          ]
+        }
+      ],
+      "palette": {
+        "accent": "#2F6B4F",
+        "accent2": "#D9A441",
+        "accent3": "#7A4B8C"
+      }
+    },
+    {
+      "slug": "bundled-seo",
+      "title": "Bundled SEO Dashboard",
+      "sector": "SEO · SaaS dashboard",
+      "description": [
+        "Admin dashboard that gives secure access to premium SEO tools.",
+        "Dashboard admin untuk akses aman ke tools SEO premium."
+      ],
+      "role": "React.js · Next.js · Tailwind CSS",
+      "year": "2021–2024",
+      "label": "Freelance",
+      "body": [
+        "Bundled SEO bundles premium SEO tools behind a secure admin dashboard.",
+        "Live at bundledseo-custom-system.vercel.app."
+      ],
+      "contributions": [
+        "Admin dashboard",
+        "Premium tool access"
+      ],
+      "companyId": "freelance",
+      "stack": [
+        "React.js",
+        "Next.js",
+        "Tailwind CSS"
+      ],
+      "gallery": [
+        {
+          "src": "/assets/images/projects/bundled-seo-0.webp",
+          "alt": [
+            "Bundled SEO Dashboard desktop screen",
+            "Tampilan desktop Bundled SEO Dashboard"
+          ],
+          "caption": [
+            "Bundled SEO Dashboard on desktop.",
+            "Bundled SEO Dashboard di desktop."
+          ]
+        },
+        {
+          "src": "/assets/images/projects/bundled-seo-1.webp",
+          "alt": [
+            "Bundled SEO Dashboard mobile screen",
+            "Tampilan mobile Bundled SEO Dashboard"
+          ],
+          "caption": [
+            "Bundled SEO Dashboard on mobile.",
+            "Bundled SEO Dashboard di mobile."
+          ]
+        }
+      ],
+      "palette": {
+        "accent": "#4A5D8F",
+        "accent2": "#E2874F",
+        "accent3": "#3F8F8A"
+      }
+    },
+    {
+      "slug": "gomovies",
+      "title": "GoMovies",
+      "sector": "Entertainment",
+      "description": [
+        "Movie app to search films and view their details.",
+        "Aplikasi film untuk mencari film dan melihat detailnya."
+      ],
+      "role": "React.js · Tailwind CSS · TMDB API",
+      "year": "2021",
+      "label": "Independent project",
+      "body": [
+        "GoMovies lets users search for movies and view details, powered by The Movie Database.",
+        "Code at github.com/ashandileo/MovieApp; live at movie-app-lemon-sigma.vercel.app."
+      ],
+      "contributions": [
+        "Movie search",
+        "Movie detail pages",
+        "TMDB integration"
+      ],
+      "companyId": "independent",
+      "stack": [
+        "React.js",
+        "Tailwind CSS",
+        "TMDB API"
+      ],
+      "gallery": [
+        {
+          "src": "/assets/images/projects/go-movies-0.webp",
+          "alt": [
+            "GoMovies desktop screen",
+            "Tampilan desktop GoMovies"
+          ],
+          "caption": [
+            "GoMovies on desktop.",
+            "GoMovies di desktop."
+          ]
+        },
+        {
+          "src": "/assets/images/projects/go-movies-1.webp",
+          "alt": [
+            "GoMovies mobile screen",
+            "Tampilan mobile GoMovies"
+          ],
+          "caption": [
+            "GoMovies on mobile.",
+            "GoMovies di mobile."
+          ]
+        }
+      ],
+      "palette": {
+        "accent": "#B5483A",
+        "accent2": "#3E6A9B",
+        "accent3": "#C9A24B"
+      }
     }
   ],
   "articles": [

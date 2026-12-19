@@ -84,12 +84,18 @@ function Legacy({ project, index }: { project: (typeof site.projects)[number]; i
       <dl className="project-facts">
         {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
-      <img className="article-image" src={projectImage(project, index)} width={720} height={405} alt={`Abstract illustration for ${project.title}`} />
+      {!project.gallery && <img className="article-image" src={projectImage(project, index)} width={720} height={405} alt={`Abstract illustration for ${project.title}`} />}
       {project.body.map((paragraph, i) => (
         <Fragment key={i}>{i < headings.length && <h2>{headings[i]}</h2>}<p>{paragraph}</p></Fragment>
       ))}
       <h2>Areas of contribution</h2>
       <ul className="contribution-list">{project.contributions.map(item => <li key={item}>{item}</li>)}</ul>
+      {project.gallery && (
+        <section>
+          <h2>Gallery</h2>
+          <Gallery photos={project.gallery} />
+        </section>
+      )}
     </ArticleShell>
   );
 }
