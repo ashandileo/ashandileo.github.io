@@ -613,9 +613,6 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
   .project-head .slide-oneliner { font-size: .92rem; }
   .story-open { padding: .45rem .9rem; font-size: .9rem; }
 }
-
-/* Experience tiles (desktop paged deck); .bento would otherwise show them everywhere. */
-.exp-explorer.exp-bento { display: none; }
 /* Phones: the head and four tiles must fit the card above the deck nav, so everything steps down a size. */
 @media (max-width: 700px) {
   .project-head .slide-kicker { font-size: .66rem; letter-spacing: .06em; line-height: 1.35; margin-bottom: .45rem; }
@@ -629,6 +626,9 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
   .project-bento .tile-value { font-size: 1.45rem; }
   .project-feature .feature-art { height: 2.1rem; }
 }
+
+/* Experience tiles (desktop paged deck); .bento would otherwise show them everywhere. */
+.exp-explorer.exp-bento { display: none; }
 @media (min-width: 701px) {
   .deck[data-deck="paged"] .exp-explorer.exp-bento { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 1rem 0 .5rem; }
 }
