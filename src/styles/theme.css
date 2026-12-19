@@ -172,6 +172,8 @@ body:has(.deck [data-active]:is([data-card="intro"], [data-card="writing"])) .de
   .deck[data-deck="paged"] .chips li { padding: .2rem .65rem; font-size: .8rem; }
   .deck[data-deck="paged"] .timeline { gap: 1rem; padding-left: 1.1rem; }
   .deck[data-deck="paged"] .timeline-item::before { left: calc(-1.1rem - 5px); width: 8px; height: 8px; }
+  /* Paged timeline: draw the line inside each page, so a page's dots never straddle the edge and peek into the next one. */
+  .deck[data-deck="paged"] .timeline.pages-chunk { border-left: 0; padding-left: calc(1.1rem + 5px); background: linear-gradient(var(--line), var(--line)) 3px 0 / 2px 100% no-repeat; }
   .deck[data-deck="paged"] .timeline-role { font-size: 1.05rem; margin: .1rem 0; }
   .deck[data-deck="paged"] .timeline-summary { font-size: .92rem; margin-bottom: .4rem; }
   .deck[data-deck="paged"] .side-grid { gap: .85rem; margin-top: 1rem; }
@@ -602,6 +604,19 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
 
 /* Experience tiles (desktop paged deck); .bento would otherwise show them everywhere. */
 .exp-explorer.exp-bento { display: none; }
+/* Phones: the head and four tiles must fit the card above the deck nav, so everything steps down a size. */
+@media (max-width: 700px) {
+  .project-head .slide-kicker { font-size: .66rem; letter-spacing: .06em; line-height: 1.35; margin-bottom: .45rem; }
+  .project-head .slide-kicker:has(.company-logo) { gap: .6rem; }
+  .project-head .company-logo { width: 2.1rem; height: 2.1rem; }
+  .project-head .company-logo img { width: 1.25rem; height: 1.25rem; }
+  .deck .slide[data-card] .project-head .slide-title { font-size: clamp(1.6rem, 8vw, 2.1rem); margin-bottom: .45rem; }
+  .project-head .slide-oneliner { font-size: .86rem; line-height: 1.4; margin-bottom: .5rem; }
+  .project-head .project-disclosure { margin: -.25rem 0 .55rem; font-size: .72rem; }
+  .project-bento .tile { padding: .6rem .8rem; }
+  .project-bento .tile-value { font-size: 1.45rem; }
+  .project-feature .feature-art { height: 2.1rem; }
+}
 @media (min-width: 701px) {
   .deck[data-deck="paged"] .exp-explorer.exp-bento { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 1rem 0 .5rem; }
 }
