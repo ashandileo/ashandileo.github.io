@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties, type ReactElement } from 'react';
+import { Fragment, useLayoutEffect, useRef, type CSSProperties, type ReactElement } from 'react';
 import { previewColumns } from '../../../lib/flow';
 import { localized, type Diagram, type FlowScreen } from '../../../lib/site';
 import { usePortfolioLang } from '../../home/PortfolioContext';
@@ -24,9 +24,37 @@ export function FlowPreview({ diagram, highlight }: { diagram: Diagram; highligh
   const lang = usePortfolioLang();
   const columns = previewColumns(diagram);
   const label = `Flow: ${columns.flatMap(c => c.nodes.map(n => n.label)).join(', then ')}`;
+  const stage = useRef<HTMLDivElement>(null);
+  // The CSS font size guesses the flow's proportions; a tall flow in a wide, short panel (a
+  // zoomed-out browser) still overflows, so shrink the type until the boxes fit.
+  useLayoutEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.removeProperty('--fit');
+      const pad = parseFloat(getComputedStyle(el).paddingTop) * 2;
+      // Each column's natural height (its grid rows stretch, so measure the boxes): layout sizes,
+      // which the slide's entrance transform doesn't skew.
+      const cols = [...el.querySelectorAll<HTMLElement>('.flow-col')];
+      const h = Math.max(...cols.map(col => {
+        const nodes = [...col.children] as HTMLElement[];
+        const tallest = Math.max(...nodes.map(n => n.offsetHeight));
+        return tallest * nodes.length + parseFloat(getComputedStyle(col).rowGap) * (nodes.length - 1);
+      }));
+      const w = ([...el.children] as HTMLElement[]).reduce((sum, k) => sum + k.offsetWidth, 0);
+      // The panel, not the stage: the stage grows with an overflowing flow.
+      const panel = el.parentElement!;
+      const scale = Math.min(1, (panel.clientHeight - pad) / h, (panel.clientWidth - pad) / w);
+      if (scale < 1) el.style.setProperty('--fit', String(Math.floor(scale * 100) / 100));
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(el.parentElement!);
+    return () => observer.disconnect();
+  }, [diagram, lang]);
   return (
     <div className="mockup flow-preview" role="img" aria-label={label}>
-      <div className="flow-stage">
+      <div className="flow-stage" ref={stage}>
         {columns.map((column, c) => {
           const nodes = (
             <div className="flow-col">

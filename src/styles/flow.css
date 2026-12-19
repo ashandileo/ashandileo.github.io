@@ -12,7 +12,7 @@
 }
 .flow-stage {
   box-sizing: border-box; display: flex; align-items: center; justify-content: center; height: 100%;
-  padding: 1em; font-size: min(2.3cqw, 3.3cqh);
+  padding: 1em; font-size: calc(min(2.3cqw, 3.3cqh) * var(--fit, 1));
 }
 .flow-step { display: flex; align-items: stretch; }
 /* Boxes and their links share equal grid rows, so every link meets the middle of its box. */
@@ -123,7 +123,7 @@
    panel grow to its content instead of clipping it. */
 .story-dialog-visual:has(.flow-preview), .story-section-visual:has(.flow-preview) { max-height: none; }
 :is(.story-dialog-visual, .story-section-visual) .flow-preview { container-type: inline-size; aspect-ratio: auto; }
-:is(.story-dialog-visual, .story-section-visual) .flow-stage { font-size: 2.45cqw; }
+:is(.story-dialog-visual, .story-section-visual) .flow-stage { font-size: calc(2.45cqw * var(--fit, 1)); }
 /* Phones: too narrow for captions and chips, so a compact strip of small screens and labels.
    The story text says what each part does; the detail page lists the stack. */
 @container (max-width: 30rem) {
