@@ -909,8 +909,8 @@
         "Membantu perusahaan menjalankan review kinerja dan membangun budayanya, di web dan mobile."
       ],
       "oneLiner": [
-        "From 2020 to 2025 I worked at Happy5, an Indonesian HR software company, starting as an intern and staying almost five years as a frontend web and mobile engineer. I built interfaces for both products, Happy5 Performance and Happy5 Culture, helped migrate the Culture mobile app from Swift and Kotlin to React Native, and set up the component library, end-to-end tests and analytics the team relied on.",
-        "Dari 2020 sampai 2025 saya bekerja di Happy5, perusahaan software HR asal Indonesia, mulai sebagai intern dan bertahan hampir lima tahun sebagai frontend engineer web dan mobile. Saya membangun antarmuka untuk kedua produknya, Happy5 Performance dan Happy5 Culture, ikut memigrasikan aplikasi mobile Culture dari Swift dan Kotlin ke React Native, serta menyiapkan component library, end-to-end test, dan analytics yang diandalkan tim."
+        "From 2020 to 2025 I worked at Happy5, an Indonesian HR software company, starting as an intern and staying almost five years as a frontend web and mobile engineer. I built interfaces for both products, Happy5 Performance and Happy5 Culture, helped migrate the Performance mobile app from Swift and Kotlin to React Native, and set up the component library, end-to-end tests and analytics the team relied on.",
+        "Dari 2020 sampai 2025 saya bekerja di Happy5, perusahaan software HR asal Indonesia, mulai sebagai intern dan bertahan hampir lima tahun sebagai frontend engineer web dan mobile. Saya membangun antarmuka untuk kedua produknya, Happy5 Performance dan Happy5 Culture, ikut memigrasikan aplikasi mobile Performance dari Swift dan Kotlin ke React Native, serta menyiapkan component library, end-to-end test, dan analytics yang diandalkan tim."
       ],
       "built": [
         {
@@ -927,8 +927,20 @@
               "Membangun antarmuka web dan mobile untuk kedua produk Happy5, Happy5 Performance dan Happy5 Culture, menerjemahkan desain Figma menjadi layar React.js dan Tailwind CSS yang responsif dan presisi."
             ],
             [
+              "Worked day to day with product managers, designers, backend engineers and QA, from refining requirements and designs to agreeing on API contracts and shipping each feature.",
+              "Bekerja sehari-hari bersama product manager, designer, backend engineer, dan QA, mulai dari mematangkan requirement dan desain sampai menyepakati kontrak API dan merilis setiap fitur."
+            ],
+            [
+              "Owned the frontend of the Task Management revamp end to end: a new UI, a task list and a task board, with drag and drop to move and reorder tasks.",
+              "Memegang penuh frontend revamp Task Management: UI baru, task list dan task board, dengan drag and drop untuk memindahkan dan mengurutkan task."
+            ],
+            [
               "Led frontend code reviews and mentored intern engineers, setting the review conventions and onboarding path for people new to the codebase.",
               "Memimpin code review frontend dan membimbing intern engineer, menetapkan konvensi review dan jalur onboarding bagi orang yang baru mengenal codebase."
+            ],
+            [
+              "Helped interview intern candidates, preparing the technical test and giving feedback, then onboarded the interns and pair-programmed with them on features, bug fixes and enhancements.",
+              "Ikut mewawancarai kandidat intern, menyiapkan technical test dan memberi feedback, lalu meng-onboard intern dan pair programming bersama mereka mengerjakan fitur, bug fix, dan enhancement."
             ],
             [
               "Migrated legacy JavaScript modules to TypeScript incrementally, so type safety landed across the product without pausing feature delivery.",
@@ -943,8 +955,8 @@
               "Memperkenalkan end-to-end testing dengan Cypress di alur HR yang krusial, memindahkan deteksi regresi dari laporan production ke CI."
             ],
             [
-              "Volunteered on the Culture app's migration from native Swift and Kotlin to React Native: built screens, wired up the API and set up Tailwind CSS, so iOS and Android now share one codebase.",
-              "Berinisiatif ikut migrasi aplikasi Culture dari Swift dan Kotlin native ke React Native: slicing halaman, integrasi API, dan inisialisasi Tailwind CSS, sehingga iOS dan Android kini berbagi satu codebase."
+              "Volunteered on the Performance mobile app's migration from native Swift and Kotlin to React Native: built screens, wired up the API and set up Tailwind CSS, so iOS and Android now share one codebase.",
+              "Berinisiatif ikut migrasi aplikasi mobile Performance dari Swift dan Kotlin native ke React Native: slicing halaman, integrasi API, dan inisialisasi Tailwind CSS, sehingga iOS dan Android kini berbagi satu codebase."
             ],
             [
               "Owned the Amplitude analytics integration, instrumenting feature events so product decisions rested on usage data rather than assumption.",
@@ -1011,8 +1023,8 @@
             ]
           },
           {
-            "id": "culture-mobile",
-            "label": "Culture mobile",
+            "id": "performance-mobile",
+            "label": "Performance mobile",
             "tone": "accent2",
             "screen": "phone",
             "caption": [
@@ -1038,8 +1050,8 @@
             "pdf"
           ],
           [
-            "culture",
-            "culture-mobile"
+            "performance",
+            "performance-mobile"
           ]
         ]
       },
@@ -1059,11 +1071,14 @@
       ],
       "contributions": [
         "Built web and mobile interfaces for both Happy5 products, Happy5 Performance and Happy5 Culture, translating Figma designs into pixel-accurate, responsive React.js and Tailwind CSS screens.",
+        "Worked day to day with product managers, designers, backend engineers and QA, from refining requirements and designs to agreeing on API contracts and shipping each feature.",
+        "Owned the frontend of the Task Management revamp end to end: a new UI, a task list and a task board, with drag and drop to move and reorder tasks.",
         "Led frontend code reviews and mentored intern engineers, setting the review conventions and onboarding path for people new to the codebase.",
+        "Helped interview intern candidates, preparing the technical test and giving feedback, then onboarded the interns and pair-programmed with them on features, bug fixes and enhancements.",
         "Migrated legacy JavaScript modules to TypeScript incrementally, so type safety landed across the product without pausing feature delivery.",
         "Built and documented a reusable component library in Storybook, giving design and engineering one source of truth for shared UI.",
         "Introduced end-to-end testing with Cypress across the critical HR flows, moving regression detection from production reports into CI.",
-        "Volunteered on the Culture app's migration from native Swift and Kotlin to React Native: built screens, wired up the API and set up Tailwind CSS, so iOS and Android now share one codebase.",
+        "Volunteered on the Performance mobile app's migration from native Swift and Kotlin to React Native: built screens, wired up the API and set up Tailwind CSS, so iOS and Android now share one codebase.",
         "Owned the Amplitude analytics integration, instrumenting feature events so product decisions rested on usage data rather than assumption.",
         "Built PDF export of formal performance review results in Happy5 Performance with @react-pdf/renderer, removing a manual copy-and-format step from every review cycle."
       ],
@@ -1087,6 +1102,10 @@
             [
               "I built web and mobile interfaces for both products, Happy5 Performance and Happy5 Culture, turning Figma designs into responsive React.js and Tailwind CSS screens.",
               "Saya membangun antarmuka web dan mobile untuk kedua produk, Happy5 Performance dan Happy5 Culture, menerjemahkan desain Figma menjadi layar React.js dan Tailwind CSS yang responsif."
+            ],
+            [
+              "Every feature was a team effort: I worked closely with product managers, designers, backend engineers and QA to shape requirements, refine designs, agree on APIs and ship.",
+              "Setiap fitur adalah kerja tim: saya bekerja erat dengan product manager, designer, backend engineer, dan QA untuk membentuk requirement, mematangkan desain, menyepakati API, dan merilisnya."
             ],
             [
               "Along the way I led frontend code reviews, mentored intern engineers and migrated legacy JavaScript modules to TypeScript bit by bit, without pausing feature work.",
@@ -1120,6 +1139,33 @@
             ]
           ],
           "illustration": "pdf-export"
+        },
+        {
+          "id": "task-management",
+          "icon": "laptop",
+          "title": [
+            "I owned the frontend of the Task Management revamp.",
+            "Saya memegang penuh frontend revamp Task Management."
+          ],
+          "body": [
+            "Task Management got a full revamp, and I owned its frontend end to end: a new UI, a task list and a task board, with drag and drop to move tasks around.",
+            "Task Management direvamp total, dan saya memegang penuh frontend-nya: UI baru, task list dan task board, dengan drag and drop untuk memindahkan task."
+          ],
+          "long": [
+            [
+              "Task Management needed a refresh: a new UI and better ways to see and organise work.",
+              "Task Management butuh penyegaran: UI baru dan cara yang lebih baik untuk melihat dan mengatur pekerjaan."
+            ],
+            [
+              "I owned the frontend of the revamp end to end, building the new UI with two views, a task list and a task board, plus drag and drop to move tasks between columns and reorder them.",
+              "Saya memegang penuh frontend revamp ini, membangun UI baru dengan dua tampilan, task list dan task board, ditambah drag and drop untuk memindahkan task antar kolom dan mengurutkannya."
+            ],
+            [
+              "People pick the view that suits them and move work forward by dragging a card instead of editing a form.",
+              "Pengguna memilih tampilan yang cocok dan memajukan pekerjaan cukup dengan menggeser kartu, bukan mengedit form."
+            ]
+          ],
+          "illustration": "task-board"
         },
         {
           "id": "component-library",
@@ -1179,17 +1225,17 @@
           "id": "culture-app",
           "icon": "laptop",
           "title": [
-            "I helped move the Culture app to React Native.",
-            "Saya ikut memindahkan aplikasi Culture ke React Native."
+            "I helped move the Performance mobile app to React Native.",
+            "Saya ikut memindahkan aplikasi mobile Performance ke React Native."
           ],
           "body": [
-            "The Culture mobile app was two separate native apps, Swift for iOS and Kotlin for Android. When the team moved it to React Native, I volunteered to help: building screens, wiring up the API and setting up Tailwind CSS.",
-            "Aplikasi mobile Culture awalnya dua aplikasi native terpisah, Swift untuk iOS dan Kotlin untuk Android. Saat tim memindahkannya ke React Native, saya berinisiatif ikut membantu: slicing halaman, integrasi API, dan inisialisasi Tailwind CSS."
+            "The Performance mobile app was two separate native apps, Swift for iOS and Kotlin for Android. When the team moved it to React Native, I volunteered to help: building screens, wiring up the API and setting up Tailwind CSS.",
+            "Aplikasi mobile Performance awalnya dua aplikasi native terpisah, Swift untuk iOS dan Kotlin untuk Android. Saat tim memindahkannya ke React Native, saya berinisiatif ikut membantu: slicing halaman, integrasi API, dan inisialisasi Tailwind CSS."
           ],
           "long": [
             [
-              "Culture is used by employees day to day on iOS and Android, but each platform had its own native codebase, Swift and Kotlin, so every feature was built twice.",
-              "Culture dipakai karyawan sehari-hari di iOS dan Android, tapi tiap platform punya codebase native sendiri, Swift dan Kotlin, jadi setiap fitur dibangun dua kali."
+              "The Performance mobile app is used by employees day to day on iOS and Android, but each platform had its own native codebase, Swift and Kotlin, so every feature was built twice.",
+              "Aplikasi mobile Performance dipakai karyawan sehari-hari di iOS dan Android, tapi tiap platform punya codebase native sendiri, Swift dan Kotlin, jadi setiap fitur dibangun dua kali."
             ],
             [
               "The team decided to migrate to React Native, and I took the initiative to join: slicing screens from the designs, integrating them with the API, and initialising Tailwind CSS in React Native so styling matched the web product.",
@@ -1228,6 +1274,33 @@
             ]
           ],
           "illustration": "analytics"
+        },
+        {
+          "id": "mentoring",
+          "icon": "badge",
+          "title": [
+            "I helped hire, onboard and pair with interns.",
+            "Saya ikut merekrut, meng-onboard, dan pairing dengan intern."
+          ],
+          "body": [
+            "I helped interview intern candidates, preparing the test and giving feedback. Once they joined, I onboarded them and pair-programmed with them on features, bug fixes and enhancements.",
+            "Saya ikut mewawancarai kandidat intern, menyiapkan test dan memberi feedback. Setelah mereka bergabung, saya meng-onboard dan pair programming bersama mereka mengerjakan fitur, bug fix, dan enhancement."
+          ],
+          "long": [
+            [
+              "Having started at Happy5 as an intern myself, I later helped bring in the next interns.",
+              "Karena saya sendiri memulai di Happy5 sebagai intern, belakangan saya ikut membantu merekrut intern berikutnya."
+            ],
+            [
+              "I joined the interviews, prepared the technical test and gave feedback on each candidate. After they joined, I helped onboard them into the codebase.",
+              "Saya ikut dalam interview, menyiapkan technical test, dan memberi feedback untuk setiap kandidat. Setelah mereka bergabung, saya membantu onboarding mereka ke codebase."
+            ],
+            [
+              "Then I pair-programmed with them on real work, features, bug fixes and enhancements, until they could pick up tasks on their own.",
+              "Lalu saya pair programming bersama mereka di pekerjaan nyata, fitur, bug fix, dan enhancement, sampai mereka bisa mengerjakan task sendiri."
+            ]
+          ],
+          "illustration": "mentoring"
         }
       ],
       "stats": [
@@ -1257,8 +1330,8 @@
         {
           "icon": "laptop",
           "label": [
-            "Culture app moved to React Native",
-            "Migrasi aplikasi Culture ke React Native"
+            "Performance mobile app moved to React Native",
+            "Migrasi aplikasi mobile Performance ke React Native"
           ]
         }
       ]
@@ -1545,8 +1618,8 @@
           "Memperkenalkan end-to-end testing dengan Cypress di alur HR yang krusial, memindahkan deteksi regresi dari laporan production ke CI."
         ],
         [
-          "Volunteered on the Culture app's migration from native Swift and Kotlin to React Native: built screens, wired up the API and set up Tailwind CSS, so iOS and Android now share one codebase.",
-          "Berinisiatif ikut migrasi aplikasi Culture dari Swift dan Kotlin native ke React Native: slicing halaman, integrasi API, dan inisialisasi Tailwind CSS, sehingga iOS dan Android kini berbagi satu codebase."
+          "Volunteered on the Performance mobile app's migration from native Swift and Kotlin to React Native: built screens, wired up the API and set up Tailwind CSS, so iOS and Android now share one codebase.",
+          "Berinisiatif ikut migrasi aplikasi mobile Performance dari Swift dan Kotlin native ke React Native: slicing halaman, integrasi API, dan inisialisasi Tailwind CSS, sehingga iOS dan Android kini berbagi satu codebase."
         ],
         [
           "Owned the Amplitude analytics integration, instrumenting feature events so product decisions rested on usage data rather than assumption.",

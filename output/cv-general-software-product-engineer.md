@@ -40,7 +40,7 @@ Remote (Australia), Freelance | Oct 2024 – May 2026 | Next.js, TypeScript, Sup
 - Migrated legacy JavaScript modules to TypeScript incrementally, so type safety landed across the product without pausing feature delivery.
 - Built and documented a reusable component library in Storybook, giving design and engineering one source of truth for shared UI.
 - Introduced end-to-end testing with Cypress across the critical HR flows, moving regression detection from production reports into CI.
-- Shipped the Culture mobile app in React Native with Tailwind CSS, keeping one design system across iOS and Android from a single codebase.
+- Shipped the Performance mobile app in React Native with Tailwind CSS, keeping one design system across iOS and Android from a single codebase.
 - Owned the Amplitude analytics integration, instrumenting feature events so product decisions rested on usage data rather than assumption.
 
 **Frontend Web Engineer, Intern** | Remote (Jakarta), Internship | May 2020 – Mar 2021 | React.js, Cypress, @react-pdf/renderer
