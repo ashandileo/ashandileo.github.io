@@ -104,13 +104,13 @@ test('validate accepts English-only localized arrays',()=>{
   assert.doesNotThrow(()=>validate(site));
 });
 
-test('Brewly detail is prerendered with sections and diagram',{skip:!built&&'run npm run build first'},()=>{
+test('Brewly detail is prerendered with sections',{skip:!built&&'run npm run build first'},()=>{
   const brewly=original.projects.find(p=>p.slug==='brewly');
   const html=fs.readFileSync(path.join(dist,'work/brewly/index.html'),'utf8');
   assert.match(html,/Brewly/);
   assert.match(html,/QRIS checkout/);
   for (const st of brewly.stories) assert.ok(html.includes(`id="${st.id}"`),st.id);
-  assert.match(html,/role="img"/);
+  assert.doesNotMatch(html,/class="flow-diagram"/); // illustrated stories replace it
   assert.match(html,/style="[^"]*#203D96/);
   assert.match(html,/data-work-hero="brewly"/);
   assert.match(html,/href="\/#work-brewly"/);
@@ -237,4 +237,21 @@ test('every MapTrack illustration id is in the registry',()=>{
 test('MapTrack detail page prerenders six before/after illustrations',{skip:!built&&'run npm run build first'},()=>{
   const html=fs.readFileSync(path.join(dist,'work/maptrack/index.html'),'utf8');
   assert.equal(html.match(/class="ba"/g)?.length,6);
+});
+test('Brewly feature stories have impact copy and registered illustrations',()=>{
+  const br=original.projects.find(p=>p.slug==='brewly');
+  const registry=fs.readFileSync(path.join(root,'src/components/slides/illustrations/index.ts'),'utf8');
+  const featured=br.stories.filter(s=>!['joining','impact'].includes(s.id));
+  assert.deepEqual(featured.map(s=>s.id),['backoffice','vouchers','moka-refund','live-orders','security']);
+  for (const s of featured) {
+    assert.equal(s.illustration,s.id,s.id);
+    assert.ok(s.long.length>=3,`${s.id} long`);
+    for (const p of s.long) assert.ok(isLoc(p),`${s.id} paragraph`);
+    assert.match(registry,new RegExp(`^\\s*['"]?${s.illustration}['"]?\\s*:`,'m'),s.illustration);
+  }
+  for (const id of ['joining','impact']) assert.equal(br.stories.find(s=>s.id===id).illustration,undefined,id);
+});
+test('Brewly detail page prerenders five illustrations',{skip:!built&&'run npm run build first'},()=>{
+  const html=fs.readFileSync(path.join(dist,'work/brewly/index.html'),'utf8');
+  assert.equal(html.match(/class="ba( ba-single)?"/g)?.length,5);
 });

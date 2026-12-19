@@ -240,3 +240,45 @@
 .ba-photo { position: relative; overflow: visible; width: 4.2rem; padding: .5rem; background: #FBF7EE; }
 .ba-photo .ba-line { width: 100%; gap: .2rem; }
 .ba-spark { position: absolute; top: -.55rem; right: -.45rem; font-size: .95rem; color: var(--accent-2, #E07A3F); }
+
+/* Brewly story illustrations. */
+.ba-single { grid-template-columns: 1fr; }
+.ba-single .ba-stage { min-height: 10rem; }
+.ba-chip { flex: none; padding: .1em .45em; border-radius: .3em; font-size: .5rem; font-weight: 800; letter-spacing: .04em; background: var(--accent-2, #E07A3F); color: #fff; }
+.ba-orderrow { display: flex; align-items: center; gap: .35rem; padding: .15rem .2rem; border-radius: .25rem; overflow: hidden; }
+.ba-orderrow .ba-bar { flex: 1; }
+.ba-dash { align-items: stretch; }
+.ba-nav { width: 2.6rem; }
+.ba-orders { width: 9rem; }
+.ba-dash .ba-drawer { width: 4.2rem; }
+.ba-drawer .ba-button.is-wide { margin-top: auto; }
+.ba-voucher-form { width: 6.5rem; }
+.ba-voucher-form .ba-field { background: radial-gradient(circle, #6B7280 .12rem, transparent .13rem) 0 50% / .45rem .9rem repeat-x; background-size: 70% 100%; }
+.ba-ticket { align-self: center; padding: .25em .6em; border: 1.5px dashed var(--accent-2, #E07A3F); border-radius: .35rem; font-size: .65rem; font-weight: 800; color: var(--accent-2, #E07A3F); }
+.ba-total { margin-top: auto; }
+.ba-total .ba-bar { height: .9rem; border-radius: .35rem; }
+.ba-till { width: 4rem; background: #F9FAFB; }
+.ba-tag-mini { font-size: .5rem; font-weight: 800; letter-spacing: .08em; color: #9CA3AF; }
+.ba-receipt { align-self: center; margin-top: .2rem; padding: .2em .4em; border-radius: .2rem; font-size: .5rem; font-weight: 800; background: #fff; color: #6B7280; box-shadow: 0 0 0 1px #E5E7EB; }
+.ba-orderlist { width: 7rem; }
+.ba-chipslot { position: relative; display: grid; flex: none; justify-items: end; }
+.ba-chipslot > * { grid-area: 1 / 1; }
+.ba-chip.is-paid { background: #9CA3AF; }
+.ba-qmark { font-size: .9rem; font-weight: 800; color: #DC2626; }
+.ba-live-list { width: 11rem; }
+.ba-live { display: flex; align-items: center; gap: .35rem; font-size: .55rem; font-weight: 800; letter-spacing: .08em; color: #6B7280; }
+.ba-switch { margin-left: auto; width: 1.7rem; height: .85rem; padding: .1rem; border-radius: 1rem; background: #D1D5DB; }
+.ba-switch i { display: block; width: .65rem; height: .65rem; border-radius: 50%; background: #fff; }
+.ba-busy { color: var(--accent-2, #E07A3F); }
+.ba-apps { display: flex; flex-direction: column; gap: .35rem; }
+.ba-app { flex-direction: row; align-items: center; justify-content: space-between; gap: .5rem; width: 6.5rem; padding: .4rem .55rem; font-size: .6rem; font-weight: 700; color: #4B5563; }
+.ba-flag { display: inline-grid; place-items: center; width: .9rem; height: .9rem; border-radius: 50%; font-size: .6rem; font-weight: 800; background: #DC2626; color: #fff; }
+.ba-gherkin { width: 4.5rem; font-size: .55rem; font-weight: 700; color: #4B5563; }
+.ba-gherkin .ba-line { width: auto; }
+.ba-after .ba-apps .ba-app { width: 5.6rem; }
+.ba-dash .ba-drawer { width: 5rem; }
+.ba-drawer .ba-button.is-wide { padding-inline: .3em; }
+.ba-after .ba-orderlist { width: 10rem; }
+.ba-orderlist .ba-orderrow .ba-bar { min-width: 2rem; }
+.ba-app { white-space: nowrap; }
+.ba-after .ba-apps .ba-app { width: auto; }

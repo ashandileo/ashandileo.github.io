@@ -40,3 +40,15 @@ export function pointAt(el: Element, stage: Element) {
   const a = el.getBoundingClientRect(), b = stage.getBoundingClientRect();
   return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2 };
 }
+
+/** One wireframe panel, for features that had no "before" to compare against. */
+export function Scene({ caption, children, figureRef }: Panel & { figureRef?: Ref<HTMLElement> }) {
+  return (
+    <figure ref={figureRef} className="ba ba-single" aria-hidden="true">
+      <div className="ba-panel ba-after">
+        <div className="ba-stage">{children}</div>
+        <p className="ba-caption">{caption}</p>
+      </div>
+    </figure>
+  );
+}

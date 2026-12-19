@@ -320,38 +320,66 @@
           ]
         },
         {
-          "id": "brewly",
-          "icon": "tea",
+          "id": "backoffice",
+          "icon": "laptop",
           "title": [
-            "Then I built the Brewly back office, and later its backend features.",
-            "Lalu saya membangun back office Brewly, dan kemudian fitur backend-nya."
+            "I built the Brewly back office from the login screen up.",
+            "Saya membangun back office Brewly dari halaman login."
           ],
           "body": [
-            "Brewly lets customers order and pay from their phone without the outlet changing its cashier system. I joined on the frontend and built the back office the operations team runs on, plus some customer app screens. Partway through I moved onto the Go backend too, shipping features end to end: API, database and UI.",
-            "Brewly memungkinkan pelanggan memesan dan membayar dari HP tanpa outlet mengganti sistem kasirnya. Saya masuk di frontend dan membangun back office yang dipakai tim operasional, plus beberapa layar aplikasi pelanggan. Di tengah proyek saya ikut mengerjakan backend Go, merilis fitur dari ujung ke ujung: API, database, dan UI."
+            "Brewly lets customers order and pay from their phone without the outlet changing its cashier system. Behind it, the operations team needed one place to run every outlet, so I built the back office, plus a few customer app screens.",
+            "Brewly memungkinkan pelanggan memesan dan membayar dari HP tanpa outlet mengganti sistem kasirnya. Di belakangnya, tim operasional butuh satu tempat untuk mengelola semua outlet, jadi saya membangun back office, plus beberapa layar aplikasi pelanggan."
           ],
           "long": [
             [
-              "The problem: customers should order and pay from their phone without the outlet changing its cashier system. The customer app covers WhatsApp OTP login, a menu with vouchers, QRIS checkout and live order tracking.",
-              "Masalahnya: pelanggan harus bisa memesan dan membayar dari HP tanpa outlet mengganti sistem kasirnya. Aplikasi pelanggan mencakup login OTP WhatsApp, menu dengan voucher, QRIS checkout, dan pelacakan pesanan langsung."
+              "Brewly lets customers order and pay from their phone without the outlet changing its cashier system. The customer app covers WhatsApp OTP login, a menu with vouchers, QRIS checkout and live order tracking. Behind that, the operations team needed one place to see orders from every outlet, handle refunds and manage customers.",
+              "Brewly memungkinkan pelanggan memesan dan membayar dari HP tanpa outlet mengganti sistem kasirnya. Aplikasi pelanggan mencakup login OTP WhatsApp, menu dengan voucher, QRIS checkout, dan pelacakan pesanan langsung. Di baliknya, tim operasional butuh satu tempat untuk melihat pesanan dari semua outlet, menangani refund, dan mengelola pelanggan."
             ],
             [
-              "On the backend I built the voucher module end to end (list, filters, create and edit, soft delete that refuses tier-linked vouchers, T&C templates), refund proof upload, the outlet busy toggle, and a server-sent events stream so the order list updates live.",
-              "Di backend saya membangun modul voucher dari ujung ke ujung (list, filter, create dan edit, soft delete yang menolak voucher terhubung ke tier, template T&C), upload bukti refund, toggle outlet sibuk, dan stream server-sent events agar daftar pesanan ter-update langsung."
+              "I joined on the frontend and built the back office from the login screen up: orders with an outlet filter, detail and manual refund; customers, vouchers and loyalty tiers with voucher rewards; promo banners, menu categories and outlets. On the customer app I built the order history, payment and refund detail screens.",
+              "Saya masuk di frontend dan membangun back office dari halaman login: pesanan dengan filter outlet, detail, dan refund manual; pelanggan, voucher, dan tier loyalitas dengan hadiah voucher; banner promo, kategori menu, dan outlet. Di aplikasi pelanggan saya membangun layar riwayat pesanan, pembayaran, dan detail refund."
             ],
             [
-              "I built the back office for the operations team from the login screen up: orders with outlet filter, detail and manual refund; customers, vouchers and loyalty tiers with voucher rewards; promo banners, menu categories and outlets.",
-              "Saya membangun back office untuk tim operasional dari halaman login: pesanan dengan filter outlet, detail, dan refund manual; pelanggan, voucher, dan tier loyalitas dengan hadiah voucher; banner promo, kategori menu, dan outlet."
+              "The operations team can find any order, check it and refund it from one screen, across every outlet.",
+              "Tim operasional bisa mencari pesanan mana pun, memeriksanya, dan me-refund-nya dari satu layar, di semua outlet."
             ]
           ],
-          "visual": "customer"
+          "visual": "customer",
+          "illustration": "backoffice"
         },
         {
-          "id": "moka",
+          "id": "vouchers",
+          "icon": "tea",
+          "title": [
+            "I built vouchers and loyalty rewards end to end.",
+            "Saya membangun voucher dan hadiah loyalitas dari ujung ke ujung."
+          ],
+          "body": [
+            "Partway through I moved onto the Go backend too. The first feature I shipped end to end, API, database and back office screens, was the voucher module the operations team uses to run promotions and loyalty rewards.",
+            "Di tengah proyek saya ikut mengerjakan backend Go. Fitur pertama yang saya rilis dari ujung ke ujung, API, database, dan layar back office, adalah modul voucher yang dipakai tim operasional untuk promo dan hadiah loyalitas."
+          ],
+          "long": [
+            [
+              "Vouchers bring customers back, and loyalty tiers reward them with more vouchers. The operations team needed to create vouchers, set their terms and link them to tiers on their own.",
+              "Voucher membuat pelanggan kembali, dan tier loyalitas memberi mereka voucher tambahan. Tim operasional butuh cara untuk membuat voucher, mengatur syaratnya, dan menghubungkannya ke tier secara mandiri."
+            ],
+            [
+              "I built the voucher module end to end in Go and the back office: list and filters, create and edit, T&C templates, and a soft delete that refuses vouchers still linked to a loyalty tier.",
+              "Saya membangun modul voucher dari ujung ke ujung dengan Go dan di back office: list dan filter, create dan edit, template T&C, dan soft delete yang menolak voucher yang masih terhubung ke tier loyalitas."
+            ],
+            [
+              "A voucher created in the back office is ready at checkout, and a voucher customers earned through a tier can't be deleted out from under them.",
+              "Voucher yang dibuat di back office langsung siap dipakai saat checkout, dan voucher yang didapat pelanggan lewat tier tidak bisa terhapus begitu saja."
+            ]
+          ],
+          "illustration": "vouchers"
+        },
+        {
+          "id": "moka-refund",
           "icon": "pos",
           "title": [
-            "I extended the Moka POS integration.",
-            "Saya memperluas integrasi Moka POS."
+            "I extended the Moka POS integration to sync till refunds.",
+            "Saya memperluas integrasi Moka POS untuk menyinkronkan refund dari kasir."
           ],
           "body": [
             "Our backend lead built the core Moka POS integration: paid orders pushed through queues with retry, and callbacks that update the order status. I extended it in Go, so refunds and sales types recorded at the Moka till flow back into Brewly.",
@@ -359,15 +387,51 @@
           ],
           "long": [
             [
+              "Our backend lead built the core Moka POS integration: paid orders pushed through queues with retry, and callbacks that update the order status. But a refund made at the Moka till stayed at the till, so Brewly still showed the order as paid.",
+              "Integrasi inti Moka POS dibangun oleh backend lead kami: pesanan yang dibayar dikirim lewat antrean dengan retry, dan callback memperbarui status pesanan. Tapi refund yang dibuat di kasir Moka hanya tercatat di kasir, sehingga Brewly masih menampilkan pesanan itu sebagai lunas."
+            ],
+            [
               "Every refund made at the till becomes an external refund on the order, marked full or partial against the order total, with a backfill job for older sales.",
               "Setiap refund di kasir menjadi refund eksternal pada pesanan, ditandai penuh atau sebagian terhadap total pesanan, dengan backfill job untuk penjualan lama."
             ],
             [
               "The till's sales type is stored on an indexed column, so the order list filters and sorts over 2M+ synced till sales from about 200 outlets without scanning JSON.",
               "Sales type dari kasir disimpan di kolom ber-index, sehingga daftar pesanan bisa difilter dan diurutkan di atas 2 juta+ penjualan kasir dari sekitar 200 outlet tanpa memindai JSON."
+            ],
+            [
+              "The operations team sees a till refund on the order itself, full or partial, without cross-checking the till.",
+              "Tim operasional melihat refund dari kasir langsung di pesanannya, penuh atau sebagian, tanpa perlu mencocokkan dengan kasir."
             ]
           ],
-          "visual": "moka"
+          "visual": "moka",
+          "illustration": "moka-refund"
+        },
+        {
+          "id": "live-orders",
+          "icon": "qris",
+          "title": [
+            "I made the order list update live.",
+            "Saya membuat daftar pesanan ter-update secara langsung."
+          ],
+          "body": [
+            "New orders should reach the people watching them the moment they're placed. I built a server-sent events stream in Go so the back office order list updates by itself, plus the outlet busy toggle and refund proof upload.",
+            "Pesanan baru harus langsung terlihat oleh orang yang memantaunya begitu dibuat. Saya membangun stream server-sent events dengan Go agar daftar pesanan di back office ter-update sendiri, plus toggle outlet sibuk dan upload bukti refund."
+          ],
+          "long": [
+            [
+              "An order list is only useful if it's current. Staff watching orders shouldn't have to reload the page to catch a new one or a status change.",
+              "Daftar pesanan hanya berguna kalau datanya terkini. Staf yang memantau pesanan tidak seharusnya perlu memuat ulang halaman untuk melihat pesanan baru atau perubahan status."
+            ],
+            [
+              "I built a server-sent events stream in Go that pushes order changes to the back office, so the list updates by itself. Alongside it I built the outlet busy toggle and the refund proof upload.",
+              "Saya membangun stream server-sent events dengan Go yang mengirim perubahan pesanan ke back office, sehingga daftarnya ter-update sendiri. Selain itu saya membangun toggle outlet sibuk dan upload bukti refund."
+            ],
+            [
+              "New and changed orders appear on their own, and an outlet can be marked busy from the back office.",
+              "Pesanan baru dan yang berubah muncul sendiri, dan outlet bisa ditandai sibuk dari back office."
+            ]
+          ],
+          "illustration": "live-orders"
         },
         {
           "id": "security",
@@ -388,8 +452,13 @@
             [
               "With QA I wrote Gherkin scenarios and collected test evidence, so every fix was verified and auditable instead of merged on trust.",
               "Bersama QA saya menulis skenario Gherkin dan mengumpulkan bukti pengujian, sehingga setiap perbaikan terverifikasi dan bisa diaudit, bukan di-merge atas dasar kepercayaan."
+            ],
+            [
+              "Every fix shipped with a scenario and evidence behind it, so the client could check each finding was closed.",
+              "Setiap perbaikan dirilis dengan skenario dan bukti di belakangnya, sehingga klien bisa memastikan setiap temuan benar-benar tertutup."
             ]
-          ]
+          ],
+          "illustration": "security"
         },
         {
           "id": "impact",

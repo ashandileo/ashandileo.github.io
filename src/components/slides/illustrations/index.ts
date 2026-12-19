@@ -5,6 +5,11 @@ import { MapIllustration } from './MapIllustration';
 import { OfflineIllustration } from './OfflineIllustration';
 import { FormBuilderIllustration } from './FormBuilderIllustration';
 import { SsoIllustration } from './SsoIllustration';
+import { BackofficeIllustration } from './BackofficeIllustration';
+import { VouchersIllustration } from './VouchersIllustration';
+import { MokaRefundIllustration } from './MokaRefundIllustration';
+import { LiveOrdersIllustration } from './LiveOrdersIllustration';
+import { SecurityIllustration } from './SecurityIllustration';
 
 const registry: Record<string, ComponentType> = {
   'form-builder': FormBuilderIllustration,
@@ -13,6 +18,11 @@ const registry: Record<string, ComponentType> = {
   audit: AuditIllustration,
   collab: CollabIllustration,
   sso: SsoIllustration,
+  backoffice: BackofficeIllustration,
+  vouchers: VouchersIllustration,
+  'moka-refund': MokaRefundIllustration,
+  'live-orders': LiveOrdersIllustration,
+  security: SecurityIllustration,
 };
 
 export const illustrationFor = (id: string): ComponentType | undefined =>

@@ -91,7 +91,7 @@ test('detail page tells the story in sections', async ({ page }) => {
   for (let i = 0; i < brewly.length; i++) {
     await expect(sections.nth(i)).toHaveAttribute('id', brewly[i].id);
     await expect(sections.nth(i).locator('h2')).toHaveText(brewly[i].title[0]);
-    await expect(sections.nth(i).locator('.story-section-visual')).toHaveCount(brewly[i].visual ? 1 : 0);
+    await expect(sections.nth(i).locator('.story-section-visual')).toHaveCount(brewly[i].visual && !brewly[i].illustration ? 1 : 0);
   }
   await expect(page.locator('h2', { hasText: /^Problem$/ })).toHaveCount(0);
   const after = await page.evaluate(() => {
@@ -99,7 +99,7 @@ test('detail page tells the story in sections', async ({ page }) => {
     const follows = el => el && !!(last.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
     return { diagram: follows(document.querySelector('svg.flow-diagram')), stack: follows(document.querySelector('.work-stack')) };
   });
-  expect(after).toEqual({ diagram: true, stack: true });
+  expect(after).toEqual({ diagram: null, stack: true }); // illustrated stories replace the diagram
 
   await page.goto('/#work-brewly');
   await page.locator('#work-brewly .story-open').click();
