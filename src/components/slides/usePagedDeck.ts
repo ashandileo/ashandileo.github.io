@@ -137,6 +137,8 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
                 const to = slides[n];
                 const cardA = cardOf(from);
                 const cardB = cardOf(to);
+                // Arriving from below starts at the card's end, from above at its top.
+                cardB.scrollTop = dir > 0 ? 0 : cardB.scrollHeight;
                 const kids = Array.from(cardB.children);
                 cur = n;
                 mark(n);
@@ -180,6 +182,16 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
                 if (dialogOpen() || busy || cooling) return;
                 const ev = new CustomEvent('deckscroll', { detail: { delta: dir }, cancelable: true });
                 if (!slides[cur].dispatchEvent(ev)) { cool(); return; }
+                // A card taller than the screen (phones) scrolls through its own content before the deck moves.
+                const inner = slides[cur].querySelector<HTMLElement>(':scope > .slide-inner');
+                if (inner && inner.scrollHeight - inner.clientHeight > 2) {
+                  const room = dir > 0 ? inner.scrollHeight - inner.clientHeight - inner.scrollTop : inner.scrollTop;
+                  if (room > 2) {
+                    inner.scrollBy({ top: dir * Math.min(room, inner.clientHeight * 0.6), behavior: 'smooth' });
+                    cool();
+                    return;
+                  }
+                }
                 go(cur + dir);
               };
 

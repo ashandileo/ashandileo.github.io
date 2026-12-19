@@ -303,7 +303,10 @@ body:has(.deck[data-deck="paged"]) .deck-preview[data-open][data-glide] { transi
   .slide-visual { order: -1; max-height: 38%; overflow: hidden; }
   .deck[data-deck="paged"] > .slide { padding: 10px; }
   .deck[data-deck="paged"] > .slide { padding-top: 52px; }
-  .deck[data-deck="paged"] > .slide > .slide-inner { padding-bottom: 3.5rem; align-content: center; }
+  /* Cards taller than the phone scroll inside (usePagedDeck drives it); safe center keeps the top visible.
+     The bottom padding clears the dots and the prev/next buttons, which sit over the card. */
+  .deck[data-deck="paged"] > .slide > .slide-inner { padding-bottom: 5rem; align-content: safe center; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .deck[data-deck="paged"] > .slide > .slide-inner::-webkit-scrollbar { display: none; }
   .deck[data-deck="paged"] > .slide[data-behind] > .slide-inner { transform: translateY(-8px) scale(.94); }
   body:has(.deck[data-deck="paged"]) .deck-masthead { left: 16px; right: 16px; top: 6px; }
   body:has(.deck[data-deck="paged"]) .deck-nav { right: 30px; bottom: 26px; }
