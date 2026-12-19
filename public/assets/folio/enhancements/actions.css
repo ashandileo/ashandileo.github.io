@@ -9,8 +9,8 @@
 }
 .selection-control { --action-color: color-mix(in srgb,var(--secondary) 58%,var(--paper)); }
 .selection-control:is(.message-trigger,.contact-link,.note-send) { --action-color: var(--action-green); }
-:is(#main,#note-dialog,#book-dialog) .selection-control,
-#contact button.email-link.selection-control {
+:is(#main,.deck-preview-stage,#note-dialog,#book-dialog) .selection-control,
+:is(#contact,.deck-preview-stage .contact-slide) button.email-link.selection-control {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
   min-height: var(--action-height); max-width: 100%; padding: 10px var(--action-padding);
   border: 1px solid var(--action-color); border-radius: var(--action-radius);
@@ -19,15 +19,15 @@
   letter-spacing: 0; text-align: center; gap: 0;
 }
 /* Label followed by a trailing icon uses an optically balanced inset. */
-:is(#main,#note-dialog,#book-dialog) .selection-control:has(> .action-content > .action-label ~ svg:last-child),
-#contact button.email-link.selection-control:has(> .action-content > .action-label ~ svg:last-child) {
+:is(#main,.deck-preview-stage,#note-dialog,#book-dialog) .selection-control:has(> .action-content > .action-label ~ svg:last-child),
+:is(#contact,.deck-preview-stage .contact-slide) button.email-link.selection-control:has(> .action-content > .action-label ~ svg:last-child) {
   --action-gap: 4px;
   padding-left: 14px;
   padding-right: 10px;
 }
-#contact button.email-link.selection-control:hover,
-:is(#main,#note-dialog,#book-dialog) .selection-control:hover,
-:is(#main,#note-dialog,#book-dialog) .selection-control[aria-pressed=true] {
+:is(#contact,.deck-preview-stage .contact-slide) button.email-link.selection-control:hover,
+:is(#main,.deck-preview-stage,#note-dialog,#book-dialog) .selection-control:hover,
+:is(#main,.deck-preview-stage,#note-dialog,#book-dialog) .selection-control[aria-pressed=true] {
   background: color-mix(in srgb,var(--action-color) 9%,transparent); text-decoration: none;
 }
 .selection-control:focus-visible { outline: 2px solid var(--action-color); outline-offset: 6px; }
@@ -42,7 +42,7 @@
 .selection-control:not(:disabled):hover .action-label,
 .selection-control:focus-visible .action-label { text-decoration-color: currentColor; }
 /* Keep the icon row centered; font-specific whitespace belongs to the label. */
-:is(#main,#note-dialog,#book-dialog) .action-content {
+:is(#main,.deck-preview-stage,#note-dialog,#book-dialog) .action-content {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--action-gap);
   min-width: 0; max-width: 100%;
 }
@@ -53,8 +53,8 @@
     translate: none;
   }
 }
-:is(#main,#note-dialog,#book-dialog) .action-content > span { min-width: 0; }
-:is(#main,#note-dialog,#book-dialog) .action-content svg {
+:is(#main,.deck-preview-stage,#note-dialog,#book-dialog) .action-content > span { min-width: 0; }
+:is(#main,.deck-preview-stage,#note-dialog,#book-dialog) .action-content svg {
   display: block; flex: 0 0 var(--action-icon); width: var(--action-icon); height: var(--action-icon);
   margin: 0; stroke-width: 1.5;
 }

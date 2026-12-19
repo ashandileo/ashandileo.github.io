@@ -238,8 +238,8 @@ html:has(.deck), body:has(.deck) { background: #16130F; }
 .slide[data-card] .pages-nav { background: transparent; border-color: var(--card-ink); color: var(--card-ink); }
 .slide[data-card] .text-link { color: var(--card-ink); }
 /* Pill buttons inside the deck: no corner handles. */
-#main.deck .slide .selection-control:is(a, button) { --action-color: var(--card-ink); border-radius: 999px; border-color: var(--card-ink); color: var(--card-ink); }
-#main.deck .slide .selection-handles { display: none; }
+:is(#main.deck, .deck-preview-stage) .slide .selection-control:is(a, button) { --action-color: var(--card-ink); border-radius: 999px; border-color: var(--card-ink); color: var(--card-ink); }
+:is(#main.deck, .deck-preview-stage) .slide .selection-handles { display: none; }
 /* Masthead sits on the stage, above the intro card. */
 .intro-slide { padding-top: 4.5rem; }
 .deck-masthead, .deck-masthead .language-toggle { color: #F4EDE1; }
@@ -368,9 +368,9 @@ body { background: var(--bg); color: var(--ink); }
 .slide[data-card] > .contact-inner { grid-template-rows: 1fr auto; }
 .contact-actions { display: flex; flex-direction: column; align-items: flex-start; justify-items: start; gap: 1rem; }
 .contact-actions .email-copy { display: grid; gap: .4rem; }
-#main.deck .contact-actions .email-link { font-size: clamp(1.05rem, 2vw, 1.6rem); padding: 1rem 1.6rem; }
+:is(#main.deck, .deck-preview-stage) .contact-actions .email-link { font-size: clamp(1.05rem, 2vw, 1.6rem); padding: 1rem 1.6rem; }
 .contact-actions .socials { display: flex; flex-wrap: wrap; gap: .75rem; }
-#main.deck .contact-actions .socials a { font-size: 1.1rem; padding: .75rem 1.4rem; }
+:is(#main.deck, .deck-preview-stage) .contact-actions .socials a { font-size: 1.1rem; padding: .75rem 1.4rem; }
 .contact-slide .contact-inner > .colophon { grid-column: 1 / -1; align-self: end; margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 1rem; color: var(--ink-muted); font-size: .85rem; }
 .contact-slide .colophon a { color: var(--card-ink); }
 /* Experience: the explorer fills the card. */
@@ -394,7 +394,7 @@ body { background: var(--bg); color: var(--ink); }
   .writing-visual .shelf-book { margin-bottom: .5rem; }
   .slide[data-card] > .contact-inner { grid-template-rows: auto; align-content: center; }
   .contact-actions { order: 0; }
-  #main.deck .contact-actions .email-link { font-size: 1rem; padding: .8rem 1.2rem; }
+  :is(#main.deck, .deck-preview-stage) .contact-actions .email-link { font-size: 1rem; padding: .8rem 1.2rem; }
   .contact-slide .contact-inner > .colophon { margin-top: 1rem; }
   /* Experience fits a 390x660 Safari viewport: smaller title and chips; links clear the dots. */
   .deck[data-deck="paged"] .experience-slide .slide-title { font-size: 1.8rem; margin-bottom: .75rem; }

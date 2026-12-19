@@ -58,14 +58,14 @@ html.portfolio-boot #main { opacity: 0; }
 
 /* Copy feedback floats above its control without taking space in the layout. */
 .email-copy { position: relative; width: fit-content; max-width: 100%; }
-#contact button.email-link {
+:is(#contact,.deck-preview-stage .contact-slide) button.email-link {
   padding: 0; border: 0; background: none; color: inherit; font-family: inherit;
   cursor: pointer; text-align: left; min-height: 44px; max-width: 100%;
   margin-top: 0;
 }
 .email-link > span { min-width: 0; overflow-wrap: anywhere; }
 .email-link > svg { flex: 0 0 auto; }
-#contact button.email-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+:is(#contact,.deck-preview-stage .contact-slide) button.email-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .email-copy-status {
   position: absolute; z-index: 2; bottom: calc(100% + 10px); left: 50%;
   width: max-content; max-width: min(260px, calc(100vw - 48px));
