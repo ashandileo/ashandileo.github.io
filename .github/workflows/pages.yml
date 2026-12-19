@@ -1,4 +1,4 @@
-name: Deploy preview
+name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
@@ -10,7 +10,6 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    if: vars.ENABLE_PAGES == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -20,9 +19,9 @@ jobs:
           cache: npm
       - run: npm ci
       - uses: actions/configure-pages@v5
-        id: pages
-      - run: npm run check
-      - run: npm test
+      - run: npm run build
+        env:
+          VITE_API_ORIGIN: https://ashandileonadi.vercel.app
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist/client

@@ -9,8 +9,19 @@ const sql = neon(process.env.DATABASE_URL!);
 const KEY = /^[a-z0-9-]{1,60}:[a-z0-9-]{1,60}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/** The GitHub Pages site calls this API cross-origin. */
+const CORS = {
+  'access-control-allow-origin': 'https://ashandileo.github.io',
+  'access-control-allow-methods': 'GET, POST, OPTIONS',
+  'access-control-allow-headers': 'content-type',
+};
+
 const json = (data: unknown, status = 200) =>
-  new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+  new Response(JSON.stringify(data), { status, headers: { ...CORS, 'content-type': 'application/json', 'cache-control': 'no-store' } });
+
+export function OPTIONS() {
+  return new Response(null, { status: 204, headers: CORS });
+}
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
