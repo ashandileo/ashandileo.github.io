@@ -174,6 +174,14 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
                 slides[cur].dispatchEvent(new CustomEvent('deckpage', { detail: { delta } }));
               };
               const dialogOpen = () => !!document.querySelector('dialog[open]');
+              // A slide may consume a vertical wheel/swipe first (e.g. scrolling its own row)
+              // by calling preventDefault on `deckscroll`; the deck moves only when it doesn't.
+              const step = (dir: 1 | -1) => {
+                if (dialogOpen() || busy || cooling) return;
+                const ev = new CustomEvent('deckscroll', { detail: { delta: dir }, cancelable: true });
+                if (!slides[cur].dispatchEvent(ev)) { cool(); return; }
+                go(cur + dir);
+              };
 
               // Hash on load: place the section without animating.
               mark(cur);
@@ -189,8 +197,8 @@ export function usePagedDeck(deck: RefObject<HTMLElement | null>): void {
                 preventDefault: true,
                 lockAxis: true,
                 ignore: 'dialog, input, textarea, select, [contenteditable]',
-                onUp: () => { if (!dialogOpen()) go(cur + 1); },
-                onDown: () => { if (!dialogOpen()) go(cur - 1); },
+                onUp: () => step(1),
+                onDown: () => step(-1),
                 onLeft: () => { if (!dialogOpen()) page(1); },
                 onRight: () => { if (!dialogOpen()) page(-1); }
               });

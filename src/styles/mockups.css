@@ -304,3 +304,5 @@
 .ba-step .ba-line { width: 100%; }
 .ba-avatars { display: flex; gap: .2rem; }
 .ba-avatars .ba-dot { width: .8rem; height: .8rem; }
+
+.side-mock--shot img { position: absolute; inset: .6rem 0 0; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 8px 8px 0 0; }

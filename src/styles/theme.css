@@ -710,3 +710,24 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
 .scroll-top:hover { border-color: var(--ink-muted); }
 .scroll-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .scroll-top { transition: none; } }
+
+/* Side projects: one horizontal row that scrolls, so cards keep their full size. */
+@media (min-width: 701px) {
+  .side-grid {
+    display: grid; grid-auto-flow: column; grid-auto-columns: clamp(16rem, 24vw, 19rem); grid-template-columns: none;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 0;
+    padding-bottom: .75rem; scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+    mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
+  }
+  .side-grid.is-end { mask-image: none; }
+  .side-grid > li { scroll-snap-align: start; }
+  .side-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .side-card .slide-more { margin-top: auto; }
+}
+.side-nav { display: none; }
+@media (min-width: 701px) {
+  .side-nav { display: flex; gap: .5rem; margin-top: .75rem; }
+  .side-nav-btn { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: inherit; font-size: 1.1rem; cursor: pointer; }
+  .side-nav-btn:disabled { opacity: .35; cursor: default; }
+  .side-nav-btn:not(:disabled):hover { border-color: currentColor; }
+}
