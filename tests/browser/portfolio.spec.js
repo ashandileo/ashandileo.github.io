@@ -10,7 +10,7 @@ const openSection=async(page,id)=>{
   await expect.poll(()=>page.evaluate(i=>!document.querySelector('[data-deck="paged"]')||document.activeElement?.id===document.getElementById(i).getAttribute('aria-labelledby'),id)).toBe(true);
 };
 
-const slideIds=['intro','skills','work-brewly','work-maptrack','experience','side-projects','writing','contact'];
+const slideIds=['intro','skills','work-brewly','work-maptrack','work-happy5','experience','side-projects','writing','contact'];
 
 test('portfolio renders slides, changes language, opens a cover and follows project links',async({page})=>{
   const errors=[];

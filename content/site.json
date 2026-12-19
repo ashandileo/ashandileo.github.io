@@ -889,6 +889,381 @@
       ]
     },
     {
+      "slug": "happy5",
+      "title": "Happy5",
+      "featured": true,
+      "companyId": "happy5",
+      "sector": "HR tech · Performance & culture",
+      "label": "Full-time",
+      "year": "2020",
+      "period": "May 2020 — Dec 2025",
+      "experienceIndex": 2,
+      "role": "Frontend Web and Mobile Engineer",
+      "palette": {
+        "accent": "#5417CF",
+        "accent2": "#E07A3F",
+        "accent3": "#14B8A6"
+      },
+      "description": [
+        "Helping companies run performance reviews and build their culture, on web and mobile.",
+        "Membantu perusahaan menjalankan review kinerja dan membangun budayanya, di web dan mobile."
+      ],
+      "oneLiner": [
+        "From 2020 to 2025 I worked at Happy5, an Indonesian HR software company, starting as an intern and staying almost five years as a frontend web and mobile engineer. I built interfaces for both products, Happy5 Performance and Happy5 Culture, helped migrate the Culture mobile app from Swift and Kotlin to React Native, and set up the component library, end-to-end tests and analytics the team relied on.",
+        "Dari 2020 sampai 2025 saya bekerja di Happy5, perusahaan software HR asal Indonesia, mulai sebagai intern dan bertahan hampir lima tahun sebagai frontend engineer web dan mobile. Saya membangun antarmuka untuk kedua produknya, Happy5 Performance dan Happy5 Culture, ikut memigrasikan aplikasi mobile Culture dari Swift dan Kotlin ke React Native, serta menyiapkan component library, end-to-end test, dan analytics yang diandalkan tim."
+      ],
+      "built": [
+        {
+          "title": [
+            "What I built"
+          ],
+          "items": [
+            [
+              "Built PDF export of formal performance review results in Happy5 Performance with @react-pdf/renderer, removing a manual copy-and-format step from every review cycle.",
+              "Membangun ekspor PDF hasil review kinerja formal di Happy5 Performance dengan @react-pdf/renderer, menghapus langkah salin-dan-format manual di setiap siklus review."
+            ],
+            [
+              "Built web and mobile interfaces for both Happy5 products, Happy5 Performance and Happy5 Culture, translating Figma designs into pixel-accurate, responsive React.js and Tailwind CSS screens.",
+              "Membangun antarmuka web dan mobile untuk kedua produk Happy5, Happy5 Performance dan Happy5 Culture, menerjemahkan desain Figma menjadi layar React.js dan Tailwind CSS yang responsif dan presisi."
+            ],
+            [
+              "Led frontend code reviews and mentored intern engineers, setting the review conventions and onboarding path for people new to the codebase.",
+              "Memimpin code review frontend dan membimbing intern engineer, menetapkan konvensi review dan jalur onboarding bagi orang yang baru mengenal codebase."
+            ],
+            [
+              "Migrated legacy JavaScript modules to TypeScript incrementally, so type safety landed across the product without pausing feature delivery.",
+              "Memigrasikan modul JavaScript lama ke TypeScript secara bertahap, sehingga type safety hadir di seluruh produk tanpa menghentikan pengembangan fitur."
+            ],
+            [
+              "Built and documented a reusable component library in Storybook, giving design and engineering one source of truth for shared UI.",
+              "Membangun dan mendokumentasikan component library yang reusable di Storybook, memberi tim desain dan engineering satu sumber kebenaran untuk UI bersama."
+            ],
+            [
+              "Introduced end-to-end testing with Cypress across the critical HR flows, moving regression detection from production reports into CI.",
+              "Memperkenalkan end-to-end testing dengan Cypress di alur HR yang krusial, memindahkan deteksi regresi dari laporan production ke CI."
+            ],
+            [
+              "Volunteered on the Culture app's migration from native Swift and Kotlin to React Native: built screens, wired up the API and set up Tailwind CSS, so iOS and Android now share one codebase.",
+              "Berinisiatif ikut migrasi aplikasi Culture dari Swift dan Kotlin native ke React Native: slicing halaman, integrasi API, dan inisialisasi Tailwind CSS, sehingga iOS dan Android kini berbagi satu codebase."
+            ],
+            [
+              "Owned the Amplitude analytics integration, instrumenting feature events so product decisions rested on usage data rather than assumption.",
+              "Memegang integrasi analytics Amplitude, memasang event fitur agar keputusan produk berdasar data pemakaian, bukan asumsi."
+            ]
+          ]
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "library",
+            "label": "Component library",
+            "tone": "accent",
+            "screen": "icon",
+            "caption": [
+              "Shared UI, documented in Storybook",
+              "UI bersama, terdokumentasi di Storybook"
+            ],
+            "stack": [
+              "React.js",
+              "Storybook"
+            ]
+          },
+          {
+            "id": "performance",
+            "label": "Happy5 Performance",
+            "tone": "accent3",
+            "screen": "browser",
+            "caption": [
+              "Performance reviews on the web",
+              "Review kinerja di web"
+            ],
+            "stack": [
+              "React.js",
+              "TypeScript"
+            ]
+          },
+          {
+            "id": "culture",
+            "label": "Happy5 Culture",
+            "tone": "accent3",
+            "screen": "browser",
+            "caption": [
+              "Culture product on the web",
+              "Produk Culture di web"
+            ],
+            "stack": [
+              "React.js",
+              "Tailwind CSS"
+            ]
+          },
+          {
+            "id": "pdf",
+            "label": "Review PDF",
+            "tone": "accent2",
+            "screen": "pdf",
+            "caption": [
+              "Review results exported in one click",
+              "Hasil review diekspor sekali klik"
+            ],
+            "stack": [
+              "@react-pdf/renderer"
+            ]
+          },
+          {
+            "id": "culture-mobile",
+            "label": "Culture mobile",
+            "tone": "accent2",
+            "screen": "phone",
+            "caption": [
+              "Migrated from Swift and Kotlin to one codebase",
+              "Migrasi dari Swift dan Kotlin ke satu codebase"
+            ],
+            "stack": [
+              "React Native"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "library",
+            "performance"
+          ],
+          [
+            "library",
+            "culture"
+          ],
+          [
+            "performance",
+            "pdf"
+          ],
+          [
+            "culture",
+            "culture-mobile"
+          ]
+        ]
+      },
+      "stack": [
+        "React.js",
+        "React Native",
+        "TypeScript",
+        "Tailwind CSS",
+        "Storybook",
+        "Cypress",
+        "Amplitude",
+        "@react-pdf/renderer"
+      ],
+      "body": [
+        "Helping companies run performance reviews and build their culture, on web and mobile.",
+        "Built web and mobile interfaces for Happy5 Performance and Happy5 Culture, from an internship to almost five years full-time."
+      ],
+      "contributions": [
+        "Built web and mobile interfaces for both Happy5 products, Happy5 Performance and Happy5 Culture, translating Figma designs into pixel-accurate, responsive React.js and Tailwind CSS screens.",
+        "Led frontend code reviews and mentored intern engineers, setting the review conventions and onboarding path for people new to the codebase.",
+        "Migrated legacy JavaScript modules to TypeScript incrementally, so type safety landed across the product without pausing feature delivery.",
+        "Built and documented a reusable component library in Storybook, giving design and engineering one source of truth for shared UI.",
+        "Introduced end-to-end testing with Cypress across the critical HR flows, moving regression detection from production reports into CI.",
+        "Volunteered on the Culture app's migration from native Swift and Kotlin to React Native: built screens, wired up the API and set up Tailwind CSS, so iOS and Android now share one codebase.",
+        "Owned the Amplitude analytics integration, instrumenting feature events so product decisions rested on usage data rather than assumption.",
+        "Built PDF export of formal performance review results in Happy5 Performance with @react-pdf/renderer, removing a manual copy-and-format step from every review cycle."
+      ],
+      "stories": [
+        {
+          "id": "joining",
+          "icon": "badge",
+          "title": [
+            "I started at Happy5 as an intern and stayed almost five years.",
+            "Saya mulai di Happy5 sebagai intern dan bertahan hampir lima tahun."
+          ],
+          "body": [
+            "I joined Happy5 as a frontend intern in May 2020 and was offered a full-time role in March 2021. Until December 2025 I built web and mobile interfaces for both products, Happy5 Performance and Happy5 Culture, remote from Jakarta.",
+            "Saya bergabung dengan Happy5 sebagai frontend intern pada Mei 2020 dan diangkat menjadi karyawan full-time pada Maret 2021. Sampai Desember 2025 saya membangun antarmuka web dan mobile untuk kedua produknya, Happy5 Performance dan Happy5 Culture, remote dari Jakarta."
+          ],
+          "long": [
+            [
+              "I joined Happy5 as a frontend intern in May 2020, shipping HR features real companies used, and was offered a full-time role in March 2021. I stayed until December 2025, remote from Jakarta.",
+              "Saya bergabung dengan Happy5 sebagai frontend intern pada Mei 2020, merilis fitur HR yang dipakai perusahaan sungguhan, lalu diangkat menjadi karyawan full-time pada Maret 2021. Saya bertahan sampai Desember 2025, remote dari Jakarta."
+            ],
+            [
+              "I built web and mobile interfaces for both products, Happy5 Performance and Happy5 Culture, turning Figma designs into responsive React.js and Tailwind CSS screens.",
+              "Saya membangun antarmuka web dan mobile untuk kedua produk, Happy5 Performance dan Happy5 Culture, menerjemahkan desain Figma menjadi layar React.js dan Tailwind CSS yang responsif."
+            ],
+            [
+              "Along the way I led frontend code reviews, mentored intern engineers and migrated legacy JavaScript modules to TypeScript bit by bit, without pausing feature work.",
+              "Di sepanjang jalan saya memimpin code review frontend, membimbing intern engineer, dan memigrasikan modul JavaScript lama ke TypeScript sedikit demi sedikit, tanpa menghentikan pengembangan fitur."
+            ]
+          ]
+        },
+        {
+          "id": "pdf-export",
+          "icon": "form",
+          "title": [
+            "I built PDF export for performance review results.",
+            "Saya membangun ekspor PDF untuk hasil review kinerja."
+          ],
+          "body": [
+            "As an intern, my first big feature was exporting formal performance review results in Happy5 Performance to PDF with @react-pdf/renderer, so HR no longer copied and formatted every result by hand.",
+            "Sebagai intern, fitur besar pertama saya adalah ekspor hasil review kinerja formal di Happy5 Performance ke PDF dengan @react-pdf/renderer, sehingga HR tidak perlu lagi menyalin dan memformat setiap hasil secara manual."
+          ],
+          "long": [
+            [
+              "At the end of each review cycle, HR needed a formal document of every result. That meant copying scores and comments out of the app and formatting them by hand.",
+              "Di akhir setiap siklus review, HR butuh dokumen formal untuk setiap hasil. Artinya, nilai dan komentar harus disalin dari aplikasi lalu diformat secara manual."
+            ],
+            [
+              "I built the PDF export in Happy5 Performance with @react-pdf/renderer, laying out a review's results as a formatted document straight from the app.",
+              "Saya membangun ekspor PDF di Happy5 Performance dengan @react-pdf/renderer, menyusun hasil review menjadi dokumen berformat langsung dari aplikasi."
+            ],
+            [
+              "The copy-and-format step is gone from every review cycle: one click and the document is ready.",
+              "Langkah salin-dan-format itu hilang dari setiap siklus review: sekali klik, dokumennya siap."
+            ]
+          ],
+          "illustration": "pdf-export"
+        },
+        {
+          "id": "component-library",
+          "icon": "laptop",
+          "title": [
+            "I built a shared component library in Storybook.",
+            "Saya membangun component library bersama di Storybook."
+          ],
+          "body": [
+            "The same button or input was being rebuilt screen by screen. I built and documented a reusable component library in Storybook, so design and engineering shared one source of truth for UI.",
+            "Tombol atau input yang sama dibangun ulang di setiap layar. Saya membangun dan mendokumentasikan component library yang reusable di Storybook, sehingga tim desain dan engineering punya satu sumber kebenaran untuk UI."
+          ],
+          "long": [
+            [
+              "With two products and a growing team, shared pieces of UI were rebuilt in each place they appeared, and small differences crept in between screens.",
+              "Dengan dua produk dan tim yang terus bertambah, bagian UI yang sama dibangun ulang di setiap tempat, dan perbedaan kecil muncul di antara layar."
+            ],
+            [
+              "I built a reusable component library and documented each component in Storybook, so designers and engineers could see what already existed and how it behaves.",
+              "Saya membangun component library yang reusable dan mendokumentasikan setiap komponennya di Storybook, sehingga designer dan engineer bisa melihat apa yang sudah ada dan bagaimana perilakunya."
+            ],
+            [
+              "New screens are assembled from the same components, so they look and behave the same across the product.",
+              "Layar baru dirakit dari komponen yang sama, sehingga tampilan dan perilakunya seragam di seluruh produk."
+            ]
+          ],
+          "illustration": "component-library"
+        },
+        {
+          "id": "e2e-tests",
+          "icon": "shield",
+          "title": [
+            "I brought end-to-end tests into CI.",
+            "Saya membawa end-to-end test ke CI."
+          ],
+          "body": [
+            "Regressions in HR flows used to surface as reports from production. I introduced Cypress end-to-end tests across the critical flows, so they're caught in CI before release.",
+            "Regresi di alur HR dulu baru ketahuan dari laporan di production. Saya memperkenalkan end-to-end test dengan Cypress di alur-alur krusial, sehingga regresi tertangkap di CI sebelum rilis."
+          ],
+          "long": [
+            [
+              "When a change broke a critical HR flow, we often learned about it from a user report after release.",
+              "Ketika sebuah perubahan merusak alur HR yang krusial, kami sering baru tahu dari laporan pengguna setelah rilis."
+            ],
+            [
+              "I introduced Cypress end-to-end tests across the critical HR flows and ran them in CI, starting from the tests I wrote as an intern.",
+              "Saya memperkenalkan end-to-end test dengan Cypress di alur HR yang krusial dan menjalankannya di CI, berawal dari test yang saya tulis saat magang."
+            ],
+            [
+              "A broken flow now fails in CI before it reaches anyone, instead of in production.",
+              "Alur yang rusak kini gagal di CI sebelum sampai ke siapa pun, bukan di production."
+            ]
+          ],
+          "illustration": "e2e-tests"
+        },
+        {
+          "id": "culture-app",
+          "icon": "laptop",
+          "title": [
+            "I helped move the Culture app to React Native.",
+            "Saya ikut memindahkan aplikasi Culture ke React Native."
+          ],
+          "body": [
+            "The Culture mobile app was two separate native apps, Swift for iOS and Kotlin for Android. When the team moved it to React Native, I volunteered to help: building screens, wiring up the API and setting up Tailwind CSS.",
+            "Aplikasi mobile Culture awalnya dua aplikasi native terpisah, Swift untuk iOS dan Kotlin untuk Android. Saat tim memindahkannya ke React Native, saya berinisiatif ikut membantu: slicing halaman, integrasi API, dan inisialisasi Tailwind CSS."
+          ],
+          "long": [
+            [
+              "Culture is used by employees day to day on iOS and Android, but each platform had its own native codebase, Swift and Kotlin, so every feature was built twice.",
+              "Culture dipakai karyawan sehari-hari di iOS dan Android, tapi tiap platform punya codebase native sendiri, Swift dan Kotlin, jadi setiap fitur dibangun dua kali."
+            ],
+            [
+              "The team decided to migrate to React Native, and I took the initiative to join: slicing screens from the designs, integrating them with the API, and initialising Tailwind CSS in React Native so styling matched the web product.",
+              "Tim memutuskan migrasi ke React Native, dan saya berinisiatif ikut: slicing halaman dari desain, integrasi API, dan inisialisasi Tailwind CSS di React Native agar gaya tampilannya sama dengan produk web."
+            ],
+            [
+              "One codebase serves iOS and Android with one design system, so a change lands on both platforms at once.",
+              "Satu codebase melayani iOS dan Android dengan satu design system, sehingga sebuah perubahan langsung sampai ke kedua platform."
+            ]
+          ],
+          "illustration": "culture-app"
+        },
+        {
+          "id": "analytics",
+          "icon": "growth",
+          "title": [
+            "I wired up product analytics with Amplitude.",
+            "Saya memasang product analytics dengan Amplitude."
+          ],
+          "body": [
+            "Product decisions were made on assumptions about how features were used. I owned the Amplitude integration and instrumented feature events, so decisions rested on usage data.",
+            "Keputusan produk diambil berdasarkan asumsi tentang bagaimana fitur dipakai. Saya memegang integrasi Amplitude dan memasang event fitur, sehingga keputusan berdasar data pemakaian."
+          ],
+          "long": [
+            [
+              "Without usage data, the team could only guess which features people actually used and where they dropped off.",
+              "Tanpa data pemakaian, tim hanya bisa menebak fitur mana yang benar-benar dipakai dan di mana pengguna berhenti."
+            ],
+            [
+              "I owned the Amplitude analytics integration and instrumented feature events across the product.",
+              "Saya memegang integrasi analytics Amplitude dan memasang event fitur di seluruh produk."
+            ],
+            [
+              "Product decisions rest on how features are actually used, not on assumption.",
+              "Keputusan produk berdasar pada bagaimana fitur benar-benar dipakai, bukan asumsi."
+            ]
+          ],
+          "illustration": "analytics"
+        }
+      ],
+      "stats": [
+        {
+          "value": "5 yrs",
+          "label": [
+            "from intern to full-time",
+            "dari intern sampai full-time"
+          ]
+        },
+        {
+          "value": "2",
+          "label": [
+            "HR products, web and mobile",
+            "produk HR, web dan mobile"
+          ]
+        }
+      ],
+      "features": [
+        {
+          "icon": "form",
+          "label": [
+            "Performance reviews exported to PDF",
+            "Hasil review kinerja diekspor ke PDF"
+          ]
+        },
+        {
+          "icon": "laptop",
+          "label": [
+            "Culture app moved to React Native",
+            "Migrasi aplikasi Culture ke React Native"
+          ]
+        }
+      ]
+    },
+    {
       "slug": "shopbot-assistant",
       "title": "Shopbot Assistant",
       "sector": "AI · E-commerce",
@@ -1170,8 +1545,8 @@
           "Memperkenalkan end-to-end testing dengan Cypress di alur HR yang krusial, memindahkan deteksi regresi dari laporan production ke CI."
         ],
         [
-          "Shipped the Culture mobile app in React Native with Tailwind CSS, keeping one design system across iOS and Android from a single codebase.",
-          "Merilis aplikasi mobile Culture dengan React Native dan Tailwind CSS, menjaga satu design system di iOS dan Android dari satu codebase."
+          "Volunteered on the Culture app's migration from native Swift and Kotlin to React Native: built screens, wired up the API and set up Tailwind CSS, so iOS and Android now share one codebase.",
+          "Berinisiatif ikut migrasi aplikasi Culture dari Swift dan Kotlin native ke React Native: slicing halaman, integrasi API, dan inisialisasi Tailwind CSS, sehingga iOS dan Android kini berbagi satu codebase."
         ],
         [
           "Owned the Amplitude analytics integration, instrumenting feature events so product decisions rested on usage data rather than assumption.",

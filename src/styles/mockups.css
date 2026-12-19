@@ -282,3 +282,17 @@
 .ba-orderlist .ba-orderrow .ba-bar { min-width: 2rem; }
 .ba-app { white-space: nowrap; }
 .ba-after .ba-apps .ba-app { width: auto; }
+
+/* Happy5 story illustrations. */
+.ba-doc { width: 5rem; min-height: 6.5rem; }
+.ba-screen { width: 3.6rem; }
+.ba-screen .ba-button { width: 70%; }
+.ba-library { width: 5.2rem; }
+.ba-library .ba-button { width: 80%; }
+.ba-library .ba-field { width: 100%; }
+.ba-ci { width: 8rem; font-size: .6rem; font-weight: 700; color: #4B5563; }
+.ba-ci .ba-line { width: auto; }
+.ba-code { width: 5rem; background: #F9FAFB; }
+.ba-chart { flex-direction: row; align-items: flex-end; justify-content: space-around; width: 8rem; height: 6rem; }
+.ba-chart i { display: block; width: 1rem; border-radius: .2rem .2rem 0 0; background: var(--accent-3, #3B82F6); transform-origin: bottom; }
+.ba-chart .ba-qmark { align-self: center; color: #9CA3AF; }

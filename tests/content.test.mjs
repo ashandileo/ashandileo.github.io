@@ -28,7 +28,7 @@ test('prerendered homepage carries content/site.json into HTML, and metadata',{s
 test('homepage prerenders slides in order',{skip:!built&&'run npm run build first'},()=>{
   const html=fs.readFileSync(path.join(dist,'index.html'),'utf8');
   const ids=[...html.matchAll(/<section[^>]*>/g)].map(m=>m[0]).filter(tag=>/\bdata-slide\b/.test(tag)).map(tag=>tag.match(/\bid="([^"]+)"/)[1]);
-  assert.deepEqual(ids,['intro','skills','work-brewly','work-maptrack','experience','side-projects','writing','contact']);
+  assert.deepEqual(ids,['intro','skills','work-brewly','work-maptrack','work-happy5','experience','side-projects','writing','contact']);
   const text=html.replace(/&#(39|x27);/g,"'").replace(/&amp;/g,'&');
   for (const item of original.experience) { assert.ok(text.includes(item.role),`role ${item.role}`); assert.ok(text.includes(item.period),`period ${item.period}`); }
   assert.ok(html.includes('href="/work/brewly/"'));
@@ -81,15 +81,15 @@ test('unsafe URLs, duplicate slugs, missing translations, and invalid dates have
 });
 
 test('featured projects tell their story',()=>{
-  for (const slug of ['brewly','maptrack']) {
+  for (const slug of ['brewly','maptrack','happy5']) {
     const stories=original.projects.find(p=>p.slug===slug).stories;
     assert.ok(stories?.length>=4,`${slug} stories`);
     for (const st of stories) assert.ok(st.id&&st.body&&st.long?.length,`${slug} story ${st.id} has id, body, long`);
   }
   assert.equal(original.projects.find(p=>p.slug==='brewly').slideTitle,'Zero One Group');
 });
-test('featured projects are Brewly then MapTrack',()=>{
-  assert.deepEqual(original.projects.filter(p=>p.featured).map(p=>p.slug),['brewly','maptrack']);
+test('featured projects are Brewly, MapTrack then Happy5',()=>{
+  assert.deepEqual(original.projects.filter(p=>p.featured).map(p=>p.slug),['brewly','maptrack','happy5']);
 });
 test('Brewly copy never claims BCA and says QRIS checkout',()=>{
   const brewly=original.projects.find(p=>p.slug==='brewly');
@@ -203,7 +203,7 @@ test('stats, skills and project tiles are complete',()=>{
   for (const p of original.projects.filter(p=>p.featured)) {
     assert.equal(p.stats?.length,2,p.slug); assert.equal(p.features?.length,2,p.slug);
     for (const s of p.stats) assert.ok(isLoc(s.label));
-    for (const f of p.features) { assert.match(f.icon,/^(pos|qris|form|offline)$/); assert.ok(isLoc(f.label)); }
+    for (const f of p.features) { assert.match(f.icon,/^(pos|qris|form|offline|laptop)$/); assert.ok(isLoc(f.label)); }
   }
   for (const k of ['skillsHeading','seeStory','downloadCv']) for (const l of ['en','id']) assert.ok(original.copy[l][k],`copy.${l}.${k}`);
 });
@@ -253,5 +253,19 @@ test('Brewly feature stories have impact copy and registered illustrations',()=>
 });
 test('Brewly detail page prerenders five illustrations',{skip:!built&&'run npm run build first'},()=>{
   const html=fs.readFileSync(path.join(dist,'work/brewly/index.html'),'utf8');
+  assert.equal(html.match(/class="ba( ba-single)?"/g)?.length,5);
+});
+test('Happy5 feature stories have impact copy and registered illustrations',()=>{
+  const h5=original.projects.find(p=>p.slug==='happy5');
+  const registry=fs.readFileSync(path.join(root,'src/components/slides/illustrations/index.ts'),'utf8');
+  for (const s of h5.stories) {
+    if (s.id==='joining') { assert.equal(s.illustration,undefined); continue; }
+    assert.equal(s.illustration,s.id,s.id);
+    assert.ok(s.long.length>=3,`${s.id} long`);
+    assert.match(registry,new RegExp(`^\\s*['"]?${s.illustration}['"]?\\s*:`,'m'),s.illustration);
+  }
+});
+test('Happy5 detail page prerenders five illustrations',{skip:!built&&'run npm run build first'},()=>{
+  const html=fs.readFileSync(path.join(dist,'work/happy5/index.html'),'utf8');
   assert.equal(html.match(/class="ba( ba-single)?"/g)?.length,5);
 });
