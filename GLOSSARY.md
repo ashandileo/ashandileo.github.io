@@ -9,3 +9,11 @@
 **Before/after**: An illustration with two panels, the old way next to the new way.
 
 **Client renamed**: A project whose real client name is hidden behind a stand-in name (Brewly). Unnamed clients are called "an enterprise client".
+
+**Track**: One song in the music player: its title, artist, YouTube video and time-synced lyrics.
+_Avoid_: Song, music
+
+**Pool**: The hand-picked set of **Tracks** the player shuffles through. Every Track in it is guaranteed to have synced lyrics.
+_Avoid_: Playlist
+
+**Synced lyric line**: One line of a **Track**'s lyrics with the moment in the song it starts.
