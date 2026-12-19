@@ -157,6 +157,10 @@ export function validate(site) {
           if (!Array.isArray(item.stack) || !item.stack.length) fail(`${key}.stack`,'must be a non-empty list of tools');
           item.stack.forEach((value,j)=>text(value,`${key}.stack[${j}]`));
         }
+        if (item.gallery !== undefined) {
+          if (!Array.isArray(item.gallery) || !item.gallery.length) fail(`${key}.gallery`,'must be a non-empty list of photos');
+          item.gallery.forEach((photo,j)=>{ text(photo?.src,`${key}.gallery[${j}].src`); loc(photo.alt,`${key}.gallery[${j}].alt`); loc(photo.caption,`${key}.gallery[${j}].caption`); });
+        }
         if (item.period !== undefined) text(item.period,`${key}.period`);
         if (item.experienceIndex !== undefined && (!Number.isInteger(item.experienceIndex) || !site.experience[item.experienceIndex])) fail(`${key}.experienceIndex`,'must be the index of an experience entry');
       }

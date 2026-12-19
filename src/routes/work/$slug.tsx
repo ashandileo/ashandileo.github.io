@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { ArticleShell, articleHead } from '../../components/ArticleShell';
+import { Gallery } from '../../components/Gallery';
 import { StorySections } from '../../components/StorySections';
 import { FlowDiagram } from '../../components/slides/FlowDiagram';
 import { paletteStyle } from '../../components/slides/ProjectSlide';
@@ -59,6 +60,12 @@ function CaseStudy({ project }: { project: (typeof site.projects)[number] }) {
             <blockquote><p>“{en(rec.quote)}”</p></blockquote>
             <figcaption>— {rec.author}, {rec.title} · <a href={rec.letter} target="_blank" rel="noopener">{en(rec.letterLabel)}</a></figcaption>
           </figure>
+        </section>
+      )}
+      {project.gallery && (
+        <section>
+          <h2>Gallery</h2>
+          <Gallery photos={project.gallery} />
         </section>
       )}
       {project.stack && <ul className="work-stack" aria-label="Stack">{project.stack.map(t => <li key={t}>{t}</li>)}</ul>}

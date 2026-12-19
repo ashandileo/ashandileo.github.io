@@ -510,6 +510,41 @@
             "QRIS checkout dan lacak pesanan langsung"
           ]
         }
+      ],
+      "gallery": [
+        {
+          "src": "/assets/images/gallery/zeroone-outing-1.webp",
+          "alt": [
+            "Zero One Group team photo at the company outing, everyone in matching black shirts",
+            "Foto tim Zero One Group saat outing kantor, semua memakai kaos hitam seragam"
+          ],
+          "caption": [
+            "The whole team in matching outing shirts on the first night.",
+            "Seluruh tim dengan kaos outing seragam di malam pertama."
+          ]
+        },
+        {
+          "src": "/assets/images/gallery/zeroone-outing-2.webp",
+          "alt": [
+            "Zero One Group team photo on the lawn in front of a white chapel",
+            "Foto tim Zero One Group di halaman rumput depan kapel putih"
+          ],
+          "caption": [
+            "A group photo on the lawn in front of the chapel.",
+            "Foto bersama di halaman rumput depan kapel."
+          ]
+        },
+        {
+          "src": "/assets/images/gallery/zeroone-outing-3.webp",
+          "alt": [
+            "Zero One Group team photo at the costume night",
+            "Foto tim Zero One Group saat malam kostum"
+          ],
+          "caption": [
+            "Costume night: heist jumpsuits, keffiyehs and a lot of laughing.",
+            "Malam kostum: jumpsuit merah, keffiyeh, dan banyak tawa."
+          ]
+        }
       ]
     },
     {
@@ -1332,6 +1367,41 @@
           "label": [
             "Performance mobile app moved to React Native",
             "Migrasi aplikasi mobile Performance ke React Native"
+          ]
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/assets/images/gallery/happy5-1.webp",
+          "alt": [
+            "Happy5 team photo in the office, everyone holding up the gifts they got",
+            "Foto tim Happy5 di kantor, semua memamerkan hadiah yang didapat"
+          ],
+          "caption": [
+            "Gift exchange night: everyone went home with something.",
+            "Malam tukar kado: semua pulang membawa sesuatu."
+          ]
+        },
+        {
+          "src": "/assets/images/gallery/happy5-2.webp",
+          "alt": [
+            "Happy5 team waving around the meeting table with a cake",
+            "Tim Happy5 melambai di sekitar meja rapat dengan kue"
+          ],
+          "caption": [
+            "Cake and waves around the big table after hours.",
+            "Kue dan lambaian tangan di meja besar sepulang kerja."
+          ]
+        },
+        {
+          "src": "/assets/images/gallery/happy5-3.webp",
+          "alt": [
+            "Happy5 team in matching black Happy5 shirts holding wrapped gifts",
+            "Tim Happy5 dengan kaos hitam Happy5 seragam memegang kado"
+          ],
+          "caption": [
+            "Matching Happy5 shirts and wrapped gifts.",
+            "Kaos Happy5 seragam dan kado terbungkus."
           ]
         }
       ]

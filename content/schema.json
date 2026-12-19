@@ -620,6 +620,19 @@
               "type": "string"
             }
           },
+          "gallery": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "src": { "type": "string" },
+                "alt": { "type": "array", "items": { "type": "string" } },
+                "caption": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["src", "alt", "caption"]
+            }
+          },
           "period": {
             "type": "string"
           },
