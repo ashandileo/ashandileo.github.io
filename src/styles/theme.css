@@ -738,3 +738,10 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
   .side-nav-btn:disabled { opacity: .35; cursor: default; }
   .side-nav-btn:not(:disabled):hover { border-color: currentColor; }
 }
+
+/* Side project detail: live site / source links under the facts. */
+.project-links { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; padding: 0; margin: 0 0 2rem; }
+.project-links a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: .45rem 1rem; font-weight: 600; text-decoration: none; color: inherit; }
+.project-links a:hover { border-color: currentColor; }
+/* LinkedIn post embed with the demo video; height fits the post card. */
+.project-embed { display: block; width: 100%; max-width: 504px; height: 720px; margin: 0 auto 2rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }

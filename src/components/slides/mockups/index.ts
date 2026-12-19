@@ -1,5 +1,4 @@
 import type { ComponentType } from 'react';
-import { ExpenseMockup } from './ExpenseMockup';
 import { ShopbotMockup } from './ShopbotMockup';
 import { StoquMockup } from './StoquMockup';
 
@@ -8,7 +7,6 @@ export { FlowPreview } from './FlowPreview';
 
 const registry: Record<string, ComponentType> = {
   'shopbot-assistant': ShopbotMockup,
-  'expense-tracker': ExpenseMockup,
   'stoqu-inamawangi': StoquMockup,
 };
 

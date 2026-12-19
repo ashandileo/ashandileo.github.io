@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { ArticleShell, articleHead } from '../../components/ArticleShell';
 import { Gallery } from '../../components/Gallery';
@@ -7,8 +6,6 @@ import { FlowDiagram } from '../../components/slides/FlowDiagram';
 import { paletteStyle } from '../../components/slides/ProjectSlide';
 import { useZoomArrival } from '../../components/slides/useZoomNavigate';
 import { localized, projectImage, site } from '../../lib/site';
-
-const headings = ['The question', 'The approach', 'My contribution', 'The details', 'Concept outcome'];
 
 export const Route = createFileRoute('/work/$slug')({
   loader: ({ params }) => {
@@ -74,28 +71,39 @@ function CaseStudy({ project }: { project: (typeof site.projects)[number] }) {
 }
 
 function Legacy({ project, index }: { project: (typeof site.projects)[number]; index: number }) {
-  const facts = [
-    ['Context', `${site.companies[project.companyId].name} · ${project.label}`],
-    ['Focus', project.sector], ['Contribution', project.role], ['Period', project.year],
-  ];
+  const stack = project.stack ?? project.role.split(' · ');
+  const facts = [['Type', project.label], ['Focus', project.sector], ['Year', project.year]];
   return (
     <ArticleShell heading={project.title} description={project.description[0]} workSlug={project.slug}>
-      <p className="project-disclosure">{site.copy.en.demoNotice}</p>
       <dl className="project-facts">
         {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
-      {!project.gallery && <img className="article-image" src={projectImage(project, index)} width={720} height={405} alt={`Abstract illustration for ${project.title}`} />}
-      {project.body.map((paragraph, i) => (
-        <Fragment key={i}>{i < headings.length && <h2>{headings[i]}</h2>}<p>{paragraph}</p></Fragment>
-      ))}
-      <h2>Areas of contribution</h2>
-      <ul className="contribution-list">{project.contributions.map(item => <li key={item}>{item}</li>)}</ul>
+      {project.links && (
+        <ul className="project-links">
+          {project.links.map(l => <li key={l.url}><a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
+        </ul>
+      )}
+      {project.embed ? (
+        <iframe className="project-embed" src={project.embed} title={`${project.title} demo video`} loading="lazy" allowFullScreen />
+      ) : !project.gallery && <img className="article-image" src={projectImage(project, index)} width={720} height={405} alt={`Abstract illustration for ${project.title}`} />}
+      <section>
+        <h2>Overview</h2>
+        {project.body.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+      </section>
+      <section>
+        <h2>What I built</h2>
+        <ul className="contribution-list">{project.contributions.map(item => <li key={item}>{item}</li>)}</ul>
+      </section>
       {project.gallery && (
         <section>
           <h2>Gallery</h2>
           <Gallery photos={project.gallery} />
         </section>
       )}
+      <section>
+        <h2>Stack</h2>
+        <ul className="work-stack" aria-label="Stack">{stack.map(t => <li key={t}>{t}</li>)}</ul>
+      </section>
     </ArticleShell>
   );
 }

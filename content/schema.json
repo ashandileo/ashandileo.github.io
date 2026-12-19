@@ -608,6 +608,22 @@
               "type": "string"
             }
           },
+          "embed": {
+            "type": "string",
+            "pattern": "^https://www\\.linkedin\\.com/embed/"
+          },
+          "links": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": { "type": "string" },
+                "url": { "type": "string" }
+              },
+              "required": ["label", "url"]
+            }
+          },
           "gallery": {
             "type": "array",
             "minItems": 1,

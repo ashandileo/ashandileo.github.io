@@ -1409,15 +1409,19 @@
       "title": "Shopbot Assistant",
       "sector": "AI · E-commerce",
       "description": [
-        "AI shopping assistant on WhatsApp for small online sellers.",
-        "Asisten belanja AI di WhatsApp untuk penjual online kecil."
+        "Experiment in RAG and vector search: a WhatsApp shopping assistant.",
+        "Eksperimen RAG dan vector search: asisten belanja di WhatsApp."
       ],
       "role": "Next.js · Supabase · OpenAI · WhatsApp Cloud API",
       "year": "2025",
-      "label": "Independent project",
+      "label": "Experiment",
       "body": [
-        "Shopbot Assistant answers shoppers on WhatsApp on behalf of small e-commerce sellers.",
-        "Retrieval-augmented generation over Supabase vector search grounds every reply in the shop's own catalogue, so product recommendations and support answers stay accurate as the catalogue changes."
+        "Shopbot Assistant is a learning experiment: a WhatsApp assistant that answers shoppers for a small online shop, built to get hands-on with retrieval-augmented generation (RAG) and vector search.",
+        "Product data is embedded into Supabase vector search, and each reply is grounded in the closest catalogue matches, so I could see how chunking, embeddings and retrieval affect answer quality."
+      ],
+      "embed": "https://www.linkedin.com/embed/feed/update/urn:li:activity:7442137579984097280",
+      "links": [
+        { "label": "Demo on LinkedIn", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7442137579984097280/" }
       ],
       "contributions": [
         "RAG over Supabase vector search",
@@ -1429,33 +1433,6 @@
         "accent": "#2F6B4F",
         "accent2": "#D9A441",
         "accent3": "#4A5D8F"
-      }
-    },
-    {
-      "slug": "expense-tracker",
-      "title": "Expense Tracker",
-      "sector": "Personal finance",
-      "description": [
-        "Personal finance app with spending categories and visual breakdowns.",
-        "Aplikasi keuangan pribadi dengan kategori pengeluaran dan visualisasi."
-      ],
-      "role": "Laravel · Inertia.js · React.js · SQLite · Shadcn UI",
-      "year": "2025",
-      "label": "Independent project",
-      "body": [
-        "Expense Tracker categorises spending and shows where the money goes with visual breakdowns.",
-        "Server-driven UI through Inertia.js gives SPA responsiveness without maintaining a separate API layer."
-      ],
-      "contributions": [
-        "Spending categorisation",
-        "Visual breakdowns",
-        "Inertia.js server-driven UI"
-      ],
-      "companyId": "independent",
-      "palette": {
-        "accent": "#7A4B8C",
-        "accent2": "#E2874F",
-        "accent3": "#3F8F8A"
       }
     },
     {
@@ -1497,8 +1474,10 @@
       "year": "2021–2024",
       "label": "Freelance",
       "body": [
-        "An admin dashboard for a Japanese organisation to monitor worker attendance.",
-        "Live at attendance-sys.ja-hakui.com."
+        "An admin dashboard for a Japanese organisation to monitor worker attendance."
+      ],
+      "links": [
+        { "label": "Live site", "url": "https://attendance-sys.ja-hakui.com" }
       ],
       "contributions": [
         "Attendance monitoring dashboard",
@@ -1556,8 +1535,10 @@
       "year": "2021–2024",
       "label": "Freelance",
       "body": [
-        "The worker-side companion to the admin dashboard: workers stamp their attendance with a QR code.",
-        "Live at stamping-sys.ja-hakui.com."
+        "The worker-side companion to the admin dashboard: workers stamp their attendance with a QR code."
+      ],
+      "links": [
+        { "label": "Live site", "url": "https://stamping-sys.ja-hakui.com" }
       ],
       "contributions": [
         "QR code attendance stamping",
@@ -1615,8 +1596,10 @@
       "year": "2021–2024",
       "label": "Freelance",
       "body": [
-        "A responsive landing page presenting Teduh's client projects.",
-        "Live at teduh-application.vercel.app."
+        "A responsive landing page presenting Teduh's client projects."
+      ],
+      "links": [
+        { "label": "Live site", "url": "https://teduh-application.vercel.app" }
       ],
       "contributions": [
         "Responsive landing page",
@@ -1670,8 +1653,10 @@
       "year": "2021–2024",
       "label": "Freelance",
       "body": [
-        "Bundled SEO bundles premium SEO tools behind a secure admin dashboard.",
-        "Live at bundledseo-custom-system.vercel.app."
+        "Bundled SEO bundles premium SEO tools behind a secure admin dashboard."
+      ],
+      "links": [
+        { "label": "Live site", "url": "https://bundledseo-custom-system.vercel.app" }
       ],
       "contributions": [
         "Admin dashboard",
@@ -1725,8 +1710,11 @@
       "year": "2021",
       "label": "Independent project",
       "body": [
-        "GoMovies lets users search for movies and view details, powered by The Movie Database.",
-        "Code at github.com/ashandileo/MovieApp; live at movie-app-lemon-sigma.vercel.app."
+        "GoMovies lets users search for movies and view details, powered by The Movie Database."
+      ],
+      "links": [
+        { "label": "Live site", "url": "https://movie-app-lemon-sigma.vercel.app" },
+        { "label": "Source code", "url": "https://github.com/ashandileo/MovieApp" }
       ],
       "contributions": [
         "Movie search",

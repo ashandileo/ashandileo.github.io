@@ -74,21 +74,6 @@
 .sb-input { display: flex; align-items: center; justify-content: space-between; margin: .6em; padding: .55em .9em; border-radius: 1.2em; background: #fff; font-size: .8em; color: rgb(35 31 32 / .55); }
 .sb-send { width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--m-accent); }
 
-/* ---------- Expense: weekly bar chart ---------- */
-.ex-total { padding: 0 1em .6em; }
-.ex-total small { display: block; font-size: .75em; opacity: .65; }
-.ex-total b { display: block; font-size: 1.9em; letter-spacing: -.02em; }
-.ex-total span { font-size: .72em; font-weight: 700; color: #2F8A4E; }
-.ex-chart { display: flex; align-items: flex-end; gap: 4%; height: 38%; margin: .4em 1em 0; padding: .6em; border-radius: 1em; background: #fff; }
-.ex-chart span { flex: 1; height: var(--h); border-radius: .35em .35em .15em .15em; background: color-mix(in srgb, var(--m-accent) 30%, #fff); transform-origin: 50% 100%; }
-.ex-chart .is-peak { background: var(--m-accent); }
-.ex-days { display: flex; gap: 4%; margin: .35em 1.6em 0; font-size: .65em; opacity: .55; }
-.ex-days span { flex: 1; text-align: center; }
-.ex-legend { list-style: none; margin: .8em 1em; padding: 0; display: grid; gap: .45em; font-size: .78em; }
-.ex-legend li { display: flex; align-items: center; gap: .55em; }
-.ex-legend i { width: .7em; height: .7em; border-radius: .2em; background: var(--m-accent); }
-.ex-legend li + li i { background: var(--m-gold); }
-.ex-legend b { margin-left: auto; }
 
 /* ---------- Stoqu: stock list, one count ticking down ---------- */
 .sq-list { list-style: none; margin: 0; padding: 0 .8em; display: grid; gap: .45em; }
@@ -148,8 +133,6 @@
   /* Shopbot: bubbles arrive one by one. */
   .deck[data-deck="paged"] [data-active] .mockup-shopbot .sb-msg { animation-name: sb-msg; animation-duration: 6s; animation-delay: calc(var(--i) * .9s); }
 
-  /* Expense: bars grow in sequence. */
-  .deck[data-deck="paged"] [data-active] .mockup-expense .ex-chart span { animation-name: ex-bar; animation-delay: calc(var(--i) * .12s); }
 
   /* Stoqu: the live count ticks 24 → 21. */
   .deck[data-deck="paged"] [data-active] .mockup-stoqu .sq-ticker span { animation-name: sq-tick; animation-timing-function: steps(1, end); }
@@ -158,7 +141,6 @@
 
 @keyframes sb-msg { 0% { transform: translateY(.6em) scale(.96); opacity: 0; } 8%, 88% { transform: none; opacity: 1; } 96%, 100% { opacity: 0; } }
 
-@keyframes ex-bar { 0% { transform: scaleY(.05); } 35%, 85% { transform: scaleY(1); } 100% { transform: scaleY(.05); } }
 
 @keyframes sq-tick { 0% { transform: translateY(0); } 30% { transform: translateY(-1.2em); } 55% { transform: translateY(-2.4em); } 80%, 100% { transform: translateY(-3.6em); } }
 @keyframes sq-glow { 0%, 100% { box-shadow: 0 0 0 .12em var(--m-accent), 0 6px 14px -8px rgb(0 0 0 / .35); } 50% { box-shadow: 0 0 0 .22em var(--m-accent), 0 10px 20px -8px rgb(0 0 0 / .35); } }

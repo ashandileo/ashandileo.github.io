@@ -34,6 +34,10 @@ export type Project = {
   stories?: Story[]; slideTitle?: string; stats?: Stat[]; features?: Feature[];
   /** Photos from life at the company, shown at the end of the detail page. */
   gallery?: Photo[];
+  /** Live site, source code. */
+  /** LinkedIn embed URL for a demo post (video plays inline). */
+  embed?: string;
+  links?: { label: string; url: string }[];
 };
 type Article = {
   slug: string; title: string; description: Localized; url?: string; image: string;
