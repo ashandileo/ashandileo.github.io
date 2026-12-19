@@ -827,6 +827,12 @@ test('experience tile opens its summary', async ({ page }, testInfo) => {
   const dialog = page.locator('dialog.exp-dialog[open]');
   await expect(dialog).toContainText(entry.role);
   await expect(dialog).toContainText(entry.period);
+  await expect(dialog.locator('.story-seg')).toHaveCount(site.experience.length);
+  await expect(dialog.locator('.story-seg.is-done')).toHaveCount(1);
+  await page.keyboard.press('ArrowRight');
+  await expect(dialog.locator('.story-seg.is-done')).toHaveCount(2);
+  await page.keyboard.press('ArrowLeft');
+  await expect(dialog).toContainText(entry.role);
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   await expect(second).toBeFocused();

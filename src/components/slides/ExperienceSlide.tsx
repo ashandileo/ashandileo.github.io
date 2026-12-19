@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { companyHTML, site } from '../../lib/site';
 import { CopyAction } from '../home/Writing';
 import { Copy, Html, usePortfolio } from '../home/PortfolioContext';
-import { Modal } from './Modal';
+import { StoryActions } from './StoryActions';
+import { StoryViewer, storyDuration } from './StoryViewer';
 import { SlidePages } from './SlidePages';
 
 type Experience = (typeof site.experience)[number];
@@ -19,6 +20,10 @@ function startOf(period: string): number {
 }
 
 /** Newest first, by start date. Keeps each entry's original index for its translated summary key. */
+/** Like key for a role, e.g. `experience:happy5-2021`. Changing a company id or start year orphans its likes. */
+const likeKey = (item: Experience) =>
+  `experience:${`${item.companyId}-${item.period.match(/\d{4}/)?.[0] ?? ''}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-')}`;
+
 const entries: Entry[] = site.experience
   .map((item, index) => ({ item, index }))
   .sort((a, b) => startOf(b.item.period) - startOf(a.item.period));
@@ -58,13 +63,24 @@ export function ExperienceSlide() {
             </button>
           ))}
         </div>
-        <Modal open={selected !== null} titleId="exp-dialog-title" onClose={close} className="exp-dialog">
+        <StoryViewer
+          storyId={selected === null ? null : `exp-${selected}`}
+          titleId="exp-dialog-title"
+          className="exp-dialog"
+          subtitle={site.companies[current.item.companyId].name}
+          duration={storyDuration(t(`experience${current.index}Summary`).replace(/<[^>]+>/g, ''))}
+          position={selected === null ? undefined : { index: selected, total: entries.length }}
+          onClose={close}
+          onPrev={selected ? () => setSelected(selected - 1) : undefined}
+          onNext={selected !== null && selected < entries.length - 1 ? () => setSelected(selected + 1) : undefined}
+        >
           <span className="timeline-period">{current.item.period}</span>
           <h3 id="exp-dialog-title" className="story-dialog-title">{current.item.role}</h3>
           <Html as="p" className="timeline-company" html={companyHTML(current.item.companyId)} />
           <Html as="p" className="story-dialog-body" html={t(`experience${current.index}Summary`)} />
           {chips(current.item)}
-        </Modal>
+          <div className="story-dialog-footer"><StoryActions storyKey={likeKey(current.item)} /></div>
+        </StoryViewer>
 
         {/* Phone (horizontal pages), no-JS and reduced motion: the full timeline. */}
         <SlidePages
