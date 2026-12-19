@@ -4,7 +4,7 @@ import { usePortfolio } from '../home/PortfolioContext';
 type Entry = { id: string; label: string; swatch: string };
 
 const read = (): Entry[] =>
-  Array.from(document.querySelectorAll<HTMLElement>('.deck > [data-slide]')).map(s => {
+  Array.from(document.querySelectorAll<HTMLElement>('#main > [data-slide]')).map(s => {
     const labelId = s.getAttribute('aria-labelledby');
     const title = (labelId && document.getElementById(labelId)) || s.querySelector('.slide-title, h1, h2');
     const card = s.querySelector<HTMLElement>('.slide-inner, .project-card');
@@ -87,7 +87,7 @@ export function DeckIndex({ count }: { count: number }) {
     const d = sheet.current;
     if (!d || d.open) return;
     setEntries(read());
-    setActiveId(document.querySelector<HTMLElement>('.deck > [data-slide][data-active]')?.id ?? '');
+    setActiveId(document.querySelector<HTMLElement>('#main > [data-slide][data-active]')?.id ?? '');
     d.showModal();
     grid.current?.querySelectorAll<HTMLElement>('[data-thumb]').forEach(el => {
       const clone = snapshot(el.dataset.thumb!);

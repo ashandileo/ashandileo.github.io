@@ -8,7 +8,7 @@ import { DeckIndex } from './DeckIndex';
 import { ContactSlide } from './ContactSlide';
 import { ExperienceSlide } from './ExperienceSlide';
 import { IntroSlide } from './IntroSlide';
-import { Opener } from './Opener';
+import { Opener, OpenerFaces } from './Opener';
 import { ProjectSlide } from './ProjectSlide';
 import { SideProjectsSlide } from './SideProjectsSlide';
 import { SkillsSlide } from './SkillsSlide';
@@ -33,6 +33,7 @@ export function SlideDeck() {
         <WritingSlide />
         <ContactSlide />
       </main>
+      <OpenerFaces />
       {/* Shown only in paged mode; usePagedDeck wires the clicks and the disabled state. */}
       <nav className="deck-nav" aria-label={ui.sectionNav}>
         <button type="button" data-deck-prev aria-label={ui.previousSection}><Icon name="chevron-down" size={18} /></button>

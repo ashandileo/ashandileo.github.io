@@ -630,20 +630,25 @@ test('writing slide uses the card layout', async ({ page }) => {
   await expect(page.locator('#writing .slide-visual')).toHaveCount(1);
 });
 
-test('opening plays once, then hands over to the intro card', async ({ page }, testInfo) => {
+test('opening plays on every load, then hands over to the intro card', async ({ page }, testInfo) => {
   skipReduced(testInfo);
   const opening = () => page.evaluate(() => document.documentElement.dataset.opening ?? null);
   await page.goto('/', { waitUntil: 'commit' });
   await expect(page.locator('.opener')).toBeVisible();
   await expect(page.locator('.opener')).toBeHidden({ timeout: 8000 });
   await expect(active(page)).toHaveAttribute('id', 'intro');
-  await page.reload();
-  expect(await opening()).toBeNull();
+  await page.reload({ waitUntil: 'commit' });
+  await expect(page.locator('.opener')).toBeVisible();
+  await expect.poll(opening).not.toBeNull();
 });
 
-test('opening is skipped for deep links and reduced motion', async ({ page }) => {
-  await page.goto('/#contact', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.opener')).toBeHidden({ timeout: 100 });
+test('opening plays on deep links with the linked slide on top, and is skipped for reduced motion', async ({ page }, testInfo) => {
+  if (testInfo.project.name !== 'reduced-motion') {
+    await page.goto('/#contact', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.opener-card--intro .contact-slide')).toHaveCount(1);
+    await expect(page.locator('.opener')).toBeHidden({ timeout: 8000 });
+    await expect(active(page)).toHaveAttribute('id', 'contact');
+  }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('.opener')).toBeHidden({ timeout: 100 });
