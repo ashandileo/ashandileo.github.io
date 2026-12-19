@@ -296,3 +296,11 @@
 .ba-chart { flex-direction: row; align-items: flex-end; justify-content: space-around; width: 8rem; height: 6rem; }
 .ba-chart i { display: block; width: 1rem; border-radius: .2rem .2rem 0 0; background: var(--accent-3, #3B82F6); transform-origin: bottom; }
 .ba-chart .ba-qmark { align-self: center; color: #9CA3AF; }
+.ba-board { display: flex; gap: .4rem; }
+.ba-kcol { width: 4.2rem; min-height: 7rem; background: #F9FAFB; }
+.ba-kcard { display: flex; flex-direction: column; gap: .25rem; padding: .35rem; border-radius: .3rem; background: #fff; box-shadow: 0 0 0 1px #E5E7EB; }
+.ba-kslot { height: 1.55rem; border-radius: .3rem; border: 1px dashed #D1D5DB; }
+.ba-step { width: 4.5rem; }
+.ba-step .ba-line { width: 100%; }
+.ba-avatars { display: flex; gap: .2rem; }
+.ba-avatars .ba-dot { width: .8rem; height: .8rem; }

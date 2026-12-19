@@ -15,6 +15,8 @@ import { ComponentLibraryIllustration } from './ComponentLibraryIllustration';
 import { E2eTestsIllustration } from './E2eTestsIllustration';
 import { CultureAppIllustration } from './CultureAppIllustration';
 import { AnalyticsIllustration } from './AnalyticsIllustration';
+import { TaskBoardIllustration } from './TaskBoardIllustration';
+import { MentoringIllustration } from './MentoringIllustration';
 
 const registry: Record<string, ComponentType> = {
   'form-builder': FormBuilderIllustration,
@@ -33,6 +35,8 @@ const registry: Record<string, ComponentType> = {
   'e2e-tests': E2eTestsIllustration,
   'culture-app': CultureAppIllustration,
   'analytics': AnalyticsIllustration,
+  'task-board': TaskBoardIllustration,
+  mentoring: MentoringIllustration,
 };
 
 export const illustrationFor = (id: string): ComponentType | undefined =>
