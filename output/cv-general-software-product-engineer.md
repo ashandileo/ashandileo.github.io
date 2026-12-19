@@ -5,7 +5,7 @@ ashandileonadi.vercel.app | linkedin.com/in/ashandi-leonadi | github.com/ashandi
 
 ## Summary
 
-Software product engineer with 6 years of experience shipping production web and mobile products for clients in Indonesia and Australia. At Zero One Group I work fullstack on client products, starting on Brewly's back office in TanStack Start and moving onto its Go backend mid-project, where I extended the Moka POS integration and shipped features end to end. Previously built AI-assisted document generation and offline-first field applications for MapTrack with Next.js, Supabase and OpenAI.
+Software product engineer with 6 years of experience shipping production web and mobile products for clients in Indonesia and Australia. At Zero One Group I work fullstack on client products, starting on Brewly's back office in TanStack Start and moving onto its Go backend mid-project, where I extended the Moka POS integration and shipped features end to end. Before that, I spent nearly five years at Happy5 building web and mobile interfaces for its HR products (Performance and Culture) in React.js and React Native, and freelanced for MapTrack, building an AI form builder and offline-first field applications with Next.js, Supabase and OpenAI.
 
 ## Experience
 
