@@ -57,6 +57,7 @@ export function ExperienceSlide() {
               aria-haspopup="dialog"
               onClick={e => { e.stopPropagation(); setSelected(i); }}
             >
+              <span className="company-logo" aria-hidden="true"><img src={site.companies[item.companyId].logo} alt="" width={24} height={24} loading="lazy" /></span>
               <span className="tile-meta">{item.period}</span>
               <span className="tile-title">{site.companies[item.companyId].name}</span>
               <span className="exp-tile-role">{item.role}</span>

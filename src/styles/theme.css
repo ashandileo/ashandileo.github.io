@@ -605,6 +605,10 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
 .exp-tile { min-height: 11rem; border: 1px solid color-mix(in srgb, var(--card-ink) 14%, transparent); justify-content: space-between; }
 .exp-tile.tile--plain { color: #231F20; background: #F4EDE1; }
 .exp-tile .tile-title { font-size: 1.25rem; }
+.company-logo { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px color-mix(in srgb, var(--card-ink) 14%, transparent); overflow: hidden; }
+.exp-tile .company-logo { margin-bottom: .75rem; }
+.project-head .slide-kicker:has(.company-logo) { display: flex; align-items: center; gap: .75rem; }
+.company-logo img { width: 1.5rem; height: 1.5rem; object-fit: contain; }
 .exp-tile-role { font-size: .9rem; opacity: .85; }
 .exp-tile::after { content: '\2197'; align-self: flex-end; opacity: .7; }
 .exp-dialog .chips { margin-top: .25rem; }

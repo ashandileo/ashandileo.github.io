@@ -24,6 +24,8 @@ export function ProjectSlide({ project }: { project: Project }) {
   const Mockup = project.diagram ? undefined : mockupFor(project.slug);
   const role = (project.experienceIndex !== undefined ? site.experience[project.experienceIndex]?.role : undefined) ?? project.role;
   const kicker = [role, project.period ?? project.year].join(' · ');
+  // Employer logo only; side projects (independent/freelance) have no company mark worth showing.
+  const company = project.companyId && !['independent', 'freelance'].includes(project.companyId) ? site.companies[project.companyId] : undefined;
   const stories = project.stories?.length ? project.stories : undefined;
   const link = { href: `/work/${project.slug}/`, 'data-zoom-source': project.slug, onClick: (e: MouseEvent<HTMLAnchorElement>) => zoom(e, project.slug) };
   return (
@@ -32,7 +34,10 @@ export function ProjectSlide({ project }: { project: Project }) {
       <div className="project-card slide-inner slide-inner--bento project-card--cover">
         <div className="bento project-bento">
           <Tile span={2} className="slide-text project-head">
-            <p className="slide-kicker">{kicker}</p>
+            <p className="slide-kicker">
+              {company?.logo && <span className="company-logo" aria-hidden="true"><img src={company.logo} alt="" width={24} height={24} loading="lazy" /></span>}
+              {kicker}
+            </p>
             <h2 id={titleId} className="slide-title">{project.slideTitle ?? project.title}</h2>
             <p className="slide-oneliner">{localized(project.description, lang)}</p>
             {project.clientRenamed && <Html as="p" className="project-disclosure" html={t('clientRenamed')} />}
