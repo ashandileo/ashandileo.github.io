@@ -770,7 +770,7 @@ test('intro shows the full introduction, portrait and client countries', async (
   const site = JSON.parse(readFileSync(new URL('../../content/site.json', import.meta.url), 'utf8'));
   await page.goto('/#intro');
   const intro = page.locator('#intro');
-  for (const key of ['introOne', 'introTwo', 'introThree']) await expect(intro).toContainText(site.copy.en[key].split('{')[0].slice(0, 30));
+  for (const key of ['introOne', 'introTwo']) await expect(intro).toContainText(site.copy.en[key].split('{')[0].slice(0, 30));
   await expect(intro.locator('.intro-portrait img')).toBeVisible();
   await expect(intro.locator('.intro-ctas .slide-more')).toHaveAttribute('href', '#work-brewly');
   await expect(intro.locator('.intro-clients')).toHaveCount(1);

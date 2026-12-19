@@ -12,7 +12,6 @@ export function IntroSlide() {
           <h1 id="intro-title" className="slide-title">{site.profile.name}</h1>
           <Copy k="introOne" as="p" className="slide-oneliner" />
           <Copy k="introTwo" as="p" className="slide-body" />
-          <Copy k="introThree" as="p" className="slide-body" />
           <div className="intro-ctas">
             <a className="slide-more" href={`#work-${featuredProjects[0].slug}`}>{ui.seeWork}</a>
             <a className="intro-open" href="#contact"><Copy k="introOpenTo" as="span" /></a>

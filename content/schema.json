@@ -140,9 +140,6 @@
             "letsTalk": {
               "type": "string"
             },
-            "introThree": {
-              "type": "string"
-            },
             "introTwo": {
               "type": "string"
             },
@@ -191,7 +188,6 @@
             "workHeading",
             "openNotes",
             "letsTalk",
-            "introThree",
             "introTwo",
             "introOne",
             "noteType",
@@ -213,9 +209,6 @@
               "type": "string"
             },
             "introTwo": {
-              "type": "string"
-            },
-            "introThree": {
               "type": "string"
             },
             "letsTalk": {
@@ -292,7 +285,6 @@
             "role",
             "introOne",
             "introTwo",
-            "introThree",
             "letsTalk",
             "openNotes",
             "workHeading",
@@ -330,9 +322,6 @@
             "introTwo": {
               "type": "string"
             },
-            "introThree": {
-              "type": "string"
-            },
             "letsTalk": {
               "type": "string"
             },
@@ -407,7 +396,6 @@
             "role",
             "introOne",
             "introTwo",
-            "introThree",
             "letsTalk",
             "openNotes",
             "workHeading",

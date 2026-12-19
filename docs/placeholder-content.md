@@ -4,7 +4,6 @@ Everything below was invented on 2026-12-17 so the design could be judged with f
 
 | Field | Invented value (EN) |
 |---|---|
-| `copy.*.introThree` | open to fullstack or product engineering roles on a small team, remote or Jakarta |
 | `copy.*.introOpenTo` | Open to Fullstack / Product Engineer roles, remote or Jakarta |
 | `stats[0]` | clients in 2 countries 🇮🇩 🇦🇺 (badge on the intro portrait) |
 | `skills[*]` | four skill tiles and their tool lists |
