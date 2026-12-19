@@ -14,6 +14,7 @@ export function IntroSlide() {
           <Copy k="introTwo" as="p" className="slide-body" />
           <div className="intro-ctas">
             <a className="slide-more" href={`#work-${featuredProjects[0].slug}`}>{ui.seeWork}</a>
+            <a className="intro-cv" href="/assets/documents/Ashandi_Leonadi_CV_2026.pdf" target="_blank" rel="noopener" type="application/pdf"><Copy k="viewCv" as="span" /></a>
             <a className="intro-open" href="#contact"><Copy k="introOpenTo" as="span" /></a>
           </div>
         </div>

@@ -103,7 +103,6 @@ export function ExperienceSlide() {
         />
         <div className="slide-links">
           <CopyAction k="linkedinHistory" className="text-link" href={site.profile.experienceUrl} />
-          <CopyAction k="viewCv" className="text-link" href="/assets/documents/Ashandi_Leonadi_CV_2026.pdf" external={false} target="_blank" rel="noopener" type="application/pdf" />
         </div>
         </div>
       </div>

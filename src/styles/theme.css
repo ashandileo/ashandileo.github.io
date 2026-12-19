@@ -225,11 +225,14 @@ html:has(.deck), body:has(.deck) { background: #16130F; }
 .intro-open { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .85rem; border: 1px solid var(--card-ink); border-radius: 999px; color: var(--card-ink); font-size: .9rem; font-weight: 600; text-decoration: none; }
 .intro-open::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: #2E8B57; }
 .intro-open:hover { text-decoration: underline; }
+.intro-cv { color: var(--card-ink); font-size: .9rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.intro-cv:hover { text-decoration-thickness: 2px; }
 /* Phones: small enough to share one row with the work link, so the card gains no height. */
 @media (max-width: 700px) {
   .intro-ctas { gap: .4rem .6rem; margin-top: .85rem; }
   .intro-ctas .slide-more { font-size: .88rem; }
   .intro-open { font-size: .78rem; padding: .25rem .6rem; gap: .35rem; }
+  .intro-cv { font-size: .78rem; }
 }
 /* Outlined chips: text sits on the card color itself, so it keeps the card's AA contrast. */
 .slide[data-card] .chips li { background: transparent; border: 1px solid var(--card-ink); color: var(--card-ink); }
