@@ -55,7 +55,12 @@ export function Opener() {
     const started = performance.now();
     let timer = 0;
 
-    const end = () => { delete root.dataset.opening; stop(); };
+    // Drop the cloned slides once the deal is over so the page has a single copy of each.
+    const end = () => {
+      delete root.dataset.opening;
+      document.querySelectorAll('.deck-preview-stage').forEach(stage => stage.remove());
+      stop();
+    };
     const leave = (state: 'reveal' | 'skip', ms: number) => {
       window.clearInterval(poll);
       window.clearTimeout(timer);

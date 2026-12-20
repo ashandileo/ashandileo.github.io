@@ -122,6 +122,10 @@
 @media (max-width: 700px) and (max-height: 760px) {
   .side-mock { height: 5rem; }
 }
+@media (max-height: 900px) and (min-width: 701px) {
+  .side-mock { height: 4.75rem; }
+  .side-mock .phone { --pw: 7.5rem; }
+}
 @media (max-height: 760px) and (min-width: 701px) {
   .side-mock { height: 4.5rem; }
 }
