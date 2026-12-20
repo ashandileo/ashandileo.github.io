@@ -232,12 +232,12 @@
           },
           {
             "id": "qris",
-            "label": "BCA QRIS",
+            "label": "QRIS",
             "tone": "accent2",
             "screen": "qr",
             "caption": [
-              "Customer pays by QR, awaiting BCA go-live",
-              "Pelanggan bayar lewat QR, menunggu go-live BCA"
+              "Customer pays by QR, awaiting bank go-live",
+              "Pelanggan bayar lewat QR, menunggu go-live bank"
             ],
             "stack": [
               "QRIS"
@@ -1198,7 +1198,7 @@
               "Pengguna memilih tampilan yang cocok dan memajukan pekerjaan cukup dengan menggeser kartu, bukan mengedit form."
             ]
           ],
-          "illustration": "task-board"
+          "illustration": "task-management"
         },
         {
           "id": "component-library",
@@ -1579,7 +1579,7 @@
         }
       ],
       "palette": {
-        "accent": "#3F8F8A",
+        "accent": "#2E7672",
         "accent2": "#E2874F",
         "accent3": "#4A5D8F"
       }

@@ -265,7 +265,7 @@ test('Happy5 feature stories have impact copy and registered illustrations',()=>
     assert.match(registry,new RegExp(`^\\s*['"]?${s.illustration}['"]?\\s*:`,'m'),s.illustration);
   }
 });
-test('Happy5 detail page prerenders five illustrations',{skip:!built&&'run npm run build first'},()=>{
+test('Happy5 detail page prerenders seven illustrations',{skip:!built&&'run npm run build first'},()=>{
   const html=fs.readFileSync(path.join(dist,'work/happy5/index.html'),'utf8');
-  assert.equal(html.match(/class="ba( ba-single)?"/g)?.length,5);
+  assert.equal(html.match(/class="ba( ba-single)?"/g)?.length,7);
 });
