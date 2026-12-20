@@ -37,6 +37,12 @@ function CaseStudy({ project }: { project: (typeof site.projects)[number] }) {
   return (
     <ArticleShell heading={project.title} description={en(project.oneLiner ?? project.description)} heroSlug={project.slug} articleStyle={style} kicker={kicker}>
       {project.clientRenamed && <p className="project-disclosure">{site.copy.en.clientRenamed}</p>}
+      {project.links && (
+        <ul className="project-links">
+          {project.links.map(l => <li key={l.url}><a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
+        </ul>
+      )}
+      {project.embed && <iframe className="project-embed" src={project.embed} title={`${project.title} demo video`} loading="lazy" allowFullScreen />}
       {project.stories?.length ? <StorySections project={project} /> : (
         <>
           {project.problem && <section><h2>Problem</h2><p>{en(project.problem)}</p></section>}

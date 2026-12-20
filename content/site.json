@@ -35,8 +35,8 @@
       "writingHeading": "Writing",
       "loadingRole": "Design & development",
       "loadingDetail": "A playground for loading states and interface feedback.",
-      "noteWork": "03 / Side projects\nIndependent products, from idea to deployment.",
-      "workAside": "Independent work",
+      "noteWork": "03 / Side projects\nFreelance and personal products, from idea to deployment.",
+      "workAside": "Freelance & personal work",
       "workHeading": "Built to be used",
       "openNotes": "Behind the design",
       "letsTalk": "Let’s talk",
@@ -63,7 +63,7 @@
       "letsTalk": "Mari ngobrol ↗",
       "openNotes": "Di balik desain",
       "workHeading": "Dibuat untuk dipakai",
-      "workAside": "Karya independen",
+      "workAside": "Karya freelance & pribadi",
       "writingHeading": "Tulisan",
       "writingIntro": "Artikel pilihan yang terbit di Medium.",
       "allWriting": "Semua artikel ↗",
@@ -76,7 +76,7 @@
       "readArticle": "Baca di Medium ↗",
       "notePortrait": "01 / Halo\nAshandi, berbasis di Jakarta.",
       "noteType": "02 / Ruang untuk membaca\nKolom yang tenang. Ruang untuk karya berbicara.",
-      "noteWork": "03 / Proyek sampingan\nProduk independen, dari ide sampai rilis.",
+      "noteWork": "03 / Proyek sampingan\nProduk freelance dan pribadi, dari ide sampai rilis.",
       "noteShelf": "04 / Lihat lebih dekat\nAmbil cover, putar, atau baca artikelnya.",
       "noteContact": "05 / Mulai di sini\nProduk yang baik dimulai dari percakapan.",
       "experienceHeading": "Perjalanan saya",
@@ -1407,91 +1407,1147 @@
     {
       "slug": "shopbot-assistant",
       "title": "Shopbot Assistant",
-      "sector": "AI · E-commerce",
-      "description": [
-        "Experiment in RAG and vector search: a WhatsApp shopping assistant.",
-        "Eksperimen RAG dan vector search: asisten belanja di WhatsApp."
-      ],
-      "role": "Next.js · Supabase · OpenAI · WhatsApp Cloud API",
-      "year": "2025",
-      "label": "Experiment",
-      "body": [
-        "Shopbot Assistant is a learning experiment: a WhatsApp assistant that answers shoppers for a small online shop, built to get hands-on with retrieval-augmented generation (RAG) and vector search.",
-        "Product data is embedded into Supabase vector search, and each reply is grounded in the closest catalogue matches, so I could see how chunking, embeddings and retrieval affect answer quality."
-      ],
-      "embed": "https://www.linkedin.com/embed/feed/update/urn:li:activity:7442137579984097280",
-      "links": [
-        { "label": "Demo on LinkedIn", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7442137579984097280/" }
-      ],
-      "contributions": [
-        "RAG over Supabase vector search",
-        "WhatsApp Cloud API integration",
-        "Catalogue-grounded replies"
-      ],
       "companyId": "independent",
+      "sector": "AI · E-commerce",
+      "label": "Experiment",
+      "year": "2026",
+      "period": "Mar 2026 — Mar 2026",
+      "role": "Fullstack Engineer",
       "palette": {
         "accent": "#2F6B4F",
         "accent2": "#D9A441",
         "accent3": "#4A5D8F"
-      }
+      },
+      "description": [
+        "A WhatsApp shopping assistant that answers from a shop's own products and FAQs, built to learn RAG and vector search.",
+        "Asisten belanja di WhatsApp yang menjawab dari data produk dan FAQ toko sendiri, dibuat untuk belajar RAG dan vector search."
+      ],
+      "oneLiner": [
+        "In March 2026 I built Shopbot Assistant on my own as an experiment with retrieval-augmented generation (RAG). Shoppers chat with a small shop on WhatsApp and the bot answers from the shop's own product list and FAQs, so I built the WhatsApp webhook, the vector search over Supabase and pgvector, the OpenAI reply step and an admin dashboard in Next.js.",
+        "Di Maret 2026 saya membangun Shopbot Assistant sendiri sebagai eksperimen retrieval-augmented generation (RAG). Pembeli chat dengan toko kecil lewat WhatsApp dan bot menjawab dari daftar produk dan FAQ milik toko itu, jadi saya membangun webhook WhatsApp, vector search di Supabase dan pgvector, tahap balasan dengan OpenAI, serta dashboard admin dengan Next.js."
+      ],
+      "built": [
+        {
+          "title": [
+            "What I built"
+          ],
+          "items": [
+            [
+              "Built the WhatsApp webhook on the Meta Cloud API, which verifies the webhook, takes incoming text messages, saves them to the conversation and sends the bot's reply back through the Graph API.",
+              "Membangun webhook WhatsApp di Meta Cloud API yang memverifikasi webhook, menerima pesan teks masuk, menyimpannya ke percakapan, dan mengirim balasan bot lewat Graph API."
+            ],
+            [
+              "Built the RAG pipeline: products and FAQs are embedded with OpenAI text-embedding-3-small, stored in Supabase with pgvector, and each question pulls the closest matches through similarity search functions.",
+              "Membangun pipeline RAG: produk dan FAQ di-embed dengan OpenAI text-embedding-3-small, disimpan di Supabase dengan pgvector, dan setiap pertanyaan mengambil data yang paling mirip lewat fungsi similarity search."
+            ],
+            [
+              "Built the reply step with GPT-4o-mini, which combines the persona settings, the retrieved product and FAQ context and the last 10 messages of the chat.",
+              "Membangun tahap balasan dengan GPT-4o-mini yang menggabungkan pengaturan persona, konteks produk dan FAQ hasil pencarian, serta 10 pesan terakhir di percakapan."
+            ],
+            [
+              "Built the admin dashboard in Next.js: an overview with stats and recent chats, product and FAQ management, persona settings and a conversation viewer.",
+              "Membangun dashboard admin dengan Next.js: ringkasan dengan statistik dan chat terbaru, pengelolaan produk dan FAQ, pengaturan persona, serta tampilan percakapan."
+            ],
+            [
+              "Set up Supabase Auth with row level security per user, plus a script that backfills embeddings for existing data.",
+              "Menyiapkan Supabase Auth dengan row level security per user, serta script untuk mengisi embedding data yang sudah ada."
+            ]
+          ]
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "whatsapp",
+            "label": "WhatsApp",
+            "tone": "accent3",
+            "screen": "phone",
+            "caption": [
+              "Shoppers send a question",
+              "Pembeli mengirim pertanyaan"
+            ],
+            "stack": [
+              "WhatsApp Cloud API"
+            ]
+          },
+          {
+            "id": "retrieval",
+            "label": "Vector search",
+            "tone": "accent",
+            "screen": "icon",
+            "caption": [
+              "Closest products and FAQs",
+              "Produk dan FAQ yang paling mirip"
+            ],
+            "stack": [
+              "Supabase",
+              "pgvector"
+            ]
+          },
+          {
+            "id": "reply",
+            "label": "AI reply",
+            "tone": "accent2",
+            "screen": "icon",
+            "caption": [
+              "Answer grounded in the catalogue",
+              "Jawaban berdasarkan katalog"
+            ],
+            "stack": [
+              "OpenAI"
+            ]
+          },
+          {
+            "id": "dashboard",
+            "label": "Admin dashboard",
+            "tone": "ink",
+            "screen": "browser",
+            "caption": [
+              "Products, FAQs, persona and chats",
+              "Produk, FAQ, persona, dan chat"
+            ],
+            "stack": [
+              "Next.js"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "whatsapp",
+            "retrieval"
+          ],
+          [
+            "retrieval",
+            "reply"
+          ],
+                    [
+            "dashboard",
+            "retrieval"
+          ]
+        ]
+      },
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "pgvector",
+        "OpenAI",
+        "WhatsApp Cloud API",
+        "TanStack Query",
+        "Tailwind CSS",
+        "shadcn/ui"
+      ],
+      "body": [
+        "A WhatsApp shopping assistant that answers from a shop's own products and FAQs, built to learn RAG and vector search.",
+        "Built the WhatsApp webhook, vector search over Supabase and pgvector, an OpenAI reply step and an admin dashboard."
+      ],
+      "contributions": [
+        "Built the WhatsApp webhook on the Meta Cloud API, which verifies the webhook, takes incoming text messages, saves them to the conversation and sends the bot's reply back through the Graph API.",
+        "Built the RAG pipeline: products and FAQs are embedded with OpenAI text-embedding-3-small, stored in Supabase with pgvector, and each question pulls the closest matches through similarity search functions.",
+        "Built the reply step with GPT-4o-mini, which combines the persona settings, the retrieved product and FAQ context and the last 10 messages of the chat.",
+        "Built the admin dashboard in Next.js: an overview with stats and recent chats, product and FAQ management, persona settings and a conversation viewer.",
+        "Set up Supabase Auth with row level security per user, plus a script that backfills embeddings for existing data."
+      ],
+      "stories": [
+        {
+          "id": "joining",
+          "icon": "laptop",
+          "title": [
+            "I built a WhatsApp bot to learn RAG.",
+            "Saya membangun bot WhatsApp untuk belajar RAG."
+          ],
+          "body": [
+            "In March 2026 I built Shopbot Assistant on my own as a side experiment. I wanted hands-on time with retrieval-augmented generation and vector search on a real channel, so I picked WhatsApp and a small shop's catalogue.",
+            "Di Maret 2026 saya membangun Shopbot Assistant sendiri sebagai eksperimen sampingan. Saya ingin praktik langsung dengan retrieval-augmented generation dan vector search di channel nyata, jadi saya memilih WhatsApp dan katalog toko kecil."
+          ],
+          "long": [
+            [
+              "Shopbot Assistant is a personal experiment, not a client project. I wrote every commit myself in March 2026.",
+              "Shopbot Assistant adalah eksperimen pribadi, bukan proyek klien. Saya menulis semua commit-nya sendiri di Maret 2026."
+            ],
+            [
+              "Small online shops answer the same questions about products, prices and stock again and again on WhatsApp. I wanted to see how far a bot could get if it only answered from the shop's own data.",
+              "Toko online kecil menjawab pertanyaan yang sama soal produk, harga, dan stok berulang kali di WhatsApp. Saya ingin melihat sejauh mana bot bisa membantu kalau hanya menjawab dari data toko itu sendiri."
+            ]
+          ]
+        },
+        {
+          "id": "rag",
+          "icon": "growth",
+          "title": [
+            "I grounded replies in the shop's catalogue.",
+            "Saya membuat balasan berpijak pada katalog toko."
+          ],
+          "body": [
+            "A plain chatbot makes up products and prices. I embedded products and FAQs into Supabase with pgvector and fed the closest matches to the model, so replies come from the shop's real data.",
+            "Chatbot biasa bisa mengarang produk dan harga. Saya meng-embed produk dan FAQ ke Supabase dengan pgvector lalu memberikan data yang paling mirip ke model, sehingga balasan datang dari data toko yang sebenarnya."
+          ],
+          "long": [
+            [
+              "A language model on its own does not know what a shop sells, and it will happily guess.",
+              "Model bahasa sendiri tidak tahu apa yang dijual sebuah toko, dan ia bisa saja menebak."
+            ],
+            [
+              "I embedded every product and FAQ with OpenAI text-embedding-3-small and stored the vectors in Supabase with pgvector. Each question is embedded too, two SQL functions return the closest products and FAQs, and the top results go into the prompt for GPT-4o-mini with the persona and recent chat history.",
+              "Saya meng-embed setiap produk dan FAQ dengan OpenAI text-embedding-3-small dan menyimpan vektornya di Supabase dengan pgvector. Setiap pertanyaan juga di-embed, dua fungsi SQL mengembalikan produk dan FAQ yang paling mirip, lalu hasil teratas masuk ke prompt GPT-4o-mini bersama persona dan riwayat chat terbaru."
+            ],
+            [
+              "Building it end to end showed me how retrieval quality shapes the answer more than the prompt does.",
+              "Membangunnya dari ujung ke ujung menunjukkan ke saya bahwa kualitas retrieval lebih menentukan jawaban daripada prompt-nya."
+            ]
+          ]
+        },
+        {
+          "id": "whatsapp",
+          "icon": "laptop",
+          "title": [
+            "I connected it to WhatsApp.",
+            "Saya menghubungkannya ke WhatsApp."
+          ],
+          "body": [
+            "Shoppers already ask on WhatsApp. I built a webhook on the Meta Cloud API that receives messages, stores each conversation and sends the reply back.",
+            "Pembeli sudah biasa bertanya lewat WhatsApp. Saya membangun webhook di Meta Cloud API yang menerima pesan, menyimpan setiap percakapan, dan mengirim balasan kembali."
+          ],
+          "long": [
+            [
+              "A bot is only useful where shoppers already are, and for small shops in Indonesia that is WhatsApp.",
+              "Bot hanya berguna di tempat pembeli sudah berada, dan untuk toko kecil di Indonesia itu adalah WhatsApp."
+            ],
+            [
+              "I built a Next.js route that handles Meta's webhook verification and incoming text messages. It finds or creates the conversation, saves the message, generates a reply and sends it through the Graph API, with error logging for failed sends.",
+              "Saya membangun route Next.js yang menangani verifikasi webhook dari Meta dan pesan teks masuk. Route ini mencari atau membuat percakapan, menyimpan pesan, membuat balasan, dan mengirimnya lewat Graph API, dengan log error untuk pengiriman yang gagal."
+            ],
+            [
+              "Every message and reply is stored, so the full chat can be reviewed later.",
+              "Setiap pesan dan balasan tersimpan, sehingga seluruh chat bisa ditinjau kembali."
+            ]
+          ]
+        },
+        {
+          "id": "dashboard",
+          "icon": "badge",
+          "title": [
+            "I built a dashboard to run the bot.",
+            "Saya membangun dashboard untuk mengelola bot."
+          ],
+          "body": [
+            "The shop owner needs to change what the bot knows without touching code. I built a Next.js dashboard for products, FAQs, the bot's persona and past conversations.",
+            "Pemilik toko perlu mengubah pengetahuan bot tanpa menyentuh kode. Saya membangun dashboard Next.js untuk produk, FAQ, persona bot, dan percakapan sebelumnya."
+          ],
+          "long": [
+            [
+              "Without a dashboard, every new product or FAQ would mean editing the database by hand and re-running embeddings.",
+              "Tanpa dashboard, setiap produk atau FAQ baru berarti mengubah database secara manual dan menjalankan ulang embedding."
+            ],
+            [
+              "I built pages for an overview with stats and recent chats, product and FAQ management that embeds entries as they are saved, persona settings for the bot's name, tone, system prompt and welcome message, and a conversation viewer. Access goes through Supabase Auth with row level security per user.",
+              "Saya membangun halaman ringkasan dengan statistik dan chat terbaru, pengelolaan produk dan FAQ yang langsung meng-embed data saat disimpan, pengaturan persona untuk nama, nada, system prompt, dan pesan sambutan bot, serta tampilan percakapan. Aksesnya lewat Supabase Auth dengan row level security per user."
+            ],
+            [
+              "The bot's knowledge and voice can be changed from the browser.",
+              "Pengetahuan dan gaya bicara bot bisa diubah dari browser."
+            ]
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "value": "15",
+          "label": [
+            "commits",
+            "commit"
+          ]
+        },
+        {
+          "value": "4",
+          "label": [
+            "dashboard pages",
+            "halaman dashboard"
+          ]
+        }
+      ],
+      "features": [
+        {
+          "icon": "growth",
+          "label": [
+            "Answers from the shop's own data",
+            "Menjawab dari data toko sendiri"
+          ]
+        },
+        {
+          "icon": "laptop",
+          "label": [
+            "Runs on WhatsApp",
+            "Berjalan di WhatsApp"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Demo on LinkedIn",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7442137579984097280/"
+        }
+      ],
+      "embed": "https://www.linkedin.com/embed/feed/update/urn:li:activity:7442137579984097280"
+    },
+    {
+      "slug": "hospital-hse-monitoring",
+      "title": "Hospital HSE Monitoring",
+      "companyId": "freelance",
+      "sector": "Healthcare · HSE",
+      "label": "Freelance",
+      "year": "2024–2025",
+      "period": "Jun 2024 — Oct 2025",
+      "role": "Frontend Engineer",
+      "palette": {
+        "accent": "#1F4E6B",
+        "accent2": "#C9A24B",
+        "accent3": "#3F7D5A"
+      },
+      "description": [
+        "Moving a hospital group's health, safety and environment reporting from paper and spreadsheets into one web app.",
+        "Memindahkan pelaporan kesehatan, keselamatan, dan lingkungan sebuah grup rumah sakit dari kertas dan spreadsheet ke satu aplikasi web."
+      ],
+      "oneLiner": [
+        "From 2024 to 2025 I freelanced as the main frontend engineer on an integrated health, safety and environment (HSE) monitoring system for a hospital group. Each hospital files its safety and environment reports in one web app and head office reviews them across every site, so I built the report modules, a reusable form and table system, and the draft and review flow in Next.js.",
+        "Dari 2024 sampai 2025 saya freelance sebagai frontend engineer utama untuk sistem monitoring kesehatan, keselamatan, dan lingkungan (HSE) terintegrasi milik sebuah grup rumah sakit. Setiap rumah sakit mengisi laporan keselamatan dan lingkungannya di satu aplikasi web dan kantor pusat meninjaunya di semua lokasi, jadi saya membangun modul-modul laporannya, sistem form dan tabel yang bisa dipakai ulang, serta alur draft dan review dengan Next.js."
+      ],
+      "built": [
+        {
+          "title": [
+            "What I built"
+          ],
+          "items": [
+            [
+              "Built the K3 (occupational safety) and environment report modules, from fire, disaster, safety, construction and permits to waste and environmental health, so each hospital files every HSE report in one app.",
+              "Membangun modul laporan K3 dan lingkungan, mulai dari kebakaran, bencana, keselamatan, konstruksi, dan perizinan sampai limbah dan kesehatan lingkungan, sehingga setiap rumah sakit mengisi semua laporan HSE di satu aplikasi."
+            ],
+            [
+              "Designed a reusable report form and table system, so a new report type is a set of sections, fields and columns instead of a page built from scratch.",
+              "Merancang sistem form dan tabel laporan yang bisa dipakai ulang, sehingga jenis laporan baru cukup berupa susunan section, field, dan kolom, bukan halaman yang dibangun dari nol."
+            ],
+            [
+              "Built the work programme and evaluation reports, the P2K3 committee report and the SDS (safety data sheet) report.",
+              "Membangun laporan program kerja beserta evaluasinya, laporan P2K3, dan laporan SDS (safety data sheet)."
+            ],
+            [
+              "Built draft saving, validation and the submit-for-review and approval flow, so inspectors never lose a half-filled form and head office approves reports in the app.",
+              "Membangun penyimpanan draft, validasi, serta alur kirim untuk review dan approval, sehingga petugas tidak kehilangan form yang baru terisi setengah dan kantor pusat menyetujui laporan langsung di aplikasi."
+            ],
+            [
+              "Built file uploads with previews for permits and supporting documents, plus sign-in, module selection and user settings.",
+              "Membangun upload file dengan preview untuk izin dan dokumen pendukung, serta login, pemilihan modul, dan pengaturan user."
+            ]
+          ]
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "hospital",
+            "label": "Hospital sites",
+            "tone": "accent3",
+            "screen": "browser",
+            "caption": [
+              "Inspectors fill K3 and environment reports",
+              "Petugas mengisi laporan K3 dan lingkungan"
+            ],
+            "stack": [
+              "Next.js",
+              "React Hook Form"
+            ]
+          },
+          {
+            "id": "forms",
+            "label": "Report forms",
+            "tone": "accent",
+            "screen": "icon",
+            "caption": [
+              "One form and table system for every report type",
+              "Satu sistem form dan tabel untuk semua jenis laporan"
+            ],
+            "stack": [
+              "TanStack Table",
+              "Zod"
+            ]
+          },
+          {
+            "id": "review",
+            "label": "Review & approval",
+            "tone": "accent2",
+            "screen": "browser",
+            "caption": [
+              "Drafts, submit for review, approve",
+              "Draft, kirim untuk review, approve"
+            ]
+          },
+          {
+            "id": "head-office",
+            "label": "Head office",
+            "tone": "accent3",
+            "screen": "pdf",
+            "caption": [
+              "Status of every site in one dashboard",
+              "Status semua lokasi di satu dashboard"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "hospital",
+            "forms"
+          ],
+          [
+            "forms",
+            "review"
+          ],
+          [
+            "review",
+            "head-office"
+          ]
+        ]
+      },
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "React Query",
+        "React Hook Form",
+        "Zod",
+        "TanStack Table",
+        "Jotai",
+        "Tailwind CSS",
+        "NextAuth",
+        "UploadThing"
+      ],
+      "body": [
+        "Moving a hospital group's health, safety and environment reporting from paper and spreadsheets into one web app.",
+        "Built the K3 and environment report modules on a reusable form and table system, with drafts, review and approval."
+      ],
+      "contributions": [
+        "Built the K3 (occupational safety) and environment report modules, from fire, disaster, safety, construction and permits to waste and environmental health, so each hospital files every HSE report in one app.",
+        "Designed a reusable report form and table system, so a new report type is a set of sections, fields and columns instead of a page built from scratch.",
+        "Built the work programme and evaluation reports, the P2K3 committee report and the SDS (safety data sheet) report.",
+        "Built draft saving, validation and the submit-for-review and approval flow, so inspectors never lose a half-filled form and head office approves reports in the app.",
+        "Built file uploads with previews for permits and supporting documents, plus sign-in, module selection and user settings."
+      ],
+      "stories": [
+        {
+          "id": "joining",
+          "icon": "laptop",
+          "title": [
+            "I was the main frontend engineer on a hospital HSE system.",
+            "Saya frontend engineer utama di sistem HSE rumah sakit."
+          ],
+          "body": [
+            "From June 2024 to October 2025 I freelanced on the frontend of an HSE monitoring system for a hospital group. I started it from the first commit and wrote most of the frontend, working with a backend engineer and a small team.",
+            "Dari Juni 2024 sampai Oktober 2025 saya freelance mengerjakan frontend sistem monitoring HSE untuk sebuah grup rumah sakit. Saya memulainya dari commit pertama dan menulis sebagian besar frontend-nya, bersama backend engineer dan tim kecil."
+          ],
+          "long": [
+            [
+              "From June 2024 to October 2025 I freelanced on an integrated health, safety and environment (HSE) monitoring system for a hospital group.",
+              "Dari Juni 2024 sampai Oktober 2025 saya freelance di sistem monitoring kesehatan, keselamatan, dan lingkungan (HSE) terintegrasi untuk sebuah grup rumah sakit."
+            ],
+            [
+              "Each hospital has to report on fire safety, disaster readiness, waste, environmental health, permits and more. I started the Next.js frontend from the first commit and wrote most of it.",
+              "Setiap rumah sakit wajib melapor soal keselamatan kebakaran, kesiapan bencana, limbah, kesehatan lingkungan, perizinan, dan lainnya. Saya memulai frontend Next.js-nya dari commit pertama dan menulis sebagian besarnya."
+            ]
+          ]
+        },
+        {
+          "id": "modules",
+          "icon": "form",
+          "title": [
+            "I built the K3 and environment report modules.",
+            "Saya membangun modul laporan K3 dan lingkungan."
+          ],
+          "body": [
+            "HSE reporting was spread across many report types. I built the modules for K3 (fire, disaster, safety, construction and renovation, permits, risk) and environment (waste, environmental health, permits), plus work programmes, evaluations, the P2K3 report and the SDS report, so every report lives in one app.",
+            "Pelaporan HSE tersebar di banyak jenis laporan. Saya membangun modul K3 (kebakaran, bencana, keselamatan, konstruksi dan renovasi, perizinan, risiko) dan lingkungan (limbah, kesehatan lingkungan, perizinan), ditambah program kerja, evaluasi, laporan P2K3, dan laporan SDS, sehingga semua laporan ada di satu aplikasi."
+          ],
+          "long": [
+            [
+              "Before, each hospital kept its HSE reports in separate files, which made it hard for head office to see where each site stood.",
+              "Dulu setiap rumah sakit menyimpan laporan HSE-nya di file terpisah, sehingga kantor pusat sulit melihat kondisi tiap lokasi."
+            ],
+            [
+              "I built the report modules for K3 and environment: fire, disaster, safety, construction and renovation, permits and risk, then waste and environmental health. On top of those came the yearly work programmes and their evaluations, the P2K3 committee report and the SDS report.",
+              "Saya membangun modul laporan K3 dan lingkungan: kebakaran, bencana, keselamatan, konstruksi dan renovasi, perizinan, dan risiko, lalu limbah dan kesehatan lingkungan. Di atasnya ada program kerja tahunan beserta evaluasinya, laporan P2K3, dan laporan SDS."
+            ],
+            [
+              "Every hospital files its HSE reports in one place, and head office sees them side by side.",
+              "Setiap rumah sakit mengisi laporan HSE-nya di satu tempat, dan kantor pusat bisa melihatnya berdampingan."
+            ]
+          ]
+        },
+        {
+          "id": "form-system",
+          "icon": "growth",
+          "title": [
+            "I made new report types quick to add.",
+            "Saya membuat jenis laporan baru cepat ditambahkan."
+          ],
+          "body": [
+            "With dozens of report types, building each page by hand would not scale. I designed a shared form and table system, so a new report is a set of sections, fields and columns, and I documented how to add one.",
+            "Dengan puluhan jenis laporan, membangun setiap halaman secara manual tidak akan sanggup. Saya merancang sistem form dan tabel bersama, sehingga laporan baru cukup berupa susunan section, field, dan kolom, dan saya mendokumentasikan cara menambahkannya."
+          ],
+          "long": [
+            [
+              "Before, each new report type risked becoming its own page with its own layout, validation and table.",
+              "Dulu setiap jenis laporan baru berisiko jadi halaman sendiri dengan layout, validasi, dan tabelnya sendiri."
+            ],
+            [
+              "I built a shared report form system with React Hook Form and Zod, split into header, content, footer and submit sections, and a table list driven by column and filter definitions. I wrote short guides in the repo on how to add a new form or table.",
+              "Saya membangun sistem form laporan bersama dengan React Hook Form dan Zod, dibagi menjadi section header, content, footer, dan submit, serta daftar tabel yang digerakkan oleh definisi kolom dan filter. Saya menulis panduan singkat di repo tentang cara menambah form atau tabel baru."
+            ],
+            [
+              "A new report type is mostly configuration, and every report looks and validates the same way.",
+              "Jenis laporan baru sebagian besar cukup konfigurasi, dan semua laporan tampil serta divalidasi dengan cara yang sama."
+            ]
+          ],
+          "illustration": "component-library"
+        },
+        {
+          "id": "review",
+          "icon": "shield",
+          "title": [
+            "I built drafts, review and approval.",
+            "Saya membangun draft, review, dan approval."
+          ],
+          "body": [
+            "Reports are long, and inspectors often stop halfway. I added draft saving with validation, then a submit-for-review and approval flow with status badges, so nothing is lost and head office approves reports in the app.",
+            "Laporannya panjang, dan petugas sering berhenti di tengah jalan. Saya menambahkan penyimpanan draft dengan validasi, lalu alur kirim untuk review dan approval dengan badge status, sehingga tidak ada yang hilang dan kantor pusat menyetujui laporan di aplikasi."
+          ],
+          "long": [
+            [
+              "Before, leaving a long form halfway meant losing what was filled, and approvals happened outside the system.",
+              "Dulu meninggalkan form panjang di tengah jalan berarti kehilangan isian, dan approval terjadi di luar sistem."
+            ],
+            [
+              "I added draft saving, including when the user goes back, with validation that only blocks what is required. Then I built the submit-for-review and approval flow, status badges and filters, and file uploads with previews for supporting documents.",
+              "Saya menambahkan penyimpanan draft, termasuk saat pengguna menekan kembali, dengan validasi yang hanya menahan isian wajib. Lalu saya membangun alur kirim untuk review dan approval, badge dan filter status, serta upload file dengan preview untuk dokumen pendukung."
+            ],
+            [
+              "Inspectors pick up where they left off, and every report has a clear status from draft to approved.",
+              "Petugas bisa melanjutkan dari titik terakhir, dan setiap laporan punya status yang jelas dari draft sampai disetujui."
+            ]
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "value": "10",
+          "label": [
+            "report modules",
+            "modul laporan"
+          ]
+        },
+        {
+          "value": "1,100+",
+          "label": [
+            "commits",
+            "commit"
+          ]
+        }
+      ],
+      "features": [
+        {
+          "icon": "form",
+          "label": [
+            "Every HSE report in one app",
+            "Semua laporan HSE di satu aplikasi"
+          ]
+        },
+        {
+          "icon": "shield",
+          "label": [
+            "Drafts, review and approval",
+            "Draft, review, dan approval"
+          ]
+        }
+      ]
     },
     {
       "slug": "stoqu-inamawangi",
       "title": "Stoqu Inamawangi",
-      "sector": "Inventory",
-      "description": [
-        "Inventory and order management with real-time stock movement.",
-        "Manajemen inventori dan pesanan dengan pergerakan stok real-time."
-      ],
-      "role": "Go · React.js · Next.js",
-      "year": "2024",
-      "label": "Independent project",
-      "body": [
-        "Stoqu Inamawangi handles real-time stock movement and customer order processing.",
-        "The backend is written in Go, chosen for concurrent write throughput."
-      ],
-      "contributions": [
-        "Real-time stock movement",
-        "Order processing",
-        "Go backend for concurrent writes"
-      ],
-      "companyId": "independent",
+      "companyId": "freelance",
+      "sector": "Inventory · Orders",
+      "label": "Freelance",
+      "year": "2022–2023",
+      "period": "Jun 2022 — Apr 2023",
+      "role": "Frontend Engineer",
       "palette": {
         "accent": "#B5483A",
         "accent2": "#3E6A9B",
         "accent3": "#C9A24B"
-      }
+      },
+      "description": [
+        "A stock and order back office for a small goods business, with racks, unit conversions, orders and reports in one web app.",
+        "Back office stok dan pesanan untuk sebuah usaha barang kecil, dengan rak, konversi satuan, pesanan, dan laporan di satu aplikasi web."
+      ],
+      "oneLiner": [
+        "From 2022 to 2023 I built the web frontend of Stoqu, a stock and order back office. I first built an earlier version called Inama Wangi on my own, then rebuilt it as stoqu-fe with a small team who wrote the Go backend. I built the stock, order, report and settings pages in React.",
+        "Dari 2022 sampai 2023 saya membangun frontend web Stoqu, back office stok dan pesanan. Awalnya saya membangun versi pertama bernama Inama Wangi sendirian, lalu membangunnya ulang sebagai stoqu-fe bersama tim kecil yang menulis backend Go-nya. Saya membangun halaman stok, pesanan, laporan, dan pengaturan dengan React."
+      ],
+      "built": [
+        {
+          "title": [
+            "What I built",
+            "Yang saya bangun"
+          ],
+          "items": [
+            [
+              "Built the stock pages: stock list with filters, stock lookup per rack, and the stock transaction, movement and unit conversion flows.",
+              "Membangun halaman stok: daftar stok dengan filter, lookup stok per rak, serta alur transaksi, perpindahan, dan konversi satuan stok."
+            ],
+            [
+              "Built order creation and editing, with product lines, lookups, totals in rupiah and a transaction code shown after each order.",
+              "Membangun pembuatan dan pengeditan pesanan, dengan baris produk, lookup, total dalam rupiah, dan kode transaksi yang muncul setelah tiap pesanan."
+            ],
+            [
+              "Built printable product code labels as PDFs with QR codes, per unit or as a bundle.",
+              "Membangun label kode produk yang bisa dicetak sebagai PDF dengan QR code, per satuan atau sekaligus dalam bundel."
+            ],
+            [
+              "Built the dashboard, order and product reports with Excel export, and push notifications through Firebase.",
+              "Membangun dashboard, laporan pesanan dan produk dengan ekspor Excel, serta notifikasi lewat Firebase."
+            ],
+            [
+              "Built the master data and settings pages: brands, variants, packets, users, currency and unit conversions, and low-stock reminders.",
+              "Membangun halaman master data dan pengaturan: brand, varian, kemasan, user, konversi kurs dan satuan, serta pengingat stok menipis."
+            ]
+          ]
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "admin",
+            "label": "Admin web app",
+            "tone": "accent",
+            "screen": "browser",
+            "caption": [
+              "Staff manage products, stock and orders",
+              "Staf mengelola produk, stok, dan pesanan"
+            ],
+            "stack": [
+              "React",
+              "MUI",
+              "React Query"
+            ]
+          },
+          {
+            "id": "stock",
+            "label": "Stock & racks",
+            "tone": "accent3",
+            "screen": "icon",
+            "caption": [
+              "Transactions, movements and unit conversions",
+              "Transaksi, perpindahan, dan konversi satuan"
+            ]
+          },
+          {
+            "id": "orders",
+            "label": "Orders",
+            "tone": "accent2",
+            "screen": "pos",
+            "caption": [
+              "Product lines, totals and a transaction code",
+              "Baris produk, total, dan kode transaksi"
+            ]
+          },
+          {
+            "id": "labels",
+            "label": "Labels & reports",
+            "tone": "ink",
+            "screen": "pdf",
+            "caption": [
+              "QR code labels as PDF, reports as Excel",
+              "Label QR code sebagai PDF, laporan sebagai Excel"
+            ],
+            "stack": [
+              "React PDF"
+            ]
+          },
+          {
+            "id": "api",
+            "label": "Go API",
+            "tone": "ink",
+            "screen": "icon",
+            "caption": [
+              "Backend built by the team",
+              "Backend yang dibangun tim"
+            ],
+            "stack": [
+              "Go",
+              "Firebase"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "admin",
+            "stock"
+          ],
+          [
+            "admin",
+            "orders"
+          ],
+          [
+            "stock",
+            "labels"
+          ],
+          [
+            "orders",
+            "labels"
+          ],
+          [
+            "stock",
+            "api"
+          ],
+          [
+            "orders",
+            "api"
+          ]
+        ]
+      },
+      "stack": [
+        "React",
+        "JavaScript",
+        "MUI",
+        "React Query",
+        "Axios",
+        "React PDF",
+        "qrcode.react",
+        "ApexCharts",
+        "Firebase",
+        "Go"
+      ],
+      "body": [
+        "A stock and order back office for a small goods business, with racks, unit conversions, orders and reports in one web app.",
+        "Built the stock, order, label and report pages in React, first alone as Inama Wangi and then with a team on a Go backend."
+      ],
+      "contributions": [
+        "Built the stock pages: stock list with filters, stock lookup per rack, and the stock transaction, movement and unit conversion flows.",
+        "Built order creation and editing, with product lines, lookups, totals in rupiah and a transaction code shown after each order.",
+        "Built printable product code labels as PDFs with QR codes, per unit or as a bundle.",
+        "Built the dashboard, order and product reports with Excel export, and push notifications through Firebase.",
+        "Built the master data and settings pages: brands, variants, packets, users, currency and unit conversions, and low-stock reminders."
+      ],
+      "stories": [
+        {
+          "id": "joining",
+          "icon": "laptop",
+          "title": [
+            "I built the frontend of a stock back office.",
+            "Saya membangun frontend back office stok."
+          ],
+          "body": [
+            "In June 2022 I built a first version, Inama Wangi, on my own. From December 2022 to April 2023 I rebuilt it as stoqu-fe with a small team, where I wrote most of the frontend and others built the Go backend and deployment.",
+            "Pada Juni 2022 saya membangun versi pertama, Inama Wangi, sendirian. Dari Desember 2022 sampai April 2023 saya membangunnya ulang sebagai stoqu-fe bersama tim kecil, di mana saya menulis sebagian besar frontend dan anggota lain membangun backend Go serta deployment-nya."
+          ],
+          "long": [
+            [
+              "Stoqu is a back office for a business that keeps goods on racks, sells them in different units and needs to track every order. I started with Inama Wangi, a React admin I built alone in June 2022.",
+              "Stoqu adalah back office untuk usaha yang menyimpan barang di rak, menjualnya dalam satuan berbeda, dan perlu mencatat setiap pesanan. Saya memulainya dengan Inama Wangi, admin React yang saya bangun sendirian pada Juni 2022."
+            ],
+            [
+              "In December 2022 I started stoqu-fe from the first commit and moved the app onto a new Go backend written by teammates. I wrote most of the frontend commits, while teammates handled the backend and the CI/CD pipeline.",
+              "Pada Desember 2022 saya memulai stoqu-fe dari commit pertama dan memindahkan aplikasinya ke backend Go baru yang ditulis rekan tim. Saya menulis sebagian besar commit frontend, sementara rekan tim menangani backend dan pipeline CI/CD."
+            ]
+          ]
+        },
+        {
+          "id": "stock",
+          "icon": "growth",
+          "title": [
+            "I built the stock flows.",
+            "Saya membangun alur stok."
+          ],
+          "body": [
+            "Stock sits on racks and moves between units. I built the stock list, lookup per rack, and the transaction, movement and conversion modals, so staff record every change in the app.",
+            "Stok ada di rak dan berpindah antar satuan. Saya membangun daftar stok, lookup per rak, serta modal transaksi, perpindahan, dan konversi, sehingga staf mencatat setiap perubahan di aplikasi."
+          ],
+          "long": [
+            [
+              "Stock changes in several ways: goods come in or go out, move between racks, or get converted from one unit to another. Each needs its own record.",
+              "Stok berubah dengan beberapa cara: barang masuk atau keluar, pindah antar rak, atau dikonversi dari satu satuan ke satuan lain. Masing-masing perlu dicatat sendiri."
+            ],
+            [
+              "I built the stock page with filters and sorting, a stock lookup modal that shows stock per rack and can be edited, and separate modals for stock transactions, movements and unit conversions, with a rack picker that loads as you scroll.",
+              "Saya membangun halaman stok dengan filter dan sorting, modal lookup stok yang menampilkan stok per rak dan bisa diedit, serta modal terpisah untuk transaksi, perpindahan, dan konversi satuan stok, dengan pemilih rak yang memuat data saat di-scroll."
+            ],
+            [
+              "Staff record each kind of stock change in one place, and the stock history comes from those records.",
+              "Staf mencatat setiap jenis perubahan stok di satu tempat, dan riwayat stok berasal dari catatan tersebut."
+            ]
+          ]
+        },
+        {
+          "id": "orders",
+          "icon": "pos",
+          "title": [
+            "I built order creation and editing.",
+            "Saya membangun pembuatan dan pengeditan pesanan."
+          ],
+          "body": [
+            "An order holds several products, each tied to stock. I built the order form with product lines, lookups and totals in rupiah, plus editing, cancelling and a transaction code after saving.",
+            "Satu pesanan berisi beberapa produk yang masing-masing terkait ke stok. Saya membangun form pesanan dengan baris produk, lookup, dan total dalam rupiah, serta pengeditan, pembatalan, dan kode transaksi setelah disimpan."
+          ],
+          "long": [
+            [
+              "Orders were the core of daily work, and each product in an order had to point to the right stock.",
+              "Pesanan adalah inti pekerjaan harian, dan setiap produk dalam pesanan harus mengarah ke stok yang tepat."
+            ],
+            [
+              "I built the order form as small components for order data and product lines, with modals to pick and add stock lookups, price and final total calculations in rupiah, and editing that loads the saved order as its starting state. Cancelled orders lock their fields.",
+              "Saya membangun form pesanan sebagai komponen kecil untuk data pesanan dan baris produk, dengan modal untuk memilih dan menambah lookup stok, perhitungan harga dan total akhir dalam rupiah, serta pengeditan yang memuat pesanan tersimpan sebagai state awal. Pesanan yang dibatalkan mengunci field-nya."
+            ],
+            [
+              "Staff create and update orders in one form, and each saved order shows a transaction code they can download.",
+              "Staf membuat dan memperbarui pesanan di satu form, dan setiap pesanan tersimpan menampilkan kode transaksi yang bisa diunduh."
+            ]
+          ],
+          "illustration": "live-orders"
+        },
+        {
+          "id": "labels",
+          "icon": "qris",
+          "title": [
+            "I built QR code labels and reports.",
+            "Saya membangun label QR code dan laporan."
+          ],
+          "body": [
+            "Goods on racks needed labels. I built product code labels as downloadable PDFs with QR codes, per unit or as a bundle, plus order and product reports with Excel export.",
+            "Barang di rak butuh label. Saya membangun label kode produk sebagai PDF yang bisa diunduh dengan QR code, per satuan atau dalam bundel, serta laporan pesanan dan produk dengan ekspor Excel."
+          ],
+          "long": [
+            [
+              "Products had codes, but nothing printed them for the racks, and reports had to leave the app as spreadsheets.",
+              "Produk punya kode, tapi belum ada yang mencetaknya untuk rak, dan laporan harus bisa keluar dari aplikasi sebagai spreadsheet."
+            ],
+            [
+              "I built a PDF generator with React PDF that renders product codes as QR labels, downloadable per unit or as a bundle, and linked it from the order success modal. I also built the order and product report pages with Excel download and the dashboard charts.",
+              "Saya membangun generator PDF dengan React PDF yang merender kode produk menjadi label QR, bisa diunduh per satuan atau dalam bundel, dan menghubungkannya dari modal sukses pesanan. Saya juga membangun halaman laporan pesanan dan produk dengan unduhan Excel serta grafik dashboard."
+            ],
+            [
+              "Staff print rack labels straight from the app and take reports out as Excel files.",
+              "Staf mencetak label rak langsung dari aplikasi dan mengambil laporan sebagai file Excel."
+            ]
+          ],
+          "illustration": "pdf-export"
+        }
+      ],
+      "stats": [
+        {
+          "value": "220+",
+          "label": [
+            "frontend commits",
+            "commit frontend"
+          ]
+        },
+        {
+          "value": "12",
+          "label": [
+            "admin pages",
+            "halaman admin"
+          ]
+        }
+      ],
+      "features": [
+        {
+          "icon": "growth",
+          "label": [
+            "Stock per rack and unit",
+            "Stok per rak dan satuan"
+          ]
+        },
+        {
+          "icon": "qris",
+          "label": [
+            "QR code product labels",
+            "Label produk dengan QR code"
+          ]
+        }
+      ]
     },
     {
       "slug": "attendance-admin",
       "title": "Attendance Management (Admin)",
-      "sector": "HR · Attendance",
-      "description": [
-        "Attendance management system in Japan for administrators to monitor workers.",
-        "Sistem manajemen absensi di Jepang untuk administrator memantau pekerja."
-      ],
-      "role": "React.js · Next.js · React Context · React Query · Zustand · Reactstrap",
-      "year": "2021–2024",
-      "label": "Freelance",
-      "body": [
-        "An admin dashboard for a Japanese organisation to monitor worker attendance."
-      ],
-      "links": [
-        { "label": "Live site", "url": "https://attendance-sys.ja-hakui.com" }
-      ],
-      "contributions": [
-        "Attendance monitoring dashboard",
-        "Worker records",
-        "Data fetching with React Query"
-      ],
       "companyId": "freelance",
+      "sector": "HR · Attendance",
+      "label": "Freelance",
+      "year": "2022–2024",
+      "period": "Oct 2022 — Mar 2024",
+      "role": "Frontend Engineer",
+      "palette": {
+        "accent": "#3E6A9B",
+        "accent2": "#C9A24B",
+        "accent3": "#B5483A"
+      },
+      "description": [
+        "An admin dashboard for a Japanese organisation to manage employees, attendance records, leave applications and overtime.",
+        "Dashboard admin untuk sebuah organisasi di Jepang untuk mengelola karyawan, catatan absensi, pengajuan cuti, dan lembur."
+      ],
+      "oneLiner": [
+        "From 2022 to 2024 I freelanced as the main frontend engineer on an attendance system for a Japanese organisation. Employees stamp in and out, and administrators review records, approve applications and prepare payroll data in one web app, so I built the admin side: employee and group management, attendance history, application approval, overtime and missing-application alerts, work patterns and CSV exports in React.",
+        "Dari 2022 sampai 2024 saya freelance sebagai frontend engineer utama di sistem absensi milik sebuah organisasi di Jepang. Karyawan melakukan stamping masuk dan pulang, lalu administrator meninjau catatan, menyetujui pengajuan, dan menyiapkan data payroll di satu aplikasi web, jadi saya membangun sisi admin-nya: pengelolaan karyawan dan grup, riwayat absensi, approval pengajuan, alert lembur dan pengajuan yang belum dibuat, pola kerja, serta ekspor CSV dengan React."
+      ],
+      "built": [
+        {
+          "title": [
+            "What I built"
+          ],
+          "items": [
+            [
+              "Built employee and group management, including bulk import by CSV, approval groups and each employee's stamping and holiday patterns.",
+              "Membangun pengelolaan karyawan dan grup, termasuk impor massal lewat CSV, grup approval, serta pola stamping dan pola libur tiap karyawan."
+            ],
+            [
+              "Built the attendance history and timeline views, with search, filters, pagination and manual corrections by administrators.",
+              "Membangun tampilan riwayat dan timeline absensi, dengan pencarian, filter, paginasi, dan koreksi manual oleh administrator."
+            ],
+            [
+              "Built the application flow for leave, holiday substitutes and attendance changes, with approve and deny actions and notifications.",
+              "Membangun alur pengajuan untuk cuti, pengganti hari libur, dan perubahan absensi, dengan aksi setujui dan tolak serta notifikasi."
+            ],
+            [
+              "Built the overtime and missing-application alerts and the dashboard cards that surface them, so administrators see what needs attention first.",
+              "Membangun alert lembur dan pengajuan yang belum dibuat beserta kartu dashboard-nya, sehingga administrator langsung melihat apa yang perlu ditangani."
+            ],
+            [
+              "Built the work pattern and day-off settings, QR login code generation, the monthly report download and the payroll summary CSV export.",
+              "Membangun pengaturan pola kerja dan hari libur, pembuatan kode QR untuk login, unduhan laporan bulanan, dan ekspor CSV ringkasan payroll."
+            ]
+          ]
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "stamping",
+            "label": "Employee stamping",
+            "tone": "accent3",
+            "screen": "qr",
+            "caption": [
+              "Employees stamp in and out with a QR code",
+              "Karyawan stamping masuk dan pulang dengan kode QR"
+            ]
+          },
+          {
+            "id": "records",
+            "label": "Attendance records",
+            "tone": "accent",
+            "screen": "browser",
+            "caption": [
+              "History, timeline and corrections",
+              "Riwayat, timeline, dan koreksi"
+            ],
+            "stack": [
+              "React",
+              "React Query"
+            ]
+          },
+          {
+            "id": "approvals",
+            "label": "Applications & alerts",
+            "tone": "accent2",
+            "screen": "browser",
+            "caption": [
+              "Approve leave, review overtime and missing applications",
+              "Setujui cuti, tinjau lembur dan pengajuan yang belum dibuat"
+            ],
+            "stack": [
+              "React Hook Form",
+              "Zustand"
+            ]
+          },
+          {
+            "id": "payroll",
+            "label": "Reports & payroll",
+            "tone": "ink",
+            "screen": "pdf",
+            "caption": [
+              "Monthly report and payroll CSV",
+              "Laporan bulanan dan CSV payroll"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "stamping",
+            "records"
+          ],
+          [
+            "records",
+            "approvals"
+          ],
+          [
+            "approvals",
+            "payroll"
+          ]
+        ]
+      },
       "stack": [
-        "React.js",
-        "Next.js",
-        "React Context",
+        "React",
         "React Query",
         "Zustand",
-        "Reactstrap"
+        "React Context",
+        "Reactstrap",
+        "React Hook Form",
+        "Yup",
+        "i18next",
+        "Axios"
+      ],
+      "body": [
+        "An admin dashboard for a Japanese organisation to manage employees, attendance records, leave applications and overtime.",
+        "Built employee management, attendance history, application approval, overtime alerts, work patterns and payroll CSV exports."
+      ],
+      "contributions": [
+        "Built employee and group management, including bulk import by CSV, approval groups and each employee's stamping and holiday patterns.",
+        "Built the attendance history and timeline views, with search, filters, pagination and manual corrections by administrators.",
+        "Built the application flow for leave, holiday substitutes and attendance changes, with approve and deny actions and notifications.",
+        "Built the overtime and missing-application alerts and the dashboard cards that surface them, so administrators see what needs attention first.",
+        "Built the work pattern and day-off settings, QR login code generation, the monthly report download and the payroll summary CSV export."
+      ],
+      "stories": [
+        {
+          "id": "joining",
+          "icon": "laptop",
+          "title": [
+            "I was the main frontend engineer on an attendance admin dashboard.",
+            "Saya frontend engineer utama di dashboard admin absensi."
+          ],
+          "body": [
+            "From October 2022 to March 2024 I freelanced on the frontend of an attendance system for a Japanese organisation. I started the repo from the first commit and wrote most of it, alongside one other frontend engineer.",
+            "Dari Oktober 2022 sampai Maret 2024 saya freelance mengerjakan frontend sistem absensi untuk sebuah organisasi di Jepang. Saya memulai repo-nya dari commit pertama dan menulis sebagian besarnya, bersama satu frontend engineer lain."
+          ],
+          "long": [
+            [
+              "From October 2022 to March 2024 I freelanced on an attendance management system for a Japanese organisation. Employees stamp their working hours, and administrators manage everything behind it.",
+              "Dari Oktober 2022 sampai Maret 2024 saya freelance di sistem manajemen absensi untuk sebuah organisasi di Jepang. Karyawan mencatat jam kerjanya, dan administrator mengelola semua yang ada di baliknya."
+            ],
+            [
+              "I started the React frontend from the first commit on top of an admin template, sliced the pages, wired them to the API with React Query, and kept shipping fixes and change requests until early 2024. Another frontend engineer worked mainly on validation, wording and layout fixes.",
+              "Saya memulai frontend React-nya dari commit pertama di atas template admin, membuat semua halamannya, menghubungkannya ke API dengan React Query, dan terus mengirim perbaikan serta change request sampai awal 2024. Satu frontend engineer lain lebih banyak mengerjakan validasi, wording, dan perbaikan layout."
+            ]
+          ]
+        },
+        {
+          "id": "employees",
+          "icon": "badge",
+          "title": [
+            "I built employee, group and pattern management.",
+            "Saya membangun pengelolaan karyawan, grup, dan pola kerja."
+          ],
+          "body": [
+            "Each employee has a stamping pattern, a holiday pattern, leave balances and an approval group. I built the screens to manage all of it, plus CSV import for employees and groups.",
+            "Setiap karyawan punya pola stamping, pola libur, sisa cuti, dan grup approval. Saya membangun layar untuk mengelola semuanya, ditambah impor CSV untuk karyawan dan grup."
+          ],
+          "long": [
+            [
+              "Attendance rules differ per employee: working hours, breaks, days off and who approves their requests.",
+              "Aturan absensi berbeda untuk tiap karyawan: jam kerja, istirahat, hari libur, dan siapa yang menyetujui pengajuannya."
+            ],
+            [
+              "I built the employee and group screens, the stamping pattern and day-off settings, and the employee form that pulls those patterns in. I added CSV import for employees, paid vacation and groups, with documentation on the expected format.",
+              "Saya membangun layar karyawan dan grup, pengaturan pola stamping dan hari libur, serta form karyawan yang mengambil pola-pola tersebut. Saya menambahkan impor CSV untuk karyawan, cuti berbayar, dan grup, lengkap dengan dokumentasi format yang diharapkan."
+            ],
+            [
+              "Administrators set up a whole team from a file instead of one employee at a time, and each person's rules live in one place.",
+              "Administrator bisa menyiapkan satu tim sekaligus dari file, bukan satu per satu, dan aturan tiap orang tersimpan di satu tempat."
+            ]
+          ]
+        },
+        {
+          "id": "applications",
+          "icon": "form",
+          "title": [
+            "I built applications, approvals and alerts.",
+            "Saya membangun pengajuan, approval, dan alert."
+          ],
+          "body": [
+            "Leave, holiday substitutes and attendance changes go through approval. I built the application list, detail and timeline, approve and deny actions, and alerts for overtime and missing applications.",
+            "Cuti, pengganti hari libur, dan perubahan absensi harus melalui approval. Saya membangun daftar, detail, dan timeline pengajuan, aksi setujui dan tolak, serta alert untuk lembur dan pengajuan yang belum dibuat."
+          ],
+          "long": [
+            [
+              "Administrators had to find which applications were waiting and which employees worked overtime or skipped an application.",
+              "Administrator perlu tahu pengajuan mana yang menunggu, serta karyawan mana yang lembur atau belum membuat pengajuan."
+            ],
+            [
+              "I built the application screens with a timeline of each request, approve and deny actions, and notifications that refresh after changes. Then I built the overtime and missing-application alert lists with confirm actions, and dashboard cards for unapproved applications and alerts.",
+              "Saya membangun layar pengajuan dengan timeline tiap permintaan, aksi setujui dan tolak, serta notifikasi yang diperbarui setelah ada perubahan. Lalu saya membangun daftar alert lembur dan pengajuan yang belum dibuat dengan aksi konfirmasi, serta kartu dashboard untuk pengajuan yang belum disetujui dan alert."
+            ],
+            [
+              "Pending work shows up on the dashboard, and every request has a clear history from submission to decision.",
+              "Pekerjaan yang tertunda langsung muncul di dashboard, dan setiap pengajuan punya riwayat yang jelas dari dikirim sampai diputuskan."
+            ]
+          ]
+        },
+        {
+          "id": "reports",
+          "icon": "growth",
+          "title": [
+            "I built the monthly report and payroll exports.",
+            "Saya membangun laporan bulanan dan ekspor payroll."
+          ],
+          "body": [
+            "At month end, attendance has to reach payroll. I built the attendance and leave CSV downloads, the payroll summary CSV and the monthly report download, filtered by month.",
+            "Di akhir bulan, data absensi harus sampai ke payroll. Saya membangun unduhan CSV absensi dan cuti, CSV ringkasan payroll, dan unduhan laporan bulanan, dengan filter per bulan."
+          ],
+          "long": [
+            [
+              "Payroll needs the month's attendance in a fixed file format, and records can only be finalised once the month is complete.",
+              "Payroll membutuhkan data absensi sebulan dalam format file tertentu, dan catatan baru bisa difinalisasi setelah bulannya selesai."
+            ],
+            [
+              "I built the CSV downloads for attendance and leave, the payroll summary export, a check for whether a month can be finalised, and later the monthly report download as part of a change request.",
+              "Saya membangun unduhan CSV untuk absensi dan cuti, ekspor ringkasan payroll, pengecekan apakah suatu bulan sudah bisa difinalisasi, dan kemudian unduhan laporan bulanan sebagai bagian dari change request."
+            ],
+            [
+              "Administrators export the month from the dashboard instead of rebuilding it by hand.",
+              "Administrator mengekspor data sebulan langsung dari dashboard, bukan menyusunnya ulang secara manual."
+            ]
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "value": "10",
+          "label": [
+            "admin modules",
+            "modul admin"
+          ]
+        },
+        {
+          "value": "620+",
+          "label": [
+            "commits",
+            "commit"
+          ]
+        }
+      ],
+      "features": [
+        {
+          "icon": "badge",
+          "label": [
+            "Employees, groups and work patterns",
+            "Karyawan, grup, dan pola kerja"
+          ]
+        },
+        {
+          "icon": "form",
+          "label": [
+            "Approvals, alerts and payroll exports",
+            "Approval, alert, dan ekspor payroll"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Live site",
+          "url": "https://attendance-sys.ja-hakui.com"
+        }
       ],
       "gallery": [
         {
@@ -1516,43 +2572,290 @@
             "Attendance Management (Admin) di mobile."
           ]
         }
-      ],
-      "palette": {
-        "accent": "#3E6A9B",
-        "accent2": "#C9A24B",
-        "accent3": "#B5483A"
-      }
+      ]
     },
     {
       "slug": "attendance-stamping",
       "title": "Attendance Stamping (Worker)",
-      "sector": "HR · Attendance",
-      "description": [
-        "Attendance system in Japan where workers clock in by scanning a QR code.",
-        "Sistem absensi di Jepang tempat pekerja absen dengan memindai kode QR."
-      ],
-      "role": "React.js · Next.js · React Context · React Query · Zustand · Reactstrap",
-      "year": "2021–2024",
-      "label": "Freelance",
-      "body": [
-        "The worker-side companion to the admin dashboard: workers stamp their attendance with a QR code."
-      ],
-      "links": [
-        { "label": "Live site", "url": "https://stamping-sys.ja-hakui.com" }
-      ],
-      "contributions": [
-        "QR code attendance stamping",
-        "Worker-facing flow",
-        "Shared data with the admin system"
-      ],
       "companyId": "freelance",
+      "sector": "HR · Attendance",
+      "label": "Freelance",
+      "year": "2022–2023",
+      "period": "Oct 2022 — Nov 2023",
+      "role": "Frontend Engineer",
+      "palette": {
+        "accent": "#2E7672",
+        "accent2": "#E2874F",
+        "accent3": "#4A5D8F"
+      },
+      "description": [
+        "Attendance app for a Japanese organisation where workers clock in and out by scanning a QR code at a shared device.",
+        "Aplikasi absensi untuk sebuah organisasi di Jepang tempat pekerja absen masuk dan pulang dengan memindai kode QR di perangkat bersama."
+      ],
+      "oneLiner": [
+        "From 2022 to 2023 I freelanced as the main frontend engineer on the worker side of an attendance system for a Japanese organisation. Workers hold their QR code up to a shared stamping device to clock in and out, and use the same app to request leave and overtime and check their history. I built the stamping flow, the stamping pattern logic and the application forms in React.",
+        "Dari 2022 sampai 2023 saya freelance sebagai frontend engineer utama di sisi pekerja sebuah sistem absensi untuk organisasi di Jepang. Pekerja mengarahkan kode QR-nya ke perangkat stamping bersama untuk absen masuk dan pulang, dan memakai aplikasi yang sama untuk mengajukan cuti dan lembur serta melihat riwayatnya. Saya membangun alur stamping, logika pola stamping, dan form pengajuannya dengan React."
+      ],
+      "built": [
+        {
+          "title": [
+            "What I built"
+          ],
+          "items": [
+            [
+              "Built the QR stamping screen: the device camera reads a worker's QR code, picks their stamping pattern and records clock-in or clock-out, with a sound and a result toast on success.",
+              "Membangun layar stamping QR: kamera perangkat membaca kode QR pekerja, memilih pola stamping-nya, lalu mencatat absen masuk atau pulang, dengan bunyi dan toast hasil saat berhasil."
+            ],
+            [
+              "Built a password-protected page that registers a shared device as a stamping station by issuing it a stamp token.",
+              "Membangun halaman berpassword yang mendaftarkan perangkat bersama sebagai stasiun stamping dengan memberinya stamp token."
+            ],
+            [
+              "Built the stamping pattern logic, including auto stamp-in when a worker has one pattern and using approved overtime applications as the pattern for that day.",
+              "Membangun logika pola stamping, termasuk stamp-in otomatis saat pekerja hanya punya satu pola dan memakai pengajuan lembur yang sudah disetujui sebagai pola hari itu."
+            ],
+            [
+              "Built the application forms workers use to request leave, special leave, overtime and holiday work, with checks against remaining leave days and 15-minute time options.",
+              "Membangun form pengajuan yang dipakai pekerja untuk meminta cuti, cuti khusus, lembur, dan kerja di hari libur, dengan pengecekan sisa hari cuti dan pilihan waktu per 15 menit."
+            ],
+            [
+              "Built the attendance history and group application pages, so workers see their own records and supervisors review their group's requests.",
+              "Membangun halaman riwayat absensi dan pengajuan grup, sehingga pekerja melihat catatannya sendiri dan atasan meninjau pengajuan grupnya."
+            ],
+            [
+              "Handled QR login, auto logout on expired tokens, double-click protection and the Japanese and English wording across the app.",
+              "Menangani login lewat QR, logout otomatis saat token kedaluwarsa, pencegahan klik ganda, serta teks bahasa Jepang dan Inggris di seluruh aplikasi."
+            ]
+          ]
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "device",
+            "label": "Stamping device",
+            "tone": "accent3",
+            "screen": "icon",
+            "caption": [
+              "A shared device registered with a stamp token",
+              "Perangkat bersama yang didaftarkan dengan stamp token"
+            ]
+          },
+          {
+            "id": "scan",
+            "label": "QR scan",
+            "tone": "accent",
+            "screen": "qr",
+            "caption": [
+              "The camera reads the worker's QR code",
+              "Kamera membaca kode QR pekerja"
+            ],
+            "stack": [
+              "jsQR",
+              "React"
+            ]
+          },
+          {
+            "id": "pattern",
+            "label": "Stamping pattern",
+            "tone": "accent2",
+            "screen": "phone",
+            "caption": [
+              "Pick a pattern or use approved overtime, then stamp",
+              "Pilih pola atau pakai lembur yang disetujui, lalu stamp"
+            ],
+            "stack": [
+              "React Query",
+              "Zustand"
+            ]
+          },
+          {
+            "id": "applications",
+            "label": "Applications & history",
+            "tone": "ink",
+            "screen": "browser",
+            "caption": [
+              "Leave and overtime requests, attendance history",
+              "Pengajuan cuti dan lembur, riwayat absensi"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "device",
+            "scan"
+          ],
+          [
+            "scan",
+            "pattern"
+          ],
+          [
+            "pattern",
+            "applications"
+          ]
+        ]
+      },
       "stack": [
-        "React.js",
-        "Next.js",
-        "React Context",
+        "React",
         "React Query",
         "Zustand",
-        "Reactstrap"
+        "Redux Toolkit",
+        "Reactstrap",
+        "i18next",
+        "jsQR",
+        "Flatpickr"
+      ],
+      "body": [
+        "The worker side of an attendance system: workers stamp in and out with a QR code at a shared device.",
+        "Built the QR stamping flow, stamping pattern logic, leave and overtime applications, and attendance history."
+      ],
+      "contributions": [
+        "Built the QR stamping screen: the device camera reads a worker's QR code, picks their stamping pattern and records clock-in or clock-out, with a sound and a result toast on success.",
+        "Built a password-protected page that registers a shared device as a stamping station by issuing it a stamp token.",
+        "Built the stamping pattern logic, including auto stamp-in when a worker has one pattern and using approved overtime applications as the pattern for that day.",
+        "Built the application forms workers use to request leave, special leave, overtime and holiday work, with checks against remaining leave days and 15-minute time options.",
+        "Built the attendance history and group application pages, so workers see their own records and supervisors review their group's requests.",
+        "Handled QR login, auto logout on expired tokens, double-click protection and the Japanese and English wording across the app."
+      ],
+      "stories": [
+        {
+          "id": "joining",
+          "icon": "laptop",
+          "title": [
+            "I was the main frontend engineer on a worker attendance app.",
+            "Saya frontend engineer utama di aplikasi absensi pekerja."
+          ],
+          "body": [
+            "From October 2022 to November 2023 I freelanced on the worker-facing app of an attendance system for a Japanese organisation. I started it from the first commit and wrote most of it, working with another frontend engineer and the backend team.",
+            "Dari Oktober 2022 sampai November 2023 saya freelance mengerjakan aplikasi sisi pekerja dari sebuah sistem absensi untuk organisasi di Jepang. Saya memulainya dari commit pertama dan menulis sebagian besarnya, bersama satu frontend engineer lain dan tim backend."
+          ],
+          "long": [
+            [
+              "From October 2022 to November 2023 I freelanced on an attendance system for a Japanese organisation. It has two frontends: an admin dashboard and this app, which is what workers touch every day.",
+              "Dari Oktober 2022 sampai November 2023 saya freelance di sistem absensi untuk sebuah organisasi di Jepang. Sistemnya punya dua frontend: dashboard admin dan aplikasi ini, yang dipakai pekerja setiap hari."
+            ],
+            [
+              "I set up the React app from the first commit and wrote most of the commits, alongside another frontend engineer who worked on parts of the history and application screens.",
+              "Saya menyiapkan aplikasi React-nya dari commit pertama dan menulis sebagian besar commit-nya, bersama satu frontend engineer lain yang mengerjakan sebagian layar riwayat dan pengajuan."
+            ]
+          ]
+        },
+        {
+          "id": "stamping",
+          "icon": "qris",
+          "title": [
+            "I built QR stamping on a shared device.",
+            "Saya membangun stamping QR di perangkat bersama."
+          ],
+          "body": [
+            "Workers needed a fast way to clock in without typing anything. I built a stamping screen where the device camera reads the worker's QR code and records the stamp, with a sound and a result message, plus a password page that registers a device as a stamping station.",
+            "Pekerja butuh cara cepat untuk absen tanpa mengetik apa pun. Saya membangun layar stamping tempat kamera perangkat membaca kode QR pekerja dan mencatat stamp-nya, dengan bunyi dan pesan hasil, ditambah halaman berpassword untuk mendaftarkan perangkat sebagai stasiun stamping."
+          ],
+          "long": [
+            [
+              "Clocking in has to take seconds, often with a queue of workers at one device, and only trusted devices should be able to record stamps.",
+              "Absen harus selesai dalam hitungan detik, sering dengan antrean pekerja di satu perangkat, dan hanya perangkat terpercaya yang boleh mencatat stamp."
+            ],
+            [
+              "I built the stamping screen around the device camera: it reads the worker's QR code, shows their stamping options and records clock-in or clock-out. A success sound and a result toast confirm each stamp, and buttons lock after one press so a stamp is not sent twice. A separate password page issues the device a stamp token, so only registered devices can stamp.",
+              "Saya membangun layar stamping di sekitar kamera perangkat: kamera membaca kode QR pekerja, menampilkan opsi stamping-nya, lalu mencatat absen masuk atau pulang. Bunyi sukses dan toast hasil mengonfirmasi setiap stamp, dan tombol terkunci setelah sekali tekan supaya stamp tidak terkirim dua kali. Halaman password terpisah memberi perangkat stamp token, sehingga hanya perangkat terdaftar yang bisa stamp."
+            ],
+            [
+              "Workers stamp by showing a QR code, get clear feedback straight away, and stamps come only from registered devices.",
+              "Pekerja cukup menunjukkan kode QR untuk stamp, langsung mendapat umpan balik yang jelas, dan stamp hanya datang dari perangkat terdaftar."
+            ]
+          ]
+        },
+        {
+          "id": "patterns",
+          "icon": "badge",
+          "title": [
+            "I built the stamping pattern logic.",
+            "Saya membangun logika pola stamping."
+          ],
+          "body": [
+            "Workers have different shift patterns, and overtime changes the day. I wired the app to each worker's stamping patterns, stamped in automatically when there is only one, and used approved overtime applications as the pattern to stamp against.",
+            "Pekerja punya pola shift yang berbeda, dan lembur mengubah jadwal hari itu. Saya menghubungkan aplikasi ke pola stamping tiap pekerja, melakukan stamp-in otomatis saat polanya hanya satu, dan memakai pengajuan lembur yang disetujui sebagai pola untuk stamp."
+          ],
+          "long": [
+            [
+              "A stamp only means something if it is tied to the right shift, and picking from a list at the device slows everyone down.",
+              "Stamp hanya bermakna kalau terhubung ke shift yang tepat, dan memilih dari daftar di perangkat memperlambat semua orang."
+            ],
+            [
+              "I loaded each worker's stamping patterns from the API and stamped in automatically when a worker has a single pattern. Later I mapped approved overtime applications into the same flow, so stamping in and out on an overtime day follows the approved request, and fixed cancelling a stamp.",
+              "Saya memuat pola stamping tiap pekerja dari API dan melakukan stamp-in otomatis saat pekerja hanya punya satu pola. Kemudian saya memetakan pengajuan lembur yang disetujui ke alur yang sama, sehingga stamp masuk dan pulang di hari lembur mengikuti pengajuan yang disetujui, dan memperbaiki pembatalan stamp."
+            ],
+            [
+              "Most workers stamp with no extra taps, and stamps on overtime days line up with what was approved.",
+              "Sebagian besar pekerja bisa stamp tanpa ketukan tambahan, dan stamp di hari lembur sesuai dengan yang sudah disetujui."
+            ]
+          ]
+        },
+        {
+          "id": "applications",
+          "icon": "form",
+          "title": [
+            "I built leave and overtime applications.",
+            "Saya membangun pengajuan cuti dan lembur."
+          ],
+          "body": [
+            "Workers also request time off and overtime. I built the application forms with leave balance checks and time pickers, plus attendance history and group application pages where supervisors review their team's requests.",
+            "Pekerja juga mengajukan izin dan lembur. Saya membangun form pengajuan dengan pengecekan sisa cuti dan pemilih waktu, serta halaman riwayat absensi dan pengajuan grup tempat atasan meninjau pengajuan timnya."
+          ],
+          "long": [
+            [
+              "Leave, special leave, overtime and holiday work each have their own rules, and a wrong request means rework for the worker and the supervisor.",
+              "Cuti, cuti khusus, lembur, dan kerja di hari libur masing-masing punya aturan sendiri, dan pengajuan yang salah berarti kerja ulang bagi pekerja dan atasan."
+            ],
+            [
+              "I built the application forms with the right fields per type, checks against remaining leave and special leave days, and time options in 15-minute steps. I also built the attendance history pages and the group application list with filters, where supervisors open and review their group's requests.",
+              "Saya membangun form pengajuan dengan field yang sesuai per jenis, pengecekan sisa hari cuti dan cuti khusus, serta pilihan waktu per 15 menit. Saya juga membangun halaman riwayat absensi dan daftar pengajuan grup dengan filter, tempat atasan membuka dan meninjau pengajuan grupnya."
+            ],
+            [
+              "Requests arrive in the right shape, and workers and supervisors see their records in the same app.",
+              "Pengajuan masuk dalam bentuk yang benar, dan pekerja serta atasan melihat catatannya di aplikasi yang sama."
+            ]
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "value": "246",
+          "label": [
+            "of 329 commits written by me",
+            "dari 329 commit ditulis oleh saya"
+          ]
+        },
+        {
+          "value": "12+",
+          "label": [
+            "months of development",
+            "bulan pengembangan"
+          ]
+        }
+      ],
+      "features": [
+        {
+          "icon": "qris",
+          "label": [
+            "Clock in by scanning a QR code",
+            "Absen dengan memindai kode QR"
+          ]
+        },
+        {
+          "icon": "form",
+          "label": [
+            "Leave and overtime applications",
+            "Pengajuan cuti dan lembur"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Live site",
+          "url": "https://stamping-sys.ja-hakui.com"
+        }
       ],
       "gallery": [
         {
@@ -1577,39 +2880,282 @@
             "Attendance Stamping (Worker) di mobile."
           ]
         }
-      ],
-      "palette": {
-        "accent": "#2E7672",
-        "accent2": "#E2874F",
-        "accent3": "#4A5D8F"
-      }
+      ]
     },
     {
       "slug": "teduh-landing-page",
       "title": "Teduh Landing Page",
-      "sector": "Architecture · Landing page",
-      "description": [
-        "Landing page that showcases a studio's client projects.",
-        "Landing page untuk memamerkan project-project klien sebuah studio."
-      ],
-      "role": "React.js · Next.js · Tailwind CSS",
-      "year": "2021–2024",
+      "companyId": "freelance",
+      "sector": "Property · Landing page",
       "label": "Freelance",
-      "body": [
-        "A responsive landing page presenting Teduh's client projects."
+      "year": "2023",
+      "period": "Apr 2023 — Apr 2023",
+      "role": "Frontend Engineer",
+      "palette": {
+        "accent": "#2F6B4F",
+        "accent2": "#D9A441",
+        "accent3": "#7A4B8C"
+      },
+      "description": [
+        "A marketing landing page for a Japandi-style housing project, from first look to enquiry form.",
+        "Landing page pemasaran untuk sebuah proyek hunian bergaya Japandi, dari kesan pertama sampai form penawaran."
       ],
-      "links": [
-        { "label": "Live site", "url": "https://teduh-application.vercel.app" }
+      "oneLiner": [
+        "In April 2023 I freelanced on the landing page for Mist by Teduh, a residential project with Japandi-style homes. I built the whole page alone in Next.js and Tailwind CSS: the hero banner, the story sections, floor plans in tabs, the specifications and location, image galleries and the enquiry form.",
+        "Pada April 2023 saya freelance mengerjakan landing page untuk Mist by Teduh, sebuah proyek hunian dengan rumah bergaya Japandi. Saya membangun seluruh halamannya sendiri dengan Next.js dan Tailwind CSS: banner utama, section cerita, denah lantai dalam tab, spesifikasi dan lokasi, galeri gambar, serta form penawaran."
+      ],
+      "built": [
+        {
+          "title": [
+            "What I built"
+          ],
+          "items": [
+            [
+              "Built the full landing page from the first commit, with a sticky header, hero banner and six content sections in Next.js and Tailwind CSS.",
+              "Membangun seluruh landing page dari commit pertama, dengan header sticky, banner utama, dan enam section konten menggunakan Next.js dan Tailwind CSS."
+            ],
+            [
+              "Built floor plan tabs for the first and second floor, plus a specifications accordion and a location section.",
+              "Membangun tab denah untuk lantai 1 dan lantai 2, ditambah accordion spesifikasi dan section lokasi."
+            ],
+            [
+              "Built auto-playing sliders and a thumbnail gallery with Swiper so visitors can browse the home photos.",
+              "Membangun slider otomatis dan galeri thumbnail dengan Swiper supaya pengunjung bisa melihat foto-foto rumahnya."
+            ],
+            [
+              "Built the enquiry form for name, area, WhatsApp and email, with a floating contact panel and scroll-to-top and bottom buttons.",
+              "Membangun form penawaran untuk nama, domisili, WhatsApp, dan email, dengan panel kontak mengambang serta tombol scroll ke atas dan ke bawah."
+            ],
+            [
+              "Made the page responsive, with its own mobile navigation and smaller tabs on small screens.",
+              "Membuat halamannya responsif, dengan navigasi mobile sendiri dan tab yang lebih kecil di layar kecil."
+            ]
+          ]
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "hero",
+            "label": "Hero & story",
+            "tone": "accent",
+            "screen": "browser",
+            "caption": [
+              "Banner and sections on Japandi, smart and green living",
+              "Banner dan section tentang Japandi, smart dan green living"
+            ],
+            "stack": [
+              "Next.js",
+              "Tailwind CSS"
+            ]
+          },
+          {
+            "id": "plans",
+            "label": "Floor plans & specs",
+            "tone": "accent2",
+            "screen": "browser",
+            "caption": [
+              "Floor plan tabs, specifications and location",
+              "Tab denah, spesifikasi, dan lokasi"
+            ]
+          },
+          {
+            "id": "gallery",
+            "label": "Gallery",
+            "tone": "accent3",
+            "screen": "phone",
+            "caption": [
+              "Sliders and a thumbnail gallery",
+              "Slider dan galeri thumbnail"
+            ],
+            "stack": [
+              "Swiper"
+            ]
+          },
+          {
+            "id": "enquiry",
+            "label": "Enquiry form",
+            "tone": "ink",
+            "screen": "icon",
+            "caption": [
+              "Visitors leave their contact for an offer",
+              "Pengunjung meninggalkan kontak untuk penawaran"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "hero",
+            "plans"
+          ],
+          [
+            "plans",
+            "gallery"
+          ],
+          [
+            "gallery",
+            "enquiry"
+          ]
+        ]
+      },
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Flowbite",
+        "Swiper"
+      ],
+      "body": [
+        "A marketing landing page for a Japandi-style housing project, from first look to enquiry form.",
+        "Built the whole page alone: hero, floor plans, specifications, galleries and the enquiry form, responsive on mobile."
       ],
       "contributions": [
-        "Responsive landing page",
-        "Project showcase"
+        "Built the full landing page from the first commit, with a sticky header, hero banner and six content sections in Next.js and Tailwind CSS.",
+        "Built floor plan tabs for the first and second floor, plus a specifications accordion and a location section.",
+        "Built auto-playing sliders and a thumbnail gallery with Swiper so visitors can browse the home photos.",
+        "Built the enquiry form for name, area, WhatsApp and email, with a floating contact panel and scroll-to-top and bottom buttons.",
+        "Made the page responsive, with its own mobile navigation and smaller tabs on small screens."
       ],
-      "companyId": "freelance",
-      "stack": [
-        "React.js",
-        "Next.js",
-        "Tailwind CSS"
+      "stories": [
+        {
+          "id": "joining",
+          "icon": "laptop",
+          "title": [
+            "I built a housing project's landing page on my own.",
+            "Saya membangun landing page sebuah proyek hunian sendirian."
+          ],
+          "body": [
+            "In April 2023 I took a freelance job to build the landing page for Mist by Teduh, a housing project. I was the only developer and wrote every commit in about a week and a half.",
+            "Pada April 2023 saya mengambil pekerjaan freelance untuk membangun landing page Mist by Teduh, sebuah proyek hunian. Saya satu-satunya developer dan menulis semua commit dalam sekitar satu setengah minggu."
+          ],
+          "long": [
+            [
+              "In April 2023 I freelanced on the landing page for Mist by Teduh, a residential project selling Japandi-style homes with a smart and green living angle.",
+              "Pada April 2023 saya freelance mengerjakan landing page untuk Mist by Teduh, proyek hunian yang menjual rumah bergaya Japandi dengan konsep smart dan green living."
+            ],
+            [
+              "I started the Next.js project from scratch and built the page section by section from the design, alone, from the first commit to the last.",
+              "Saya memulai proyek Next.js dari nol dan membangun halamannya section demi section dari desain, sendirian, dari commit pertama sampai terakhir."
+            ]
+          ]
+        },
+        {
+          "id": "plans",
+          "icon": "map",
+          "title": [
+            "I built the floor plans, specs and location.",
+            "Saya membangun denah, spesifikasi, dan lokasi."
+          ],
+          "body": [
+            "Buyers want the details before they call. I built floor plan tabs for both floors, a specifications accordion and a location section, so the facts are one scroll away.",
+            "Calon pembeli ingin tahu detailnya sebelum menghubungi. Saya membangun tab denah untuk kedua lantai, accordion spesifikasi, dan section lokasi, sehingga informasinya cukup sekali scroll."
+          ],
+          "long": [
+            [
+              "A housing page has a lot of detail: two floor plans, materials, finishes and where the homes are. Putting it all on screen at once would bury it.",
+              "Halaman hunian punya banyak detail: dua denah lantai, material, finishing, dan lokasi rumahnya. Menampilkan semuanya sekaligus akan membuatnya tenggelam."
+            ],
+            [
+              "I built tabs to switch between the first and second floor plans, an accordion for the specifications and a location section, with tooltips for extra notes.",
+              "Saya membangun tab untuk berpindah antara denah lantai 1 dan lantai 2, accordion untuk spesifikasi, dan section lokasi, dengan tooltip untuk catatan tambahan."
+            ],
+            [
+              "Visitors can open only the detail they care about without leaving the page.",
+              "Pengunjung bisa membuka detail yang mereka butuhkan saja tanpa meninggalkan halaman."
+            ]
+          ]
+        },
+        {
+          "id": "gallery",
+          "icon": "growth",
+          "title": [
+            "I built the sliders and photo gallery.",
+            "Saya membangun slider dan galeri foto."
+          ],
+          "body": [
+            "Homes sell on photos. I built auto-playing sliders and a thumbnail gallery with Swiper, and made them work on both desktop and mobile.",
+            "Rumah dijual lewat foto. Saya membangun slider otomatis dan galeri thumbnail dengan Swiper, dan membuatnya berjalan baik di desktop maupun mobile."
+          ],
+          "long": [
+            [
+              "The page needed to show many photos of the homes without making it long and heavy.",
+              "Halamannya perlu menampilkan banyak foto rumah tanpa membuatnya panjang dan berat."
+            ],
+            [
+              "I used Swiper for auto-playing sliders and a main image with a thumbnail strip, then tuned the layout, spacing and tabs for small screens and added a mobile navigation.",
+              "Saya memakai Swiper untuk slider otomatis dan gambar utama dengan deretan thumbnail, lalu merapikan layout, jarak, dan tab untuk layar kecil serta menambahkan navigasi mobile."
+            ],
+            [
+              "Visitors browse the photos in place, on any screen size.",
+              "Pengunjung bisa melihat foto langsung di tempat, di ukuran layar apa pun."
+            ]
+          ]
+        },
+        {
+          "id": "enquiry",
+          "icon": "form",
+          "title": [
+            "I built the enquiry form and contact shortcuts.",
+            "Saya membangun form penawaran dan pintasan kontak."
+          ],
+          "body": [
+            "The page exists to get enquiries. I built a form for name, area, WhatsApp and email, plus a floating contact panel and scroll buttons, so the next step is always close.",
+            "Halaman ini ada untuk mendapatkan calon pembeli. Saya membangun form untuk nama, domisili, WhatsApp, dan email, ditambah panel kontak mengambang dan tombol scroll, sehingga langkah berikutnya selalu dekat."
+          ],
+          "long": [
+            [
+              "On a long page, visitors who are ready to ask can lose the way to contact the developer.",
+              "Di halaman yang panjang, pengunjung yang sudah siap bertanya bisa kesulitan menemukan cara menghubungi pengembangnya."
+            ],
+            [
+              "I built the enquiry form near the end of the page, a floating contact panel that can be closed, and buttons to jump to the top or bottom.",
+              "Saya membangun form penawaran di dekat akhir halaman, panel kontak mengambang yang bisa ditutup, dan tombol untuk lompat ke atas atau ke bawah."
+            ],
+            [
+              "A visitor can reach the contact options from anywhere on the page.",
+              "Pengunjung bisa menjangkau pilihan kontak dari mana saja di halaman."
+            ]
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "value": "45",
+          "label": [
+            "commits",
+            "commit"
+          ]
+        },
+        {
+          "value": "6",
+          "label": [
+            "content sections",
+            "section konten"
+          ]
+        }
+      ],
+      "features": [
+        {
+          "icon": "map",
+          "label": [
+            "Floor plans, specs and location",
+            "Denah, spesifikasi, dan lokasi"
+          ]
+        },
+        {
+          "icon": "form",
+          "label": [
+            "Enquiry form on every screen size",
+            "Form penawaran di semua ukuran layar"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Live site",
+          "url": "https://teduh-application.vercel.app"
+        }
       ],
       "gallery": [
         {
@@ -1634,39 +3180,281 @@
             "Teduh Landing Page di mobile."
           ]
         }
-      ],
-      "palette": {
-        "accent": "#2F6B4F",
-        "accent2": "#D9A441",
-        "accent3": "#7A4B8C"
-      }
+      ]
     },
     {
       "slug": "bundled-seo",
       "title": "Bundled SEO Dashboard",
+      "companyId": "freelance",
       "sector": "SEO · SaaS dashboard",
-      "description": [
-        "Admin dashboard that gives secure access to premium SEO tools.",
-        "Dashboard admin untuk akses aman ke tools SEO premium."
-      ],
-      "role": "React.js · Next.js · Tailwind CSS",
-      "year": "2021–2024",
       "label": "Freelance",
-      "body": [
-        "Bundled SEO bundles premium SEO tools behind a secure admin dashboard."
+      "year": "2023",
+      "period": "Sep 2023 — Sep 2023",
+      "role": "Frontend Engineer",
+      "palette": {
+        "accent": "#4A5D8F",
+        "accent2": "#E2874F",
+        "accent3": "#3F8F8A"
+      },
+      "description": [
+        "Customer-facing web app for a service that sells access to premium SEO and writing tools, as single tools or bundles.",
+        "Aplikasi web untuk pelanggan sebuah layanan yang menjual akses ke tools SEO dan menulis premium, satuan maupun bundel."
       ],
-      "links": [
-        { "label": "Live site", "url": "https://bundledseo-custom-system.vercel.app" }
+      "oneLiner": [
+        "In September 2023 I freelanced as the frontend engineer on the customer app for Bundled SEO, a service that sells shared access to premium SEO and writing tools such as Semrush, Ahrefs and Grammarly. I built the sign-in and sign-up flow with plan selection, the dashboard with invoices, the plans page and the support page in Next.js and Tailwind CSS.",
+        "Pada September 2023 saya freelance sebagai frontend engineer untuk aplikasi pelanggan Bundled SEO, layanan yang menjual akses bersama ke tools SEO dan menulis premium seperti Semrush, Ahrefs, dan Grammarly. Saya membangun alur login dan sign-up dengan pemilihan paket, dashboard dengan invoice, halaman plans, dan halaman support menggunakan Next.js dan Tailwind CSS."
+      ],
+      "built": [
+        {
+          "title": [
+            "What I built",
+            "Yang saya bangun"
+          ],
+          "items": [
+            [
+              "Built the sign-in, multi-step sign-up and reset-password pages, with a shared side panel and entry animations.",
+              "Membangun halaman login, sign-up bertahap, dan reset password, dengan panel samping bersama dan animasi saat muncul."
+            ],
+            [
+              "Built plan selection for sign-up: package plans, individual tools, and individual or business plans with toggles, plus an order summary that updates as the user picks.",
+              "Membangun pemilihan paket saat sign-up: package plan, tool satuan, serta paket individu atau bisnis dengan toggle, ditambah ringkasan pesanan yang ikut berubah saat pengguna memilih."
+            ],
+            [
+              "Built the dashboard with a header, user menu and invoice table, plus empty states for when there is nothing to show yet.",
+              "Membangun dashboard dengan header, menu user, dan tabel invoice, serta empty state saat belum ada data."
+            ],
+            [
+              "Built the plans page, where each plan lists its main features and can expand to show the rest, and a support page with an FAQ accordion.",
+              "Membangun halaman plans, di mana setiap paket menampilkan fitur utamanya dan bisa dibuka untuk melihat sisanya, serta halaman support dengan FAQ accordion."
+            ],
+            [
+              "Built a small set of shared components (buttons, inputs, checkbox, toggle, badge, table, select cards) and made every page responsive, including a mobile navigation.",
+              "Membangun sekumpulan kecil komponen bersama (button, input, checkbox, toggle, badge, tabel, kartu pilihan) dan membuat semua halaman responsif, termasuk navigasi mobile."
+            ]
+          ]
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "auth",
+            "label": "Sign-in & sign-up",
+            "tone": "accent",
+            "screen": "browser",
+            "caption": [
+              "Login, sign-up and password reset",
+              "Login, sign-up, dan reset password"
+            ],
+            "stack": [
+              "Next.js",
+              "Framer Motion"
+            ]
+          },
+          {
+            "id": "plans",
+            "label": "Plan picker",
+            "tone": "accent2",
+            "screen": "icon",
+            "caption": [
+              "Bundles or single tools, with an order summary",
+              "Bundel atau tool satuan, dengan ringkasan pesanan"
+            ]
+          },
+          {
+            "id": "dashboard",
+            "label": "Dashboard",
+            "tone": "accent3",
+            "screen": "browser",
+            "caption": [
+              "Account, invoices and plans",
+              "Akun, invoice, dan paket"
+            ],
+            "stack": [
+              "Tailwind CSS"
+            ]
+          },
+          {
+            "id": "support",
+            "label": "Support",
+            "tone": "ink",
+            "screen": "phone",
+            "caption": [
+              "FAQ, responsive down to mobile",
+              "FAQ, responsif sampai mobile"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "auth",
+            "plans"
+          ],
+          [
+            "plans",
+            "dashboard"
+          ],
+          [
+            "dashboard",
+            "support"
+          ]
+        ]
+      },
+      "stack": [
+        "Next.js",
+        "React.js",
+        "Tailwind CSS",
+        "Framer Motion"
+      ],
+      "body": [
+        "Customer-facing web app for a service that sells access to premium SEO and writing tools, as single tools or bundles.",
+        "Built the sign-up flow with plan selection, the dashboard, plans and support pages, all responsive."
       ],
       "contributions": [
-        "Admin dashboard",
-        "Premium tool access"
+        "Built the sign-in, multi-step sign-up and reset-password pages, with a shared side panel and entry animations.",
+        "Built plan selection for sign-up: package plans, individual tools, and individual or business plans with toggles, plus an order summary that updates as the user picks.",
+        "Built the dashboard with a header, user menu and invoice table, plus empty states for when there is nothing to show yet.",
+        "Built the plans page, where each plan lists its main features and can expand to show the rest, and a support page with an FAQ accordion.",
+        "Built a small set of shared components (buttons, inputs, checkbox, toggle, badge, table, select cards) and made every page responsive, including a mobile navigation."
       ],
-      "companyId": "freelance",
-      "stack": [
-        "React.js",
-        "Next.js",
-        "Tailwind CSS"
+      "stories": [
+        {
+          "id": "joining",
+          "icon": "laptop",
+          "title": [
+            "I built the frontend of an SEO tools subscription app.",
+            "Saya membangun frontend aplikasi langganan tools SEO."
+          ],
+          "body": [
+            "In September 2023 I freelanced on the customer app for Bundled SEO. I set up the Next.js project from the first commit and wrote the frontend pages and components.",
+            "Pada September 2023 saya freelance di aplikasi pelanggan Bundled SEO. Saya menyiapkan project Next.js dari commit pertama dan menulis halaman serta komponen frontend-nya."
+          ],
+          "long": [
+            [
+              "Bundled SEO sells access to premium SEO and writing tools, either one tool at a time or as a bundle. Customers needed a place to sign up, choose what they pay for and manage their account.",
+              "Bundled SEO menjual akses ke tools SEO dan menulis premium, satu per satu atau dalam bundel. Pelanggan butuh tempat untuk daftar, memilih apa yang mereka bayar, dan mengelola akunnya."
+            ],
+            [
+              "In September 2023 I started the Next.js frontend from the first commit and built its pages and shared components with Tailwind CSS over about three weeks.",
+              "Pada September 2023 saya memulai frontend Next.js-nya dari commit pertama dan membangun halaman serta komponen bersamanya dengan Tailwind CSS dalam sekitar tiga minggu."
+            ]
+          ]
+        },
+        {
+          "id": "signup",
+          "icon": "badge",
+          "title": [
+            "I built sign-up with plan selection.",
+            "Saya membangun sign-up dengan pemilihan paket."
+          ],
+          "body": [
+            "Customers choose between bundles and single tools. I built a sign-up step where they pick a package plan or individual tools, switch options with toggles and see an order summary update as they choose.",
+            "Pelanggan memilih antara bundel dan tool satuan. Saya membangun langkah sign-up tempat mereka memilih package plan atau tool satuan, mengganti opsi dengan toggle, dan melihat ringkasan pesanan berubah sesuai pilihan."
+          ],
+          "long": [
+            [
+              "With several tools and bundle options, picking a plan could easily get confusing during sign-up.",
+              "Dengan banyak tool dan pilihan bundel, memilih paket saat sign-up bisa dengan mudah membingungkan."
+            ],
+            [
+              "I built the sign-up flow with selectable plan cards for package plans and individual tools, individual and business plan options with toggles, a terms checkbox and an order summary that grows and shrinks with animated height. Login and reset password share the same side panel and entry animations.",
+              "Saya membangun alur sign-up dengan kartu paket yang bisa dipilih untuk package plan dan tool satuan, opsi paket individu dan bisnis dengan toggle, checkbox syarat, dan ringkasan pesanan yang membesar dan mengecil dengan animasi tinggi. Login dan reset password memakai panel samping dan animasi yang sama."
+            ],
+            [
+              "Customers see what they are buying and what it adds up to before they finish signing up.",
+              "Pelanggan bisa melihat apa yang mereka beli dan totalnya sebelum menyelesaikan sign-up."
+            ]
+          ]
+        },
+        {
+          "id": "dashboard",
+          "icon": "growth",
+          "title": [
+            "I built the dashboard, plans and support pages.",
+            "Saya membangun halaman dashboard, plans, dan support."
+          ],
+          "body": [
+            "After sign-up, customers need to see their invoices, compare plans and find help. I built the dashboard with an invoice table, a plans page with expandable feature lists, and a support page with an FAQ accordion.",
+            "Setelah sign-up, pelanggan perlu melihat invoice, membandingkan paket, dan mencari bantuan. Saya membangun dashboard dengan tabel invoice, halaman plans dengan daftar fitur yang bisa dibuka, dan halaman support dengan FAQ accordion."
+          ],
+          "long": [
+            [
+              "A customer paying for several tools needs one place to check invoices and see what each plan includes.",
+              "Pelanggan yang membayar beberapa tool butuh satu tempat untuk mengecek invoice dan melihat isi setiap paket."
+            ],
+            [
+              "I built the dashboard layout with a header and user menu, an invoice table and empty states. The plans page shows each plan's main features with a button to reveal the rest, next to an order summary, and the support page answers common questions in an accordion.",
+              "Saya membangun layout dashboard dengan header dan menu user, tabel invoice, dan empty state. Halaman plans menampilkan fitur utama setiap paket dengan tombol untuk membuka sisanya, di samping ringkasan pesanan, dan halaman support menjawab pertanyaan umum dalam accordion."
+            ],
+            [
+              "Customers can check billing, compare plans and find answers without leaving the app.",
+              "Pelanggan bisa mengecek tagihan, membandingkan paket, dan menemukan jawaban tanpa keluar dari aplikasi."
+            ]
+          ]
+        },
+        {
+          "id": "responsive",
+          "icon": "laptop",
+          "title": [
+            "I made every page work on mobile.",
+            "Saya membuat semua halaman bisa dipakai di mobile."
+          ],
+          "body": [
+            "The first designs were desktop layouts. I reworked each page for small screens, with a mobile navigation, responsive tables and plan grids, on top of a small set of shared components.",
+            "Desain awalnya berupa layout desktop. Saya menyesuaikan setiap halaman untuk layar kecil, dengan navigasi mobile, tabel dan grid paket yang responsif, di atas sekumpulan kecil komponen bersama."
+          ],
+          "long": [
+            [
+              "Tables, plan grids and side panels built for desktop do not fit on a phone screen.",
+              "Tabel, grid paket, dan panel samping yang dibuat untuk desktop tidak muat di layar ponsel."
+            ],
+            [
+              "I built shared buttons, inputs, checkbox, toggle, badge, table and select cards, then adjusted login, sign-up, reset password, dashboard, plans and support for mobile, including a mobile header and navigation.",
+              "Saya membangun komponen bersama untuk button, input, checkbox, toggle, badge, tabel, dan kartu pilihan, lalu menyesuaikan login, sign-up, reset password, dashboard, plans, dan support untuk mobile, termasuk header dan navigasi mobile."
+            ],
+            [
+              "Customers can sign up and manage their account from a phone as well as a desktop.",
+              "Pelanggan bisa daftar dan mengelola akunnya dari ponsel maupun desktop."
+            ]
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "value": "6",
+          "label": [
+            "pages",
+            "halaman"
+          ]
+        },
+        {
+          "value": "54",
+          "label": [
+            "commits",
+            "commit"
+          ]
+        }
+      ],
+      "features": [
+        {
+          "icon": "badge",
+          "label": [
+            "Bundles or single tools at sign-up",
+            "Bundel atau tool satuan saat sign-up"
+          ]
+        },
+        {
+          "icon": "laptop",
+          "label": [
+            "Responsive down to mobile",
+            "Responsif sampai mobile"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Live site",
+          "url": "https://bundledseo-custom-system.vercel.app"
+        }
       ],
       "gallery": [
         {
@@ -1691,41 +3479,300 @@
             "Bundled SEO Dashboard di mobile."
           ]
         }
-      ],
-      "palette": {
-        "accent": "#4A5D8F",
-        "accent2": "#E2874F",
-        "accent3": "#3F8F8A"
-      }
+      ]
     },
     {
       "slug": "gomovies",
       "title": "GoMovies",
+      "companyId": "independent",
       "sector": "Entertainment",
-      "description": [
-        "Movie app to search films and view their details.",
-        "Aplikasi film untuk mencari film dan melihat detailnya."
-      ],
-      "role": "React.js · Tailwind CSS · TMDB API",
-      "year": "2021",
       "label": "Independent project",
-      "body": [
-        "GoMovies lets users search for movies and view details, powered by The Movie Database."
+      "year": "2023",
+      "period": "Feb 2023 — Feb 2023",
+      "role": "Frontend Engineer",
+      "palette": {
+        "accent": "#B5483A",
+        "accent2": "#3E6A9B",
+        "accent3": "#C9A24B"
+      },
+      "description": [
+        "Movie app to browse popular and top-rated films, search them and view their details.",
+        "Aplikasi film untuk menjelajah film populer dan top-rated, mencarinya, dan melihat detailnya."
       ],
-      "links": [
-        { "label": "Live site", "url": "https://movie-app-lemon-sigma.vercel.app" },
-        { "label": "Source code", "url": "https://github.com/ashandileo/MovieApp" }
+      "oneLiner": [
+        "In February 2023 I built GoMovies on my own, a Next.js movie app on top of The Movie Database (TMDB) API. It shows popular and top-rated movies, lets you search with infinite scroll, opens a detail page for each film and exports movies to PDF, and I covered the main flows with Cypress tests.",
+        "Di Februari 2023 saya membangun GoMovies sendiri, aplikasi film Next.js di atas API The Movie Database (TMDB). Aplikasinya menampilkan film populer dan top-rated, bisa mencari film dengan infinite scroll, membuka halaman detail tiap film, dan export film ke PDF, dan alur utamanya saya tutup dengan test Cypress."
+      ],
+      "built": [
+        {
+          "title": [
+            "What I built"
+          ],
+          "items": [
+            [
+              "Built a home page with a hero for a random popular movie and a top 5 popular list, pulled from The Movie Database (TMDB) API.",
+              "Membangun halaman home dengan hero untuk satu film populer acak dan daftar 5 film terpopuler, diambil dari API The Movie Database (TMDB)."
+            ],
+            [
+              "Built an explore page of top-rated movies with infinite scroll, plus a debounced search that pages through results as you scroll.",
+              "Membangun halaman explore berisi film top-rated dengan infinite scroll, ditambah pencarian dengan debounce yang memuat hasil berikutnya saat di-scroll."
+            ],
+            [
+              "Built movie detail pages with backdrop, poster, overview, movie information and production companies, with lazy-loaded images.",
+              "Membangun halaman detail film dengan backdrop, poster, overview, informasi film, dan production company, dengan gambar yang di-lazy-load."
+            ],
+            [
+              "Added PDF export, so a single movie or the current movie list downloads as a simple report.",
+              "Menambahkan export PDF, sehingga satu film atau daftar film yang sedang tampil bisa diunduh sebagai laporan sederhana."
+            ],
+            [
+              "Wrote Cypress end-to-end tests for the hero, the movie list, the detail page and the about page.",
+              "Menulis test end-to-end Cypress untuk hero, daftar film, halaman detail, dan halaman about."
+            ]
+          ]
+        }
+      ],
+      "diagram": {
+        "nodes": [
+          {
+            "id": "tmdb",
+            "label": "TMDB API",
+            "tone": "ink",
+            "screen": "icon",
+            "caption": [
+              "Popular, top-rated, search and detail data",
+              "Data populer, top-rated, pencarian, dan detail"
+            ],
+            "stack": [
+              "Axios"
+            ]
+          },
+          {
+            "id": "explore",
+            "label": "Home & explore",
+            "tone": "accent",
+            "screen": "browser",
+            "caption": [
+              "Hero, top 5, infinite list and search",
+              "Hero, top 5, daftar infinite, dan pencarian"
+            ],
+            "stack": [
+              "Next.js",
+              "React Query",
+              "Zustand"
+            ]
+          },
+          {
+            "id": "detail",
+            "label": "Movie detail",
+            "tone": "accent2",
+            "screen": "browser",
+            "caption": [
+              "Poster, overview and production companies",
+              "Poster, overview, dan production company"
+            ]
+          },
+          {
+            "id": "pdf",
+            "label": "PDF export",
+            "tone": "accent3",
+            "screen": "pdf",
+            "caption": [
+              "Download a movie or the list as PDF",
+              "Unduh satu film atau daftarnya sebagai PDF"
+            ],
+            "stack": [
+              "React PDF"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "tmdb",
+            "explore"
+          ],
+          [
+            "explore",
+            "detail"
+          ],
+          [
+            "explore",
+            "pdf"
+          ],
+          [
+            "detail",
+            "pdf"
+          ]
+        ]
+      },
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "React Query",
+        "Zustand",
+        "Axios",
+        "Tailwind CSS",
+        "Framer Motion",
+        "React PDF",
+        "Cypress",
+        "TMDB API"
+      ],
+      "body": [
+        "GoMovies lets users browse, search and open movie details, powered by The Movie Database.",
+        "Built the explore and search flow with infinite scroll, detail pages, PDF export and Cypress tests."
       ],
       "contributions": [
-        "Movie search",
-        "Movie detail pages",
-        "TMDB integration"
+        "Built a home page with a hero for a random popular movie and a top 5 popular list, pulled from The Movie Database (TMDB) API.",
+        "Built an explore page of top-rated movies with infinite scroll, plus a debounced search that pages through results as you scroll.",
+        "Built movie detail pages with backdrop, poster, overview, movie information and production companies, with lazy-loaded images.",
+        "Added PDF export, so a single movie or the current movie list downloads as a simple report.",
+        "Wrote Cypress end-to-end tests for the hero, the movie list, the detail page and the about page."
       ],
-      "companyId": "independent",
-      "stack": [
-        "React.js",
-        "Tailwind CSS",
-        "TMDB API"
+      "stories": [
+        {
+          "id": "joining",
+          "icon": "laptop",
+          "title": [
+            "I built a movie app on my own.",
+            "Saya membangun aplikasi film sendiri."
+          ],
+          "body": [
+            "In February 2023 I built GoMovies alone over a few days, from the first commit to deployment on Vercel, to practise data fetching and testing in Next.js.",
+            "Di Februari 2023 saya membangun GoMovies sendiri dalam beberapa hari, dari commit pertama sampai deploy di Vercel, untuk melatih data fetching dan testing di Next.js."
+          ],
+          "long": [
+            [
+              "GoMovies is a small movie app I built on my own in February 2023. It reads its data from The Movie Database (TMDB) API.",
+              "GoMovies adalah aplikasi film kecil yang saya bangun sendiri di Februari 2023. Datanya diambil dari API The Movie Database (TMDB)."
+            ],
+            [
+              "I wrote every commit, from the Next.js setup and Tailwind CSS to the pages, state, PDF export and Cypress tests, and deployed it on Vercel.",
+              "Saya menulis semua commit-nya, dari setup Next.js dan Tailwind CSS sampai halaman, state, export PDF, dan test Cypress, lalu deploy di Vercel."
+            ]
+          ]
+        },
+        {
+          "id": "explore",
+          "icon": "growth",
+          "title": [
+            "I built browsing and search with infinite scroll.",
+            "Saya membangun penjelajahan dan pencarian dengan infinite scroll."
+          ],
+          "body": [
+            "TMDB returns movies one page at a time. I used React Query infinite queries for top-rated movies and search, with a debounced search box kept in Zustand, so the list keeps loading as you scroll.",
+            "TMDB mengembalikan film per halaman. Saya memakai infinite query React Query untuk film top-rated dan pencarian, dengan kotak pencarian ber-debounce yang disimpan di Zustand, sehingga daftar terus termuat saat di-scroll."
+          ],
+          "long": [
+            [
+              "TMDB serves movies page by page, and firing a request on every keystroke would be wasteful.",
+              "TMDB menyajikan film per halaman, dan mengirim request di setiap ketikan akan boros."
+            ],
+            [
+              "I built the explore page on React Query infinite queries for top-rated movies and search results, loading the next page when the end of the list comes into view. The search box is debounced and its state lives in a Zustand store, and card images are lazy-loaded.",
+              "Saya membangun halaman explore dengan infinite query React Query untuk film top-rated dan hasil pencarian, memuat halaman berikutnya saat ujung daftar terlihat. Kotak pencariannya memakai debounce dan state-nya ada di store Zustand, dan gambar kartunya di-lazy-load."
+            ],
+            [
+              "Browsing and searching feel continuous, without pagination buttons.",
+              "Menjelajah dan mencari terasa mengalir, tanpa tombol pagination."
+            ]
+          ]
+        },
+        {
+          "id": "pdf-export",
+          "icon": "form",
+          "title": [
+            "I added PDF export for movies.",
+            "Saya menambahkan export PDF untuk film."
+          ],
+          "body": [
+            "I built a PDF report with React PDF, so a single movie from its detail page or the whole loaded list can be downloaded as a table.",
+            "Saya membangun laporan PDF dengan React PDF, sehingga satu film dari halaman detailnya atau seluruh daftar yang sudah dimuat bisa diunduh sebagai tabel."
+          ],
+          "long": [
+            [
+              "I wanted a way to take movie data out of the app, not only read it on screen.",
+              "Saya ingin data film bisa dibawa keluar dari aplikasi, bukan hanya dibaca di layar."
+            ],
+            [
+              "I built one PDF report component with React PDF and reused it in two places: the detail page downloads the current movie, and the explore page prints the list that is loaded.",
+              "Saya membangun satu komponen laporan PDF dengan React PDF dan memakainya di dua tempat: halaman detail mengunduh film yang sedang dibuka, dan halaman explore mencetak daftar yang sudah dimuat."
+            ],
+            [
+              "Any movie or list can be saved as a PDF in one click.",
+              "Film atau daftar apa pun bisa disimpan sebagai PDF dengan satu klik."
+            ]
+          ],
+          "illustration": "pdf-export"
+        },
+        {
+          "id": "tests",
+          "icon": "badge",
+          "title": [
+            "I covered the main flows with Cypress.",
+            "Saya menutup alur utama dengan Cypress."
+          ],
+          "body": [
+            "I wrote Cypress end-to-end tests for the hero, the movie list, the detail page and the about page, checking the TMDB requests along the way.",
+            "Saya menulis test end-to-end Cypress untuk hero, daftar film, halaman detail, dan halaman about, sekaligus mengecek request ke TMDB."
+          ],
+          "long": [
+            [
+              "With data coming from an external API, I wanted to know the main pages still worked after each change.",
+              "Karena datanya dari API eksternal, saya ingin tahu halaman utama tetap berjalan setelah setiap perubahan."
+            ],
+            [
+              "I added data-cy hooks to the key elements and wrote 8 Cypress tests that open the hero, go to the detail page, load the popular and top-rated lists through intercepted TMDB calls and open the about page.",
+              "Saya menambahkan penanda data-cy di elemen penting dan menulis 8 test Cypress yang membuka hero, masuk ke halaman detail, memuat daftar populer dan top-rated lewat panggilan TMDB yang di-intercept, dan membuka halaman about."
+            ],
+            [
+              "The main user flows are checked in a real browser instead of by hand.",
+              "Alur utama pengguna dicek di browser sungguhan, bukan manual."
+            ]
+          ],
+          "illustration": "e2e-tests"
+        }
+      ],
+      "stats": [
+        {
+          "value": "64",
+          "label": [
+            "commits",
+            "commit"
+          ]
+        },
+        {
+          "value": "8",
+          "label": [
+            "Cypress tests",
+            "test Cypress"
+          ]
+        }
+      ],
+      "features": [
+        {
+          "icon": "growth",
+          "label": [
+            "Infinite scroll and search",
+            "Infinite scroll dan pencarian"
+          ]
+        },
+        {
+          "icon": "form",
+          "label": [
+            "Export movies to PDF",
+            "Export film ke PDF"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Live site",
+          "url": "https://movie-app-lemon-sigma.vercel.app"
+        },
+        {
+          "label": "Source code",
+          "url": "https://github.com/ashandileo/MovieApp"
+        }
       ],
       "gallery": [
         {
@@ -1750,12 +3797,7 @@
             "GoMovies di mobile."
           ]
         }
-      ],
-      "palette": {
-        "accent": "#B5483A",
-        "accent2": "#3E6A9B",
-        "accent3": "#C9A24B"
-      }
+      ]
     }
   ],
   "articles": [
@@ -2051,7 +4093,7 @@
       "logo": "/assets/images/companies/independent.svg"
     },
     "independent": {
-      "name": "Independent",
+      "name": "Personal",
       "url": "https://github.com/ashandileo",
       "logo": "/assets/images/companies/independent.svg"
     }
