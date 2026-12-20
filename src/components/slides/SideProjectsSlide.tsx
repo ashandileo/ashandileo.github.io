@@ -6,11 +6,16 @@ import { paletteStyle } from './ProjectSlide';
 import { SlidePages } from './SlidePages';
 import { mockupFor } from './mockups';
 
+type Filter = 'all' | 'freelance' | 'independent';
+const FILTERS: Filter[] = ['all', 'freelance', 'independent'];
+
 export function SideProjectsSlide() {
   const { lang, ui } = usePortfolio();
   const zoom = useZoomNavigate();
   const ref = useRef<HTMLElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false, scrollable: false });
+  const [filter, setFilter] = useState<Filter>('all');
+  const shown = filter === 'all' ? sideProjects : sideProjects.filter(p => p.companyId === filter);
 
   // Desktop: the cards sit in one horizontal row. The deck swallows wheel events, so a
   // sideways swipe or ←/→ arrives as `deckpage` and scrolls the row one card at a time.
@@ -40,6 +45,7 @@ export function SideProjectsSlide() {
       scrollRow(delta);
     };
     const r = row();
+    r?.scrollTo({ left: 0 });
     section?.addEventListener('deckscroll', onScroll);
     r?.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', sync);
@@ -51,7 +57,7 @@ export function SideProjectsSlide() {
       section?.removeEventListener('deckpage', onPage);
       section?.removeEventListener('deckscroll', onScroll);
     };
-  }, []);
+  }, [filter]);
 
   const scrollRow = (delta: number) => {
     const r = ref.current?.querySelector<HTMLElement>('.side-grid');
@@ -66,8 +72,16 @@ export function SideProjectsSlide() {
         <div className="slide-text">
         <p className="slide-kicker">{ui.moreWork}</p>
         <h2 id="side-projects-title" className="slide-title">{ui.sideProjects}</h2>
+        <div className="side-filter" role="group" aria-label={ui.filterProjects}>
+          {FILTERS.map(f => (
+            <button key={f} type="button" className="side-filter-btn" aria-pressed={filter === f} onClick={() => setFilter(f)}>
+              {ui.projectFilters[f]}
+            </button>
+          ))}
+        </div>
         <SlidePages
-          items={sideProjects}
+          key={filter}
+          items={shown}
           perPage={1}
           label={ui.sideProjects}
           listClassName="side-grid"

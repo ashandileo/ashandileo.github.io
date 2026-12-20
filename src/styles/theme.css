@@ -757,6 +757,10 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
   .side-grid > li { scroll-snap-align: start; }
   .side-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .side-card .slide-more { margin-top: auto; }
+.side-filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.side-filter-btn { padding: .35rem .85rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; font-size: .85rem; cursor: pointer; }
+.side-filter-btn:hover { border-color: currentColor; }
+.side-filter-btn[aria-pressed="true"] { background: color-mix(in srgb, currentColor 16%, transparent); border-color: currentColor; font-weight: 600; }
 }
 .side-nav { display: none; }
 @media (min-width: 701px) {
