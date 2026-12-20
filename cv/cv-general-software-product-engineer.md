@@ -1,6 +1,6 @@
 # Ashandi Leonadi
 Software Product Engineer
-Jakarta, Indonesia 13430 | ashandileonadi@gmail.com | +62 852 1639 8875
+Jakarta, Indonesia 13430 | ashandileonadi2001@gmail.com | +62 852 1639 8875
 ashandileo.github.io | linkedin.com/in/ashandi-leonadi | github.com/ashandileo
 
 ## Summary
