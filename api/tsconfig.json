@@ -1,0 +1,14 @@
+{
+  "//": "For the Vercel functions in api/. They need no ambient type packages (Vercel's build could not resolve @types/node or vite/client), so only api/_env.d.ts (underscore: Vercel skips it as a function) is used.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM"],
+    "types": [],
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["*.ts"]
+}
