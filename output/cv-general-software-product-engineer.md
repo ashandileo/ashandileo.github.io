@@ -1,7 +1,7 @@
 # Ashandi Leonadi
 Software Product Engineer
 Jakarta, Indonesia 13430 | ashandileonadi@gmail.com | +62 852 1639 8875
-ashandileonadi.vercel.app | linkedin.com/in/ashandi-leonadi | github.com/ashandileo
+ashandileo.github.io | linkedin.com/in/ashandi-leonadi | github.com/ashandileo
 
 ## Summary
 
@@ -30,7 +30,7 @@ Remote (Australia), Freelance | Oct 2024 – May 2026 | Next.js, TypeScript, Sup
 - Added bulk actions to the asset list, such as multi-select delete and edit, so teams update many assets in one pass instead of one by one.
 - Helped build the asset detail sidebar with a rich text comment thread, where users write formatted comments, attach images and mention teammates, keeping discussion about each asset in one place.
 - Implemented single sign-on with Microsoft Azure (Entra ID), so client organisations sign in with their existing Microsoft work accounts instead of a separate password.
-- Letter of recommendation: https://ashandileonadi.vercel.app/assets/documents/maptrack-recommendation.png
+- Letter of recommendation: https://ashandileo.github.io/assets/documents/maptrack-recommendation.png
 
 ### Happy5
 **Frontend Web and Mobile Engineer** | Remote (Jakarta), Full-time | Mar 2021 – Dec 2025 | React.js, React Native, TypeScript, Tailwind CSS
