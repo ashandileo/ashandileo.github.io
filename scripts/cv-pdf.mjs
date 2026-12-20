@@ -1,11 +1,11 @@
-// Prints output/cv.html to the downloadable CV PDF (A4, from the page's own @page rule).
+// Prints cv/cv.html to the downloadable CV PDF (A4, from the page's own @page rule).
 // Run: npm run cv:pdf
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
 import { root } from './paths.mjs';
 
-const source = path.join(root, 'output/cv.html');
+const source = path.join(root, 'cv/cv.html');
 const target = path.join(root, 'public/assets/documents/Ashandi_Leonadi_CV_2026.pdf');
 
 const browser = await chromium.launch();
