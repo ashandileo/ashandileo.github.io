@@ -1,30 +1,18 @@
 # Assets and ownership
 
-The intro uses a cartoon portrait in
-`public/assets/images/portrait-cartoon.svg`, drawn from the original photo in
-`public/assets/images/portrait.webp`.
-Each is Ashandi Leonadi's portrait and is not covered by the code license. Replace
-it with your own photo if you reuse this site as a template.
+- **Portrait:** `public/assets/images/portrait.webp` (photo) and `portrait-cartoon.svg` (the intro's cartoon, drawn from the photo). Both are Ashandi Leonadi's likeness and are not covered by the code license.
+- **Company marks:** `public/assets/images/companies/`; where each mark came from is recorded in its `NOTICE.md`. A mark does not imply endorsement.
+- **Project screenshots and gallery photos:** `public/assets/images/projects/` (side projects) and `gallery/` (team photos). Client work is never shown as screenshots; it is drawn as abstract illustrations in `src/components/slides/illustrations/` (see the confidentiality rules in `CLAUDE.md`).
+- **Article covers:** `public/assets/images/notes/`, original SVGs.
+- **CV:** `public/assets/documents/Ashandi_Leonadi_CV_2026.pdf`, generated from `cv/cv.html` (see `cv/README.md`).
 
-The geometric book covers and six project illustrations were authored for this
-template as editable SVGs. They contain no client logos, stock photos, or copied
-article artwork. Sample project descriptions and article text are starter content,
-not claims about real clients or measured outcomes.
+## Third-party notices
 
-Apple and SpaceX company marks are separate assets with upstream notices in
-`public/assets/images/companies/`. The other company marks are original fictional
-identities. The appearance of a mark does not imply endorsement or employment.
+Keep these files next to the assets they cover:
 
-Heroicons retains `public/assets/icons/HEROICONS-LICENSE.txt`. The Kugiri text
-splitter retains `public/assets/folio/enhancements/vendor/LICENSE` and `NOTICE.md`.
-Fonts are unmodified upstream binaries; their OFL notices are stored beside them.
-Caveat remains inside the vendor directory with its OFL notice.
+- Heroicons: `public/assets/icons/HEROICONS-LICENSE.txt`.
+- Kugiri text splitter: `public/assets/folio/enhancements/vendor/LICENSE` and `NOTICE.md`; Caveat font with its OFL notice in the same directory.
+- Fonts in `public/assets/fonts/`: unmodified upstream binaries, each with its OFL notice.
+- `src/vendor/`: vendored text-split module with its `LICENSE`.
 
-Design references are listed on the generated Credits page. The motion research
-record in this repository explains which examples were source excerpts and which
-were checked in a live build. References do not imply endorsement or a license
-grant for someone else's site or imagery.
-
-Earlier public source licensing is preserved in `licenses/previous-release.txt`.
-The new custom license cannot withdraw rights already granted under MIT, and its
-no-resale clause does not apply to independent use of third-party dependencies.
+Design references are listed on the generated Credits page (`src/routes/credits.tsx`). The Syrofolio template's earlier MIT licensing is preserved in `licenses/previous-release.txt`; the current license is `LICENSE`.
