@@ -316,15 +316,13 @@ body:has(#main[data-deck="paged"]) .deck-preview[data-open][data-glide] { transi
   body:has(#main[data-deck="paged"]) .deck-masthead { left: 16px; right: 16px; top: 6px; }
   body:has(#main[data-deck="paged"]) .deck-nav { right: 30px; bottom: 26px; }
   .deck-nav button { width: 34px; height: 34px; }
-  /* Dots: horizontal, bottom-center of the card, in the active card's ink. */
-  body:has(#main[data-deck="paged"]) .deck-dots { top: auto; right: auto; bottom: 39px; left: 50%; transform: translateX(-50%); padding: 0; }
-  .deck-dots ol { grid-auto-flow: column; align-items: center; gap: 8px; }
+  /* Phone: no dots; a menu button joins prev/next bottom-right (bottom-left holds the music button). */
+  body:has(#main[data-deck="paged"]) .deck-dots { top: auto; left: auto; right: calc(30px + 2 * 34px + 2 * 8px); bottom: 26px; transform: none; padding: 0; }
+  .deck-dots ol { display: none; }
   .deck-index-label { display: none; }
-  /* One big tap target over the dots opens the sheet. */
-  .deck-dots a { pointer-events: none; }
-  body:has(#main[data-deck="paged"]) .deck-index-open { display: block; position: absolute; inset: -18px -16px; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 999px; }
-  .deck-index-open:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
-  body:has(#main[data-deck="paged"]) .deck-dots i.on { height: 8px; width: 22px; }
+  body:has(#main[data-deck="paged"]) .deck-index-open { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+  .deck-index-open:active { background: color-mix(in srgb, currentColor 14%, transparent); }
+  .deck-index-open:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   body:has(.deck [data-active]:is([data-card="intro"], [data-card="writing"])) .deck-dots { color: #231F20; }
 }
 
@@ -757,12 +755,12 @@ button.tile:focus-visible, a.tile:focus-visible { outline: 2px solid var(--card-
   .side-grid > li { scroll-snap-align: start; }
   .side-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .side-card .slide-more { margin-top: auto; }
+}
+.side-nav { display: none; }
 .side-filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
 .side-filter-btn { padding: .35rem .85rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; font-size: .85rem; cursor: pointer; }
 .side-filter-btn:hover { border-color: currentColor; }
 .side-filter-btn[aria-pressed="true"] { background: color-mix(in srgb, currentColor 16%, transparent); border-color: currentColor; font-weight: 600; }
-}
-.side-nav { display: none; }
 @media (min-width: 701px) {
   .side-nav { display: flex; gap: .5rem; margin-top: .75rem; }
   .side-nav-btn { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: inherit; font-size: 1.1rem; cursor: pointer; }
