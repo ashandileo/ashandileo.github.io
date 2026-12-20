@@ -1,6 +1,6 @@
 import { neon } from '@neondatabase/serverless';
-import { parseApplication, isDate, isStatus, type Application, type StatusChange } from '../src/lib/tracker';
-import { createSession, verifySession, passwordMatches, readCookie, SESSION_COOKIE, SESSION_DAYS } from '../src/lib/trackerSession';
+import { parseApplication, isDate, isStatus, type Application, type StatusChange } from '../src/lib/tracker.js';
+import { createSession, verifySession, passwordMatches, readCookie, SESSION_COOKIE, SESSION_DAYS } from '../src/lib/trackerSession.js';
 
 /**
  * Private job tracker API (schema: db/schema.sql). Same-origin only, no CORS.
