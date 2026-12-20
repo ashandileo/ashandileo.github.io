@@ -16,8 +16,8 @@
 .music button:focus-visible, .music input:focus-visible { outline: 2px solid var(--m-accent); outline-offset: 2px; }
 
 .music-card {
-  grid-template-columns: 4.5rem 1fr; align-items: center; column-gap: .7rem; row-gap: .45rem;
-  width: min(18rem, calc(100vw - 1.5rem));
+  grid-template-columns: 8rem 1fr; align-items: center; column-gap: .7rem; row-gap: .45rem;
+  width: min(22rem, calc(100vw - 1.5rem));
   display: grid;
   gap: .6rem;
   padding: .6rem .6rem .7rem;
@@ -86,7 +86,7 @@
 
 @media (max-width: 720px) {
   .music:not([data-view='hidden']) { left: .5rem; right: .5rem; }
-  .music-card { width: auto; }
+  .music-card { width: auto; grid-template-columns: 7rem 1fr; }
   /* The sidebar sits above the card on phones. */
   .music-lyrics { top: auto; left: .5rem; right: .5rem; width: auto; height: 45vh; bottom: calc(100% + .5rem); position: absolute; }
   .music-lyrics li button { font-size: 1.15rem; }
@@ -131,9 +131,8 @@
 @media (max-width: 720px) {
   /* On phones the merged panel is a bottom sheet. */
   .music[data-view='lyrics'] { top: auto; left: .5rem; right: .5rem; bottom: .5rem; width: auto; height: 80vh; }
-  .music[data-view='lyrics'] .music-card { grid-template-columns: 4.5rem 1fr; }
-  .music[data-view='lyrics'] .music-video { grid-row: span 2; }
-  .music[data-view='lyrics'] .music-minimize { top: .9rem; right: 1rem; background: none; }
-  .music[data-view='lyrics'] .music-meta { padding-right: 1.6rem; }
+  /* Full-width video on top, like desktop, so it is actually watchable. */
+  .music[data-view='lyrics'] .music-card { grid-template-columns: 1fr; }
+  .music[data-view='lyrics'] .music-minimize { top: .9rem; right: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .music[data-view='lyrics'] { animation: none; } }
