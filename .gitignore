@@ -8,13 +8,8 @@ dist/
 playwright-report/
 test-results/
 
-# Dedicated public template repository (independent Git history).
-/public-template/
-
 # TanStack Start
 .tanstack/
 .output/
 
-.superpowers/
-spikes/
 .neon
