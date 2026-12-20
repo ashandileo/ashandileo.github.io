@@ -184,7 +184,7 @@ test('mockup registry covers known slugs only, so unknown slugs fall back to sin
   const src=fs.readFileSync(path.join(root,'src/components/slides/mockups/index.ts'),'utf8');
   const body=src.match(/const registry[^{]*\{([^}]*)\}/)[1];
   const keys=[...body.matchAll(/^\s*'?([\w-]+)'?\s*:/gm)].map(m=>m[1]);
-  assert.deepEqual(keys.sort(),['shopbot-assistant','stoqu-inamawangi']);
+  assert.deepEqual(keys.sort(),['hospital-hse-monitoring','shopbot-assistant','stoqu-inamawangi']);
   assert.match(src,/mockupFor = \(slug: string\): ComponentType \| undefined => registry\[slug\]/,'lookup returns undefined for unregistered slugs');
   const registry=Object.fromEntries(keys.map(k=>[k,true]));
   assert.equal(registry['unknown-slug'],undefined);

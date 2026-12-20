@@ -90,6 +90,18 @@
 .sq-ticker span { transform: translateY(-3.6em); }
 .sq-scan { margin: auto .8em 1em; padding: .8em; border-radius: 1em; text-align: center; font-size: .85em; font-weight: 700; background: var(--m-accent); color: #F4EDE1; }
 
+/* ---------- Hospital HSE: report list, one report pulsing in review ---------- */
+.hse-list { list-style: none; margin: 0; padding: 0 .8em; display: grid; gap: .45em; }
+.hse-list li { display: flex; align-items: center; gap: .6em; padding: .55em; border-radius: .85em; background: #fff; box-shadow: 0 1px 2px rgb(35 31 32 / .08); }
+.hse-icon { flex: none; width: 2em; height: 2em; border-radius: .55em; background: color-mix(in srgb, var(--m-accent) 22%, #fff); }
+.hse-name { flex: 1; min-width: 0; font-size: .8em; font-weight: 700; }
+.hse-name small { display: block; margin-top: .15em; font-weight: 500; opacity: .55; }
+.hse-status { flex: none; padding: .25em .55em; border-radius: 1em; font-size: .62em; font-weight: 700; white-space: nowrap; }
+.hse-ok { background: #DDF0E1; color: #2F7A45; }
+.hse-live { box-shadow: 0 0 0 .12em var(--m-accent), 0 6px 14px -8px rgb(0 0 0 / .35); }
+.hse-live .hse-status { background: color-mix(in srgb, var(--m-accent) 18%, #fff); color: var(--m-accent); }
+.hse-draft { background: var(--m-soft); color: rgb(35 31 32 / .65); }
+
 /* ---------- Placement ---------- */
 .project-slide .slide-visual .mockup { max-height: 100%; }
 .project-slide .slide-visual .phone { --pw: min(15.5rem, 34vh); }
@@ -141,6 +153,7 @@
   /* Stoqu: the live count ticks 24 → 21. */
   .deck[data-deck="paged"] [data-active] .mockup-stoqu .sq-ticker span { animation-name: sq-tick; animation-timing-function: steps(1, end); }
   .deck[data-deck="paged"] [data-active] .mockup-stoqu .sq-live { animation-name: sq-glow; }
+  .deck[data-deck="paged"] [data-active] .mockup-hse .hse-live { animation-name: sq-glow; }
 }
 
 @keyframes sb-msg { 0% { transform: translateY(.6em) scale(.96); opacity: 0; } 8%, 88% { transform: none; opacity: 1; } 96%, 100% { opacity: 0; } }
