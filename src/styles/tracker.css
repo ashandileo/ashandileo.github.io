@@ -1,0 +1,155 @@
+/* Private job tracker (/tracker): Tailwind v4 + shadcn/ui. Only linked from the tracker route, so the portfolio never loads it. */
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@source "../components/tracker";
+@source "../components/ui";
+
+@custom-variant dark (&:where(body:has(#tracker-root[data-theme="dark"]) *));
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-fill: var(--fill);
+  --color-hover: var(--hover);
+  --color-glass: var(--glass);
+  --color-hairline: var(--hairline);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/*
+ * Tokens live on the body (not :root) so they beat the portfolio's own --accent/--muted
+ * and still reach shadcn portals (sheets, menus), which render into <body>.
+ */
+body:has(#tracker-root) {
+  /* Apple system palette (iOS/macOS light): grouped background, white cards, system blue. */
+  --radius: 0.875rem;
+  --background: #F2F2F7;
+  --foreground: #1C1C1E;
+  --card: #FFFFFF;
+  --card-foreground: #1C1C1E;
+  --popover: rgb(255 255 255 / 0.92);
+  --popover-foreground: #1C1C1E;
+  --primary: #007AFF;
+  --primary-foreground: #FFFFFF;
+  --secondary: rgb(118 118 128 / 0.12);
+  --secondary-foreground: #1C1C1E;
+  --muted: rgb(118 118 128 / 0.12);
+  --muted-foreground: #8E8E93;
+  --accent: rgb(0 122 255 / 0.1);
+  --accent-foreground: #007AFF;
+  --destructive: #FF3B30;
+  --border: rgb(60 60 67 / 0.12);
+  --input: rgb(60 60 67 / 0.12);
+  --ring: rgb(0 122 255 / 0.5);
+  --sidebar: rgb(246 246 248 / 0.72);
+  --sidebar-foreground: #1C1C1E;
+  --sidebar-accent: rgb(0 0 0 / 0.06);
+  --sidebar-border: rgb(60 60 67 / 0.12);
+  --fill: rgb(118 118 128 / 0.1);
+  --hover: rgb(0 0 0 / 0.04);
+  --glass: rgb(255 255 255 / 0.72);
+  --hairline: rgb(0 0 0 / 0.06);
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+/* Dark mode: Apple's dark system palette. Higher specificity than the light block above. */
+body:has(#tracker-root[data-theme="dark"]) {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #F5F5F7;
+  --card: #1C1C1E;
+  --card-foreground: #F5F5F7;
+  --popover: #2C2C2E;
+  --popover-foreground: #F5F5F7;
+  --primary: #0A84FF;
+  --primary-foreground: #FFFFFF;
+  --secondary: rgb(118 118 128 / 0.24);
+  --secondary-foreground: #F5F5F7;
+  --muted: rgb(118 118 128 / 0.24);
+  --muted-foreground: #98989D;
+  --accent: rgb(10 132 255 / 0.18);
+  --accent-foreground: #0A84FF;
+  --destructive: #FF453A;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.1);
+  --ring: rgb(10 132 255 / 0.6);
+  --sidebar: rgb(28 28 30 / 0.78);
+  --sidebar-foreground: #F5F5F7;
+  --sidebar-accent: rgb(255 255 255 / 0.1);
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --fill: rgb(118 118 128 / 0.24);
+  --hover: rgb(255 255 255 / 0.06);
+  --glass: rgb(28 28 30 / 0.72);
+  --hairline: rgb(255 255 255 / 0.08);
+}
+
+/*
+ * The portfolio's global stylesheets set unlayered rules on button, a and headings, which would beat
+ * Tailwind's layered utilities. revert-layer hands those properties back to Tailwind. The #id inside
+ * :has() keeps this above every portfolio selector.
+ */
+body:has(#tracker-root) :is(button, a, h1, h2, h3, input, select, textarea) { all: revert-layer; }
+body:has(#tracker-root) .music { display: none !important; }
+
+/* iOS-style filled fields: tinted fill, no border, white with a blue halo on focus. */
+body:has(#tracker-root) :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  background: var(--fill); border-color: transparent; box-shadow: none; border-radius: 10px;
+  transition: background-color .15s, box-shadow .15s;
+}
+body:has(#tracker-root) :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]):focus-visible {
+  background: var(--card); box-shadow: 0 0 0 3.5px rgb(0 122 255 / 0.28); border-color: rgb(0 122 255 / 0.6);
+}
+body:has(#tracker-root) [data-slot="button"] { border-radius: 10px; }
+body:has(#tracker-root) [data-slot="button"]:active:not(:disabled) { scale: .97; }
+/* Menus: macOS-style rounded panels. No backdrop-filter: it flickers with the open/close fade in Chrome. */
+body:has(#tracker-root) :is([data-slot="dropdown-menu-content"], [data-slot="select-content"]) {
+  border-radius: 12px; border-color: var(--hairline);
+  box-shadow: 0 10px 38px -10px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.05);
+}
+body:has(#tracker-root) :is([data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"]) { background: rgb(0 0 0 / 0.18); backdrop-filter: blur(2px); }
+body:has(#tracker-root) [data-slot="alert-dialog-content"] { border-radius: 18px; border: 0; }
+/* Calendar: round days like the iOS date picker, blue for today and the selection. */
+body:has(#tracker-root) [data-slot="calendar"] { --cell-size: 2.35rem; background: transparent; }
+body:has(#tracker-root) [data-slot="calendar"] [data-day] { border-radius: 999px; font-weight: 500; }
+body:has(#tracker-root) [data-slot="calendar"] [data-range-middle="true"] { border-radius: 0; background: rgb(0 122 255 / 0.12); color: #007AFF; }
+body:has(#tracker-root) [data-slot="calendar"] :is([data-range-start="true"], [data-range-end="true"], [data-selected-single="true"]) { background: #007AFF; color: #fff; }
+body:has(#tracker-root) [data-slot="calendar"] .rdp-today:not([data-selected="true"]) [data-day] { color: #007AFF; font-weight: 700; background: transparent; }
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+}
+
+/*
+ * Snappy motion: shorten the open/close animation of each animated panel itself. tw-animate's duration
+ * variable does not inherit, so it is set on these elements directly, never as a blanket rule on every element
+ * (a global transition override made Radix's positioned menus flash at the wrong spot).
+ */
+body:has(#tracker-root) :is([data-slot$="-content"], [data-slot$="-overlay"]) { --tw-animation-duration: 120ms; }

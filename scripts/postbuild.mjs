@@ -11,7 +11,7 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 const routes = fs.readdirSync(out, { recursive: true })
   .filter(file => file.endsWith('index.html'))
   .map(file => '/' + file.replace(/index\.html$/, '').split(path.sep).join('/'))
-  .filter(route => !route.startsWith('/404'))
+  .filter(route => !route.startsWith('/404') && !route.startsWith('/tracker'))
   .sort();
 
 const put = (name, value) => fs.writeFileSync(path.join(out, name), value);

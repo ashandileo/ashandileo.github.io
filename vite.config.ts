@@ -1,7 +1,9 @@
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import { validate } from './scripts/validate.mjs';
 
 // Fail fast on bad content before anything renders.
@@ -17,9 +19,9 @@ const devApi = (): Plugin => ({
   apply: 'serve',
   configureServer(server) {
     Object.assign(process.env, loadEnv('development', process.cwd(), ''));
-    server.middlewares.use('/api/story', async (req, res) => {
+    for (const name of ['story', 'tracker']) server.middlewares.use(`/api/${name}`, async (req, res) => {
       try {
-        const mod = await server.ssrLoadModule('/api/story.ts');
+        const mod = await server.ssrLoadModule(`/api/${name}.ts`);
         const handler = mod[req.method ?? 'GET'];
         if (!handler) { res.statusCode = 405; res.end(); return; }
         const chunks: Buffer[] = [];
@@ -41,10 +43,13 @@ const devApi = (): Plugin => ({
 
 export default defineConfig({
   server: { port: 3000 },
+  // `@/` is the shadcn/ui alias, used by the private tracker's components.
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   // Keep bundled chunks apart from the hand-authored files in public/assets.
   build: { assetsDir: '_build' },
   plugins: [
     devApi(),
+    tailwindcss(),
     tanstackStart({
       prerender: {
         enabled: true,
@@ -53,7 +58,7 @@ export default defineConfig({
         // Only crawl app pages; files under public/ (assets, LICENSE) are copied as-is.
         filter: ({ path }) => !path.startsWith('/assets/') && !/\.[a-z0-9]+$/i.test(path.replace(/\/$/, '')) && path !== '/LICENSE',
       },
-      pages: [...workPages, { path: '/writing/' }, { path: '/404/', prerender: { enabled: true, outputPath: '/404.html' } }],
+      pages: [...workPages, { path: '/writing/' }, { path: '/tracker/' }, { path: '/404/', prerender: { enabled: true, outputPath: '/404.html' } }],
     }),
     viteReact(),
   ],

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as CreditsRouteImport } from './routes/credits'
+import { Route as TrackerRouteImport } from './routes/tracker'
 import { Route as WorkSlugRouteImport } from './routes/work/$slug'
 import { Route as WritingIndexRouteImport } from './routes/writing/index'
 import { Route as WritingSlugRouteImport } from './routes/writing/$slug'
@@ -29,6 +30,11 @@ const R404Route = R404RouteImport.update({
 const CreditsRoute = CreditsRouteImport.update({
   id: '/credits',
   path: '/credits',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrackerRoute = TrackerRouteImport.update({
+  id: '/tracker',
+  path: '/tracker',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkSlugRoute = WorkSlugRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/credits': typeof CreditsRoute
+  '/tracker': typeof TrackerRoute
   '/work/$slug': typeof WorkSlugRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/writing/': typeof WritingIndexRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/credits': typeof CreditsRoute
+  '/tracker': typeof TrackerRoute
   '/work/$slug': typeof WorkSlugRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/writing': typeof WritingIndexRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/credits': typeof CreditsRoute
+  '/tracker': typeof TrackerRoute
   '/work/$slug': typeof WorkSlugRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/writing/': typeof WritingIndexRoute
@@ -75,14 +84,28 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/404' | '/credits' | '/work/$slug' | '/writing/$slug' | '/writing/'
+    | '/'
+    | '/404'
+    | '/credits'
+    | '/tracker'
+    | '/work/$slug'
+    | '/writing/$slug'
+    | '/writing/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/404' | '/credits' | '/work/$slug' | '/writing/$slug' | '/writing'
+  to:
+    | '/'
+    | '/404'
+    | '/credits'
+    | '/tracker'
+    | '/work/$slug'
+    | '/writing/$slug'
+    | '/writing'
   id:
     | '__root__'
     | '/'
     | '/404'
     | '/credits'
+    | '/tracker'
     | '/work/$slug'
     | '/writing/$slug'
     | '/writing/'
@@ -92,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R404Route: typeof R404Route
   CreditsRoute: typeof CreditsRoute
+  TrackerRoute: typeof TrackerRoute
   WorkSlugRoute: typeof WorkSlugRoute
   WritingSlugRoute: typeof WritingSlugRoute
   WritingIndexRoute: typeof WritingIndexRoute
@@ -118,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/credits'
       fullPath: '/credits'
       preLoaderRoute: typeof CreditsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tracker': {
+      id: '/tracker'
+      path: '/tracker'
+      fullPath: '/tracker'
+      preLoaderRoute: typeof TrackerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work/$slug': {
@@ -148,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R404Route: R404Route,
   CreditsRoute: CreditsRoute,
+  TrackerRoute: TrackerRoute,
   WorkSlugRoute: WorkSlugRoute,
   WritingSlugRoute: WritingSlugRoute,
   WritingIndexRoute: WritingIndexRoute,
