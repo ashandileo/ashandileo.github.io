@@ -58,7 +58,7 @@ export function Opener() {
     // Drop the cloned slides once the deal is over so the page has a single copy of each.
     const end = () => {
       delete root.dataset.opening;
-      document.querySelectorAll('.deck-preview-stage').forEach(stage => stage.remove());
+      document.querySelectorAll('.opener .deck-preview-stage').forEach(stage => stage.remove());
       stop();
     };
     const leave = (state: 'reveal' | 'skip', ms: number) => {
