@@ -12,13 +12,13 @@ export function visitorId() {
 }
 
 export async function loadSocial(key: string, signal?: AbortSignal): Promise<StorySocial> {
-  const res = await fetch(`${API}/api/story?key=${encodeURIComponent(key)}&visitor=${visitorId()}`, { signal });
+  const res = await fetch(`${API}/api/story/?key=${encodeURIComponent(key)}&visitor=${visitorId()}`, { signal });
   if (!res.ok) throw new Error(String(res.status));
   return res.json();
 }
 
 export async function setLike(key: string, liked: boolean): Promise<StorySocial> {
-  const res = await fetch(`${API}/api/story`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key, visitor: visitorId(), liked }) });
+  const res = await fetch(`${API}/api/story/`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key, visitor: visitorId(), liked }) });
   if (!res.ok) throw new Error(String(res.status));
   return res.json();
 }
