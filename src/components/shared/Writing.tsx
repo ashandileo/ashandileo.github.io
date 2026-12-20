@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { Icon } from '../Icon';
+import { Icon } from './Icon';
 import { localeTag } from '../../lib/i18n';
 import { articleURL, site } from '../../lib/site';
 import { ActionContent } from './Action';

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useInView } from './useInView';
+import { useInView } from '../../hooks/useInView';
 
 /* One small drawing per project feature or story, in the same hand as SkillArt: the a-* classes in theme.css
    set the colors. Line and fill follow the text color, so they work on

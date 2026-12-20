@@ -1,7 +1,7 @@
 import { Fragment, useLayoutEffect, useRef, type CSSProperties, type ReactElement } from 'react';
 import { previewColumns } from '../../../lib/flow';
 import { localized, type Diagram, type FlowScreen } from '../../../lib/site';
-import { usePortfolioLang } from '../../home/PortfolioContext';
+import { usePortfolioLang } from '../../shared/PortfolioContext';
 
 const bars = (n: number, cls = 'sk') => Array.from({ length: n }, (_, i) => <i key={i} className={cls} />);
 

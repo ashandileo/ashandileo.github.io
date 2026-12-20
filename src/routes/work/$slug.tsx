@@ -1,10 +1,10 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
-import { ArticleShell, articleHead } from '../../components/ArticleShell';
-import { Gallery } from '../../components/Gallery';
-import { StorySections } from '../../components/StorySections';
+import { ArticleShell, articleHead } from '../../components/shared/ArticleShell';
+import { Gallery } from '../../components/shared/Gallery';
+import { StorySections } from '../../components/shared/StorySections';
 import { FlowDiagram } from '../../components/slides/FlowDiagram';
 import { paletteStyle } from '../../components/slides/ProjectSlide';
-import { useZoomArrival } from '../../components/slides/useZoomNavigate';
+import { useZoomArrival } from '../../hooks/useZoomNavigate';
 import { localized, projectImage, site } from '../../lib/site';
 
 export const Route = createFileRoute('/work/$slug')({

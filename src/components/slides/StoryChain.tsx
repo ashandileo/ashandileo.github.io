@@ -1,6 +1,6 @@
 import { useRef, useState, type MouseEvent } from 'react';
 import { localized, type Story } from '../../lib/site';
-import { Copy, usePortfolio } from '../home/PortfolioContext';
+import { Copy, usePortfolio } from '../shared/PortfolioContext';
 import { FeatureArt } from './FeatureArt';
 import { StoryDialog } from './StoryDialog';
 

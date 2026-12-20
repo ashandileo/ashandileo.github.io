@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ArticleShell, articleHead } from '../components/ArticleShell';
+import { ArticleShell, articleHead } from '../components/shared/ArticleShell';
 
 const heading = 'Made with a little help.';
 const description = 'The template this site grew from, the tools inside it, and whose work is whose.';

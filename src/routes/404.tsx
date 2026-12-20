@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { articleHead } from '../components/ArticleShell';
-import { NotFound } from '../components/NotFound';
+import { articleHead } from '../components/shared/ArticleShell';
+import { NotFound } from '../components/shared/NotFound';
 
 // Prerendered to /404.html for static hosts.
 export const Route = createFileRoute('/404')({

@@ -1,5 +1,5 @@
 import { localized, site } from '../../lib/site';
-import { Copy, usePortfolio } from '../home/PortfolioContext';
+import { Copy, usePortfolio } from '../shared/PortfolioContext';
 import { SkillArt } from './SkillArt';
 import { Tile } from './Tile';
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
-import { localized, type Photo } from '../lib/site';
+import { localized, type Photo } from '../../lib/site';
 
 /** Photo grid; a photo opens in a dialog with a larger view, its caption and prev/next (buttons or arrow keys). */
 export function Gallery({ photos }: { photos: Photo[] }) {

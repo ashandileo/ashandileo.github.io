@@ -1,9 +1,9 @@
 import { useRef } from 'react';
-import { usePortfolio } from '../home/PortfolioContext';
+import { usePortfolio } from '../shared/PortfolioContext';
 import { featuredProjects } from '../../lib/site';
-import { Icon } from '../Icon';
-import { Masthead } from '../home/Masthead';
-import { BookDialog, ShelfProvider } from '../home/Writing';
+import { Icon } from '../shared/Icon';
+import { Masthead } from '../shared/Masthead';
+import { BookDialog, ShelfProvider } from '../shared/Writing';
 import { DeckIndex } from './DeckIndex';
 import { ContactSlide } from './ContactSlide';
 import { ExperienceSlide } from './ExperienceSlide';
@@ -12,7 +12,7 @@ import { Opener, OpenerFaces } from './Opener';
 import { ProjectSlide } from './ProjectSlide';
 import { SideProjectsSlide } from './SideProjectsSlide';
 import { SkillsSlide } from './SkillsSlide';
-import { usePagedDeck } from './usePagedDeck';
+import { usePagedDeck } from '../../hooks/usePagedDeck';
 import { WritingSlide } from './WritingSlide';
 
 export function SlideDeck() {

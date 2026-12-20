@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { site } from '../../lib/site';
-import { ActionContent } from '../home/Action';
-import { Copy, usePortfolio } from '../home/PortfolioContext';
+import { ActionContent } from '../shared/Action';
+import { Copy, usePortfolio } from '../shared/PortfolioContext';
 
 export function ContactSlide() {
   const { ui } = usePortfolio();

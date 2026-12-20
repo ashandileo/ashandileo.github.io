@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { localized, sideProjects, site } from '../../lib/site';
-import { usePortfolio } from '../home/PortfolioContext';
-import { useZoomNavigate } from './useZoomNavigate';
+import { usePortfolio } from '../shared/PortfolioContext';
+import { useZoomNavigate } from '../../hooks/useZoomNavigate';
 import { paletteStyle } from './ProjectSlide';
 import { SlidePages } from './SlidePages';
 import { mockupFor } from './mockups';

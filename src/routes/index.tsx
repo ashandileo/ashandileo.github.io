@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { absolute, pageTitle, site, structuredData } from '../lib/site';
-import { PortfolioProvider } from '../components/home/PortfolioContext';
+import { PortfolioProvider } from '../components/shared/PortfolioContext';
 import { SlideDeck } from '../components/slides/SlideDeck';
 
 const { profile, meta } = site;

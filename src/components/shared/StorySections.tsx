@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import { localized, type Project } from '../lib/site';
-import { FeatureArt } from './slides/FeatureArt';
-import { FlowPreview } from './slides/mockups';
-import { illustrationFor } from './slides/illustrations';
+import { localized, type Project } from '../../lib/site';
+import { FeatureArt } from '../slides/FeatureArt';
+import { FlowPreview } from '../slides/mockups';
+import { illustrationFor } from '../slides/illustrations';
 
 /** The project's stories as ordered sections; each section id is the story id, so `#<id>` links land on it. */
 export function StorySections({ project }: { project: Project }) {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { site } from '../../lib/site';
-import { usePortfolio } from '../home/PortfolioContext';
+import { usePortfolio } from '../shared/PortfolioContext';
 
 /** Reading time for one story: about 5 words a second plus a beat, never under 6s. */
 export const storyDuration = (text: string) => Math.max(6, Math.round(text.split(/\s+/).length / 5) + 2);

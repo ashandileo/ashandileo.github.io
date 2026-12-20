@@ -1,7 +1,7 @@
 import type { CSSProperties, MouseEvent } from 'react';
 import { localized, site, type Project } from '../../lib/site';
-import { Html, usePortfolio } from '../home/PortfolioContext';
-import { useZoomNavigate } from './useZoomNavigate';
+import { Html, usePortfolio } from '../shared/PortfolioContext';
+import { useZoomNavigate } from '../../hooks/useZoomNavigate';
 import { FlowPreview, mockupFor } from './mockups';
 import { FeatureArt } from './FeatureArt';
 import { StoryChain } from './StoryChain';

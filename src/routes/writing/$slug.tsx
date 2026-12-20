@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
-import { ArticleShell, articleHead } from '../../components/ArticleShell';
+import { ArticleShell, articleHead } from '../../components/shared/ArticleShell';
 import { site } from '../../lib/site';
 
 /** Articles without an external url are hosted on this site. */

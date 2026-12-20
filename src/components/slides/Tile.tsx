@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useState, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import { localized, type Stat } from '../../lib/site';
-import { usePortfolio } from '../home/PortfolioContext';
-import { useInView } from './useInView';
+import { usePortfolio } from '../shared/PortfolioContext';
+import { useInView } from '../../hooks/useInView';
 
 export type TileTone = 'plain' | 'accent' | 'accent2' | 'dark' | 'glass';
 type TileProps = HTMLAttributes<HTMLElement> & { tone?: TileTone; span?: 1 | 2 | 3 | 4; rows?: 1 | 2 | 3; children?: ReactNode };

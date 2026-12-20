@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { companyHTML, site } from '../../lib/site';
-import { CopyAction } from '../home/Writing';
-import { Copy, Html, usePortfolio } from '../home/PortfolioContext';
+import { CopyAction } from '../shared/Writing';
+import { Copy, Html, usePortfolio } from '../shared/PortfolioContext';
 import { StoryActions } from './StoryActions';
 import { StoryViewer, storyDuration } from './StoryViewer';
 import { SlidePages } from './SlidePages';

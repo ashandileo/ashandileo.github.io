@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ArticleShell, articleHead } from '../../components/ArticleShell';
+import { ArticleShell, articleHead } from '../../components/shared/ArticleShell';
 import { articleURL, site } from '../../lib/site';
 
 export const Route = createFileRoute('/writing/')({

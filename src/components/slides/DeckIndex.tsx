@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type TouchEvent } from 'react';
-import { usePortfolio } from '../home/PortfolioContext';
+import { usePortfolio } from '../shared/PortfolioContext';
 
 type Entry = { id: string; label: string; swatch: string };
 

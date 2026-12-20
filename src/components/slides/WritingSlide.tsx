@@ -1,6 +1,6 @@
 import { site } from '../../lib/site';
-import { CopyAction, WritingShelf } from '../home/Writing';
-import { Copy } from '../home/PortfolioContext';
+import { CopyAction, WritingShelf } from '../shared/Writing';
+import { Copy } from '../shared/PortfolioContext';
 
 export function WritingSlide() {
   return (

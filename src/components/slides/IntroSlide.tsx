@@ -1,5 +1,5 @@
 import { featuredProjects, localized, site } from '../../lib/site';
-import { Copy, usePortfolio } from '../home/PortfolioContext';
+import { Copy, usePortfolio } from '../shared/PortfolioContext';
 
 export function IntroSlide() {
   const { lang, ui } = usePortfolio();

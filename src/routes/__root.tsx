@@ -1,9 +1,9 @@
 /// <reference types="vite/client" />
 import type { ReactNode } from 'react';
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
-import { NotFound } from '../components/NotFound';
+import { NotFound } from '../components/shared/NotFound';
 import { MusicPlayer } from '../components/music/MusicPlayer';
-import { ClientLinks } from '../components/ClientLinks';
+import { ClientLinks } from '../components/shared/ClientLinks';
 
 import themeCss from '../styles/theme.css?url';
 import mockupsCss from '../styles/mockups.css?url';

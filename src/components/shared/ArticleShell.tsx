@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { site } from '../lib/site';
+import { site } from '../../lib/site';
 import { ScrollTopButton } from './ScrollTopButton';
 
 /** Layout shared by the project, writing, credits, and 404 pages. */

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Icon } from '../Icon';
+import { Icon } from './Icon';
 import { detectLanguage, languageNames, type LangPreference } from '../../lib/i18n';
 import { site } from '../../lib/site';
 import { usePortfolio } from './PortfolioContext';

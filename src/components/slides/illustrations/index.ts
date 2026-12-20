@@ -35,7 +35,7 @@ const registry: Record<string, ComponentType> = {
   'e2e-tests': E2eTestsIllustration,
   'culture-app': CultureAppIllustration,
   'analytics': AnalyticsIllustration,
-  'task-board': TaskBoardIllustration,
+  'task-management': TaskBoardIllustration,
   mentoring: MentoringIllustration,
 };
 

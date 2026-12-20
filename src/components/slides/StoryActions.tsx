@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { loadSocial, setLike, type StorySocial } from '../../lib/storySocial';
-import { usePortfolio } from '../home/PortfolioContext';
+import { usePortfolio } from '../shared/PortfolioContext';
 
 /**
  * Like button for one story. Hidden until the API answers, so the static build

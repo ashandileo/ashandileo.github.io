@@ -1,5 +1,5 @@
 import { localized, site, type Story } from '../../lib/site';
-import { usePortfolio } from '../home/PortfolioContext';
+import { usePortfolio } from '../shared/PortfolioContext';
 import { FeatureArt } from './FeatureArt';
 import { FlowPreview } from './mockups';
 import { StoryActions } from './StoryActions';
