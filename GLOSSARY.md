@@ -17,3 +17,20 @@ _Avoid_: Song, music
 _Avoid_: Playlist
 
 **Synced lyric line**: One line of a **Track**'s lyrics with the moment in the song it starts.
+
+## Job tracker (private)
+
+**Application**: One job application Ashandi sent: one role at one company. Two roles at the same company are two Applications.
+_Avoid_: Job, lead, entry
+
+**Application status**: Where an **Application** stands: wishlist, applied, screening, interview, offer, or one of the closing statuses rejected, ghosted, withdrawn, accepted. "Pending" means applied: sent, with no reply yet.
+
+**Status change**: One step in an **Application**'s timeline: the status it moved to and the date that happened.
+
+**Employment type**: The kind of contract: full-time, freelance, contract, part-time or internship.
+
+**Work arrangement**: Where the work happens: remote, hybrid or onsite.
+_Avoid_: Location (that is the city/country)
+
+**Trash**: Where deleted **Applications** go. They are hidden from the list and counts, and can be restored or deleted for good by hand. Nothing is purged automatically.
+_Avoid_: Archive
